@@ -29,10 +29,12 @@
             https://education.parkinson.org/sites/default/files/media/2025-02/HAMILTON-ANXIETY.pdf
      HAM-D  Hamilton 1960, 17 items, public domain.
             https://files.santaclaracounty.gov/exjcpb1426/migrated/hamilton-depression-rating-scale.pdf
-     CAPS-5 The interview itself is NOT here. The National Center for PTSD gives
-            it to qualified professionals on request. This is only a place to
-            enter ratings from an interview done with the official form.
-            https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp
+     PSS-10 Perceived Stress Scale, Cohen and Williamson 1988. Copyrighted. Free
+            for nonprofit academic research. The authors ask each study to
+            request permission, at no charge. Commercial use needs a license.
+            https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html
+            Scoring: https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/stress-measures/perceived-stress.html
+     The CAPS-5 has its own folder: ../caps-5/
    ========================================================================== */
 
 const ACT_FORMS = (function () {
@@ -44,7 +46,7 @@ const ACT_FORMS = (function () {
   // true or false as a word, for the stored record
   const yesNo = (value) => (value ? "yes" : "no");
 
-  // DSM-5 PTSD symptom groups, by item number. PCL-5 and CAPS-5 use the same.
+  // DSM-5 PTSD symptom groups, by item number in the PCL-5.
   const GROUPS = { b: [1, 5], c: [6, 7], d: [8, 14], e: [15, 20] };
   const NEEDED = { b: 1, c: 1, d: 2, e: 2 };  // symptoms needed in each group
 
@@ -168,6 +170,34 @@ const ACT_FORMS = (function () {
     }
   };
 
+  // PSS-10, how stressful life has felt in the past month. Items 4, 5, 7, and 8
+  // describe coping well, so their answers count in reverse.
+  const PSS_REVERSED = [4, 5, 7, 8];
+  const pss10 = {
+    name: "PSS-10",
+    lead: "Perceived Stress Scale. 10 questions about the last month. This takes about 3 minutes.",
+    instructions: "The questions in this scale ask you about your feelings and thoughts during the last month. In each case, please indicate how often you felt or thought a certain way.",
+    choices: ["Never", "Almost never", "Sometimes", "Fairly often", "Very often"],
+    items: [
+      "In the last month, how often have you been upset because of something that happened unexpectedly?",
+      "In the last month, how often have you felt that you were unable to control the important things in your life?",
+      "In the last month, how often have you felt nervous and \u201cstressed\u201d?",
+      "In the last month, how often have you felt confident about your ability to handle your personal problems?",
+      "In the last month, how often have you felt that things were going your way?",
+      "In the last month, how often have you found that you could not cope with all the things that you had to do?",
+      "In the last month, how often have you been able to control irritations in your life?",
+      "In the last month, how often have you felt that you were on top of things?",
+      "In the last month, how often have you been angered because of things that were outside of your control?",
+      "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?"
+    ].map((text) => ({ text: text })),
+    score: (values) => ({
+      score: sum(values.map((value, i) => (PSS_REVERSED.includes(i + 1) ? 4 - value : value))), max: 40,
+      details: {},
+      text: "Higher means more perceived stress.",
+      note: "The authors set no cutoffs. Compare within your own sample, or with the same person's other visits. This is not a diagnosis."
+    })
+  };
+
   // Several answers may be chosen for each event, except "Doesn't apply",
   // which clears the others. Each value is a list of answer positions.
   const lec5 = {
@@ -275,26 +305,5 @@ const ACT_FORMS = (function () {
     })
   };
 
-  // Short topic names only. The questions and rating rules are in the official form.
-  const caps5 = {
-    name: "CAPS-5", rater: true,
-    lead: "Enter ratings from a completed interview.",
-    instructions: "This page is for entering scores only. Give the interview with the official CAPS-5 form, which qualified professionals can request from the National Center for PTSD. Then enter the severity rating for each symptom.",
-    choices: ["0", "1", "2", "3", "4"],
-    items: ["B1. Memories", "B2. Dreams", "B3. Flashbacks", "B4. Distress at reminders", "B5. Physical reactions to reminders",
-      "C1. Avoiding thoughts", "C2. Avoiding reminders",
-      "D1. Memory gaps", "D2. Negative beliefs", "D3. Blame", "D4. Negative emotions", "D5. Lost interest", "D6. Detachment", "D7. Few positive emotions",
-      "E1. Irritability", "E2. Recklessness", "E3. Hypervigilance", "E4. Startle", "E5. Concentration", "E6. Sleep"].map((text) => ({ text: text })),
-    score: (values) => {
-      const ptsd = scorePtsd(values);
-      return {
-        score: sum(values), max: 80,
-        details: Object.assign(ptsd.details, { symptom_pattern_met: yesNo(ptsd.enough) }),
-        text: ptsd.text + " Symptom groups B to E met: " + yesNo(ptsd.enough) + ".",
-        note: "A diagnosis also needs the event, duration, distress, and other parts of the interview. Those are not entered here."
-      };
-    }
-  };
-
-  return { NOT_ASSESSED, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "caps-5": caps5 } };
+  return { NOT_ASSESSED, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "pss-10": pss10 } };
 })();

@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  CAPS-5 interview ratings
+  ========================
+  For a trained interviewer, during or after a CAPS-5 interview given with the
+  official form. The interview questions are not here: the National Center for
+  PTSD gives them to qualified professionals on request.
+    - scoring.js  the official scoring rules
+    - caps-5.js   builds the page, checks it, and saves the result
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAPS-5 interview ratings | Auditory Core Test</title>
+  <meta name="description" content="Rating entry and scoring for a CAPS-5 interview, for trained interviewers.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<body>
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="../tests/">All tests</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Participant ID and visit, filled in by session.js -->
+    <p class="participant" id="participant-bar"></p>
+    <!-- Errors and warnings appear here -->
+    <div class="notice" id="notice" role="alert" hidden></div>
+    <noscript><div class="notice">This page needs JavaScript. Please turn it on and reload.</div></noscript>
+
+    <section class="step" id="step-form" aria-labelledby="form-title">
+      <h1 id="form-title" tabindex="-1">CAPS-5 interview ratings</h1>
+      <p class="lead">Past month version. For trained interviewers only.</p>
+      <div class="instructions">
+        <p>Ask the questions from the official CAPS-5 form, and enter each rating here as you go. This page scores the interview.</p>
+      </div>
+      <ul class="tips">
+        <li>The questions are not on this website. Qualified professionals can <a href="https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp">request them from the National Center for PTSD</a>.</li>
+        <li>Do not type names or what the event was.</li>
+        <li>The CAPS-5 has no suicide question. Follow your study's safety plan.</li>
+        <!-- Whether the LEC-5 and PCL-5 were done, filled in by caps-5.js -->
+        <li id="earlier-forms"></li>
+      </ul>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="rater">Interviewer ID</label>
+          <input id="rater" name="rater" maxlength="20" autocomplete="off" required>
+          <p class="hint">Letters, numbers, and underscores only.</p>
+        </div>
+        <div class="field">
+          <label for="interview-date">Interview date</label>
+          <input id="interview-date" name="interview-date" type="date" required>
+        </div>
+        <h2 class="group">A. Traumatic event</h2>
+        <fieldset class="question" id="question-a" tabindex="-1">
+          <legend>Does an event meet Criterion A?</legend>
+          <p class="hint">Exposure to actual or threatened death, serious injury, or sexual violence. If no, the interview ends here.</p>
+          <div class="choices" style="--columns: 2">
+            <label class="choice"><input type="radio" name="item-a" value="yes"><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="item-a" value="no"><span>No</span></label>
+          </div>
+        </fieldset>
+        <!-- caps-5.js adds items 1 to 30 here. Hidden if Criterion A is not met. -->
+        <div id="questions"></div>
+        <p class="hint" id="progress" role="status"></p>
+        <p class="hint" data-storage-note="answers"></p>
+        <!-- Off until the script is ready, so an early click cannot reload the page. -->
+        <button class="btn primary" id="btn-finish" type="submit" disabled>Finish and score</button>
+      </form>
+    </section>
+
+    <section class="step" id="step-done" aria-labelledby="done-title" hidden>
+      <h1 id="done-title" tabindex="-1">Saved</h1>
+      <p class="lead">For study staff. Do not show this page to the participant.</p>
+      <div class="score-number" id="score-number"></div>
+      <p id="score-details"></p>
+      <!-- Shown if the interviewer rated the interview invalid -->
+      <div class="notice" id="validity" role="alert" hidden></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Severity</th><th scope="col">Symptoms</th><th scope="col">Met</th></tr></thead>
+        <tbody id="criteria"></tbody>
+      </table></div>
+      <p id="diagnosis"></p>
+      <p class="hint">This applies the published scoring rules to your ratings. The diagnosis is the clinician's decision.</p>
+      <div class="actions">
+        <a class="btn primary" href="../tests/">Back to all tests</a>
+        <button class="btn secondary" id="btn-save" type="button">Save a copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/session.js"></script>
+  <script src="scoring.js"></script>
+  <script src="caps-5.js"></script>
+</body>
+</html>

@@ -223,6 +223,8 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 .choice { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid #7d93a5; border-radius: 9px; cursor: pointer; line-height: 1.35; }
 .choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
 .choice:has(input:checked) { border-color: var(--navy); background: var(--sky); font-weight: 700; }
+.sub-question { margin: 18px 0 0; font-weight: 700; }  /* a second question inside one item */
+.question .field { margin: 18px 0 0; }
 @media (max-width: 760px) { .choices { grid-template-columns: 1fr; } }
 
 /* Text for screen readers only */

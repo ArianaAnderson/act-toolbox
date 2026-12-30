@@ -25,10 +25,11 @@
     "phq-9": "questionnaires/?form=phq-9",
     "gad-7": "questionnaires/?form=gad-7",
     "lec-5": "questionnaires/?form=lec-5",
+    "pss-10": "questionnaires/?form=pss-10",
     "pcl-5": "questionnaires/?form=pcl-5",
     "ham-a": "questionnaires/?form=ham-a",
     "ham-d": "questionnaires/?form=ham-d",
-    "caps-5": "questionnaires/?form=caps-5"
+    "caps-5": "caps-5/"
   };
 
   // The test named in the web address, if any.
