@@ -114,6 +114,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 /* ---- Review screen ---- */
 audio { width: 100%; }
 
+/* ---- Automatic Animals Score, on the review screen ---- */
+.score { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.score h2 { margin: 0 0 8px; font-size: 1.4rem; color: var(--navy); }
+.score p { margin: 0 0 12px; overflow-wrap: anywhere; }
+.score-number { margin: 4px 0 12px; font-size: 4rem; font-weight: 600; line-height: 1; color: var(--navy); }
+.score .field { margin-top: 24px; }
+.field textarea { width: 100%; padding: 12px 14px; border: 1px solid #7d93a5; border-radius: 9px; font: inherit; color: inherit; resize: vertical; }
+.field textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
 /* ---- Errors and warnings ---- */
 .notice { margin-bottom: 28px; padding: 16px 20px; border: 1px solid #e0b252; border-radius: 12px; background: #fff8e8; }
 

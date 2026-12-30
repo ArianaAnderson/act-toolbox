@@ -7,11 +7,14 @@
      3. Records for 60 seconds, then stops automatically.
      4. Converts the audio to a WAV file, cut to at most 60 seconds.
      5. Lets the participant listen, save the file, or record again.
+     6. Scores the recording automatically and shows the result. The words can
+        be corrected and scored again.
 
    What it does NOT do:
      - It does not upload audio. The recording stays in browser memory until
        the participant saves it, and is lost when the page closes.
-     - It does not transcribe or score. Scoring rules live in ./scoring/.
+     - It does not hold the speech model or the scoring rules. Those are in
+       transcriber.js and scorer.js. Both run in this browser.
    ========================================================================== */
 
 (function () {
@@ -26,6 +29,16 @@
   const TEST_SECONDS = 60;       // length of the test
   const COUNTDOWN_SECONDS = 3;   // countdown before recording starts
   const VOICE_LEVEL = 0.02;      // loudness (0 to 1) that counts as "we can hear you"
+
+  // Speech models, from most to least accurate. Phones and tablets get the
+  // smaller one, because the larger one can use up their memory and close the page.
+  const LARGE_MODEL = "onnx-community/whisper-small.en";  // about 250 MB
+  const SMALL_MODEL = "onnx-community/whisper-base.en";   // about 80 MB
+  const isHandheld = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) ||  // iPads report as Macs
+    navigator.deviceMemory < 4;
+  const SPEECH_MODEL = isHandheld ? SMALL_MODEL : LARGE_MODEL;
+  const SPEECH_SAMPLE_RATE = 16000;  // samples per second the speech model needs
 
   /* ---- Page elements ----------------------------------------------------- */
   const byId = (id) => document.getElementById(id);
@@ -52,6 +65,13 @@
   let unsaved = false;       // true while a recording exists that was not saved
   let confirmDiscard = false; // true after the first "Record again" click
   let wakeLock = null;       // keeps phone screens on during the test
+
+  let transcriber = null;    // background worker that turns speech into words
+  let speechAudio = null;    // the latest recording, prepared for the speech model
+  let scoringId = 0;         // number of the latest recording, to ignore late results
+  let scoring = false;       // true while a recording is being transcribed
+  let modelReady = false;    // true once the speech model has downloaded
+  let automatic = null;      // the automatic result, kept when words are corrected
 
   /* ---- Small helpers ----------------------------------------------------- */
 
@@ -88,6 +108,7 @@
 
   async function setUpMicrophone() {
     showNotice("");
+    startTranscriber();  // begin the download now, so scoring is quicker later
     // Older browsers, and pages not served over HTTPS, cannot record.
     if (!navigator.mediaDevices || !window.MediaRecorder) {
       showNotice("This browser cannot record audio here. Open this page in a current version of Chrome, Safari, Edge, or Firefox.");
@@ -231,6 +252,7 @@
     let file = original;
     let extension = original.type.includes("mp4") ? "m4a" : original.type.includes("ogg") ? "ogg" : "webm";
     let seconds = Math.min(TEST_SECONDS, (performance.now() - startedAt) / 1000);
+    speechAudio = null;
 
     try {
       // WAV plays everywhere and is the format the scoring script works in.
@@ -239,6 +261,8 @@
       file = makeWav(audio, sampleCount);
       extension = "wav";
       seconds = sampleCount / audio.sampleRate;
+      // A failure here must not affect the saved file, so it is caught separately.
+      speechAudio = await makeSpeechAudio(audio, seconds).catch(() => null);
     } catch (error) {
       // Never lose a recording because conversion failed: keep the original.
       if (!original.size) {
@@ -275,6 +299,7 @@
       showNotice("We heard very little sound. Play the recording back, and record again if you cannot hear yourself.");
     }
     showStep("step-done");
+    scoreRecording();
   }
 
   // Build a 16-bit, single-channel WAV file from decoded audio.
@@ -310,6 +335,135 @@
     return new Blob([view], { type: "audio/wav" });
   }
 
+  /* ---- Step 6: automatic scoring ----------------------------------------- */
+
+  // Convert the recording to one channel at the rate the speech model needs.
+  async function makeSpeechAudio(audio, seconds) {
+    const converter = new OfflineAudioContext(1, Math.ceil(seconds * SPEECH_SAMPLE_RATE), SPEECH_SAMPLE_RATE);
+    const source = converter.createBufferSource();
+    source.buffer = audio;
+    source.connect(converter.destination);
+    source.start();
+    return (await converter.startRendering()).getChannelData(0);
+  }
+
+  // Start the background worker and the model download, unless already running.
+  function startTranscriber() {
+    ACTScorer.load().catch(() => {});  // word lists; scoring tries again if this fails
+    if (transcriber) return;
+    try {
+      transcriber = new Worker("transcriber.js", { type: "module" });
+    } catch (error) {
+      return;  // very old browser: scoreRecording() offers typing instead
+    }
+    transcriber.addEventListener("message", (event) => handleTranscriber(event.data));
+    // Runs if the worker itself cannot start, for example with no connection.
+    transcriber.addEventListener("error", transcriberFailed);
+    transcriber.postMessage({ type: "load", model: SPEECH_MODEL });
+  }
+
+  function transcriberFailed() {
+    if (transcriber) transcriber.terminate();
+    transcriber = null;
+    modelReady = false;
+    if (scoring) scoringFailed();
+  }
+
+  // Send the recording to the worker. The page stays usable while it runs.
+  function scoreRecording() {
+    scoringId += 1;
+    automatic = null;
+    byId("transcript").value = "";
+    byId("score-result").hidden = true;
+    byId("score-edit").hidden = true;
+    byId("btn-retry").hidden = true;
+    startTranscriber();
+    if (!transcriber || !speechAudio) {
+      scoringFailed();
+      return;
+    }
+    scoring = true;
+    showScoreProgress(modelReady ? "Listening to the recording." : "Getting the speech model. This happens once in each browser.", 0);
+    transcriber.postMessage({ type: "transcribe", id: scoringId, model: SPEECH_MODEL, audio: speechAudio });
+  }
+
+  function showScoreProgress(message, fraction) {
+    byId("score-status").textContent = message;
+    byId("score-progress").hidden = false;
+    byId("score-fill").style.transform = "scaleX(" + fraction + ")";
+  }
+
+  // Messages from transcriber.js. Its header lists them.
+  function handleTranscriber(message) {
+    if (message.type === "ready") modelReady = true;
+    if (message.type === "error" && message.id === undefined) return;  // early download failed; scoring tries again
+    if (!scoring) return;
+    if (message.type === "progress" && !modelReady) {
+      // The status text stays the same, so screen readers do not repeat it.
+      byId("score-fill").style.transform = "scaleX(" + message.percent / 100 + ")";
+    }
+    if (message.id !== scoringId) return;  // about an earlier recording
+    if (message.type === "part") {
+      showScoreProgress("Listening to the recording. This can take a minute or two.", (message.done + 0.5) / message.total);
+    }
+    if (message.type === "error") scoringFailed();
+    if (message.type === "result") {
+      scoring = false;
+      byId("score-progress").hidden = true;
+      byId("transcript").value = message.text;
+      updateScore(true);
+    }
+  }
+
+  // The recording is safe. Offer another try, or typing the words by hand.
+  function scoringFailed() {
+    scoring = false;
+    byId("score-progress").hidden = true;
+    byId("score-status").textContent = "Automatic scoring did not work. Your recording is not affected. Check your internet connection and try again, or type the words below.";
+    byId("btn-retry").hidden = !speechAudio;
+    byId("score-edit").hidden = false;
+  }
+
+  // Score the words in the box, show the result, and add it to the session record.
+  async function updateScore(isAutomatic) {
+    const transcript = byId("transcript").value;
+    const id = scoringId;
+    try {
+      await ACTScorer.load();
+    } catch (error) {
+      byId("score-edit").hidden = false;
+      byId("score-status").textContent = "The animal lists could not be loaded. Check your internet connection, then choose Update score.";
+      return;
+    }
+    if (id !== scoringId) return;  // a new recording was made while waiting
+
+    const result = ACTScorer.score(transcript);
+    if (isAutomatic) automatic = { score: result.score, transcript: transcript };
+    // Choosing "Update score" without changing a word is still automatic.
+    const edited = !automatic || transcript !== automatic.transcript;
+
+    byId("score-number").textContent = result.score;
+    byId("score-counted").textContent = result.counted.join(", ") || "None";
+    byId("score-removed").textContent = result.removed.join(", ");
+    byId("score-removed-line").hidden = result.removed.length === 0;
+    byId("score-result").hidden = false;
+    byId("score-edit").hidden = false;
+    byId("btn-retry").hidden = true;
+
+    const kept = ACT.updateRecord(saveLink.download, {
+      score: result.score,
+      score_source: edited ? "Edited" : "Automatic",
+      automatic_score: automatic ? automatic.score : "",
+      animals_counted: result.counted.join("; "),
+      overlaps_removed: result.removed.join("; "),
+      transcript: transcript,
+      automatic_transcript: automatic ? automatic.transcript : "",
+      speech_model: automatic ? SPEECH_MODEL : ""
+    });
+    byId("score-status").textContent = (edited ? "Scored from the corrected words." : "Scored automatically.") +
+      (kept ? " Added to the session record." : " This browser could not save the score, so write it down.");
+  }
+
   /* ---- Step 5: save or record again -------------------------------------- */
 
   function recordAgain() {
@@ -321,6 +475,8 @@
       return;
     }
     unsaved = false;
+    scoring = false;
+    scoringId += 1;  // a late result for the old recording is ignored
     playback.pause();
     showNotice("");
     showStep("step-welcome");
@@ -331,11 +487,14 @@
   startButton.addEventListener("click", startTest);
   stopButton.addEventListener("click", finishRecording);
   againButton.addEventListener("click", recordAgain);
+  byId("btn-rescore").addEventListener("click", () => updateScore(false));
+  byId("btn-retry").addEventListener("click", scoreRecording);
   saveLink.addEventListener("click", () => { unsaved = false; showNotice(""); });
 
-  // Ask before closing the page if a recording is running or not yet saved.
+  // Ask before closing the page if a recording is running, not yet saved, or
+  // still being scored.
   window.addEventListener("beforeunload", (event) => {
-    if (unsaved || (recorder && recorder.state === "recording")) event.preventDefault();
+    if (unsaved || scoring || (recorder && recorder.state === "recording")) event.preventDefault();
   });
 
   // Everything is connected, so the first button can now be used.

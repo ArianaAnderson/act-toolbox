@@ -72,6 +72,22 @@ const ACT = (function () {
     }
   }
 
+  // Adds or replaces details in the newest record with this file name. Animal
+  // Naming uses it to add the score, which is ready after the record is made.
+  // Returns false if the record is missing or the browser refused to store it.
+  function updateRecord(file, details) {
+    const records = getRecords();
+    const record = records.findLast((item) => item.file === file);
+    if (!record) return false;
+    Object.assign(record, details);
+    try {
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   function clearRecords() {
     localStorage.removeItem(RECORDS_KEY);
   }
@@ -107,7 +123,7 @@ const ACT = (function () {
   return {
     ID_PATTERN, STORAGE_WARNING,
     getParticipant, setParticipant, clearParticipant, requireParticipant,
-    getRecords, addRecord, clearRecords,
+    getRecords, addRecord, updateRecord, clearRecords,
     fileName, toCsv, downloadText
   };
 })();

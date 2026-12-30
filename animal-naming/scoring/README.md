@@ -24,6 +24,8 @@ These started as copies of the original files. Explanatory comments were added, 
 
 December 29, 2026, approved by Dr. Anderson: the Animals Score in `Animals_11_28_22.py` now counts each animal once. Before, overlaps were reported but still earned points, so earlier scores may be higher. Rescore older recordings before comparing them with new ones. `Animals_11_28_24.py` does not produce a score and was not changed.
 
+Some names in the word lists end with a stray space, such as "moth ". The overlap rules now ignore it, so "moth, moths" is one animal.
+
 ## How repeats are scored
 
 | Said | Score before | Score now | Rule |
@@ -43,4 +45,4 @@ The category rule covers dog, bird, horse, snake, and fish, using their word lis
 - The scripts expect ffmpeg at `/usr/local/bin/ffmpeg`.
 - Transcription sends audio to Google's speech service. Confirm IRB approval before using participant recordings.
 
-The website does not run these scripts yet. GitHub Pages cannot run Python.
+The website does not run these scripts, because GitHub Pages cannot run Python. `../scorer.js` applies the same rules in the browser and reads the CSV files in this folder, so editing a list updates both. If a rule in `Animals_11_28_22.py` changes, change `../scorer.js` to match.

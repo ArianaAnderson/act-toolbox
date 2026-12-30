@@ -576,14 +576,15 @@ def removeOverlaps(names):
             continue
         # Clean the list the same way as the animal names, then look for members.
         # The lists are mostly singular, so plurals are matched too.
-        members=[re.sub(r'[^A-Za-z0-9 ]+', '', str(m).lower()) for m in pd.read_csv(list_file)['Breed']]
+        members=[re.sub(r'[^A-Za-z0-9 ]+', '', str(m).lower()).strip() for m in pd.read_csv(list_file)['Breed']]
         found=[n for n in kept if n not in category_words and any(n==m or isPlural(m,n) or isPlural(n,m) for m in members)]
         if found:
             kept=[n for n in kept if n not in category_words]
 
     return kept, [n for n in names if n not in kept]
 
-animal_names=[re.sub(r'[^A-Za-z0-9 ]+', '', str(a)).lower() for a in words_used['Animals']]
+# strip() removes stray spaces in the word lists, so "moth " and "moths" still match
+animal_names=[re.sub(r'[^A-Za-z0-9 ]+', '', str(a)).lower().strip() for a in words_used['Animals']]
 animals_counted, animals_overlapping=removeOverlaps(animal_names)
 animals_score=len(animals_counted)
 original_stdout = sys.stdout # Save a reference to the original standard output

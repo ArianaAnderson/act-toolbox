@@ -11,7 +11,7 @@ The Auditory Core Test is a research software platform under development at the 
 
 ## Current status
 
-This repository contains the public ACT landing page and two working tests, Animal Naming and Digit Span. Nothing is uploaded. Voice recordings stay in the browser until the participant saves the file. Participant IDs, scores, and session details are kept in that browser's local storage until someone deletes them.
+This repository contains the public ACT landing page and two working tests, Animal Naming and Digit Span. Animal Naming recordings are transcribed and scored inside the browser. Nothing is uploaded. Voice recordings stay in the browser until the participant saves the file. Participant IDs, transcripts, scores, and session details are kept in that browser's local storage until someone deletes them.
 
 ## How the files fit together
 
@@ -20,6 +20,9 @@ index.html  (home page, "Tests" tab)
    |
 tests/index.html  (participant ID, then choose a test)
    |-- animal-naming/index.html --> recorder.js     --> saves a WAV recording
+   |                                   |-- transcriber.js   recording to words
+   |                                   |-- scorer.js        words to Animals Score,
+   |                                                        using the lists in scoring/
    |-- digit-span/index.html    --> digit-span.js   --> saves a CSV of every trial
    |-- tests/records.html       --> records.js      --> saves a CSV of all sessions
 
@@ -27,7 +30,7 @@ Shared by every page except the home page:
    assets/act.css      appearance
    assets/session.js   participant ID, session records, file names, CSV files
 
-Separate from the website, run by hand on a computer:
+Original method, separate from the website, run by hand on a computer:
    WAV recording --> animal-naming/scoring/Animals_11_28_22.py --> score text file
 ```
 
@@ -63,7 +66,9 @@ Separate from the website, run by hand on a computer:
 | File | Purpose |
 |---|---|
 | `index.html` | Instructions, microphone check, countdown, recording, and save screens. |
-| `recorder.js` | Records for 60 seconds and saves the audio as a WAV file. |
+| `recorder.js` | Records for 60 seconds, saves the audio as a WAV file, and shows the score. |
+| `transcriber.js` | Turns the recording into words inside the browser, with the Whisper speech model. |
+| `scorer.js` | Applies the scoring rules to the words. Gives the same score as `Animals_11_28_22.py` for the same transcript. |
 
 ### `animal-naming/scoring/`: scoring, do not change the rules without Dr. Anderson's approval
 
@@ -90,6 +95,15 @@ Separate from the website, run by hand on a computer:
 | `prototype/DigitSequence_01_25_24.py` | Original Python prototype. The website follows its rules. |
 
 CSV word lists cannot hold comments without changing scoring, so they are described here instead.
+
+## How automatic scoring works
+
+1. The browser downloads an open speech model, OpenAI's Whisper, from Hugging Face, and the library that runs it from jsDelivr. This is about 250 MB on computers and 80 MB on phones and tablets, normally once per browser.
+2. `transcriber.js` cuts the recording at pauses and turns it into words. The audio does not leave the browser.
+3. `scorer.js` counts the animals with the word lists in `animal-naming/scoring/`.
+4. The score, transcript, and animals counted are added to the session record. Corrected transcripts are marked "Edited", and the automatic score is kept beside them.
+
+The original Python script sends audio to Google and combines several transcripts, so its score for a recording can differ from the website's. Transcripts can contain mistakes, and background noise can produce words nobody said. Check them against the recording before using scores as research data.
 
 ## Adding a test
 
