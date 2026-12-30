@@ -285,3 +285,9 @@ body[data-scoring] [data-save-status] { display: none; }
 .article li { margin-bottom: 8px; }
 .article a:not(.btn) { color: var(--blue); }
 .wraps th, .wraps td { white-space: normal; vertical-align: top; }
+
+/* ---- Research paper: figures fit the page, and table cells keep a readable width ---- */
+.paper img { display: block; max-width: 100%; height: auto; margin: 12px 0; background: #fff; }
+.paper td, .paper th { min-width: 84px; }
+.paper td:first-child { min-width: 120px; }
+.paper p, .paper li { overflow-wrap: anywhere; }

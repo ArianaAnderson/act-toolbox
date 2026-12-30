@@ -129,6 +129,7 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- veterans/        index.html  (information page, links to tests)
    |-- analyses/        index.html  (statistical help and research background)
    |-- materials/       index.html  (links to guides, checks, and plans)
+   |-- affect-paper/    index.html  (research paper on the emotion models)
    |-- tests/records.html --> records.js   (compare visits, download, delete)
 
 Shared files in assets/:
@@ -297,8 +298,10 @@ The website does not use these files.
 | `extract_features.mjs` | Step 1. Measures every public recording with the website's own code. |
 | `train_arousal.py` | Step 2. Fits the model, checks it on new speakers, and writes `assets/arousal-model.js`. |
 | `check_long_speech.mjs` | Step 3. Checks longer speech. |
-| `read_wav.mjs` | Opens WAV files for steps 1 and 3. |
+| `check_other_speech.py` | Step 4. Tests the finished model on three data sets it never heard. |
+| `read_wav.mjs` | Opens WAV files for steps 1, 3, and 4. |
 | `results.json` | Accuracy figures written by steps 2 and 3. |
+| `other_speech.json` | Accuracy figures written by step 4. |
 
 ### `voice-sample/affect-models/`: the emotion models
 
@@ -326,6 +329,10 @@ The website does not use these files.
 | `experiments/` | 33 working scripts that show how the models were chosen. Not needed to use the models. Its own [README](voice-sample/affect-training/experiments/README.md) names each one. |
 | `export_affect.py` | Step 3. Packages both parts for the website. |
 | `test_affect.py` | Step 4. Tests the packaged models on new recordings. |
+| `predict_clips.py` | Paper, step 1. Saves what each model says about every test clip. |
+| `test_predictions.csv` | What step 1 saved: clip names and numbers for 6,358 public clips. No audio. |
+| `paper_analyses.py` | Paper, step 2. Works out every new figure and draws the charts. |
+| `paper_results.json` | Figures written by step 2. |
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |
 | `DATASETS.md` | Other emotion recordings that could improve the models: what each offers, its terms, and how to get it. |
 
@@ -386,12 +393,13 @@ The web address picks the form, for example `questionnaires/?form=pcl-m`.
 |---|---|
 | `index.html` | Veterans and PTSD in plain words: symptoms, addiction and other related problems, arts therapy, a list of tests by problem, and where to get help. |
 
-### `analyses/` and `materials/`: pages for research teams
+### `analyses/`, `materials/`, and `affect-paper/`: pages for research teams
 
 | File | Purpose |
 |---|---|
 | `analyses/index.html` | How Dr. Anderson's lab can help with statistical analyses, and her research background with links to sources. No rates, on purpose. |
 | `materials/index.html` | One page of links to the security checks, contributor guides, workshop plan, and study guides. |
+| `affect-paper/index.html` | Web page of the research paper. Made by `docs/build_paper.py`; do not edit by hand. |
 
 ### `caps-5/`: CAPS-5 interview ratings
 
@@ -453,6 +461,9 @@ These take every test in a real browser and compare the scores with the right an
 | File | Purpose |
 |---|---|
 | `ARCHITECTURE.md` | Full report: how ACT is built, where each part lives, and how the voice models were trained and tested, with datasets and results. |
+| `AFFECT_PAPER.md` | Research paper on the emotion and voice arousal models: data, training, results, and limits. Draft. |
+| `build_paper.py` | Makes the web page `affect-paper/index.html` from that text. |
+| `figures/` | The paper's three charts, drawn by `paper_analyses.py`. |
 | `USER_GUIDE.md` | How to give tests and check scores, with a staff training checklist. |
 | `WORKSHOP.md` | Draft webinar, hands-on workshop, and conference abstract. Nothing is scheduled. |
 | `STORAGE_SETUP.md` | Steps to connect the private Google Sheet. |

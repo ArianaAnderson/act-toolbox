@@ -1,0 +1,134 @@
+{
+  "CREMA-D held-out speakers": {
+    "clips": 1285,
+    "not_measurable": 1,
+    "speakers": 19,
+    "auc": 0.807,
+    "auc_95ci": [
+      0.776,
+      0.843
+    ],
+    "auc_within_speaker": 0.841,
+    "average_score_by_emotion": {
+      "ANG": 81,
+      "FEA": 48,
+      "HAP": 65,
+      "NEU": 41,
+      "SAD": 30
+    },
+    "average_push": {
+      "voice_pitch_semitones": 0.02,
+      "voice_pitch_sd_semitones": -0.02,
+      "voice_pitch_change_pct": 0.01,
+      "voice_loudness_sd_db": -0.02,
+      "voice_loudness_change_db": 0.02,
+      "voice_hnr_db": 0.01,
+      "voice_brightness_db": -0.04
+    },
+    "called_high_by_emotion": {
+      "ANG": 0.917,
+      "FEA": 0.408,
+      "HAP": 0.725,
+      "NEU": 0.288,
+      "SAD": 0.114
+    }
+  },
+  "ESD": {
+    "clips": 1715,
+    "not_measurable": 0,
+    "speakers": 10,
+    "auc": 0.77,
+    "auc_95ci": [
+      0.725,
+      0.824
+    ],
+    "auc_within_speaker": 0.816,
+    "average_score_by_emotion": {
+      "ANG": 95,
+      "HAP": 94,
+      "NEU": 89,
+      "SAD": 86
+    },
+    "average_push": {
+      "voice_pitch_semitones": 0.04,
+      "voice_pitch_sd_semitones": 0.04,
+      "voice_pitch_change_pct": 0.03,
+      "voice_loudness_sd_db": 1.36,
+      "voice_loudness_change_db": 0.31,
+      "voice_hnr_db": 0.33,
+      "voice_brightness_db": 0.19
+    },
+    "called_high_by_emotion": {
+      "ANG": 1.0,
+      "HAP": 1.0,
+      "NEU": 1.0,
+      "SAD": 0.982
+    }
+  },
+  "JL Corpus": {
+    "clips": 960,
+    "not_measurable": 0,
+    "speakers": 4,
+    "auc": 0.908,
+    "auc_95ci": [
+      0.834,
+      0.969
+    ],
+    "auc_within_speaker": 0.922,
+    "average_score_by_emotion": {
+      "ANG": 90,
+      "HAP": 85,
+      "NEU": 67,
+      "SAD": 64
+    },
+    "average_push": {
+      "voice_pitch_semitones": -0.14,
+      "voice_pitch_sd_semitones": -0.04,
+      "voice_pitch_change_pct": 0.04,
+      "voice_loudness_sd_db": 0.93,
+      "voice_loudness_change_db": -0.0,
+      "voice_hnr_db": 0.4,
+      "voice_brightness_db": -0.06
+    },
+    "called_high_by_emotion": {
+      "ANG": 1.0,
+      "HAP": 0.996,
+      "NEU": 0.842,
+      "SAD": 0.842
+    }
+  },
+  "RAVDESS": {
+    "clips": 861,
+    "not_measurable": 3,
+    "speakers": 24,
+    "auc": 0.693,
+    "auc_95ci": [
+      0.666,
+      0.724
+    ],
+    "auc_within_speaker": 0.738,
+    "average_score_by_emotion": {
+      "ANG": 94,
+      "FEA": 92,
+      "HAP": 91,
+      "NEU": 84,
+      "SAD": 88
+    },
+    "average_push": {
+      "voice_pitch_semitones": 0.14,
+      "voice_pitch_sd_semitones": -0.03,
+      "voice_pitch_change_pct": 0.04,
+      "voice_loudness_sd_db": 1.36,
+      "voice_loudness_change_db": 0.34,
+      "voice_hnr_db": 0.21,
+      "voice_brightness_db": 0.29
+    },
+    "called_high_by_emotion": {
+      "ANG": 1.0,
+      "FEA": 0.995,
+      "HAP": 1.0,
+      "NEU": 0.969,
+      "SAD": 0.984
+    }
+  }
+}

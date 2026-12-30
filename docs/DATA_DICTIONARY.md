@@ -46,7 +46,7 @@ For tests with several recordings, each value is the average across them. Descri
 | `voice_pauses` | Number of pauses |
 | `voice_longest_pause_s` | Longest pause, in seconds |
 | `voice_first_response_s` | Time before the first speech, in seconds |
-| `voice_arousal` | Voice Sample and Reading Aloud only. How activated the voice sounds, 0 to 100. Exploratory; **not a stress, anxiety, or PTSD score**. Method and accuracy: [`arousal-model/README.md`](../voice-sample/arousal-model/README.md) |
+| `voice_arousal` | Voice Sample and Reading Aloud only. How activated the voice sounds, 0 to 100. Exploratory; **not a stress, anxiety, or PTSD score**. The room and microphone change the level, so do not compare between people, sites, or devices. Method and accuracy: [`arousal-model/README.md`](../voice-sample/arousal-model/README.md) |
 
 ## Animal Naming
 

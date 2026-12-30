@@ -7,7 +7,9 @@
 
    EXPLORATORY. Trained on acted speech. It does not say which emotion is
    present, misses much acted fear, and has not been tested in PTSD or against
-   real stress. Compare a person only with their own other visits.
+   real stress. THE LEVEL DEPENDS ON THE RECORDING: in three clean outside data
+   sets, nearly all speech scored high, even sad speech. Compare a person only
+   with their own other visits, in the same room, on the same device.
    Training and accuracy: voice-sample/arousal-model/README.md
    ========================================================================== */
 

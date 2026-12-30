@@ -27,7 +27,7 @@ What the proposal and abstract describe, and where it stands.
 | Military and Creative Forces measures | Done. Added: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, PROMIS-29, PANAS, session ratings, and the Creative Forces survey | `questionnaires/`, `docs/MILITARY_MEASURES.md` |
 | Addiction, pain, and loneliness | Done. Added: AUDIT-C, TAPS, CUDIT-R, BBGS, BAM, PEG, and UCLA-3, because these problems often come with PTSD | `questionnaires/addiction-forms.js` |
 | Information for veterans | Done. Added | `veterans/` |
-| Vocal pitch, tone, tension, stress | Partial. Pitch, loudness, brightness, pauses, and voice quality are measured. Voice arousal is an exploratory stand-in for tension. It is not a validated stress measure, and misses much acted fear | `assets/vocal.js`, `assets/arousal.js` |
+| Vocal pitch, tone, tension, stress | Partial. Pitch, loudness, brightness, pauses, and voice quality are measured. Voice arousal is an exploratory stand-in for tension. It is not a validated stress measure, misses much acted fear, and its level depends on the room and microphone | `assets/vocal.js`, `assets/arousal.js` |
 | Affect recognition trained on public data | Partial. The voice arousal model was trained for this project on CREMA-D, a public set of acted speech, and checked on new speakers. The emotion estimate was trained for this project on CREMA-D and MELD, starting from open speech models, and tested on speakers it had never heard. It is weak on natural conversation. Neither is tested in PTSD. The lab's own model is not retrained or included | `voice-sample/arousal-model/`, `voice-sample/affect-training/` |
 
 ## Platform

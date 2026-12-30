@@ -5,6 +5,7 @@ Changes that affect what participants see or how scores compare. For every chang
 ## December 30, 2026
 
 **Added**
+- Research paper on the emotion and voice arousal models
 - Emotion in the words, for the Voice Sample. It runs by itself after transcription
 - Interim terms of use: commercial and grant-funded use need an agreement
 - Statistical analyses page and Project materials page
@@ -19,6 +20,7 @@ Changes that affect what participants see or how scores compare. For every chang
 - Contributing guide, security contact, issue forms, and a workshop plan
 
 **Changed**
+- **Voice arousal: clearer warning.** Tests on other recordings showed that the room changes the level. Compare a person only with their own visits, in the same room, on the same device. The calculation did not change
 - "Word List" is now shown as "Rey Auditory Verbal Learning Test". The words, scoring, and web address did not change. It is still stored as "Word List", so old and new rows match
 - **Stroop replaced Color and Word**, and answers are spoken. Do not compare the two
 - **Digit Span** now stops each direction separately. Do not compare with earlier scores

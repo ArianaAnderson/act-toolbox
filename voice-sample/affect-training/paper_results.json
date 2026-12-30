@@ -1,0 +1,1552 @@
+{
+ "ESD": {
+  "clips": 1715,
+  "speakers": 10,
+  "systems": {
+   "both": {
+    "balanced_accuracy": 0.72,
+    "ci95": [
+     0.664,
+     0.77
+    ],
+    "plain_accuracy": 0.714,
+    "mean_confidence": 0.533,
+    "calibration_error": 0.18,
+    "accuracy_surest_half": 0.861,
+    "accuracy_least_sure_half": 0.566,
+    "confusion_rows_truth": [
+     [
+      393,
+      0,
+      0,
+      6,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      134,
+      0,
+      0,
+      218,
+      88,
+      4
+     ],
+     [
+      60,
+      0,
+      0,
+      7,
+      343,
+      20
+     ],
+     [
+      32,
+      0,
+      0,
+      22,
+      112,
+      270
+     ]
+    ]
+   },
+   "whisper": {
+    "balanced_accuracy": 0.66,
+    "ci95": [
+     0.608,
+     0.71
+    ],
+    "plain_accuracy": 0.654,
+    "mean_confidence": 0.568,
+    "calibration_error": 0.086,
+    "accuracy_surest_half": 0.804,
+    "accuracy_least_sure_half": 0.504,
+    "confusion_rows_truth": [
+     [
+      388,
+      0,
+      0,
+      10,
+      6,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      166,
+      0,
+      0,
+      207,
+      65,
+      6
+     ],
+     [
+      113,
+      0,
+      0,
+      16,
+      274,
+      27
+     ],
+     [
+      69,
+      0,
+      0,
+      22,
+      92,
+      253
+     ]
+    ]
+   },
+   "wavlm": {
+    "balanced_accuracy": 0.694,
+    "ci95": [
+     0.649,
+     0.731
+    ],
+    "plain_accuracy": 0.687,
+    "mean_confidence": 0.51,
+    "calibration_error": 0.178,
+    "accuracy_surest_half": 0.84,
+    "accuracy_least_sure_half": 0.534,
+    "confusion_rows_truth": [
+     [
+      378,
+      0,
+      0,
+      7,
+      20,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      123,
+      0,
+      0,
+      193,
+      115,
+      13
+     ],
+     [
+      30,
+      0,
+      0,
+      3,
+      387,
+      10
+     ],
+     [
+      11,
+      0,
+      0,
+      23,
+      181,
+      221
+     ]
+    ]
+   },
+   "old": {
+    "balanced_accuracy": 0.665,
+    "ci95": [
+     0.611,
+     0.722
+    ],
+    "plain_accuracy": 0.668,
+    "mean_confidence": 0.868,
+    "calibration_error": 0.205,
+    "accuracy_surest_half": 0.805,
+    "accuracy_least_sure_half": 0.53,
+    "confusion_rows_truth": [
+     [
+      199,
+      0,
+      0,
+      119,
+      29,
+      58
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      18,
+      0,
+      0,
+      281,
+      34,
+      111
+     ],
+     [
+      14,
+      0,
+      0,
+      37,
+      314,
+      65
+     ],
+     [
+      4,
+      0,
+      0,
+      4,
+      77,
+      351
+     ]
+    ]
+   }
+  },
+  "differences": {
+   "both_minus_old": {
+    "points": 0.055,
+    "ci95": [
+     0.003,
+     0.109
+    ],
+    "speakers_better": "7 of 10"
+   },
+   "both_minus_whisper": {
+    "points": 0.059,
+    "ci95": [
+     0.035,
+     0.079
+    ],
+    "speakers_better": "8 of 10"
+   },
+   "whisper_minus_old": {
+    "points": -0.004,
+    "ci95": [
+     -0.064,
+     0.05
+    ],
+    "speakers_better": "6 of 10"
+   },
+   "both_minus_wavlm": {
+    "points": 0.026,
+    "ci95": [
+     0.008,
+     0.042
+    ],
+    "speakers_better": "7 of 10"
+   }
+  },
+  "women_minus_men": {
+   "points": 0.039,
+   "ci95": [
+    -0.064,
+    0.151
+   ]
+  },
+  "speaker_range": [
+   0.541,
+   0.863
+  ],
+  "by_length": {
+   "short": {
+    "median_seconds": 2.16,
+    "balanced_accuracy": 0.704
+   },
+   "middle": {
+    "median_seconds": 2.66,
+    "balanced_accuracy": 0.688
+   },
+   "long": {
+    "median_seconds": 3.38,
+    "balanced_accuracy": 0.735
+   }
+  }
+ },
+ "JL Corpus": {
+  "clips": 960,
+  "speakers": 4,
+  "systems": {
+   "both": {
+    "balanced_accuracy": 0.775,
+    "ci95": [
+     0.748,
+     0.809
+    ],
+    "plain_accuracy": 0.775,
+    "mean_confidence": 0.561,
+    "calibration_error": 0.214,
+    "accuracy_surest_half": 0.863,
+    "accuracy_least_sure_half": 0.688,
+    "confusion_rows_truth": [
+     [
+      223,
+      0,
+      0,
+      12,
+      3,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      12,
+      0,
+      0,
+      196,
+      21,
+      11
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      165,
+      73
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      80,
+      160
+     ]
+    ]
+   },
+   "whisper": {
+    "balanced_accuracy": 0.731,
+    "ci95": [
+     0.702,
+     0.782
+    ],
+    "plain_accuracy": 0.731,
+    "mean_confidence": 0.597,
+    "calibration_error": 0.136,
+    "accuracy_surest_half": 0.85,
+    "accuracy_least_sure_half": 0.613,
+    "confusion_rows_truth": [
+     [
+      225,
+      0,
+      0,
+      9,
+      3,
+      3
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      32,
+      0,
+      0,
+      180,
+      14,
+      14
+     ],
+     [
+      19,
+      0,
+      0,
+      1,
+      157,
+      63
+     ],
+     [
+      7,
+      0,
+      0,
+      0,
+      93,
+      140
+     ]
+    ]
+   },
+   "wavlm": {
+    "balanced_accuracy": 0.75,
+    "ci95": [
+     0.689,
+     0.796
+    ],
+    "plain_accuracy": 0.75,
+    "mean_confidence": 0.529,
+    "calibration_error": 0.221,
+    "accuracy_surest_half": 0.817,
+    "accuracy_least_sure_half": 0.683,
+    "confusion_rows_truth": [
+     [
+      206,
+      0,
+      0,
+      13,
+      19,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0,
+      183,
+      35,
+      19
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      149,
+      91
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      58,
+      182
+     ]
+    ]
+   },
+   "old": {
+    "balanced_accuracy": 0.628,
+    "ci95": [
+     0.518,
+     0.742
+    ],
+    "plain_accuracy": 0.628,
+    "mean_confidence": 0.876,
+    "calibration_error": 0.25,
+    "accuracy_surest_half": 0.738,
+    "accuracy_least_sure_half": 0.519,
+    "confusion_rows_truth": [
+     [
+      114,
+      0,
+      0,
+      105,
+      2,
+      19
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      151,
+      17,
+      67
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      128,
+      111
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      30,
+      210
+     ]
+    ]
+   }
+  },
+  "differences": {
+   "both_minus_old": {
+    "points": 0.147,
+    "ci95": [
+     0.028,
+     0.24
+    ],
+    "speakers_better": "3 of 4"
+   },
+   "both_minus_whisper": {
+    "points": 0.044,
+    "ci95": [
+     0.027,
+     0.065
+    ],
+    "speakers_better": "4 of 4"
+   },
+   "whisper_minus_old": {
+    "points": 0.103,
+    "ci95": [
+     -0.011,
+     0.213
+    ],
+    "speakers_better": "3 of 4"
+   },
+   "both_minus_wavlm": {
+    "points": 0.025,
+    "ci95": [
+     -0.028,
+     0.074
+    ],
+    "speakers_better": "3 of 4"
+   }
+  },
+  "women_minus_men": {
+   "points": 0.054,
+   "ci95": [
+    0.025,
+    0.083
+   ]
+  },
+  "speaker_range": [
+   0.746,
+   0.829
+  ],
+  "by_length": {
+   "short": {
+    "median_seconds": 1.8,
+    "balanced_accuracy": 0.788
+   },
+   "middle": {
+    "median_seconds": 2.05,
+    "balanced_accuracy": 0.762
+   },
+   "long": {
+    "median_seconds": 2.4,
+    "balanced_accuracy": 0.785
+   }
+  }
+ },
+ "CREMA-D": {
+  "clips": 1551,
+  "speakers": 19,
+  "systems": {
+   "both": {
+    "balanced_accuracy": 0.781,
+    "ci95": [
+     0.745,
+     0.818
+    ],
+    "plain_accuracy": 0.778,
+    "mean_confidence": 0.548,
+    "calibration_error": 0.229,
+    "accuracy_surest_half": 0.897,
+    "accuracy_least_sure_half": 0.658,
+    "confusion_rows_truth": [
+     [
+      234,
+      15,
+      1,
+      9,
+      6,
+      0
+     ],
+     [
+      9,
+      210,
+      14,
+      7,
+      4,
+      21
+     ],
+     [
+      4,
+      16,
+      160,
+      9,
+      8,
+      68
+     ],
+     [
+      10,
+      16,
+      7,
+      207,
+      21,
+      4
+     ],
+     [
+      2,
+      3,
+      0,
+      2,
+      212,
+      7
+     ],
+     [
+      0,
+      17,
+      29,
+      2,
+      34,
+      183
+     ]
+    ]
+   },
+   "whisper": {
+    "balanced_accuracy": 0.774,
+    "ci95": [
+     0.743,
+     0.807
+    ],
+    "plain_accuracy": 0.77,
+    "mean_confidence": 0.598,
+    "calibration_error": 0.172,
+    "accuracy_surest_half": 0.912,
+    "accuracy_least_sure_half": 0.627,
+    "confusion_rows_truth": [
+     [
+      227,
+      18,
+      2,
+      10,
+      8,
+      0
+     ],
+     [
+      8,
+      209,
+      18,
+      7,
+      7,
+      16
+     ],
+     [
+      3,
+      17,
+      168,
+      6,
+      10,
+      61
+     ],
+     [
+      12,
+      17,
+      10,
+      200,
+      21,
+      5
+     ],
+     [
+      2,
+      3,
+      2,
+      3,
+      213,
+      3
+     ],
+     [
+      0,
+      26,
+      31,
+      3,
+      28,
+      177
+     ]
+    ]
+   },
+   "wavlm": {
+    "balanced_accuracy": 0.731,
+    "ci95": [
+     0.692,
+     0.769
+    ],
+    "plain_accuracy": 0.727,
+    "mean_confidence": 0.494,
+    "calibration_error": 0.234,
+    "accuracy_surest_half": 0.856,
+    "accuracy_least_sure_half": 0.599,
+    "confusion_rows_truth": [
+     [
+      230,
+      17,
+      2,
+      12,
+      4,
+      0
+     ],
+     [
+      9,
+      188,
+      22,
+      10,
+      6,
+      30
+     ],
+     [
+      5,
+      13,
+      150,
+      7,
+      8,
+      82
+     ],
+     [
+      17,
+      19,
+      11,
+      185,
+      30,
+      3
+     ],
+     [
+      2,
+      9,
+      2,
+      4,
+      196,
+      13
+     ],
+     [
+      0,
+      14,
+      31,
+      5,
+      36,
+      179
+     ]
+    ]
+   },
+   "old": {
+    "balanced_accuracy": 0.62,
+    "ci95": [
+     0.588,
+     0.65
+    ],
+    "plain_accuracy": 0.621,
+    "mean_confidence": 0.859,
+    "calibration_error": 0.238,
+    "accuracy_surest_half": 0.787,
+    "accuracy_least_sure_half": 0.454,
+    "confusion_rows_truth": [
+     [
+      131,
+      76,
+      5,
+      39,
+      5,
+      9
+     ],
+     [
+      1,
+      232,
+      6,
+      1,
+      1,
+      24
+     ],
+     [
+      4,
+      30,
+      115,
+      5,
+      1,
+      110
+     ],
+     [
+      8,
+      25,
+      14,
+      159,
+      9,
+      50
+     ],
+     [
+      2,
+      22,
+      2,
+      11,
+      131,
+      58
+     ],
+     [
+      0,
+      52,
+      12,
+      0,
+      6,
+      195
+     ]
+    ]
+   }
+  },
+  "differences": {
+   "both_minus_old": {
+    "points": 0.162,
+    "ci95": [
+     0.112,
+     0.213
+    ],
+    "speakers_better": "18 of 19"
+   },
+   "both_minus_whisper": {
+    "points": 0.007,
+    "ci95": [
+     -0.007,
+     0.022
+    ],
+    "speakers_better": "11 of 19"
+   },
+   "whisper_minus_old": {
+    "points": 0.154,
+    "ci95": [
+     0.11,
+     0.202
+    ],
+    "speakers_better": "19 of 19"
+   },
+   "both_minus_wavlm": {
+    "points": 0.051,
+    "ci95": [
+     0.035,
+     0.066
+    ],
+    "speakers_better": "17 of 19"
+   }
+  },
+  "women_minus_men": {
+   "points": 0.036,
+   "ci95": [
+    -0.038,
+    0.101
+   ]
+  },
+  "speaker_range": [
+   0.625,
+   0.94
+  ],
+  "by_length": {
+   "short": {
+    "median_seconds": 2.07,
+    "balanced_accuracy": 0.775
+   },
+   "middle": {
+    "median_seconds": 2.5,
+    "balanced_accuracy": 0.781
+   },
+   "long": {
+    "median_seconds": 3.04,
+    "balanced_accuracy": 0.763
+   }
+  }
+ },
+ "RAVDESS": {
+  "clips": 1056,
+  "speakers": 24,
+  "systems": {
+   "both": {
+    "balanced_accuracy": 0.706,
+    "ci95": [
+     0.659,
+     0.753
+    ],
+    "plain_accuracy": 0.704,
+    "mean_confidence": 0.505,
+    "calibration_error": 0.199,
+    "accuracy_surest_half": 0.879,
+    "accuracy_least_sure_half": 0.528,
+    "confusion_rows_truth": [
+     [
+      162,
+      8,
+      8,
+      0,
+      3,
+      11
+     ],
+     [
+      10,
+      141,
+      11,
+      0,
+      1,
+      29
+     ],
+     [
+      4,
+      1,
+      171,
+      2,
+      2,
+      12
+     ],
+     [
+      23,
+      4,
+      37,
+      70,
+      33,
+      25
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      70,
+      25
+     ],
+     [
+      1,
+      13,
+      30,
+      11,
+      8,
+      129
+     ]
+    ]
+   },
+   "whisper": {
+    "balanced_accuracy": 0.667,
+    "ci95": [
+     0.627,
+     0.709
+    ],
+    "plain_accuracy": 0.659,
+    "mean_confidence": 0.533,
+    "calibration_error": 0.126,
+    "accuracy_surest_half": 0.847,
+    "accuracy_least_sure_half": 0.472,
+    "confusion_rows_truth": [
+     [
+      170,
+      7,
+      11,
+      0,
+      0,
+      4
+     ],
+     [
+      31,
+      134,
+      11,
+      0,
+      1,
+      15
+     ],
+     [
+      10,
+      2,
+      167,
+      0,
+      3,
+      10
+     ],
+     [
+      50,
+      6,
+      50,
+      39,
+      30,
+      17
+     ],
+     [
+      0,
+      0,
+      4,
+      0,
+      72,
+      20
+     ],
+     [
+      10,
+      14,
+      39,
+      4,
+      11,
+      114
+     ]
+    ]
+   },
+   "wavlm": {
+    "balanced_accuracy": 0.665,
+    "ci95": [
+     0.605,
+     0.72
+    ],
+    "plain_accuracy": 0.67,
+    "mean_confidence": 0.487,
+    "calibration_error": 0.183,
+    "accuracy_surest_half": 0.826,
+    "accuracy_least_sure_half": 0.513,
+    "confusion_rows_truth": [
+     [
+      138,
+      8,
+      10,
+      7,
+      18,
+      11
+     ],
+     [
+      2,
+      113,
+      12,
+      2,
+      4,
+      59
+     ],
+     [
+      1,
+      0,
+      160,
+      8,
+      4,
+      19
+     ],
+     [
+      2,
+      3,
+      25,
+      99,
+      35,
+      28
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      59,
+      37
+     ],
+     [
+      0,
+      11,
+      14,
+      18,
+      11,
+      138
+     ]
+    ]
+   },
+   "old": {
+    "balanced_accuracy": 0.565,
+    "ci95": [
+     0.524,
+     0.607
+    ],
+    "plain_accuracy": 0.556,
+    "mean_confidence": 0.876,
+    "calibration_error": 0.321,
+    "accuracy_surest_half": 0.744,
+    "accuracy_least_sure_half": 0.367,
+    "confusion_rows_truth": [
+     [
+      49,
+      59,
+      44,
+      5,
+      6,
+      29
+     ],
+     [
+      0,
+      146,
+      2,
+      0,
+      1,
+      43
+     ],
+     [
+      2,
+      5,
+      100,
+      0,
+      5,
+      80
+     ],
+     [
+      1,
+      8,
+      32,
+      50,
+      24,
+      77
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      64,
+      30
+     ],
+     [
+      0,
+      0,
+      1,
+      2,
+      11,
+      178
+     ]
+    ]
+   }
+  },
+  "differences": {
+   "both_minus_old": {
+    "points": 0.141,
+    "ci95": [
+     0.095,
+     0.184
+    ],
+    "speakers_better": "20 of 24"
+   },
+   "both_minus_whisper": {
+    "points": 0.039,
+    "ci95": [
+     0.017,
+     0.058
+    ],
+    "speakers_better": "17 of 24"
+   },
+   "whisper_minus_old": {
+    "points": 0.102,
+    "ci95": [
+     0.059,
+     0.146
+    ],
+    "speakers_better": "18 of 24"
+   },
+   "both_minus_wavlm": {
+    "points": 0.041,
+    "ci95": [
+     0.009,
+     0.074
+    ],
+    "speakers_better": "13 of 24"
+   }
+  },
+  "women_minus_men": {
+   "points": 0.071,
+   "ci95": [
+    -0.012,
+    0.16
+   ]
+  },
+  "speaker_range": [
+   0.417,
+   0.917
+  ],
+  "by_length": {
+   "short": {
+    "median_seconds": 3.42,
+    "balanced_accuracy": 0.609
+   },
+   "middle": {
+    "median_seconds": 3.67,
+    "balanced_accuracy": 0.733
+   },
+   "long": {
+    "median_seconds": 4.04,
+    "balanced_accuracy": 0.685
+   }
+  }
+ },
+ "MELD": {
+  "clips": 1076,
+  "speakers": null,
+  "systems": {
+   "both": {
+    "balanced_accuracy": 0.348,
+    "ci95": [
+     0.316,
+     0.384
+    ],
+    "plain_accuracy": 0.383,
+    "mean_confidence": 0.385,
+    "calibration_error": 0.025,
+    "accuracy_surest_half": 0.502,
+    "accuracy_least_sure_half": 0.264,
+    "confusion_rows_truth": [
+     [
+      110,
+      41,
+      18,
+      29,
+      37,
+      15
+     ],
+     [
+      16,
+      19,
+      10,
+      3,
+      16,
+      4
+     ],
+     [
+      9,
+      11,
+      11,
+      4,
+      8,
+      7
+     ],
+     [
+      22,
+      34,
+      19,
+      97,
+      51,
+      27
+     ],
+     [
+      24,
+      29,
+      21,
+      42,
+      98,
+      36
+     ],
+     [
+      16,
+      27,
+      30,
+      22,
+      36,
+      77
+     ]
+    ]
+   },
+   "whisper": {
+    "balanced_accuracy": 0.341,
+    "ci95": [
+     0.308,
+     0.375
+    ],
+    "plain_accuracy": 0.376,
+    "mean_confidence": 0.427,
+    "calibration_error": 0.059,
+    "accuracy_surest_half": 0.474,
+    "accuracy_least_sure_half": 0.279,
+    "confusion_rows_truth": [
+     [
+      116,
+      41,
+      16,
+      26,
+      39,
+      12
+     ],
+     [
+      19,
+      18,
+      6,
+      4,
+      18,
+      3
+     ],
+     [
+      10,
+      8,
+      11,
+      6,
+      8,
+      7
+     ],
+     [
+      24,
+      35,
+      14,
+      89,
+      60,
+      28
+     ],
+     [
+      27,
+      33,
+      21,
+      36,
+      98,
+      35
+     ],
+     [
+      20,
+      26,
+      30,
+      19,
+      40,
+      73
+     ]
+    ]
+   },
+   "wavlm": {
+    "balanced_accuracy": 0.325,
+    "ci95": [
+     0.294,
+     0.36
+    ],
+    "plain_accuracy": 0.345,
+    "mean_confidence": 0.365,
+    "calibration_error": 0.033,
+    "accuracy_surest_half": 0.446,
+    "accuracy_least_sure_half": 0.243,
+    "confusion_rows_truth": [
+     [
+      99,
+      47,
+      28,
+      29,
+      23,
+      24
+     ],
+     [
+      13,
+      22,
+      12,
+      7,
+      6,
+      8
+     ],
+     [
+      9,
+      12,
+      11,
+      7,
+      6,
+      5
+     ],
+     [
+      18,
+      45,
+      23,
+      85,
+      49,
+      30
+     ],
+     [
+      22,
+      37,
+      28,
+      35,
+      84,
+      44
+     ],
+     [
+      17,
+      28,
+      29,
+      22,
+      42,
+      70
+     ]
+    ]
+   },
+   "old": {
+    "balanced_accuracy": 0.228,
+    "ci95": [
+     0.196,
+     0.259
+    ],
+    "plain_accuracy": 0.19,
+    "mean_confidence": 0.825,
+    "calibration_error": 0.635,
+    "accuracy_surest_half": 0.201,
+    "accuracy_least_sure_half": 0.178,
+    "confusion_rows_truth": [
+     [
+      17,
+      83,
+      39,
+      57,
+      1,
+      53
+     ],
+     [
+      0,
+      25,
+      8,
+      15,
+      2,
+      18
+     ],
+     [
+      3,
+      15,
+      13,
+      6,
+      0,
+      13
+     ],
+     [
+      4,
+      63,
+      28,
+      53,
+      1,
+      101
+     ],
+     [
+      6,
+      64,
+      23,
+      62,
+      5,
+      90
+     ],
+     [
+      2,
+      46,
+      31,
+      34,
+      4,
+      91
+     ]
+    ]
+   }
+  },
+  "differences": {
+   "both_minus_old": {
+    "points": 0.121,
+    "ci95": [
+     0.082,
+     0.16
+    ]
+   },
+   "both_minus_whisper": {
+    "points": 0.007,
+    "ci95": [
+     -0.017,
+     0.032
+    ]
+   },
+   "whisper_minus_old": {
+    "points": 0.114,
+    "ci95": [
+     0.074,
+     0.154
+    ]
+   },
+   "both_minus_wavlm": {
+    "points": 0.023,
+    "ci95": [
+     -0.001,
+     0.046
+    ]
+   }
+  },
+  "by_length": {
+   "short": {
+    "median_seconds": 1.37,
+    "balanced_accuracy": 0.352
+   },
+   "middle": {
+    "median_seconds": 2.69,
+    "balanced_accuracy": 0.346
+   },
+   "long": {
+    "median_seconds": 5.35,
+    "balanced_accuracy": 0.316
+   }
+  }
+ }
+}

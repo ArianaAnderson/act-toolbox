@@ -231,9 +231,13 @@ A number from 0 to 100 for how activated a voice sounds. It is shown for Voice S
 
 **Results on the 19 new actors:** AUC 0.81 (95% interval 0.78 to 0.85), where 0.5 is chance and 1.0 is perfect. For about 34 seconds of joined speech, 0.88. It called 92% of angry clips high, 73% of happy, and only **41% of fearful clips**.
 
-**Files:** `extract_features.mjs` measures the clips, `train_arousal.py` trains and tests, `check_long_speech.mjs` checks longer speech, and the result is `assets/arousal-model.js`.
+**Results on other recordings:** AUC 0.77 on ESD, 0.91 on the JL Corpus, and 0.69 on RAVDESS. **The level did not carry over:** 84% to 100% of neutral clips were called high, mainly because loudness varies more in those recordings. Compare a person only with their own other visits, in the same room, on the same device.
+
+**Files:** `extract_features.mjs` measures the clips, `train_arousal.py` trains and tests, `check_long_speech.mjs` checks longer speech, `check_other_speech.py` checks other data sets, and the result is `assets/arousal-model.js`.
 
 ## 9. Model B: emotion estimate
+
+Full research paper: [`AFFECT_PAPER.md`](AFFECT_PAPER.md).
 
 This model listens to the voice. A separate public model, not trained by ACT, estimates emotion from the transcript: [`word-emotion/README.md`](../voice-sample/word-emotion/README.md).
 

@@ -4,6 +4,8 @@ The Voice Sample test can estimate how much a voice sounds angry, disgusted, afr
 
 **It is exploratory. It learned from actors and TV scenes, not patients. It is not a measure of PTSD, mood, or stress, and should not guide decisions about a person.**
 
+**Full research paper:** [text](../../docs/AFFECT_PAPER.md) and [web page](https://arianaanderson.github.io/act-toolbox/affect-paper/).
+
 ## How it works
 
 Two speech models each give their opinion, and the opinions are averaged.
@@ -98,6 +100,9 @@ python3 train_affect.py path/to/AudioWAV path/to/meld_train work
 python3 train_second.py path/to/AudioWAV path/to/meld_train work
 python3 export_affect.py work
 python3 test_affect.py my_test_clips.csv
+# For the paper: every clip's answers, then the figures
+python3 predict_clips.py my_test_clips.csv test_predictions.csv path/to/old_model
+python3 paper_analyses.py test_predictions.csv
 ```
 
 `test_affect.py` explains the columns its list of clips needs. Browsers keep downloaded models, so put a retrained model in a new folder, such as `whisper-v2`, and change `affectModels` in `assets/config.js`. Do not commit recordings.

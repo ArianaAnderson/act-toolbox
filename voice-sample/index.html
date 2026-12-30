@@ -94,7 +94,7 @@
       <div data-score>
         <p class="hint">These are measurements, not a diagnosis. Compare a participant with their own earlier visits on the same device.</p>
         <!-- What the last row of the table means. Accuracy: arousal-model/README.md -->
-        <p class="hint">Voice arousal shows how activated the voice sounds, from 0 to 100. It was learned from actors, misses much acted fear, and has not been tested in PTSD. It is not a stress score.</p>
+        <p class="hint">Voice arousal shows how activated the voice sounds, from 0 to 100. <b>A high number by itself means little:</b> the room and microphone change it, and a quiet room can make almost any voice score high. Only compare a person with their own other visits, in the same room, on the same device. It has not been tested in PTSD and is not a stress score.</p>
         <div class="table-scroll"><table><tbody id="measures"></tbody></table></div>
         <!-- Filled in by readWords() in voice-sample.js. Accuracy: word-emotion/README.md -->
         <h2>Emotion in the words</h2>
@@ -110,7 +110,7 @@
       <details class="staff">
         <summary>For study staff: emotion in the voice, and the recording</summary>
         <h3>Emotion in the voice, exploratory</h3>
-        <p class="hint">This listens to how the person sounds, not what they said. It learned from actors and TV scenes. It is often wrong about everyday conversation and has not been tested in PTSD, so do not use it for decisions. The first use downloads about 200 MB, or 70 MB on a phone or tablet. Phones use a simpler version, so compare visits only on the same kind of device.</p>
+        <p class="hint">This listens to how the person sounds, not what they said. It learned from actors and TV scenes. It is often wrong about everyday conversation and has not been tested in PTSD, so do not use it for decisions. The first use downloads about 200 MB, or 70 MB on a phone or tablet. Phones use a simpler version, so compare visits only on the same kind of device. <a href="../affect-paper/">Read how it was trained and tested</a>.</p>
         <p id="affect-status" role="status"></p>
         <button class="btn secondary" id="btn-affect" type="button">Estimate emotion in the voice</button>
         <div id="review"></div>
