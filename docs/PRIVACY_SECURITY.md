@@ -47,4 +47,4 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 
 ## Tests done so far
 
-Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. With access codes on, wrong and missing codes were refused, a correct code was accepted, and a record made offline was sent later with its code. No outside security review or penetration test has been done.
+Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. With access codes on, wrong and missing codes were refused, a correct code was accepted, and a record made offline was sent later with its code. The ID list and codes were then checked on the live Google script, with the same results. No outside security review or penetration test has been done.

@@ -29,8 +29,8 @@ A refused record stays in that browser and is listed as "Waiting to send" on the
 
 A personal code makes it harder to send a record under someone else's ID. **Follow this order**, or participants will be able to continue without a real check.
 
-1. Update the live script: paste all of [`storage/Code.gs`](../storage/Code.gs), save, then **Deploy > Manage deployments > Edit > New version > Deploy**. The script connected on December 29, 2026 is older and does not check codes.
-2. In the Participants tab, type `access_code` in cell B1. Format both columns as plain text.
+1. Use the current script. The study's live script was updated on December 29, 2026 and already checks codes. For a new Google account, publish [`storage/Code.gs`](../storage/Code.gs) as described earlier in this guide.
+2. In the Participants tab, check that cell B1 says `access_code`. It already does in the study's Sheet. Format both columns as plain text.
 3. List each participant ID with its own random code of 8 or more characters. A blank code means that ID needs none.
 4. Set `requireAccessCode` to `true` in [`assets/config.js`](../assets/config.js) and commit.
 5. Try a wrong code, then the right one.
@@ -54,4 +54,6 @@ Paste the new code, then use **Deploy > Manage deployments > Edit > New version*
 
 ## Testing status
 
-On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. An Animal Naming test taken as `TEST01` also arrived. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections, the approved ID list, access codes, and recording uploads.
+On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. An Animal Naming test taken as `TEST01` also arrived. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections and recording uploads.
+
+The approved ID list and access codes were checked on the live script the same day, with a temporary ID that was then removed. The right code was accepted. Wrong codes, missing codes, and unlisted IDs were refused. The website itself was tested with codes only against the imitation.

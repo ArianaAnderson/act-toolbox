@@ -35,7 +35,7 @@ What the proposal and abstract describe, and where it stands.
 | Longitudinal follow-up | Done | Visit numbers and visit comparison |
 | Practice effects | Partial. Change is shown, not corrected. The Word List has two versions, by visit. Story Recall and FAS have one | `tests/records.html`, `word-list/words.js` |
 | Central storage of scores and recordings | Scores: connected, in personal Gmail for now. Recordings: built, turned off | `storage/Code.gs`, `docs/STORAGE_SETUP.md` |
-| Authentication and authorization | Partial. Staff access is through Google. Participants use study IDs. Personal access codes are built and tested against an imitation of Google, but off until the live storage script is updated | `docs/PRIVACY_SECURITY.md`, `docs/STORAGE_SETUP.md` |
+| Authentication and authorization | Partial. Staff access is through Google. Participants use study IDs. Personal access codes work on the live storage script, but are off until the study team lists its participants | `docs/PRIVACY_SECURITY.md`, `docs/STORAGE_SETUP.md` |
 | HIPAA-level privacy | Needs UCLA approval | `docs/PRIVACY_SECURITY.md` |
 | Security testing | Partial. Developer checks only | `docs/PRIVACY_SECURITY.md` |
 | Documentation, user guide, training | Done | `docs/` |
