@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+  Word List Test (Rey Auditory Verbal Learning Test)
+  ==================================================
+  Page content only.
+    - word-list.js        runs the test, including the delayed part
+    - words.js            the word lists and scoring rules
+    - ../assets/voice.js  microphone, recording, speech to text
+    - ../assets/review.js recordings and corrections on the last screens
+  Part 1: five learning trials, a second list, then the first list again.
+  Part 2, at least 20 minutes later: recall, then yes or no questions.
+  The words are spoken and must never appear on screen before part 2 ends.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word List Test | Auditory Core Test</title>
+  <meta name="description" content="A spoken word list learning and memory test.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<body>
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="../tests/">All tests</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Participant ID and visit, filled in by session.js -->
+    <p class="participant" id="participant-bar"></p>
+    <!-- Errors and warnings appear here -->
+    <div class="notice" id="notice" role="alert" hidden></div>
+    <noscript><div class="notice">This page needs JavaScript. Please turn it on and reload.</div></noscript>
+
+    <!-- Instructions. word-list.js changes the text for part 2. -->
+    <section class="step" id="step-welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" tabindex="-1">Word List Test</h1>
+      <p class="lead" id="welcome-lead">Listen to a list of words, then say the ones you remember. This takes about 10 minutes.</p>
+      <p id="wait-note" role="status" hidden></p>
+      <ul class="tips">
+        <li>Find a quiet place. Turn up your volume.</li>
+        <li>Say the words in any order. Please do not write them down.</li>
+        <li id="later-note"></li>
+        <li data-storage-note="recording"></li>
+      </ul>
+      <!-- Off until the script is ready, so an early click is not lost. -->
+      <button class="btn primary" id="btn-mic" type="button" disabled>Set up microphone</button>
+      <p class="hint">You will hear a short test message. Your browser will ask to use the microphone.</p>
+      <p class="hint" id="restart-line" hidden><button class="btn secondary" id="btn-restart" type="button">Start a new test instead</button></p>
+    </section>
+
+    <!-- Microphone and sound check -->
+    <section class="step" id="step-ready" aria-labelledby="ready-title" hidden>
+      <h1 id="ready-title" tabindex="-1">Check your sound</h1>
+      <p class="lead">The voice said, &ldquo;Testing. One, two, three.&rdquo; Now say hello. The bar should move.</p>
+      <div class="level" aria-hidden="true"><span class="level-fill"></span></div>
+      <p class="hint" id="mic-status" role="status">Listening for your voice.</p>
+      <div class="actions">
+        <button class="btn primary" id="btn-start" type="button">Continue</button>
+        <button class="btn secondary" id="btn-replay" type="button">Play the voice again</button>
+      </div>
+    </section>
+
+    <!-- Before each trial -->
+    <section class="step" id="step-trial" aria-labelledby="trial-title" hidden>
+      <h1 id="trial-title" tabindex="-1"></h1>
+      <div class="instructions"><p id="trial-instructions"></p></div>
+      <button class="btn primary" id="btn-trial" type="button"></button>
+    </section>
+
+    <!-- The list is being spoken -->
+    <section class="step center" id="step-listen" aria-labelledby="listen-title" hidden>
+      <h1 id="listen-title" tabindex="-1">Listen</h1>
+      <p class="lead">Wait until the voice stops.</p>
+    </section>
+
+    <!-- Recording -->
+    <section class="step center" id="step-recording" aria-labelledby="recording-title" hidden>
+      <p class="recording-label"><span class="dot" aria-hidden="true"></span> Recording</p>
+      <h1 id="recording-title" tabindex="-1">Say the words you remember</h1>
+      <div class="timer-small" id="timer" role="timer" aria-label="Time remaining">1:00</div>
+      <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      <div class="level" aria-hidden="true"><span class="level-fill"></span></div>
+      <button class="btn secondary" id="btn-stop" type="button">I am done</button>
+    </section>
+
+    <!-- Yes or no questions, part 2 only -->
+    <section class="step center" id="step-recognition" aria-labelledby="recognition-title" hidden>
+      <h1 id="recognition-title" tabindex="-1">Was this word on the first list?</h1>
+      <p class="lead">The first list is the one you heard five times.</p>
+      <div class="big-number word-shown" id="recognition-word" role="status"></div>
+      <div class="actions">
+        <button class="btn primary" id="btn-yes" type="button">Yes</button>
+        <button class="btn primary" id="btn-no" type="button">No</button>
+      </div>
+      <p class="hint" id="recognition-count"></p>
+    </section>
+
+    <!-- End of either part -->
+    <section class="step" id="step-done" aria-labelledby="done-title" hidden>
+      <h1 id="done-title" tabindex="-1"></h1>
+      <p class="lead" id="done-lead"></p>
+      <p id="score-status" role="status"></p>
+      <div class="progress" id="score-progress" aria-hidden="true" hidden><span></span></div>
+      <div class="actions">
+        <button class="btn primary" id="btn-save" type="button">Save recordings</button>
+        <a class="btn secondary" href="../tests/">Back to all tests</a>
+      </div>
+      <p class="hint">Your browser may ask to save more than one file. Choose Allow.</p>
+      <details class="staff">
+        <summary>For study staff: scores and recordings</summary>
+        <p class="notice" id="staff-warning">This shows the words. Do not open it in front of the participant before part 2.</p>
+        <p id="score-text"></p>
+        <p class="hint">Automatic transcripts can contain mistakes. Listen, then correct the words and choose Update score. Choose a word to count it or stop counting it. Save the recordings before leaving this page.</p>
+        <div id="review"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/session.js"></script>
+  <script src="../assets/voice.js"></script>
+  <script src="../assets/review.js"></script>
+  <script src="words.js"></script>
+  <script src="word-list.js"></script>
+</body>
+</html>

@@ -62,18 +62,49 @@
     <section class="step" id="step-tests" aria-labelledby="tests-title" hidden>
       <h1 id="tests-title" tabindex="-1">Choose a test</h1>
       <p class="lead">Participant <strong id="show-id"></strong>, visit <span id="show-visit"></span>. <button class="btn secondary" id="btn-change" type="button">Change participant</button></p>
+      <h2 class="group">Tests of memory and thinking</h2>
       <ul class="test-list">
         <li>
-          <div><h2>Animal Naming</h2><p>Name as many animals as you can in one minute. Uses your microphone.</p></div>
+          <div><h3>Animal Naming</h3><p>Name as many animals as you can in one minute. Uses your microphone.</p></div>
           <a class="btn primary" href="../animal-naming/">Start<span class="sr-only"> Animal Naming</span></a>
         </li>
         <li>
-          <div><h2>Digit Span</h2><p>Listen to numbers and repeat them, forward and in reverse. Needs sound.</p></div>
+          <div><h3>Digit Span</h3><p>Listen to numbers and repeat them, forward and in reverse. Needs sound.</p></div>
           <a class="btn primary" href="../digit-span/">Start<span class="sr-only"> Digit Span</span></a>
         </li>
         <li>
-          <div><h2>Word list learning</h2><p>Hear a list of words and recall them.</p></div>
-          <span class="planned">Planned</span>
+          <div><h3>Word List</h3><p>Hear a list of words and say the ones you remember. Has a second part 20 minutes later. Needs sound and your microphone.</p></div>
+          <a class="btn primary" href="../word-list/">Start<span class="sr-only"> Word List</span></a>
+        </li>
+        <li>
+          <div><h3>FAS</h3><p>Say words that begin with a letter, for three letters. Uses your microphone.</p></div>
+          <a class="btn primary" href="../verbal-fluency/">Start<span class="sr-only"> FAS</span></a>
+        </li>
+      </ul>
+      <h2 class="group">Voice and feelings</h2>
+      <ul class="test-list">
+        <li>
+          <div><h3>Voice Sample</h3><p>Talk for one minute about your day. Uses your microphone.</p></div>
+          <a class="btn primary" href="../voice-sample/">Start<span class="sr-only"> Voice Sample</span></a>
+        </li>
+        <li>
+          <div><h3>PCL-5</h3><p>20 questions about problems after a stressful experience.</p></div>
+          <a class="btn primary" href="../questionnaires/?form=pcl-5">Start<span class="sr-only"> PCL-5</span></a>
+        </li>
+      </ul>
+      <h2 class="group">For trained raters only</h2>
+      <ul class="test-list">
+        <li>
+          <div><h3>HAM-A</h3><p>Anxiety ratings, after an interview.</p></div>
+          <a class="btn primary" href="../questionnaires/?form=ham-a">Start<span class="sr-only"> HAM-A</span></a>
+        </li>
+        <li>
+          <div><h3>HAM-D</h3><p>Depression ratings, after an interview.</p></div>
+          <a class="btn primary" href="../questionnaires/?form=ham-d">Start<span class="sr-only"> HAM-D</span></a>
+        </li>
+        <li>
+          <div><h3>CAPS-5 scores</h3><p>Enter PTSD ratings from an interview done with the official form.</p></div>
+          <a class="btn primary" href="../questionnaires/?form=caps-5">Start<span class="sr-only"> CAPS-5 scores</span></a>
         </li>
       </ul>
       <p class="hint"><a href="records.html">Session records for the study team</a></p>
@@ -82,6 +113,7 @@
 
   <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
 
+  <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
   <script src="tests.js"></script>
 </body>

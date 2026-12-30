@@ -7,7 +7,7 @@
     1. step-welcome   instructions
     2. step-sound     sound check
     3. step-listen    the numbers are spoken, never shown
-    4. step-answer    the participant enters the numbers on a keypad
+    4. step-answer    the participant says the numbers or uses a keypad
     5. step-done      result, and saving the trial-by-trial file
 -->
 <html lang="en">
@@ -46,12 +46,13 @@
     <!-- SCREEN 1: instructions -->
     <section class="step" id="step-welcome" aria-labelledby="welcome-title">
       <h1 id="welcome-title" tabindex="-1">Digit Span Test</h1>
-      <p class="lead">Listen to a set of numbers, then enter them from memory.</p>
+      <p class="lead">Listen to a set of numbers, then say or enter them from memory.</p>
       <ul class="tips">
         <li>Sometimes you will repeat the numbers in the same order.</li>
-        <li>Sometimes you will repeat them in reverse. If you hear 1, 2, 3, enter 3, 2, 1.</li>
+        <li>Sometimes you will repeat them in reverse. If you hear 1, 2, 3, answer 3, 2, 1.</li>
         <li>The sets get longer as you go. Each set is played once.</li>
         <li>Please do not write the numbers down.</li>
+        <li data-storage-note="answers"></li>
       </ul>
       <!-- Off until the script is ready, so an early click is not lost. -->
       <button class="btn primary" id="btn-sound" disabled type="button">Check sound</button>
@@ -79,6 +80,10 @@
     <section class="step center" id="step-answer" aria-labelledby="answer-title" hidden>
       <h1 id="answer-title" tabindex="-1"></h1>
       <div class="answer" id="answer" role="status" aria-label="Your answer"></div>
+      <div class="actions">
+        <button class="btn secondary" id="btn-speak" type="button">Say the answer</button>
+      </div>
+      <p class="hint" id="speak-status" role="status">Say the numbers, or use the keypad.</p>
       <div class="keypad">
         <button class="btn secondary" type="button" data-digit="1">1</button>
         <button class="btn secondary" type="button" data-digit="2">2</button>
@@ -114,7 +119,9 @@
 
   <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
 
+  <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
+  <script src="../assets/voice.js"></script>
   <script src="digit-span.js"></script>
 </body>
 </html>

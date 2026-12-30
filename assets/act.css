@@ -1,6 +1,6 @@
 /* ==========================================================================
    ACT test pages: shared styles
-   Used by tests/, animal-naming/, and digit-span/.
+   Used by tests/ and every test folder.
    Colors and fonts match the ACT home page (../index.html).
    ========================================================================== */
 
@@ -91,7 +91,7 @@ h1:focus { outline: none; }
 /* Clear outline for keyboard users */
 a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-/* ---- Microphone level bar: --level (0 to 1) is set by recorder.js ---- */
+/* ---- Microphone level bar: --level (0 to 1) is set by each test ---- */
 .level { height: 14px; margin: 0 0 14px; border-radius: 7px; background: var(--line); overflow: hidden; }
 .level-fill { display: block; height: 100%; background: var(--teal); transform: scaleX(var(--level, 0)); transform-origin: left; }
 
@@ -152,7 +152,7 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
 /* ---- Participant ID form ---- */
 .field { margin-bottom: 20px; }
 .field label { display: block; margin-bottom: 6px; font-weight: 700; }
-.field input {
+.field input, .field select {
   width: 100%;
   max-width: 340px;
   min-height: 50px;
@@ -161,20 +161,22 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
   border-radius: 9px;
   font: inherit;
 }
-.field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.field input:focus-visible, .field select:focus-visible, .choice input:focus-visible, summary:focus-visible, fieldset:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .field .hint { margin-top: 6px; }
 
 /* ---- List of tests ---- */
 .test-list { margin: 0 0 32px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .test-list li { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.test-list h2 { margin: 0 0 4px; font-size: 1.2rem; color: var(--navy); }
+.test-list h3 { margin: 0 0 4px; font-size: 1.2rem; color: var(--navy); }
 .test-list p { margin: 0; color: var(--muted); }
 .test-list .btn { flex: none; }
-.planned { flex: none; color: var(--muted); }
+
+/* Heading above a group of tests or a table */
+.group { margin: 36px 0 12px; font-size: 1.05rem; color: var(--blue); }
 
 /* ---- Digit Span keypad ---- */
 .answer { min-height: 72px; margin: 0 auto 18px; padding: 10px; border-radius: 12px; background: var(--sky); font-size: 2.2rem; font-weight: 600; letter-spacing: .2em; overflow-wrap: anywhere; }
-.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 0 auto 18px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 14px auto 18px; }
 .keypad .btn { width: 100%; min-height: 62px; padding: 8px; font-size: 1.4rem; }
 .center .actions { justify-content: center; }
 
@@ -187,6 +189,40 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 @media (max-width: 560px) {
   .test-list li { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
+
+/* ---- Spoken tests: smaller timer, and words shown one at a time ---- */
+.timer-small { margin: 8px 0 12px; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.word-shown { font-size: clamp(2.6rem, 11vw, 4.5rem); }
+
+/* ---- Study staff section at the end of each test ---- */
+.staff { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.staff summary { padding: 8px 0; color: var(--blue); font-weight: 700; cursor: pointer; }
+.staff .notice { margin: 16px 0; }
+.staff h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy); }
+.staff .btn { margin-top: 12px; }
+/* One recording: player, words, and buttons */
+.take { margin-top: 28px; padding-top: 4px; border-top: 1px solid var(--line); }
+.take-summary { font-weight: 700; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.word { min-height: 40px; padding: 6px 12px; border: 1px solid #7d93a5; border-radius: 9px; background: #fff; color: var(--muted); font: inherit; cursor: pointer; }
+.word[aria-pressed="true"] { border-color: var(--navy); background: var(--sky); color: var(--navy); font-weight: 700; }
+.word[aria-pressed="false"] { text-decoration: line-through; }
+.word small { display: inline-block; margin-left: 4px; }
+.take .field { margin: 16px 0 0; }
+
+/* ---- Questionnaires ---- */
+.question { margin: 0 0 14px; padding: 18px 0 22px; border: 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.question legend { float: left; width: 100%; padding: 0; font-size: 1.1rem; font-weight: 700; }
+.question legend + * { clear: both; }
+.question.missing { padding-left: 14px; border-left: 4px solid var(--red); }
+.question .hint { margin-top: 0; }
+.choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding-top: 12px; }
+.choice span { white-space: pre-line; }  /* the number sits above its words */
+.choices.stacked { grid-template-columns: 1fr; }
+.choice { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid #7d93a5; border-radius: 9px; cursor: pointer; line-height: 1.35; }
+.choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
+.choice:has(input:checked) { border-color: var(--navy); background: var(--sky); font-weight: 700; }
+@media (max-width: 760px) { .choices { grid-template-columns: 1fr; } }
 
 /* Text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

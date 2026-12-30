@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Animal Naming Test: speech to text, inside the browser
+   Speech to text and voice analysis, inside the browser
    ==========================================================================
-   Turns a recording into words. It runs as a Web Worker, which is a separate
+   Turns a recording into words, measures the voice, and can estimate emotion.
+   Used by every voice test. It runs as a Web Worker, which is a separate
    background thread, so the page stays responsive while it works.
 
    PRIVACY: the audio is never sent anywhere. The speech model is downloaded
@@ -10,21 +11,26 @@
    What is downloaded, once per browser (it is then kept in the cache):
      - Transformers.js, the library that runs the model, from jsDelivr
      - Whisper, OpenAI's open speech model, from Hugging Face
+     - For the Voice Sample only, a model that estimates emotion
+   Model names are set in config.js.
 
-   Messages from recorder.js:
+   Messages from the page (voice.js, or recorder.js in animal-naming):
      { type: "load", model }                  download and prepare the model
-     { type: "transcribe", id, audio }        audio is 16,000 samples a second
-   Messages back to recorder.js:
+     { type: "transcribe", id, model, audio } audio is 16,000 samples a second
+     { type: "affect", id, model, audio }     estimate emotion from the voice
+   Messages back to the page:
      { type: "progress", percent }            download progress
      { type: "ready" }                        model is ready
      { type: "part", id, done, total }        progress through the recording
-     { type: "result", id, text }             finished transcript
+     { type: "result", id, text, voice }      finished transcript, voice measures
+     { type: "result", id, affect }           emotion estimates that add to 1
      { type: "error", id, message }           something failed
 
-   Scoring is separate. See scorer.js.
+   Scoring is separate, in each test's own folder.
    ========================================================================== */
 
 // The version is fixed so an update to the library cannot change the results.
+import { measureVoice } from "./vocal.js";
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0";
 
 env.allowLocalModels = false;  // the model is on Hugging Face, not in this repo
@@ -36,14 +42,17 @@ const MIN_PART_SECONDS = 15;    // earliest place to look for a pause to cut at
 const WINDOW_SECONDS = 0.3;     // length of the pause to look for
 const SILENCE_LEVEL = 0.003;    // a part with nothing louder than this is skipped
 
-let transcriber = null;         // the loaded model, or the promise of one
+const AFFECT_SECONDS = 8;       // length of each piece checked for emotion
 
-/* ---- Load the model ------------------------------------------------------ */
+const models = new Map();       // model name -> the loaded model, or a promise of it
+let queue = Promise.resolve();  // work is done one job at a time, in order
 
-function load(model) {
-  if (transcriber) return transcriber;
+/* ---- Load a model -------------------------------------------------------- */
+
+function load(model, task) {
+  if (models.has(model)) return models.get(model);
   const files = {};  // bytes downloaded so far, for each file of the model
-  transcriber = pipeline("automatic-speech-recognition", model, {
+  const loading = pipeline(task, model, {
     device: "wasm",  // runs in every current browser, with or without a graphics card
     dtype: "q8",     // compressed model: a smaller download with similar accuracy
     progress_callback: (event) => {
@@ -53,10 +62,13 @@ function load(model) {
       postMessage({ type: "progress", percent: Math.floor(100 * sum("loaded") / sum("total")) });
     }
   });
+  models.set(model, loading);
   // After a failure, such as a lost connection, the next request tries again.
-  transcriber.catch(() => { transcriber = null; });
-  return transcriber;
+  loading.catch(() => models.delete(model));
+  return loading;
 }
+
+const loadSpeech = (model) => load(model, "automatic-speech-recognition");
 
 /* ---- Split the recording at pauses --------------------------------------- */
 
@@ -100,24 +112,49 @@ function hasSound(audio) {
 
 /* ---- Transcribe ---------------------------------------------------------- */
 
-async function transcribe(id, audio) {
-  const model = await transcriber;
+async function transcribe(id, model, audio) {
+  const transcriber = await loadSpeech(model);
   const parts = splitAtPauses(audio).filter(hasSound);
   const text = [];
   for (let i = 0; i < parts.length; i += 1) {
     postMessage({ type: "part", id: id, done: i, total: parts.length });
-    const result = await model(parts[i]);
+    const result = await transcriber(parts[i]);
     text.push(result.text.trim());
   }
-  postMessage({ type: "result", id: id, text: text.join(" ") });
+  postMessage({ type: "result", id: id, text: text.join(" "), voice: measureVoice(audio) });
 }
 
-self.addEventListener("message", async (event) => {
-  const { type, id, model, audio } = event.data;
-  try {
-    if (type === "load") { await load(model); postMessage({ type: "ready" }); }
-    if (type === "transcribe") { await load(model); await transcribe(id, audio); }
-  } catch (error) {
-    postMessage({ type: "error", id: id, message: String(error && error.message || error) });
+/* ---- Estimate emotion ---------------------------------------------------- */
+
+// Checks the recording in short pieces and averages them. Returns, for example,
+// { NEU: 0.7, SAD: 0.2, ... }. The labels come from the model.
+async function estimateAffect(id, model, audio) {
+  const classify = await load(model, "audio-classification");
+  const size = AFFECT_SECONDS * SAMPLE_RATE;
+  const parts = [];
+  for (let start = 0; start < audio.length; start += size) parts.push(audio.subarray(start, start + size));
+  // Pieces under two seconds, or silent, say little about emotion.
+  const useful = parts.filter((part) => part.length >= 2 * SAMPLE_RATE && hasSound(part));
+  const affect = {};
+  for (let i = 0; i < useful.length; i += 1) {
+    postMessage({ type: "part", id: id, done: i, total: useful.length });
+    const scores = await classify(useful[i], { top_k: null });
+    scores.forEach(({ label, score }) => { affect[label] = (affect[label] || 0) + score / useful.length; });
   }
+  postMessage({ type: "result", id: id, affect: affect });
+}
+
+/* ---- Messages from the page ---------------------------------------------- */
+
+self.addEventListener("message", (event) => {
+  const { type, id, model, audio } = event.data;
+  queue = queue.then(async () => {
+    try {
+      if (type === "load") { await loadSpeech(model); postMessage({ type: "ready" }); }
+      if (type === "transcribe") await transcribe(id, model, audio);
+      if (type === "affect") await estimateAffect(id, model, audio);
+    } catch (error) {
+      postMessage({ type: "error", id: id, message: String(error && error.message || error) });
+    }
+  });
 });

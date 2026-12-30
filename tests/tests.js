@@ -5,9 +5,19 @@
 (function () {
   "use strict";
 
-  // Folders this page may send people to after they enter an ID. A link such
-  // as tests/?next=digit-span opens that test directly. Add new tests here.
-  const TEST_FOLDERS = ["animal-naming", "digit-span"];
+  // Pages this page may send people to after they enter an ID. A link such as
+  // tests/?next=digit-span opens that test directly. Add new tests here.
+  const TEST_PAGES = {
+    "animal-naming": "animal-naming/",
+    "digit-span": "digit-span/",
+    "word-list": "word-list/",
+    "fas": "verbal-fluency/",
+    "voice-sample": "voice-sample/",
+    "pcl-5": "questionnaires/?form=pcl-5",
+    "ham-a": "questionnaires/?form=ham-a",
+    "ham-d": "questionnaires/?form=ham-d",
+    "caps-5": "questionnaires/?form=caps-5"
+  };
 
   const byId = (id) => document.getElementById(id);
   const notice = byId("notice");
@@ -57,8 +67,8 @@
 
     // Go straight to a test if the visitor came from one.
     const next = new URLSearchParams(location.search).get("next");
-    if (TEST_FOLDERS.includes(next)) {
-      location.href = "../" + next + "/";
+    if (next && Object.hasOwn(TEST_PAGES, next)) {
+      location.href = "../" + TEST_PAGES[next];
       return;
     }
     showCurrentStep();

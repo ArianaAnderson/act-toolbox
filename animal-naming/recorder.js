@@ -11,10 +11,10 @@
         be corrected and scored again.
 
    What it does NOT do:
-     - It does not upload audio. The recording stays in browser memory until
-       the participant saves it, and is lost when the page closes.
+     - It does not upload audio, unless ../assets/config.js turns that on. The
+       recording stays in browser memory and is lost when the page closes.
      - It does not hold the speech model or the scoring rules. Those are in
-       transcriber.js and scorer.js. Both run in this browser.
+       ../assets/transcriber.js and scorer.js. Both run in this browser.
    ========================================================================== */
 
 (function () {
@@ -30,14 +30,12 @@
   const COUNTDOWN_SECONDS = 3;   // countdown before recording starts
   const VOICE_LEVEL = 0.02;      // loudness (0 to 1) that counts as "we can hear you"
 
-  // Speech models, from most to least accurate. Phones and tablets get the
+  // Speech models are named in ../assets/config.js. Phones and tablets get the
   // smaller one, because the larger one can use up their memory and close the page.
-  const LARGE_MODEL = "onnx-community/whisper-small.en";  // about 250 MB
-  const SMALL_MODEL = "onnx-community/whisper-base.en";   // about 80 MB
   const isHandheld = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ||
     (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) ||  // iPads report as Macs
     navigator.deviceMemory < 4;
-  const SPEECH_MODEL = isHandheld ? SMALL_MODEL : LARGE_MODEL;
+  const SPEECH_MODEL = isHandheld ? ACT_CONFIG.smallSpeechModel : ACT_CONFIG.largeSpeechModel;
   const SPEECH_SAMPLE_RATE = 16000;  // samples per second the speech model needs
 
   /* ---- Page elements ----------------------------------------------------- */
@@ -71,6 +69,7 @@
   let scoringId = 0;         // number of the latest recording, to ignore late results
   let scoring = false;       // true while a recording is being transcribed
   let modelReady = false;    // true once the speech model has downloaded
+  let voice = null;          // voice measures for the latest recording, from vocal.js
   let automatic = null;      // the automatic result, kept when words are corrected
 
   /* ---- Small helpers ----------------------------------------------------- */
@@ -295,6 +294,13 @@
 
     byId("done-summary").textContent = "You recorded " + Math.round(seconds) + " seconds. Listen to check that your voice is clear, then save it.";
     if (!kept) showNotice(ACT.STORAGE_WARNING);
+    // Goes to the study's private folder only if config.js allows it.
+    else {
+      const name = saveLink.download;
+      ACT.sendRecording(file, name, kept).then((outcome) => {
+        if (outcome === "sent" && saveLink.download === name) unsaved = false;
+      });
+    }
     if (!heardVoice) {
       showNotice("We heard very little sound. Play the recording back, and record again if you cannot hear yourself.");
     }
@@ -352,7 +358,7 @@
     ACTScorer.load().catch(() => {});  // word lists; scoring tries again if this fails
     if (transcriber) return;
     try {
-      transcriber = new Worker("transcriber.js", { type: "module" });
+      transcriber = new Worker("../assets/transcriber.js", { type: "module" });
     } catch (error) {
       return;  // very old browser: scoreRecording() offers typing instead
     }
@@ -373,6 +379,7 @@
   function scoreRecording() {
     scoringId += 1;
     automatic = null;
+    voice = null;
     byId("transcript").value = "";
     byId("score-result").hidden = true;
     byId("score-edit").hidden = true;
@@ -411,6 +418,7 @@
       scoring = false;
       byId("score-progress").hidden = true;
       byId("transcript").value = message.text;
+      voice = message.voice;
       updateScore(true);
     }
   }
@@ -450,7 +458,7 @@
     byId("score-edit").hidden = false;
     byId("btn-retry").hidden = true;
 
-    const kept = ACT.updateRecord(saveLink.download, {
+    const kept = ACT.updateRecord(saveLink.download, Object.assign({
       score: result.score,
       score_source: edited ? "Edited" : "Automatic",
       automatic_score: automatic ? automatic.score : "",
@@ -459,7 +467,7 @@
       transcript: transcript,
       automatic_transcript: automatic ? automatic.transcript : "",
       speech_model: automatic ? SPEECH_MODEL : ""
-    });
+    }, voice));
     byId("score-status").textContent = (edited ? "Scored from the corrected words." : "Scored automatically.") +
       (kept ? " Added to the session record." : " This browser could not save the score, so write it down.");
   }

@@ -1,0 +1,46 @@
+# Privacy and security
+
+This describes what the software does. It is not a HIPAA certification. UCLA must approve the setup before participant data is collected.
+
+## Where information goes
+
+| Information | Where it goes |
+|---|---|
+| Voice recording | Stays in the browser until saved. Sent to the study's Google Drive only if `uploadRecordings` is on |
+| Words, scores, answers | This browser, and the study's Google Sheet if storage is set up |
+| Speech, emotion, and scoring models | Downloaded to the browser. Audio is not sent to them |
+| Fonts, speech software, models | Come from Google Fonts, jsDelivr, and Hugging Face, which see the visitor's internet address |
+
+The spoken instructions use the browser's own voice. Some browsers create that voice on their own servers. Only the test wording is sent, never answers.
+
+## Protections in place
+
+- Study codes only, with a permanent random ID for each session
+- Encrypted connections (HTTPS) to the website and to Google
+- Storage accepts records but never sends any back
+- Access to scores is controlled by who the Google Sheet is shared with
+- Optional list of approved participant IDs
+- Checks on field names, sizes, and file types. Submitted text cannot run as a formula
+- Every version of a record is kept in the History tab
+- `.gitignore` blocks common recording and score files from this public repository
+
+## Known limits
+
+- **No participant login.** An ID is not proof of identity. Someone who knows the storage address and an approved ID could send a false record.
+- **No usage limit on storage.** The address is public, so it could be flooded with false records.
+- **Records in the browser are not encrypted.** Anyone using the same browser can open them. Delete them after use on shared computers.
+- **A voice can identify a person**, even with a coded file name. Free speech may also contain names.
+- The page loads outside software. A problem at those providers could affect it.
+
+## Before collecting participant data
+
+- [ ] UCLA IT confirms the Google account and services are allowed for this data
+- [ ] Protocol and consent cover the storage used, voice recordings, and emotion estimates
+- [ ] Approved ID list is filled in, with IDs that are hard to guess
+- [ ] Google Sheet and Drive folder are shared only with study staff, with two-step sign-in
+- [ ] Safety plan names who reviews PCL-5 and HAM-D scores, and how soon
+- [ ] UCLA security review is done
+
+## Tests done so far
+
+Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. No outside security review or penetration test has been done.

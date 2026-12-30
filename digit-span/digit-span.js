@@ -11,8 +11,9 @@
      - Otherwise the next round is one digit longer.
 
    Differences from the prototype:
-     - Answers are entered on a keypad, not spoken. The prototype sent speech
-       to Google for transcription, which this static website does not do.
+     - Answers can be spoken or entered on a keypad. Speech is turned into
+       numbers in this browser. The prototype sent it to Google. The numbers
+       heard are shown, so a wrong transcription can be fixed before Done.
      - Digits start one second apart. The prototype did not control timing.
      - The score is reported out of the number of trials given.
    ========================================================================== */
@@ -40,6 +41,9 @@
   let running = false;      // true from the first trial to the last
   let typed = "";           // digits entered so far
   let submitAnswer = null;  // set while an answer is expected
+  let speaking = null;      // the spoken answer being recorded
+  let listening = false;    // true from "Say the answer" until the numbers appear
+  let heard = "";           // numbers the speech model heard for this trial
 
   // Show one screen and move focus to its heading for screen readers.
   function showStep(id) {
@@ -49,18 +53,7 @@
 
   /* ---- Speaking ------------------------------------------------------------ */
 
-  // Say something with the browser's built-in voice. Finishes when the voice
-  // does, or after a time limit, because some browsers never report the end.
-  function speak(text) {
-    return new Promise((resolve) => {
-      const speech = new SpeechSynthesisUtterance(text);
-      speech.lang = "en-US";
-      speech.onend = resolve;
-      speech.onerror = resolve;
-      setTimeout(resolve, 2000 + text.length * 120);
-      window.speechSynthesis.speak(speech);
-    });
-  }
+  const speak = ACTVoice.speak;
 
   // Say the instruction, then each digit at a steady pace.
   async function speakDigits(digits, reverse) {
@@ -77,33 +70,83 @@
 
   function showTyped() {
     byId("answer").textContent = typed;
-    byId("btn-submit").disabled = typed === "";
-    byId("btn-delete").disabled = typed === "";
+    byId("btn-submit").disabled = typed === "" || listening;
+    byId("btn-delete").disabled = typed === "" || listening;
   }
 
   // Show the keypad and wait. Returns the digits, "" for "I can't remember",
   // or null if the participant stops the test.
   function getAnswer(reverse) {
     typed = "";
+    heard = "";
     showTyped();
-    byId("answer-title").textContent = reverse ? "Enter the numbers in reverse" : "Enter the numbers in order";
+    byId("speak-status").textContent = "Say the numbers, or use the keypad.";
+    byId("answer-title").textContent = reverse ? "Give the numbers in reverse" : "Give the numbers in order";
     showStep("step-answer");
     return new Promise((resolve) => {
       submitAnswer = (answer) => {
         submitAnswer = null;  // ignore double clicks
+        if (speaking) speaking.stop();
         resolve(answer);
       };
     });
   }
 
+  // Words the speech model may write for a spoken digit.
+  const SPOKEN = { one: 1, won: 1, two: 2, to: 2, too: 2, three: 3, tree: 3, four: 4, for: 4, fore: 4, five: 5, six: 6, sex: 6, seven: 7, eight: 8, ate: 8, nine: 9 };
+  const findDigits = (text) => (text.toLowerCase().match(/[a-z]+|[1-9]/g) || []).map((part) => SPOKEN[part] || (/[1-9]/.test(part) ? part : "")).join("");
+
+  // First press starts listening, second press stops. It also stops by itself.
+  async function speakAnswer() {
+    if (speaking) { speaking.stop(); return; }
+    if (!submitAnswer || listening) return;
+    const button = byId("btn-speak");
+    const status = byId("speak-status");
+    const trial = submitAnswer;  // to notice if the trial ends while listening
+    listening = true;
+    button.disabled = true;
+    showTyped();
+    try {
+      await ACTVoice.openMicrophone();
+      if (submitAnswer !== trial) throw new Error("The trial ended.");
+      speaking = ACTVoice.record(20);
+      button.disabled = false;
+      button.textContent = "I am done speaking";
+      status.textContent = "Listening. Say the numbers now.";
+      const recording = await speaking.finished;
+      speaking = null;
+      button.disabled = true;
+      ACTVoice.closeMicrophone();
+      if (submitAnswer !== trial) throw new Error("The trial ended.");
+      status.textContent = "Finding the numbers.";
+      // The smaller model is quicker, and digits are easy to recognize.
+      const answer = await ACTVoice.transcribe(recording.speechAudio, (message) => {
+        if (message.startsWith("Getting") && status.textContent !== message) status.textContent = message;
+      }, ACT_CONFIG.smallSpeechModel);
+      if (submitAnswer === trial) {
+        heard = findDigits(answer.text).slice(0, 20);
+        typed = heard;
+        status.textContent = heard ? "If these are the numbers you said, choose Done. If not, fix them with the keypad." : "No numbers were heard. Try again, or use the keypad.";
+      }
+    } catch (error) {
+      if (submitAnswer === trial) status.textContent = "Speaking did not work. Please use the keypad.";
+    }
+    speaking = null;
+    listening = false;
+    ACTVoice.closeMicrophone();
+    button.disabled = false;
+    button.textContent = "Say the answer";
+    showTyped();
+  }
+
   function addDigit(digit) {
-    if (submitAnswer && typed.length < 20) { typed += digit; showTyped(); }
+    if (submitAnswer && !listening && typed.length < 20) { typed += digit; showTyped(); }
   }
   function deleteDigit() {
-    if (submitAnswer) { typed = typed.slice(0, -1); showTyped(); }
+    if (submitAnswer && !listening) { typed = typed.slice(0, -1); showTyped(); }
   }
   function done() {
-    if (submitAnswer && typed) submitAnswer(typed);
+    if (submitAnswer && !listening && typed) submitAnswer(typed);
   }
 
   /* ---- Running the test ---------------------------------------------------- */
@@ -127,6 +170,8 @@
       presented: digits.join(""),
       expected: expected,
       response: response,
+      answered_by: heard ? (heard === response ? "voice" : "voice, corrected") : "keypad",
+      heard: heard,
       correct: response === expected ? 1 : 0,
       response_ms: Math.round(performance.now() - askedAt)
     });
@@ -170,8 +215,8 @@
       longest_forward: longest("forward"),
       longest_reverse: longest("reverse"),
       seconds: Math.round((Date.now() - startedDate) / 1000),
-      // Compact trial list, for example "forward 527 answered 527 (1)"
-      trials: trials.map((t) => t.direction + " " + t.presented + " answered " + (t.response || "nothing") + " (" + t.correct + ")").join("; ")
+      // Compact trial list, for example "forward 527 answered 527 by voice (1)"
+      trials: trials.map((t) => t.direction + " " + t.presented + " answered " + (t.response || "nothing") + " by " + t.answered_by + " (" + t.correct + ")").join("; ")
     });
     byId("done-summary").textContent = "You repeated " + score + " of " + trials.length + " sets correctly. Thank you.";
     if (!kept) {
@@ -206,6 +251,7 @@
   });
   byId("btn-delete").addEventListener("click", deleteDigit);
   byId("btn-submit").addEventListener("click", done);
+  byId("btn-speak").addEventListener("click", speakAnswer);
   byId("btn-forgot").addEventListener("click", () => { if (submitAnswer) submitAnswer(""); });
   byId("btn-quit").addEventListener("click", () => { if (submitAnswer) submitAnswer(null); });
 
@@ -223,7 +269,7 @@
 
   // Save the trial-by-trial results as a spreadsheet.
   byId("btn-save").addEventListener("click", () => {
-    const columns = ["participant", "visit", "started", "trial", "direction", "length", "presented", "expected", "response", "correct", "response_ms"];
+    const columns = ["participant", "visit", "started", "trial", "direction", "length", "presented", "expected", "response", "answered_by", "heard", "correct", "response_ms"];
     const rows = trials.map((trial) => ({ participant: participant.id, visit: participant.visit, started: startedDate.toISOString(), ...trial }));
     ACT.downloadText(ACT.fileName(participant, "DigitSpan", startedDate, "csv"), ACT.toCsv(columns, rows));
   });

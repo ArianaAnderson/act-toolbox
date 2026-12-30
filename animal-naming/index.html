@@ -6,9 +6,10 @@
 
   This file holds the page content only.
     - recorder.js          : microphone, timer, saving, and showing the score
-    - transcriber.js       : turns the recording into words, in this browser
     - scorer.js            : counts the animals, using the lists in scoring/
+    - ../assets/transcriber.js : turns the recording into words, in this browser
     - ../assets/session.js : participant ID and session records
+    - ../assets/config.js  : study settings
     - ../assets/act.css    : appearance, shared by all tests
 
   The page is one screen at a time. Each <section class="step"> is a screen,
@@ -19,9 +20,8 @@
     4. step-recording  the 60-second test
     5. step-done       listen, save, see the score, or record again
 
-  PRIVACY: nothing on this page uploads audio. The speech model is downloaded
-  to the browser and runs there. The recording stays in the
-  browser until the participant saves it to their own device.
+  PRIVACY: the speech model is downloaded to the browser and runs there. Audio
+  leaves the device only if ../assets/config.js turns on recording uploads.
 -->
 <html lang="en">
 <head>
@@ -74,7 +74,7 @@
       <ul class="tips">
         <li>Find a quiet place and sit close to your microphone.</li>
         <li>Recording stops by itself after 60 seconds.</li>
-        <li>Your recording is scored on this device. It is not uploaded.</li>
+        <li data-storage-note="recording"></li>
       </ul>
 
       <!-- Off until the script is ready, so an early click is not lost. -->
@@ -120,7 +120,7 @@
         <button class="btn secondary" id="btn-again" type="button">Record again</button>
         <a class="btn secondary" href="../tests/">Back to all tests</a>
       </div>
-      <p class="hint">Save the file before you close this page. The audio is not stored anywhere else.</p>
+      <p class="hint">Save the file before you close this page, or the audio may be lost.</p>
 
       <!-- Automatic score. recorder.js fills this in when the words are ready. -->
       <section class="score" aria-labelledby="score-title">
@@ -146,6 +146,7 @@
 
   <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. Scores are automatic and for research only. This page does not provide a diagnosis.</div></footer>
 
+  <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
   <script src="scorer.js"></script>
   <script src="recorder.js"></script>

@@ -8,6 +8,9 @@
 *.ogg
 *_text.txt
 *_Animals_Score.txt
+# Files downloaded from the website
+ACT_records_*
+*_V[0-9]*_*_[0-9]*.csv
 
 # System and Python files
 .DS_Store

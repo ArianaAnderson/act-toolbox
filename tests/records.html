@@ -37,25 +37,46 @@
     <section class="step wide" aria-labelledby="records-title">
       <h1 id="records-title">Session records</h1>
       <p class="lead">Tests taken in this browser on this device. Download them regularly, because clearing browser data deletes them.</p>
+      <!-- Says whether scores are also going to the study's private storage -->
+      <p id="storage-status" role="status"></p>
+      <button class="btn secondary" id="btn-send" type="button" hidden>Send waiting records now</button>
       <p id="empty" hidden>No tests have been recorded here yet.</p>
       <div id="filled" hidden>
+        <h2 class="group">All sessions</h2>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Session records">
           <table>
-            <thead><tr><th>Participant</th><th>Visit</th><th>Test</th><th>Started</th><th>Status</th><th>Score</th><th>Recording file</th></tr></thead>
+            <thead><tr><th>Participant</th><th>Visit</th><th>Test</th><th>Started</th><th>Status</th><th>Score</th><th>Storage</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
         </div>
+
+        <!-- One participant's scores, visit by visit -->
+        <h2 class="group">Change over visits</h2>
+        <div class="field">
+          <label for="who">Participant</label>
+          <select id="who"></select>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scores by visit">
+          <table>
+            <thead id="visit-head"></thead>
+            <tbody id="visit-rows"></tbody>
+          </table>
+        </div>
+        <p class="hint">Change is the latest visit minus the first. Scores can rise from practice alone, so a missing practice gain can also be informative. If a test was taken more than once in a visit, the latest is shown.</p>
+
         <div class="actions">
           <button class="btn primary" id="btn-download" type="button">Download CSV</button>
+          <button class="btn secondary" id="btn-json" type="button">Download JSON with metadata</button>
           <button class="btn secondary" id="btn-clear" type="button">Delete all records</button>
         </div>
-        <p class="hint" id="clear-status" role="status">Voice recordings are separate files, saved wherever the participant chose.</p>
+        <p class="hint" id="clear-status" role="status">Voice recordings are separate files.</p>
       </div>
     </section>
   </main>
 
   <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
 
+  <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
   <script src="records.js"></script>
 </body>

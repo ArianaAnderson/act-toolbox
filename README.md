@@ -11,24 +11,43 @@ The Auditory Core Test is a research software platform under development at the 
 
 ## Current status
 
-This repository contains the public ACT landing page and two working tests, Animal Naming and Digit Span. Animal Naming recordings are transcribed and scored inside the browser. Nothing is uploaded. Voice recordings stay in the browser until the participant saves the file. Participant IDs, transcripts, scores, and session details are kept in that browser's local storage until someone deletes them.
+All tests below run in the browser at the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/). Recordings are transcribed and scored on the participant's own device.
+
+Private storage in a Google Sheet is built but **not connected yet**, so scores stay in each browser until [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md) is followed. This is a research prototype. Automatic scores have not been validated against trained human scorers.
+
+| Test | Folder |
+|---|---|
+| Animal Naming | `animal-naming/` |
+| Digit Span | `digit-span/` |
+| Word List (Rey Auditory Verbal Learning Test) | `word-list/` |
+| FAS (letter fluency) | `verbal-fluency/` |
+| Voice Sample (voice measures, experimental emotion estimate) | `voice-sample/` |
+| PCL-5, HAM-A, HAM-D, CAPS-5 score entry | `questionnaires/` |
 
 ## How the files fit together
 
 ```text
 index.html  (home page, "Tests" tab)
    |
-tests/index.html  (participant ID, then choose a test)
-   |-- animal-naming/index.html --> recorder.js     --> saves a WAV recording
-   |                                   |-- transcriber.js   recording to words
-   |                                   |-- scorer.js        words to Animals Score,
-   |                                                        using the lists in scoring/
-   |-- digit-span/index.html    --> digit-span.js   --> saves a CSV of every trial
-   |-- tests/records.html       --> records.js      --> saves a CSV of all sessions
+tests/index.html + tests.js  (participant ID, then choose a test)
+   |-- animal-naming/   index.html --> recorder.js      --> scorer.js + scoring/ word lists
+   |-- digit-span/      index.html --> digit-span.js
+   |-- word-list/       index.html --> word-list.js     --> words.js
+   |-- verbal-fluency/  index.html --> fas.js           --> scorer.js
+   |-- voice-sample/    index.html --> voice-sample.js
+   |-- questionnaires/  index.html --> questionnaire.js --> forms.js
+   |-- tests/records.html --> records.js   (compare visits, download, delete)
 
-Shared by every page except the home page:
-   assets/act.css      appearance
-   assets/session.js   participant ID, session records, file names, CSV files
+Shared files in assets/:
+   every test page     act.css, config.js, session.js
+   voice tests         voice.js --> transcriber.js --> vocal.js
+   FAS, Word List,
+   and Voice Sample    review.js
+   (Animal Naming has its own recording and review code, and shares transcriber.js.)
+
+Where scores go:
+   session.js --> this browser
+              --> storage/Code.gs --> private Google Sheet (once connected)
 
 Original method, separate from the website, run by hand on a computer:
    WAV recording --> animal-naming/scoring/Animals_11_28_22.py --> score text file
@@ -49,8 +68,13 @@ Original method, separate from the website, run by hand on a computer:
 
 | File | Purpose |
 |---|---|
+| `config.js` | Study settings: storage address, recording upload, speech models, Word List delay. |
 | `act.css` | Colors, fonts, buttons, and layout for the test pages. |
-| `session.js` | Remembers the participant ID, keeps session records, names files, and builds CSV files. |
+| `session.js` | Remembers the participant ID, keeps session records, sends them to storage, names files, and builds CSV files. |
+| `voice.js` | Microphone, recording, WAV files, and spoken instructions. |
+| `transcriber.js` | Turns recordings into words inside the browser, with the Whisper speech model. Also runs the emotion model. |
+| `vocal.js` | Measures pitch, loudness, pauses, and voice quality. |
+| `review.js` | Staff section for playing recordings, correcting words, and saving files. |
 
 ### `tests/`: the Tests tab
 
@@ -67,7 +91,6 @@ Original method, separate from the website, run by hand on a computer:
 |---|---|
 | `index.html` | Instructions, microphone check, countdown, recording, and save screens. |
 | `recorder.js` | Records for 60 seconds, saves the audio as a WAV file, and shows the score. |
-| `transcriber.js` | Turns the recording into words inside the browser, with the Whisper speech model. |
 | `scorer.js` | Applies the scoring rules to the words. Gives the same score as `Animals_11_28_22.py` for the same transcript. |
 
 ### `animal-naming/scoring/`: scoring, do not change the rules without Dr. Anderson's approval
@@ -86,6 +109,8 @@ Original method, separate from the website, run by hand on a computer:
 | `silence.wav` | One second of silence used by the 2022 script. |
 | `README.md` | Scoring notes and known gaps. |
 
+CSV word lists cannot hold comments without changing scoring, so they are described here instead.
+
 ### `digit-span/`: Digit Span Test
 
 | File | Purpose |
@@ -94,33 +119,73 @@ Original method, separate from the website, run by hand on a computer:
 | `digit-span.js` | Speaks the digits, runs the trials, scores them, and saves the results. |
 | `prototype/DigitSequence_01_25_24.py` | Original Python prototype. The website follows its rules. |
 
-CSV word lists cannot hold comments without changing scoring, so they are described here instead.
+### `word-list/`: Word List Test
+
+| File | Purpose |
+|---|---|
+| `index.html` | Screens for both parts. |
+| `word-list.js` | Speaks the lists, records recall, runs part 2, and saves scores. |
+| `words.js` | The words and the scoring rules. |
+
+The 15 new words in the yes or no part were chosen for this site. They are not the published recognition form, so published norms for that part do not apply.
+
+### `verbal-fluency/`: FAS
+
+| File | Purpose |
+|---|---|
+| `index.html` | Instructions, recording, and result screens. |
+| `fas.js` | Runs 60 seconds for each letter and saves scores. |
+| `scorer.js` | Scoring rules for repeats, word endings, names, and numbers. |
+
+### `voice-sample/`: Voice Sample
+
+| File | Purpose |
+|---|---|
+| `index.html` | Instructions, recording, and result screens. |
+| `voice-sample.js` | Records 60 seconds of speech, and shows voice measures and the optional emotion estimate. |
+
+### `questionnaires/`: PCL-5, HAM-A, HAM-D, CAPS-5 scores
+
+| File | Purpose |
+|---|---|
+| `index.html` | One page used by all four forms. |
+| `questionnaire.js` | Builds the form, checks for missing answers, and saves the score. |
+| `forms.js` | Questions, answers, scoring rules, and sources. |
+
+### `storage/`: private score storage
+
+| File | Purpose |
+|---|---|
+| `Code.gs` | Google Apps Script that puts scores in a private Google Sheet. Runs at Google, not on this website. |
+
+### `docs/`: guides
+
+| File | Purpose |
+|---|---|
+| `USER_GUIDE.md` | How to give tests and check scores, with a staff training checklist. |
+| `STORAGE_SETUP.md` | Steps to connect the private Google Sheet. |
+| `DATA_DICTIONARY.md` | Meaning of every stored column. |
+| `PRIVACY_SECURITY.md` | Where information goes, protections, known limits, and approvals needed. |
+| `PROPOSAL_CHECKLIST.md` | Each part of the proposal, and whether it is done. |
+| `TEST_IDEAS.md` | Tests to consider adding. |
 
 ## How automatic scoring works
 
 1. The browser downloads an open speech model, OpenAI's Whisper, from Hugging Face, and the library that runs it from jsDelivr. This is about 250 MB on computers and 80 MB on phones and tablets, normally once per browser.
 2. `transcriber.js` cuts the recording at pauses and turns it into words. The audio does not leave the browser.
-3. `scorer.js` counts the animals with the word lists in `animal-naming/scoring/`.
-4. The score, transcript, and animals counted are added to the session record. Corrected transcripts are marked "Edited", and the automatic score is kept beside them.
+3. The test's own scorer counts the words. Animal Naming uses the word lists in `animal-naming/scoring/`.
+4. The score, transcript, and words counted are added to the session record. Corrected transcripts are marked "Edited", and the automatic words are kept beside them.
 
-The original Python script sends audio to Google and combines several transcripts, so its score for a recording can differ from the website's. Transcripts can contain mistakes, and background noise can produce words nobody said. Check them against the recording before using scores as research data.
+The original Animal Naming Python script sends audio to Google and combines several transcripts, so its score for a recording can differ from the website's. Transcripts can contain mistakes, and background noise can produce words nobody said. Check them against the recording before using scores as research data.
 
 ## Adding a test
 
-1. Make a folder with an `index.html` and a script. Copy `digit-span/` as a starting point.
+1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A questionnaire only needs a new entry in `questionnaires/forms.js`.
 2. Call `ACT.requireParticipant("your-folder")` at the start and `ACT.addRecord(...)` at the end.
-3. Add the folder name to `TEST_FOLDERS` in `tests/tests.js`, and a list item in `tests/index.html`.
-4. Add the new files to the tables above.
+3. Add the test to `TEST_PAGES` in `tests/tests.js`, and a list item in `tests/index.html`.
+4. Add the new files to the tables above, and new columns to `docs/DATA_DICTIONARY.md`.
 
 To try it locally, run `python3 -m http.server` in this folder and open `http://localhost:8000/tests/`.
-
-## Planned assessment areas
-
-- PTSD and related symptom measures
-- Verbal fluency
-- Working and episodic memory
-- Executive function and attention
-- Voice-based measures of affect
 
 ## Website
 
@@ -128,9 +193,9 @@ The public website is designed for GitHub Pages and is served directly from the 
 
 ## Data and security
 
-Browser storage is not a secure research database. It is not encrypted, and anyone using the same browser can open the session records page. Use study-assigned codes only, never names. Central storage needs an approved server.
+Browser storage is not a secure research database. It is not encrypted, and anyone using the same browser can open the session records page. Use study-assigned codes only, never names. See `docs/PRIVACY_SECURITY.md` for the full list of limits and the approvals needed before collecting participant data.
 
-Do not commit participant information, recordings, credentials, API keys, or unpublished research data to this repository. A future scoring service should be deployed separately in an institutionally approved environment.
+Do not commit participant information, recordings, credentials, API keys, or unpublished research data to this repository.
 
 ## License
 
