@@ -61,8 +61,10 @@ env.fetch = async (address, options) => {
   if (!earlier) { opened.set(url, response); return response; }
   // The website sends files compressed, so the size it states is too small, and
   // the library would keep moving the file to make room. State the true size.
-  const file = await response.blob();
-  return new Response(file, { headers: { "content-length": String(file.size) } });
+  // Kept in memory, not as a blob: browsers may put a large blob on disk, and
+  // refuse it when they allow too little space there.
+  const file = await response.arrayBuffer();
+  return new Response(file, { headers: { "content-length": String(file.byteLength) } });
 };
 
 /* ---- Settings ------------------------------------------------------------ */

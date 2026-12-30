@@ -31,6 +31,8 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 
 ## How the files fit together
 
+For diagrams, model training, datasets, and results, see the full [architecture report](docs/ARCHITECTURE.md).
+
 ```text
 index.html  (home page, "Tests" tab, list of all tests)
    |
@@ -248,6 +250,7 @@ The Color and Word items and the story were written for this site. Published nor
 
 | File | Purpose |
 |---|---|
+| `ARCHITECTURE.md` | Full report: how ACT is built, where each part lives, and how the voice models were trained and tested, with datasets and results. |
 | `USER_GUIDE.md` | How to give tests and check scores, with a staff training checklist. |
 | `STORAGE_SETUP.md` | Steps to connect the private Google Sheet. |
 | `DATA_DICTIONARY.md` | Meaning of every stored column. |
