@@ -2,8 +2,8 @@
 # ==========================================================================
 # ANIMAL NAMING: FULL TRANSCRIPTION AND SCORING SCRIPT (2022)
 # ==========================================================================
-# DO NOT CHANGE THE SCORING RULES. Comments were added for the repository;
-# the original comments and all code are kept.
+# DO NOT CHANGE THE SCORING RULES without Dr. Anderson's approval. The one
+# approved change, December 29, 2026, is marked "COUNT EACH ANIMAL ONCE".
 #
 # Input : one voice recording (default sample_recording.m4a, or argument 1)
 # Output: <recording>_Animals_Score.txt, plus temporary audio chunks
@@ -400,7 +400,7 @@ else:
 
 # ---- 5. CATEGORY PLUS MEMBER CHECK ----
 # Each flag becomes 1 if both the category and a member were named. The flags
-# are reported but do not change the Animals Score.
+# are reported here. The score itself is adjusted later, in removeOverlaps().
 dog_breed_repeat=0
 bird_repeat=0
 horse_repeat=0
@@ -525,8 +525,67 @@ for j in range(0, len(plural)):
      #   print(word.count(plural[j]))
         animals_set_loss=animals_set_loss+1
 
-# The Animals Score: number of different animals in the chosen transcript.
+# Number of different animal words in the chosen transcript, before overlaps
+# are removed. "cat, cats" is 2 here.
 total_animals=sum(words_used['Count']>0)
+
+# ---- ANIMALS SCORE: COUNT EACH ANIMAL ONCE ----
+# Added December 29, 2026 at Dr. Anderson's request. Before this date the
+# Animals Score was total_animals, so these overlaps earned extra points.
+#   Rule 1. Singular and plural are one animal:       cat, cats            = 1
+#   Rule 2. All kinds of poodle are one animal:       poodle, toy poodle   = 1
+#   Rule 3. A category is not counted when a member
+#           of it was also named:                     dog, german shepherd = 1
+#           Two members still count separately:       dog, beagle, boxer   = 2
+
+# Plurals that do not follow a spelling rule
+irregular_plurals={"mouse":"mice","goose":"geese","ox":"oxen"}
+
+# Is the second word the plural of the first? Only true for a real pair, so
+# "mice" said alone still counts.
+def isPlural(one, many):
+    if irregular_plurals.get(one)==many:
+        return True
+    if many==one+"s" or many==one+"es":
+        return True
+    if one.endswith("y") and many==one[:-1]+"ies":        # pony, ponies
+        return True
+    if one.endswith("f") and many==one[:-1]+"ves":        # wolf, wolves
+        return True
+    if one.endswith("us") and many==one[:-2]+"i":         # hippopotamus, hippopotami
+        return True
+    return False
+
+# Takes the animal names found. Returns (names that count, names removed).
+def removeOverlaps(names):
+    # Rule 1: drop a plural when its singular was also said
+    kept=[n for n in names if not any(isPlural(other,n) for other in names)]
+
+    # Rule 2: keep only the first poodle. "standard poodle" is found as "poodle".
+    poodles=[n for n in kept if "poodle" in n.split() or "poodles" in n.split()]
+    kept=[n for n in kept if n not in poodles[1:]]
+
+    # Rule 3: drop the category word when one of its members was named
+    categories=[(["dog","dogs"],"Doglist.csv"),
+                (["bird","birds"],"BirdList2.csv"),
+                (["horse","horses"],"HorseList.csv"),
+                (["snake","snakes"],"SnakeList2.csv"),
+                (["fish","fishes"],"FishList.csv")]
+    for category_words, list_file in categories:
+        if not any(n in category_words for n in kept):
+            continue
+        # Clean the list the same way as the animal names, then look for members.
+        # The lists are mostly singular, so plurals are matched too.
+        members=[re.sub(r'[^A-Za-z0-9 ]+', '', str(m).lower()) for m in pd.read_csv(list_file)['Breed']]
+        found=[n for n in kept if n not in category_words and any(n==m or isPlural(m,n) or isPlural(n,m) for m in members)]
+        if found:
+            kept=[n for n in kept if n not in category_words]
+
+    return kept, [n for n in names if n not in kept]
+
+animal_names=[re.sub(r'[^A-Za-z0-9 ]+', '', str(a)).lower() for a in words_used['Animals']]
+animals_counted, animals_overlapping=removeOverlaps(animal_names)
+animals_score=len(animals_counted)
 original_stdout = sys.stdout # Save a reference to the original standard output
 txtfile=file_name.strip()+"_Animals_Score.txt"
 print("Original Input Text:")
@@ -662,7 +721,8 @@ print("Number of non-animal duplicates: ", dup_non_animals)
 print("Number of non-animal SetLoss: ", set_loss_nonanimals)
 print("Total Set Loss:",set_loss_nonanimals+animals_setloss)
 print("Total Duplicates:",dup_non_animals+animals_rep)
-print("Animals Score: ", total_animals); 
+print("Animals removed as overlaps:", animals_overlapping)
+print("Animals Score: ", animals_score); 
 print("Writing out results to:",txtfile)
 original_stdout = sys.stdout # Save a reference to the original standard output
 
@@ -689,7 +749,8 @@ with open(txtfile, 'w') as f:
     print("Number of non-animal SetLoss: ", set_loss_nonanimals)
     print("Total Set Loss:",set_loss_nonanimals+animals_setloss)
     print("Total Duplicates:",dup_non_animals+animals_rep)
-    print("Animals Score: ", total_animals); 
+    print("Animals removed as overlaps:", animals_overlapping)
+    print("Animals Score: ", animals_score); 
 
     sys.stdout = original_stdout # Reset the standard output to its original value
     

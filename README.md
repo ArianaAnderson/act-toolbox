@@ -65,7 +65,7 @@ Separate from the website, run by hand on a computer:
 | `index.html` | Instructions, microphone check, countdown, recording, and save screens. |
 | `recorder.js` | Records for 60 seconds and saves the audio as a WAV file. |
 
-### `animal-naming/scoring/`: original scoring, do not change the rules
+### `animal-naming/scoring/`: scoring, do not change the rules without Dr. Anderson's approval
 
 | File | Purpose |
 |---|---|

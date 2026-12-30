@@ -1,8 +1,8 @@
 # Animal Naming scoring files
 
-Dr. Anderson's original scoring code and word lists. **Do not change the scoring rules.**
+Dr. Anderson's original scoring code and word lists. **Do not change the scoring rules without Dr. Anderson's approval.**
 
-These are copies of the original files, except for the word list change noted below. The only code edit is the default input file name in each script, now `sample_recording.m4a`. Explanatory comments were also added.
+These started as copies of the original files. Explanatory comments were added, the default input file is now `sample_recording.m4a`, and the approved changes are listed below.
 
 | File | Purpose |
 |---|---|
@@ -17,15 +17,23 @@ These are copies of the original files, except for the word list change noted be
 
 - December 29, 2026: added "bird" and "birds" to `animals_Sorted.csv`, at Dr. Anderson's request. Scores from before this change did not count either word.
 
+- December 29, 2026: added "poodle" to `Doglist.csv`.
+
+## Change to the scoring script
+
+December 29, 2026, approved by Dr. Anderson: the Animals Score in `Animals_11_28_22.py` now counts each animal once. Before, overlaps were reported but still earned points, so earlier scores may be higher. Rescore older recordings before comparing them with new ones. `Animals_11_28_24.py` does not produce a score and was not changed.
+
 ## How repeats are scored
 
-| Said | Animals Score | Reported separately |
-|---|---|---|
-| "dog, cat, dog" | 2 | 1 duplicate |
-| "cat, cats" | 2 | 1 plural overlap |
-| "dog, German shepherd" | 2 | dog and breed overlap |
+| Said | Score before | Score now | Rule |
+|---|---|---|---|
+| "dog, cat, dog" | 2 | 2 | Exact repeats count once |
+| "cat, cats" | 2 | 1 | Singular and plural are one animal |
+| "poodle, standard poodle" | 2 | 1 | All kinds of poodle are one animal |
+| "dog, German shepherd" | 2 | 1 | A category does not count if a member was named |
+| "dog, beagle, boxer" | 3 | 2 | Different members still count separately |
 
-Only exact repeats are removed from the Animals Score.
+The category rule covers dog, bird, horse, snake, and fish, using their word lists. The score file lists every word removed as an overlap.
 
 ## Known gaps
 
