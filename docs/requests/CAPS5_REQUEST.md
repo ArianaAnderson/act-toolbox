@@ -14,26 +14,25 @@ This repository is public. Fill in the brackets in your email, not here.
 
 ## Email
 
-**Subject:** Request for the CAPS-5, past month version, for a UCLA research study
+**Subject:** CAPS-5 request (past month version) for a UCLA research study
 
 Hello,
 
-I am a Research Professor at UCLA with a PhD in Statistics. I am requesting the CAPS-5, past month version, with its scoring instructions, for a research study.
+I am a Research Professor at UCLA with a PhD in Statistics. I would like to request the CAPS-5, past month version, with its scoring instructions, for a research study.
 
-The study is testing the Auditory Core Test (ACT), an open-source website that measures memory, attention, verbal fluency, and mood in people with PTSD. The CAPS-5 would be the reference measure for PTSD diagnosis and severity. Our work is supported by Brain & Behavior Research Foundation Grant #34030.
+The study is testing the Auditory Core Test (ACT), an open-source research website that measures memory, attention, verbal fluency, and mood. The CAPS-5 would be our reference measure for PTSD diagnosis and severity. Trained interviewers would give it. Participants would not complete it on their own. The work is supported by Brain & Behavior Research Foundation Grant #34030.
 
-- Interviewers: [names, degrees, and CAPS-5 training]
+- Interviewers and CAPS-5 training: [names, degrees, training]
 - Clinical supervisor: [name and license]
-- Participants: about 150 adults, with and without PTSD
-- Study dates: [start] to [end]
-- Ethics approval: UCLA IRB [number]
+- Planned participants: about 150 adults, with and without PTSD
+- UCLA IRB: [number, or "in preparation"]
 
-Trained interviewers would give the CAPS-5. Participants would not complete it on their own. I would also like to confirm two points:
+I also have two questions:
 
-1. Our public website has a page where interviewers enter their ratings for all 30 items after an interview, and which calculates the total and the DSM-5 criteria. It shows short labels, such as "B1. Memories", and no interview questions or rating guidance. Is this acceptable?
-2. May we show the full interview to trained interviewers on a password-protected page? If so, what wording or credit do you require?
+1. Our prototype website has a public page where an interviewer enters the 30 ratings after an interview. It calculates the total severity score and the DSM-5 criteria. It shows short labels, such as "B1. Memories", but no interview questions or rating guidance. It has not been used with participants. Is this page acceptable? If not, we will change or remove it. https://arianaanderson.github.io/act-toolbox/caps-5/
+2. May we show the full interview to trained interviewers on a password-protected page? If so, what credit or wording do you require?
 
-We will keep the interview out of our public code and website unless you give written permission.
+We will not put the interview in our public code or website without your written permission.
 
 Thank you,
 

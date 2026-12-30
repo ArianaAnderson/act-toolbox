@@ -22,23 +22,29 @@ Use the Rey (RAVLT), which is already on the site. The HVLT-R and CVLT are optio
 
 This site uses Lists A and B as printed in an [NIH study form](https://repository.niddk.nih.gov/media/studies/look-ahead/Forms/Look_AHEAD_Cognitive_Function/CF1_Rey%20Auditory%20Verbal%20Learning%20Test%20(AVLT).pdf). It does not use the WPS handbook text or forms. The yes or no words were written for this site.
 
-**Send through:** the contact option on [WPS's RAVLT page](https://www.wpspublish.com/ravlt-rey-auditory-verbal-learning-test). Also ask UCLA's copyright or technology transfer office to confirm.
+**Send to:** rights@wpspublish.com, the address on [WPS's permissions page](https://www.wpspublish.com/copyrights-permissions). WPS may ask for its online research form instead. Also ask UCLA's copyright or technology transfer office to confirm.
 
-> **Subject:** Rights question about the RAVLT word lists
+> **Subject:** Rights question: Rey Auditory Verbal Learning Test word lists
 >
 > Hello,
 >
-> I am a Research Professor at UCLA. Our free, open-source research website gives a word-learning task using Rey Lists A and B as printed in an NIH study form. The website plays the words, records recall, and scores it automatically. The words are visible in our public code.
+> I am a Research Professor at UCLA. I am writing to find out whether we need WPS's permission for a word-learning task on our free, open-source research website.
 >
-> We do not use the text, recognition items, norms, or forms from the WPS handbook.
+> The task uses Rey Lists A and B, as printed in an NIH study form. The website reads the words aloud, records what the person recalls, and scores it automatically. The words are visible in our public code. The task is online as a prototype and has not been used with study participants. https://arianaanderson.github.io/act-toolbox/word-list/
+>
+> We do not use the text, recognition items, norms, or forms from the WPS handbook (Schmidt, 1996).
 >
 > 1. Does WPS claim any rights in Lists A and B?
-> 2. If so, what permission do we need for this use? If not, do you know who holds them?
+> 2. If so, what permission and fee would apply to this nonprofit research use? If not, do you know who holds the rights?
 > 3. May we call the task the "Rey Auditory Verbal Learning Test"? Is a trademark notice needed?
-> 4. For repeat visits we also use the alternate lists by Geffen and colleagues, as printed in Hawkins et al. (2004), Form 7. Do you know who holds the rights to those?
+> 4. For repeat visits, we use the alternate lists by Geffen and colleagues (1994), as printed in Hawkins and colleagues (2004), Form 7. Do you know who holds the rights to those?
+>
+> If WPS's permission is needed, we will change or remove the task until we have it.
 >
 > Thank you,
+>
 > Ariana Anderson, PhD
+> Research Professor, UCLA
 > [UCLA email and phone]
 
 **Limits to plan for:**
