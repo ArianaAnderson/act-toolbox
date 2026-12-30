@@ -75,8 +75,11 @@ Separate from the website, run by hand on a computer:
 | `SizeAdjectives.csv` | Size words ignored when counting, such as "giant". |
 | `BirdList2.csv` | Bird species, to spot "bird" plus a species. |
 | `SnakeList2.csv` | Snake species, to spot "snake" plus a species. |
+| `Doglist.csv` | Dog breeds, to spot "dog" plus a breed. |
+| `HorseList.csv` | Horse breeds, to spot "horse" plus a breed. |
+| `FishList.csv` | Fish species, to spot "fish" plus a species. |
 | `silence.wav` | One second of silence used by the 2022 script. |
-| `README.md` | Scoring notes, including three word lists that are missing. |
+| `README.md` | Scoring notes and known gaps. |
 
 ### `digit-span/`: Digit Span Test
 

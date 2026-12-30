@@ -8,8 +8,8 @@
 # Input : one voice recording (default sample_recording.m4a, or argument 1)
 # Output: <recording>_Animals_Score.txt, plus temporary audio chunks
 # Needs : animals_Sorted.csv, SizeAdjectives.csv, BirdList2.csv,
-#         SnakeList2.csv, silence.wav (all here), and Doglist.csv,
-#         HorseList.csv, FishList.csv (missing, see README.md)
+#         SnakeList2.csv, Doglist.csv, HorseList.csv, FishList.csv, and
+#         silence.wav. All are in this folder. Run the script from here.
 # Usage : python3 Animals_11_28_22.py recording.wav outputfolder
 #         Both arguments are required. The output folder is printed, not used.
 #
