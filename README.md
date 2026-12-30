@@ -196,6 +196,10 @@ The Color and Word items and the story were written for this site. Published nor
 | `PRIVACY_SECURITY.md` | Where information goes, protections, known limits, and approvals needed. |
 | `PROPOSAL_CHECKLIST.md` | Each part of the proposal, and whether it is done. |
 | `TEST_IDEAS.md` | Tests to consider adding. |
+| `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
+| `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
+| `requests/CAPS5_REQUEST.md` | Draft email asking the VA for the CAPS-5 interview. Not sent. |
+| `requests/WORD_LIST_LICENSE_REQUESTS.md` | Draft rights check for the Rey list, and optional Hopkins and CVLT requests. Not sent. |
 
 ## How automatic scoring works
 

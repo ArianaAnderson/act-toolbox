@@ -11,7 +11,7 @@ What the proposal and abstract describe, and where it stands.
 | Animal Naming | Done | `animal-naming/` |
 | Digit Span | Done, voice or keypad answers | `digit-span/` |
 | FAS | Done | `verbal-fluency/` |
-| Hopkins or Rey verbal learning | Done with the Rey. The Hopkins and CVLT need a license | `word-list/` |
+| Hopkins or Rey verbal learning | Done with the Rey, the main choice. A rights check is drafted. The Hopkins and CVLT are optional and need a license | `word-list/` |
 | PCL-5 | Done | `questionnaires/` |
 | HAM-A, HAM-D | Done, completed by a trained rater. The abstract calls them self-reports, but they are clinician ratings | `questionnaires/` |
 | PHQ-9, GAD-7 | Done. Self-reports of depression and anxiety, added because HAM-A and HAM-D need a trained rater | `questionnaires/` |
@@ -46,3 +46,11 @@ What the proposal and abstract describe, and where it stands.
 - Compare remote with in-person testing
 - Measure transcription errors across accents, ages, devices, and noise
 - Age and education norms for this version. Published norms may not apply to browser testing
+
+## Drafts ready for review
+
+Nothing here has been sent.
+
+- `requests/CAPS5_REQUEST.md`: asks the VA for the CAPS-5 interview
+- `requests/WORD_LIST_LICENSE_REQUESTS.md`: Rey rights check, and optional Hopkins and CVLT requests
+- `VALIDATION_PLAN.md`: study design to test accuracy, with `validation_sample_size.py` for the sample size
