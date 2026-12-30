@@ -5,6 +5,9 @@ Changes that affect what participants see or how scores compare. For every chang
 ## December 30, 2026
 
 **Added**
+- Interim terms of use: commercial and grant-funded use need an agreement
+- Statistical analyses page and Project materials page
+- Reaction Time results, both parts, on the Session records page
 - Reaction Time, for processing speed
 - ERQ, for how people manage emotions
 - Scoring an Animal Naming recording made earlier

@@ -17,7 +17,7 @@ The study team is small, so there is no promised reply time. ACT cannot give med
 
 ## Changing the code
 
-**The license is not chosen yet.** Until it is, others have no clear right to reuse the code. Please open an issue before doing much work.
+**ACT is not open source.** Read the [terms of use](LICENSE.md), and open an issue before doing much work. Permission to suggest a change is not permission to use ACT in your own project.
 
 1. Read ["Adding a test"](README.md#adding-a-test) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 2. Keep the style: plain HTML, CSS, and JavaScript, no build step, and comments that explain why.

@@ -54,6 +54,26 @@
     return unsent.includes(record.record_id) ? "Waiting to send" : "Sent";
   }
 
+  // The two parts of Reaction Time: column prefix, name, and number of trials.
+  // docs/DATA_DICTIONARY.md explains the columns.
+  const REACTION_PARTS = [["simple", "One square", 20], ["choice", "Four squares (score)", 40]];
+
+  // Two table rows for each Reaction Time session, one for each part.
+  function showReactionTimes(records) {
+    const sessions = records.filter((record) => record.test === "Reaction Time");
+    byId("reaction").hidden = sessions.length === 0;
+    byId("reaction-rows").replaceChildren(...sessions.flatMap((record) => REACTION_PARTS.map(([part, name, trials]) => {
+      // An interrupted session has blanks, which must not look like zero
+      const count = (column) => record[part + "_" + column] ?? "";
+      const time = (column) => (count(column) === "" ? "" : count(column) + " ms");
+      const right = count("correct") === "" ? "" : count("correct") + " of " + trials;
+      const row = document.createElement("tr");
+      row.append(...[record.participant, record.visit, new Date(record.started).toLocaleString(), name, time("ms"), time("sd_ms"), right,
+        count("errors"), count("no_answer"), count("too_fast"), count("early")].map((value) => make("td", value)));
+      return row;
+    })));
+  }
+
   // Redraw everything from what is stored.
   function showRecords() {
     const records = ACT.getRecords();
@@ -70,6 +90,8 @@
         record.status, describeScore(record), describeStorage(record, unsent)].map((value) => make("td", value)));
       return row;
     }));
+
+    showReactionTimes(records);
 
     // Participants for the visit table. Keep the current choice if possible.
     const chosen = byId("who").value;

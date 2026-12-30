@@ -40,6 +40,16 @@ for (const width of [1200, 375]) {
   check(width + ": home page fits", await fits(page));
   await page.goto(site.url + "tests/records.html");
   check(width + ": session records page fits", await fits(page));
+  // Pages for research teams: they fit, and their links inside the site work
+  for (const name of ["analyses/", "materials/"]) {
+    await page.goto(site.url + name);
+    const links = await page.locator("a").evaluateAll((all) => all.map((link) => link.href));
+    const broken = [];
+    for (const link of links.filter((item) => item.startsWith(site.url))) if (!(await page.request.get(link)).ok()) broken.push(link);
+    // Links to files on GitHub must name files that exist here
+    for (const link of links.filter((item) => item.includes("/blob/main/"))) if (!fs.existsSync(SITE + "/" + link.split("/blob/main/")[1])) broken.push(link);
+    check(width + ": " + name + " fits, and its links work", await fits(page) && !broken.length, broken);
+  }
   // Every test named on the veterans page must exist
   await page.goto(site.url + "veterans/");
   const named = await page.locator("a[href*='next=']").evaluateAll((links) => links.map((link) => link.getAttribute("href").split("next=")[1]));

@@ -50,7 +50,7 @@ What the proposal and abstract describe, and where it stands.
 | Community feedback and support | Ready. Issue forms, contributing guide, security contact, and changelog. Nobody has used them yet | `CONTRIBUTING.md`, `.github/` |
 | Webinars, workshops, conference talks | Drafted, none held | `docs/WORKSHOP.md` |
 | Release through the NNN | Not started. Needs Dr. Anderson to arrange it | |
-| Open-source release | Partial. The code is public, but has no license yet, so others have no clear right to reuse it. Needs a decision by Dr. Anderson and UCLA | `README.md` |
+| Open-source release | **Differs from the proposal.** The code is public, but the interim terms require payment for commercial and grant-funded use, so it is not open source. UCLA and the funder should confirm | `LICENSE.md`, `docs/requests/LICENSE_REQUEST.md` |
 
 ## Still needed for validation
 
@@ -64,6 +64,7 @@ What the proposal and abstract describe, and where it stands.
 Nothing here has been sent.
 
 - `requests/CAPS5_REQUEST.md`: the CAPS-5 request and the VA's answer
+- `requests/LICENSE_REQUEST.md`: asks UCLA to approve the license
 - `requests/WORD_LIST_LICENSE_REQUESTS.md`: Rey rights check, and optional Hopkins and CVLT requests
 - `VALIDATION_PLAN.md`: study design to test accuracy, with `validation_sample_size.py` for the sample size
 - `WORKSHOP.md`: webinar and workshop plan, and a draft conference abstract

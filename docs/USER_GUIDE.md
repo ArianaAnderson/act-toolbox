@@ -138,7 +138,7 @@ The [Veterans and PTSD page](https://arianaanderson.github.io/act-toolbox/vetera
 
 ## Reviewing data
 
-[Session records](https://arianaanderson.github.io/act-toolbox/tests/records.html) lists the sessions in that browser, compares visits, and downloads CSV or JSON. After a shared computer is used, download the records, then delete them.
+[Session records](https://arianaanderson.github.io/act-toolbox/tests/records.html) lists the sessions in that browser, compares visits, and downloads CSV or JSON. It also shows both parts of each Reaction Time session. After a shared computer is used, download the records, then delete them.
 
 **Practice pattern** says whether the latest visit was better or worse than the first, on tests that people often do better on with practice. For Oral Trail Making and Reaction Time, lower is better, and the column allows for that. No gain can be informative too, but one small change is not a sign of illness.
 

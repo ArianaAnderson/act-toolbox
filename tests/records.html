@@ -51,6 +51,18 @@
           </table>
         </div>
 
+        <!-- Both parts of every Reaction Time session. Hidden until there is one. -->
+        <section id="reaction" aria-labelledby="reaction-title" hidden>
+          <h2 class="group" id="reaction-title">Reaction Time results</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Reaction Time results">
+            <table>
+              <thead><tr><th>Participant</th><th>Visit</th><th>Started</th><th>Part</th><th>Average</th><th>Spread</th><th>Right</th><th>Wrong</th><th>No answer</th><th>Too fast</th><th>Too early</th></tr></thead>
+              <tbody id="reaction-rows"></tbody>
+            </table>
+          </div>
+          <p class="hint">Times are in milliseconds (ms), from right answers only. <b>Lower is faster.</b> The four-square average is the test's score. Spread (standard deviation) shows how much the times varied. Too fast means under 100 ms, and those times are left out. Too early counts presses before the cross appeared. Many wrong or early presses mean the times should not be trusted. Every single trial is in the download.</p>
+        </section>
+
         <!-- One participant's scores, visit by visit -->
         <h2 class="group">Change over visits</h2>
         <div class="field">

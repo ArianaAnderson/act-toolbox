@@ -63,9 +63,17 @@ check("each square is used 10 times", [0, 1, 2, 3].every((place) => places.filte
 check("every trial is stored, and names are valid", r.choice_trials.split(" ").length === 40 && r.simple_trials.split(" ").length === 20 && Object.keys(r).every((name) => /^[a-z][a-z0-9_]*$/.test(name)), r);
 check("one record is saved", await page.evaluate(() => ACT.getRecords().length) === 1);
 
+
+// The records page shows both parts of that session
+await page.goto(site.url + "tests/records.html");
+const shown = await page.locator("#reaction-rows tr").allTextContents();
+check("records page shows both parts", shown.length === 2 && shown[0].includes(r.simple_ms + " ms") && shown[1].includes(r.choice_ms + " ms") && shown[1].includes("35 of 40"), shown);
+
 page = await browser.newPage(375);
 await browser.signIn(page);
 r = await take(page, () => "right", true);
 check("phone size: taps work", r.simple_correct === 20 && r.choice_correct === 40 && r.status === "Complete", r);
 check("phone size: last page fits", await fits(page));
+await page.goto(site.url + "tests/records.html");
+check("phone size: records page fits", await fits(page));
 await browser.finish();

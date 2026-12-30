@@ -127,6 +127,8 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- questionnaires/  index.html --> questionnaire.js --> forms.js + military-forms.js + addiction-forms.js
    |-- caps-5/          index.html --> caps-5.js        --> scoring.js
    |-- veterans/        index.html  (information page, links to tests)
+   |-- analyses/        index.html  (statistical help and research background)
+   |-- materials/       index.html  (links to guides, checks, and plans)
    |-- tests/records.html --> records.js   (compare visits, download, delete)
 
 Shared files in assets/:
@@ -166,6 +168,7 @@ Original method, separate from the website, run by hand on a computer:
 | `README.md` | This guide. |
 | `CHANGELOG.md` | Changes that affect participants or how scores compare. |
 | `CONTRIBUTING.md` | How others can report problems, suggest tests, or change the code. |
+| `LICENSE.md` | Interim terms of use: who may use ACT, and when an agreement and payment are needed. |
 | `SECURITY.md` | How to report a security problem privately. |
 | `CITATION.cff` | How to cite this software. GitHub reads it for the "Cite this repository" button. |
 | `codemeta.json` | Software description in the CodeMeta standard, for research catalogs. JSON cannot hold comments. |
@@ -371,6 +374,13 @@ The web address picks the form, for example `questionnaires/?form=pcl-m`.
 |---|---|
 | `index.html` | Veterans and PTSD in plain words: symptoms, addiction and other related problems, arts therapy, a list of tests by problem, and where to get help. |
 
+### `analyses/` and `materials/`: pages for research teams
+
+| File | Purpose |
+|---|---|
+| `analyses/index.html` | How Dr. Anderson's lab can help with statistical analyses, and her research background with links to sources. No rates, on purpose. |
+| `materials/index.html` | One page of links to the security checks, contributor guides, workshop plan, and study guides. |
+
 ### `caps-5/`: CAPS-5 interview ratings
 
 For trained interviewers, after giving the official interview. The interview questions are not included.
@@ -443,6 +453,7 @@ These take every test in a real browser and compare the scores with the right an
 | `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
 | `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
 | `requests/CAPS5_REQUEST.md` | The CAPS-5 request, and the VA's answer: free for non-commercial use by qualified professionals. |
+| `requests/LICENSE_REQUEST.md` | Draft email asking UCLA to confirm who owns ACT and to approve its license. Not sent. |
 | `requests/WORD_LIST_LICENSE_REQUESTS.md` | Rights check for the Rey list, sent to WPS and waiting for an answer. Also optional Hopkins and CVLT requests, not sent. |
 
 ## How automatic scoring works
@@ -483,4 +494,13 @@ Do not commit participant information, recordings, credentials, API keys, or unp
 
 ## License
 
-A software license has not yet been selected. Institutional ownership and licensing requirements should be confirmed before adding one.
+**ACT is not open source.** Interim terms are in [`LICENSE.md`](LICENSE.md), until UCLA confirms ownership and approves a final license.
+
+- **Commercial or grant-funded use** needs a signed agreement, including payment to the lab, before it starts.
+- **Unfunded academic, teaching, and nonprofit use** is free with written permission.
+
+A draft request to UCLA is in [`docs/requests/LICENSE_REQUEST.md`](docs/requests/LICENSE_REQUEST.md). It has not been sent.
+
+## Statistical analyses
+
+Dr. Anderson's lab can help plan, run, and report analyses for studies that use ACT. See the [Statistical analyses page](https://arianaanderson.github.io/act-toolbox/analyses/).

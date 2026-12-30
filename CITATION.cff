@@ -1,6 +1,6 @@
 # How to cite this software, in the Citation File Format.
 # GitHub reads this file for the "Cite this repository" button.
-# No license is listed because one has not been chosen yet.
+# Terms of use are in LICENSE.md. This is not an open-source license.
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
@@ -10,6 +10,7 @@ authors:
   - family-names: Anderson
     given-names: Ariana
     affiliation: "University of California, Los Angeles"
+license-url: "https://github.com/ArianaAnderson/act-toolbox/blob/main/LICENSE.md"
 repository-code: "https://github.com/ArianaAnderson/act-toolbox"
 url: "https://arianaanderson.github.io/act-toolbox/"
 keywords:

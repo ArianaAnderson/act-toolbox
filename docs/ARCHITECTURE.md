@@ -445,7 +445,7 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 | CAPS-5 interview | All ratings and scoring are built and match the official form. The questions are read from that form, not from this website |
 | HIPAA-level storage | An encrypted server is built. UCLA must approve and run it, or approve another account |
 | Security testing | Developer checks only, now automated. No outside review |
-| Open-source release | Code is public but has no license yet |
+| Open-source release | Not open source. The code is public under interim terms that limit commercial and grant-funded use. The proposal said open source, so UCLA and the funder should confirm |
 | Webinars, workshops, conference talks | Materials drafted in [`WORKSHOP.md`](WORKSHOP.md). None held |
 | Release through the NNN | Not started |
 | Clinical validation | Planned, not started |
