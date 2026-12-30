@@ -11,7 +11,7 @@ What the proposal and abstract describe, and where it stands.
 | Animal Naming | Done | `animal-naming/` |
 | Digit Span | Done, voice or keypad answers | `digit-span/` |
 | FAS | Done | `verbal-fluency/` |
-| Hopkins or Rey verbal learning | Done with the Rey, the main choice, in two versions for repeat visits. A rights check is drafted. The Hopkins and CVLT are optional and need a license | `word-list/` |
+| Hopkins or Rey verbal learning | Done with the Rey, the main choice, in two versions for repeat visits. A rights check was sent to WPS and is not answered yet. The Hopkins and CVLT are optional and need a license | `word-list/` |
 | PCL-5 | Done | `questionnaires/` |
 | HAM-A, HAM-D | Done, completed by a trained rater. The abstract calls them self-reports, but they are clinician ratings | `questionnaires/` |
 | PHQ-9, GAD-7 | Done. Self-reports of depression and anxiety, added because HAM-A and HAM-D need a trained rater | `questionnaires/` |

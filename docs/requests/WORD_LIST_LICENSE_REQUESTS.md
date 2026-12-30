@@ -1,6 +1,9 @@
 # Word-list test: choice and permission requests
 
-**Status:** drafts, not sent.
+**Status, December 30, 2026:**
+
+- **RAVLT:** sent to WPS. Only an automatic reply so far, with a link to [WPS's permissions page](https://www.wpspublish.com/copyrights-permissions). It does not say whether WPS claims the word lists. **Rights not confirmed.**
+- **HVLT-R and CVLT:** drafts, not sent.
 
 ## Recommendation
 
