@@ -15,3 +15,6 @@ ACT_records_*
 # System and Python files
 .DS_Store
 __pycache__/
+
+# Checks: downloaded tools
+node_modules

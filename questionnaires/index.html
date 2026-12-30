@@ -61,16 +61,16 @@
       <p class="lead" id="done-lead">Thank you. Your answers have been recorded.</p>
       <!-- Safety message, shown only when a form asks for it -->
       <div class="notice" id="safety" role="alert" hidden></div>
+      <p class="hint" data-save-status role="status"></p>
+      <div data-score id="staff">
+        <div class="score-number" id="score-number"></div>
+        <p id="score-details"></p>
+        <p class="hint" id="score-note"></p>
+      </div>
       <div class="actions">
         <a class="btn primary" href="../tests/">Back to all tests</a>
         <button class="btn secondary" id="btn-save" type="button">Save a copy</button>
       </div>
-      <details class="staff" id="staff">
-        <summary>For study staff: score</summary>
-        <div class="score-number" id="score-number"></div>
-        <p id="score-details"></p>
-        <p class="hint" id="score-note"></p>
-      </details>
     </section>
   </main>
 
@@ -81,5 +81,7 @@
   <script src="forms.js"></script>
   <script src="military-forms.js"></script>
   <script src="questionnaire.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
 </body>
 </html>

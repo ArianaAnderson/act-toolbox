@@ -30,6 +30,18 @@
   const COUNTDOWN_SECONDS = 3;   // countdown before recording starts
   const VOICE_LEVEL = 0.02;      // loudness (0 to 1) that counts as "we can hear you"
 
+  // Subscales, in the order shown. scorer.js works them out.
+  const SUBSCALES = {
+    animals_dogs: "Dogs", animals_birds: "Birds", animals_horses: "Horses", animals_snakes: "Snakes", animals_fish: "Fish",
+    animals_other: "All other animals", animals_one_kind: "Named only one kind",
+    overlap_dogs: "Said dog and also a breed (1 = yes)", overlap_birds: "Said bird and also a kind (1 = yes)",
+    overlap_horses: "Said horse and also a breed (1 = yes)", overlap_snakes: "Said snake and also a kind (1 = yes)",
+    overlap_fish: "Said fish and also a kind (1 = yes)",
+    animals_said: "Animals said, counting repeats", animal_repeats: "Animals repeated", plural_overlaps: "Singular and plural both said",
+    animal_set_loss: "Set loss from animals", other_words: "Words that are not animals", other_word_repeats: "Other words repeated",
+    total_set_loss: "Total set loss", total_repeats: "Total repeats"
+  };
+
   // Speech models are named in ../assets/config.js. Phones and tablets get the
   // smaller one, because the larger one can use up their memory and close the page.
   const isHandheld = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ||
@@ -41,6 +53,7 @@
   /* ---- Page elements ----------------------------------------------------- */
   // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  const waiting = ACTWait.create(byId("score-status"), byId("score-progress"));  // the "please wait" message
   const steps = document.querySelectorAll(".step");
   const levelBars = document.querySelectorAll(".level-fill");
   const notice = byId("notice");
@@ -71,6 +84,8 @@
   let scoring = false;       // true while a recording is being transcribed
   let modelReady = false;    // true once the speech model has downloaded
   let voice = null;          // voice measures for the latest recording, from vocal.js
+  let recordedSeconds = 0;   // length of the latest recording
+  let listeningSince = 0;    // clock time when the speech model began on it
   let automatic = null;      // the automatic result, kept when words are corrected
 
   /* ---- Small helpers ----------------------------------------------------- */
@@ -277,6 +292,7 @@
       }
     }
 
+    recordedSeconds = seconds;
     if (fileUrl) URL.revokeObjectURL(fileUrl);  // free the previous recording
     fileUrl = URL.createObjectURL(file);
     playback.src = fileUrl;
@@ -398,15 +414,9 @@
       return;
     }
     scoring = true;
-    showScoreProgress(modelReady ? "Listening to the recording." : "Getting the speech model. This happens once in each browser.", 0);
+    listeningSince = 0;
+    if (modelReady) waiting.start(recordedSeconds); else waiting.downloading(0);
     transcriber.postMessage({ type: "transcribe", id: scoringId, model: SPEECH_MODEL, audio: speechAudio });
-  }
-
-  // Status line and bar while scoring. fraction is 0 to 1.
-  function showScoreProgress(message, fraction) {
-    byId("score-status").textContent = message;
-    byId("score-progress").hidden = false;
-    byId("score-fill").style.transform = "scaleX(" + fraction + ")";
   }
 
   // Messages from transcriber.js. Its header lists them.
@@ -414,18 +424,16 @@
     if (message.type === "ready") modelReady = true;
     if (message.type === "error" && message.id === undefined) return;  // early download failed; scoring tries again
     if (!scoring) return;
-    if (message.type === "progress" && !modelReady) {
-      // The status text stays the same, so screen readers do not repeat it.
-      byId("score-fill").style.transform = "scaleX(" + message.percent / 100 + ")";
-    }
+    if (message.type === "progress" && !modelReady) waiting.downloading(message.percent / 100);
     if (message.id !== scoringId) return;  // about an earlier recording
     if (message.type === "part") {
-      showScoreProgress("Listening to the recording. This can take a minute or two.", (message.done + 0.5) / message.total);
+      // Only the first part starts the clock
+      if (!listeningSince) { listeningSince = Date.now(); waiting.start(recordedSeconds); }
     }
     if (message.type === "error") scoringFailed();
     if (message.type === "result") {
       scoring = false;
-      byId("score-progress").hidden = true;
+      if (listeningSince) ACTWait.learn((Date.now() - listeningSince) / 1000, recordedSeconds);
       byId("transcript").value = message.text;
       voice = message.voice;
       updateScore(true);
@@ -435,8 +443,7 @@
   // The recording is safe. Offer another try, or typing the words by hand.
   function scoringFailed() {
     scoring = false;
-    byId("score-progress").hidden = true;
-    byId("score-status").textContent = "Automatic scoring did not work. Your recording is not affected. Check your internet connection and try again, or type the words below.";
+    waiting.stop("Automatic scoring did not work. Your recording is not affected. Check your internet connection and try again, or type the words below.");
     byId("btn-retry").hidden = !speechAudio;
     byId("score-edit").hidden = false;
   }
@@ -449,7 +456,7 @@
       await ACTScorer.load();
     } catch (error) {
       byId("score-edit").hidden = false;
-      byId("score-status").textContent = "The animal lists could not be loaded. Check your internet connection, then choose Update score.";
+      waiting.stop("The animal lists could not be loaded. Check your internet connection, then choose Update score.");
       return;
     }
     if (id !== scoringId) return;  // a new recording was made while waiting
@@ -463,7 +470,17 @@
     byId("score-counted").textContent = result.counted.join(", ") || "None";
     byId("score-removed").textContent = result.removed.join(", ");
     byId("score-removed-line").hidden = result.removed.length === 0;
-    byId("score-result").hidden = false;
+    byId("score-result").hidden = !ACT_CONFIG.showScores;
+    byId("subscales").replaceChildren(...Object.keys(SUBSCALES).map((name) => {
+      const row = document.createElement("tr");
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = SUBSCALES[name];
+      const value = document.createElement("td");
+      value.textContent = result.subscales[name];
+      row.append(label, value);
+      return row;
+    }));
     byId("score-edit").hidden = false;
     byId("btn-retry").hidden = true;
 
@@ -476,9 +493,9 @@
       transcript: transcript,
       automatic_transcript: automatic ? automatic.transcript : "",
       speech_model: automatic ? SPEECH_MODEL : ""
-    }, voice));
-    byId("score-status").textContent = (edited ? "Scored from the corrected words." : "Scored automatically.") +
-      (kept ? " Added to the session record." : " This browser could not save the score, so write it down.");
+    }, result.subscales, voice));
+    waiting.stop((edited ? "Scored from the corrected words." : "Scored automatically.") +
+      (kept ? "" : " This browser could not save the score, so write it down."));
   }
 
   /* ---- Step 5: save or record again -------------------------------------- */
@@ -494,6 +511,7 @@
     }
     unsaved = false;
     scoring = false;
+    waiting.stop("");
     scoringId += 1;  // a late result for the old recording is ignored
     playback.pause();
     showNotice("");

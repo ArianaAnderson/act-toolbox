@@ -24,13 +24,20 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 | Word List (Rey Auditory Verbal Learning Test), two versions | `word-list/` |
 | FAS (letter fluency) | `verbal-fluency/` |
 | Voice Sample (voice measures, exploratory voice arousal and emotion estimates) | `voice-sample/` |
-| Hearing Check, Story Recall (two parts), Oral Trail Making, Color and Word (Stroop method), Action Fluency, Reading Aloud | `spoken-tasks/` |
+| Hearing Check, Story Recall (two parts), Oral Trail Making, Action Fluency, Reading Aloud | `spoken-tasks/` |
+| Stroop | `stroop/` |
 | Go/No-Go, 2-Back | `attention/` |
 | PCL-5, PSS-10 (stress), PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
 | Military and veterans: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI | `questionnaires/` |
-| Creative Forces and arts programs: Session ratings before and after, SWLS, Creative Forces survey | `questionnaires/` |
+| Creative Forces and arts programs: Session ratings before and after, PROMIS-29, PANAS (past week and right now), SWLS, Creative Forces survey | `questionnaires/` |
 | HAM-A, HAM-D, for trained raters | `questionnaires/` |
 | CAPS-5 interview ratings, for trained interviewers | `caps-5/` |
+
+**What each test measures, who made it, and why it is used** is shown at the start of every test and listed on the [About the tests page](https://arianaanderson.github.io/act-toolbox/tests/about.html). The words are in `assets/about.js`.
+
+**Scores are shown on the last page of every test**, to whoever took it, including depression and PTSD scores. To hide them from participants, change `showScores` to `false` in `assets/config.js`. LEC-5 has no total score by design.
+
+**Spoken tests need the page to stay open** until the score appears, because the words are found on the person's own device. The page says about how long. Other tests score at once.
 
 ## How a visit works
 
@@ -152,6 +159,8 @@ Original method, separate from the website, run by hand on a computer:
 | `vocal.js` | Measures pitch, loudness, brightness, pauses, and voice quality. |
 | `arousal.js` | Turns the voice measures into voice arousal, from 0 to 100. |
 | `arousal-model.js` | The numbers `arousal.js` uses. Made by `train_arousal.py`; do not edit by hand. |
+| `wait.js` | The "Please wait while we analyze and score your data" message. Learns how fast each device is. |
+| `about.js` | The introduction to every test: what it measures, who made it, what it is for, and sources. |
 | `review.js` | Staff section for playing recordings, correcting words, and saving files. |
 
 ### `tests/`: the Tests tab
@@ -159,6 +168,7 @@ Original method, separate from the website, run by hand on a computer:
 | File | Purpose |
 |---|---|
 | `index.html` | Participant ID form and list of tests. |
+| `about.html` | About the tests: every introduction on one page. |
 | `tests.js` | Checks the ID, and the access code if used, and opens the chosen test. |
 | `records.html` | Session records page for the study team. |
 | `records.js` | Lists, downloads, and deletes session records. |
@@ -267,9 +277,9 @@ The website does not use these files.
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |
 | `DATASETS.md` | Other emotion recordings that could improve the models: what each offers, its terms, and how to get it. |
 
-### `spoken-tasks/`: seven spoken tests on one page
+### `spoken-tasks/`: six spoken tests on one page
 
-The web address picks the test, for example `spoken-tasks/?task=stroop`.
+The web address picks the test, for example `spoken-tasks/?task=reading`.
 
 | File | Purpose |
 |---|---|
@@ -278,7 +288,16 @@ The web address picks the test, for example `spoken-tasks/?task=stroop`.
 | `scoring.js` | Rules that turn words into scores. |
 | `spoken-task.js` | Runs the test, checks the story delay, and saves scores. |
 
-The Color and Word items and the story were written for this site. Published norms do not apply to them.
+The story was written for this site. Published norms do not apply to it.
+
+### `stroop/`: Stroop
+
+One word at a time. The person presses a key or button for the ink color. It replaced the spoken "Color and Word" test on December 30, 2026; the two scores cannot be compared.
+
+| File | Purpose |
+|---|---|
+| `index.html` | Instructions, practice, test, and result screens. |
+| `stroop.js` | Word order, timing, response times, and scoring. |
 
 ### `attention/`: Go/No-Go and 2-Back
 
@@ -287,7 +306,7 @@ The Color and Word items and the story were written for this site. Published nor
 | `index.html` | Instructions, practice, letters, and result screens. |
 | `attention.js` | Rules, letter timing, response times, and scoring for both tests. |
 
-### `questionnaires/`: 18 forms on one page
+### `questionnaires/`: 21 forms on one page
 
 The web address picks the form, for example `questionnaires/?form=pcl-m`.
 
@@ -313,6 +332,27 @@ For trained interviewers, after giving the official interview. The interview que
 | File | Purpose |
 |---|---|
 | `Code.gs` | Google Apps Script that puts scores in a private Google Sheet. Runs at Google, not on this website. |
+
+### `checks/`: automated checks
+
+These take every test in a real browser and compare the scores with the right answers. They cannot reach the study's Google Sheet. The website does not use them, except `index.html`.
+
+| File | Purpose |
+|---|---|
+| `README.md` | How to run the checks. |
+| `run-all.mjs` | Runs every check in Chromium, Firefox, and WebKit, the engine inside Safari. |
+| `tools.mjs` | Shared tools: serves the site with storage off, opens browsers, imitates a microphone. |
+| `pages.mjs` | Every link opens its test and fits the screen. |
+| `about.mjs` | Every test has an introduction. |
+| `animals.mjs` | Animals Score and subscales. |
+| `forms.mjs` | Every questionnaire's score. |
+| `stroop.mjs`, `caps-5.mjs`, `spoken.mjs` | The other tests, from start to score. |
+| `storage.mjs`, `fake-google.mjs` | Sending scores, using an imitation of Google. |
+| `speech.mjs` | The real speech model on one recording. |
+| `timing.mjs` | How long each spoken test takes to score. |
+| `index.html`, `self-check.js` | A page that checks the browser it is opened in, for phones and Safari. |
+| `serve-local.py` | Runs that page on one computer with storage off, for real Safari. |
+| `package.json` | Names the one tool the checks need, Playwright. |
 
 ### `docs/`: guides
 

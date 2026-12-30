@@ -132,7 +132,8 @@ const ACT = (function () {
   // Put a new or changed record in line to be sent, with the access code of the
   // person taking the test, and start sending.
   function markUnsent(id) {
-    if (!storageOn()) return;
+    madeRecord = true;
+    if (!storageOn()) { showSaveStatus(); return; }
     const person = getParticipant();
     const record = getRecords().find((item) => item.record_id === id);
     if (person && person.code && record && record.participant === person.id) {
@@ -140,6 +141,7 @@ const ACT = (function () {
     }
     if (!getUnsent().includes(id)) write(UNSENT_KEY, getUnsent().concat(id));
     sendRecords();
+    showSaveStatus();
   }
 
   // One request to storage/Code.gs. Throws unless storage confirms it was saved.
@@ -191,6 +193,7 @@ const ACT = (function () {
       }
     })().finally(() => {
       sending = null;
+      showSaveStatus();
       document.dispatchEvent(new Event("act-sent"));  // records.js updates its table
     });
     return sending;
@@ -229,6 +232,26 @@ const ACT = (function () {
     });
   }
 
+  // Says whether results reached storage. Fills every element marked
+  // data-save-status, once this page has made or changed a record.
+  let madeRecord = false;
+  function showSaveStatus() {
+    if (!madeRecord) return;
+    const text = !storageOn() ? "Your results are saved in this browser."
+      : sending ? "Saving your results. Please keep this page open."
+        : !getUnsent().length ? "Your results are saved in the study database."
+          : "Your results are saved in this browser, but have not reached the study database yet. They will be sent when this website is open and online.";
+    document.querySelectorAll("[data-save-status]").forEach((element) => {
+      if (element.textContent !== text) element.textContent = text;
+    });
+  }
+
+  // Hides scores from participants if config.js says so. Scores are still stored.
+  function applyScoreSetting() {
+    if (ACT_CONFIG.showScores) return;
+    document.querySelectorAll("[data-score]").forEach((element) => { element.hidden = true; });
+  }
+
   /* ---- Files -------------------------------------------------------------- */
 
   // Example: P001_V1_DigitSpan_20261229_213700.csv (local date and time)
@@ -261,6 +284,7 @@ const ACT = (function () {
 
   /* ---- On every page ------------------------------------------------------ */
   showStorageNotes();
+  applyScoreSetting();
   sendRecords();                                    // try again to send what is waiting
   window.addEventListener("online", sendRecords);   // and when the connection returns
 

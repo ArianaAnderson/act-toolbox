@@ -4,16 +4,18 @@
    Order: instructions, microphone check, then each part (instructions,
    countdown or spoken words, recording), then scoring. The words are found in
    the background while later parts are recorded.
-   Participants see a thank you. Scores are in a closed section for staff.
+   The last page shows the score. Recordings and corrections are in a closed
+   section for staff.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  // Which test: the web address ends in, for example, ?task=stroop
+  // Which test: the web address ends in, for example, ?task=oral-trails
   const key = new URLSearchParams(location.search).get("task");
   const task = Object.hasOwn(SPOKEN_TASKS, key) ? SPOKEN_TASKS[key] : null;
-  if (!task) { location.replace("../tests/"); return; }
+  // Stroop used to be on this page, so old links to it go to its new page
+  if (!task) { location.replace(key === "stroop" ? "../stroop/" : "../tests/"); return; }
   const participant = ACT.requireParticipant(key);
   if (!participant) return;
 

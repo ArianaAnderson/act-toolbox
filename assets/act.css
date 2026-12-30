@@ -66,6 +66,11 @@ h1:focus { outline: none; }
 .instructions { margin: 0 0 26px; padding: 24px 28px; border-radius: 16px; background: var(--sky); font-size: 1.15rem; }
 .instructions p { margin: 0; }
 .instructions p + p { margin-top: 14px; }
+/* "About this test", from about.js */
+.about { margin: 0 0 26px; padding: 18px 22px; border-left: 4px solid var(--blue); background: rgba(7, 51, 99, .04); }
+.about h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.about p { margin: 0 0 8px; }
+.about p:last-child { margin-bottom: 0; }
 .tips { margin: 0 0 30px; padding-left: 22px; }
 .tips li { margin-bottom: 6px; }
 
@@ -240,15 +245,26 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 /* ---- Spoken tasks: items to read while recording ---- */
 .small-title { font-size: clamp(1.6rem, 4vw, 2.2rem); }
 .passage { text-align: left; font-size: 1.25rem; line-height: 1.7; }
-.color-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px 4px; margin: 0 -30px 16px; font-size: 1.1rem; font-weight: 700; }
-.ink-black { color: #111; }
 .ink-red { color: #d01919; }
 .ink-blue { color: #1450d2; }
 .ink-green { color: #10802c; }
-@media (max-width: 760px) { .color-grid { grid-template-columns: repeat(5, 1fr); margin-inline: 0; gap: 2px 4px; } }
+.stroop-example { font-size: 1.3rem; }
+/* The three answers, side by side at every screen size */
+.color-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.color-keys .btn { min-height: 90px; padding: 8px 4px; font-size: 1.2rem; touch-action: manipulation; }
+.color-keys b { margin-right: 6px; }
 
 /* ---- Attention tests ---- */
 .letter-box { min-height: 1em; }  /* keeps its height between letters */
 .feedback { min-height: 1.6em; font-weight: 700; }
 .press { width: 100%; min-height: 130px; font-size: 1.4rem; touch-action: manipulation; }
 .press.pressed { background: var(--blue); }
+
+/* ---- Browser check page for staff ---- */
+/* Off to the side, not display: none, because hidden pages do not draw */
+.check-frame { position: fixed; left: -2000px; top: 0; width: 1000px; height: 800px; }
+.check-frame iframe { width: 100%; height: 100%; border: 0; }
+
+/* ---- While a recording is scored: do not say "saved" before the score is ---- */
+body[data-scoring] [data-save-status] { display: none; }
+#score-status { font-weight: 700; }

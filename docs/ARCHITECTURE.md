@@ -105,7 +105,7 @@ The [main README](../README.md) lists the purpose of every file. This is the map
 | Voice arousal: calculation and trained numbers | `assets/arousal.js`, `assets/arousal-model.js` | Browser, background worker |
 | Emotion models, trained files | `voice-sample/affect-models/` | Browser, background worker |
 | Staff corrections | `assets/review.js` | Browser |
-| Each test | `animal-naming/`, `digit-span/`, `verbal-fluency/`, `word-list/`, `voice-sample/`, `spoken-tasks/`, `attention/`, `questionnaires/`, `caps-5/` | Browser |
+| Each test | `animal-naming/`, `digit-span/`, `verbal-fluency/`, `word-list/`, `voice-sample/`, `spoken-tasks/`, `stroop/`, `attention/`, `questionnaires/`, `caps-5/` | Browser |
 | Animal word lists and original Python scoring | `animal-naming/scoring/` | Lists: browser. Python: by hand |
 | Storage | `storage/Code.gs` | Google |
 | Training and testing of voice arousal | `voice-sample/arousal-model/` | By hand, on a computer |
@@ -163,17 +163,17 @@ sequenceDiagram
 | Hearing Check | Words repeated, out of 8 | Equipment check, not a medical test | `spoken-tasks/` |
 | Story Recall, now and later | Ideas recalled, out of 25 | Matches key words for each idea | `spoken-tasks/scoring.js` |
 | Oral Trail Making | Seconds for part B | Order checked by longest matching sequence | `spoken-tasks/scoring.js` |
-| Color and Word | Ink colors named in 45 seconds | Same sequence method | `spoken-tasks/scoring.js` |
+| Stroop | Percent of ink colors chosen correctly, out of 60 | Also the extra time when word and color differ | `stroop/stroop.js` |
 | Action Fluency | Different words in 60 seconds | Repeats do not count | `spoken-tasks/scoring.js` |
 | Reading Aloud | Percent of passage matched | Same sequence method | `spoken-tasks/scoring.js` |
 | Go/No-Go, 2-Back | Percent correct | Also d-prime and response times | `attention/attention.js` |
 | PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5 | Published totals; LEC-5 has counts only | Self-report | `questionnaires/forms.js` |
-| PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS | Published totals | Self-report. See [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) | `questionnaires/military-forms.js` |
+| PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, PROMIS-29, PANAS | Published scoring | Self-report. See [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) | `questionnaires/military-forms.js` |
 | Session ratings, Creative Forces survey | No total; each rating or part is stored | Self-report | `questionnaires/military-forms.js` |
 | HAM-A, HAM-D | Published totals | Entered by a trained rater | `questionnaires/forms.js` |
 | CAPS-5 interview ratings | Severity 0 to 80, and each diagnostic rule | Entered by a trained interviewer. The interview questions are not included | `caps-5/scoring.js` |
 
-All stored columns are defined in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md). Items written for this site have no published norms: Color and Word, Story Recall, Go/No-Go, 2-Back, and the new words in Word List recognition.
+All stored columns are defined in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md). Items written for this site have no published norms: Stroop, Story Recall, Go/No-Go, 2-Back, and the new words in Word List recognition.
 
 ## 6. Speech to text
 

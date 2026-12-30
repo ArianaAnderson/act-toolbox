@@ -37,7 +37,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/act.css">
 </head>
-<body>
+<!-- data-test picks the introduction in ../assets/about.js -->
+<body data-test="animal-naming">
   <div class="topline"></div>
 
   <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
@@ -120,17 +121,20 @@
         <button class="btn secondary" id="btn-again" type="button">Record again</button>
         <a class="btn secondary" href="../tests/">Back to all tests</a>
       </div>
-      <p class="hint">Save the file before you close this page, or the audio may be lost.</p>
+      <p class="hint">Your score is below. To keep the audio, save the file before you close this page.</p>
 
       <!-- Automatic score. recorder.js fills this in when the words are ready. -->
       <section class="score" aria-labelledby="score-title">
         <h2 id="score-title">Animals Score</h2>
         <p id="score-status" role="status"></p>
-        <div class="progress" id="score-progress" aria-hidden="true" hidden><span id="score-fill"></span></div>
-        <div id="score-result" hidden>
+        <div class="progress" id="score-progress" aria-hidden="true" hidden><span></span></div>
+        <p class="hint" data-save-status role="status"></p>
+        <div id="score-result" data-score hidden>
           <div class="score-number" id="score-number"></div>
           <p><b>Counted:</b> <span id="score-counted"></span></p>
           <p id="score-removed-line"><b>Not counted, because they overlap:</b> <span id="score-removed"></span></p>
+          <!-- Subscales from Dr. Anderson's scoring code. recorder.js adds the rows. -->
+          <div class="table-scroll"><table><tbody id="subscales"></tbody></table></div>
         </div>
         <!-- Shown when the words are ready, or when they must be typed by hand -->
         <div class="field" id="score-edit" hidden>
@@ -148,7 +152,10 @@
 
   <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
+  <script src="../assets/wait.js"></script>
   <script src="scorer.js"></script>
   <script src="recorder.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
 </body>
 </html>

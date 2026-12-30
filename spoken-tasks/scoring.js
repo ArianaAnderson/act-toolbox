@@ -3,7 +3,7 @@
    ==========================================================================
    Pure rules with no page code, so they can be checked on their own.
      sequence(said, expected)      words said in a known order
-     colors(text), counting(text)  turn a transcript into items for sequence()
+     counting(text)                turns a transcript into items for sequence()
      story(text, units, choices)   ideas recalled from a story
      fluency(text, choices)        different words said
    ========================================================================== */
@@ -40,13 +40,6 @@ const SpokenScoring = (function () {
     while (reached > 0 && table[rows][reached - 1] === correct) reached -= 1;
     return { correct: correct, errors: Math.max(rows, reached) - correct, reached: reached };
   }
-
-  /* ---- Color and Word: color names ----------------------------------------- */
-
-  // Spellings the speech model may use for a color word.
-  const COLOR_SOUNDS = { read: "red", reed: "red", reds: "red", blew: "blue", blues: "blue", greene: "green", greens: "green" };
-  // Only the color names, in the order said
-  const colors = (text) => words(text).map((word) => COLOR_SOUNDS[word] || word).filter((word) => ["red", "blue", "green"].includes(word));
 
   /* ---- Oral Trail Making: numbers and letters ------------------------------ */
 
@@ -132,5 +125,5 @@ const SpokenScoring = (function () {
     return { score: list.filter((item) => item.counted).length, words: list, repeats: repeats };
   }
 
-  return { words, sequence, colors, counting, story, fluency };
+  return { words, sequence, counting, story, fluency };
 })();

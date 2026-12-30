@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  About the tests: what each one measures, who made it, and what it is for
+  =======================================================================
+  The words are in ../assets/about.js. The script at the end lists them.
+  A link such as about.html#digit-span goes to one test.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the tests | Auditory Core Test</title>
+  <meta name="description" content="What each Auditory Core Test assessment measures, who made it, and what it is for.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<body>
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, and so does the link -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="./">All tests</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <noscript><div class="notice">This page needs JavaScript. Please turn it on and reload.</div></noscript>
+    <h1>About the tests</h1>
+    <p class="lead">What each test measures, who made it, and what it is for.</p>
+    <!-- One block per test, added below -->
+    <div id="about-list"></div>
+  </main>
+
+  <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
+
+  <script src="../assets/about.js"></script>
+  <script>
+    // List every introduction, in the order of about.js
+    for (const [key, about] of Object.entries(ABOUT_TESTS)) {
+      const block = ACTAbout.build(key, about.title, "h2");
+      block.id = key;
+      document.getElementById("about-list").append(block);
+    }
+    // The blocks were not there when the page opened, so go to the named one now
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  </script>
+</body>
+</html>

@@ -21,7 +21,7 @@ Suggested order. Choose only the tests your study needs; all of them together ar
 3. During the 20-minute wait: Go/No-Go, 2-Back, and the questionnaires
 4. Word List part 2
 5. Story Recall
-6. During the 20-minute wait: Oral Trail Making, Color and Word
+6. During the 20-minute wait: Oral Trail Making, Stroop
 7. Story Recall, later
 8. FAS, Action Fluency, Voice Sample, Reading Aloud
 
@@ -36,7 +36,7 @@ Keep tests that use many words, such as FAS, out of both waits, because their wo
 | Hearing Check | Sound and microphone. Not a medical test | 1 minute |
 | Story Recall | Memory for a story | 3 minutes, then 2 after a wait |
 | Oral Trail Making | Task switching | 3 minutes |
-| Color and Word | Ignoring a habit, by the Stroop method. Needs color vision | 4 minutes |
+| Stroop | Ignoring a habit. Needs color vision and a key or button press | 4 minutes |
 | Action Fluency | Naming actions, executive function | 2 minutes |
 | Go/No-Go | Impulse control and attention | 4 minutes |
 | 2-Back | Working memory | 4 minutes |
@@ -74,7 +74,7 @@ FAS: check names of people and places, small words such as "and", and numbers. W
 
 Oral Trail Making: time runs until "I am finished" is pressed, so watch for a late press. Mistakes are not corrected during the test, unlike the usual version.
 
-Color and Word: fast speech is hard to transcribe. Check every recording.
+Stroop: no recording to check. Response times depend on the device, so use the same one at each visit.
 
 Action Fluency: the website cannot tell whether a word is an action. Stop counting any that are not.
 

@@ -24,7 +24,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/act.css">
 </head>
-<body>
+<!-- data-test picks the introduction in ../assets/about.js -->
+<body data-test="digit-span">
   <div class="topline"></div>
 
   <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
@@ -108,12 +109,12 @@
     <!-- SCREEN 5: finished -->
     <section class="step" id="step-done" aria-labelledby="done-title" hidden>
       <h1 id="done-title" tabindex="-1">Test finished</h1>
-      <p class="lead" id="done-summary"></p>
+      <p class="lead" id="done-summary" data-score></p>
       <div class="actions">
         <button class="btn primary" id="btn-save" type="button">Save results</button>
         <a class="btn secondary" href="../tests/">Back to all tests</a>
       </div>
-      <p class="hint">A copy is also kept in this browser for the study team.</p>
+      <p class="hint" data-save-status role="status"></p>
     </section>
   </main>
 
@@ -123,5 +124,7 @@
   <script src="../assets/session.js"></script>
   <script src="../assets/voice.js"></script>
   <script src="digit-span.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
 </body>
 </html>

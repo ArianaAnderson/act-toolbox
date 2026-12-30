@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Checks that every link opens its test, and that every page fits the screen
+   Run: node pages.mjs webkit      (or chromium, or firefox)
+   ========================================================================== */
+
+import fs from "node:fs";
+import { SITE, check, serveSite, openBrowser, fits } from "./tools.mjs";
+
+const site = await serveSite();
+const browser = await openBrowser(site);
+// The keys in tests/tests.js, which is what links such as ?next=pss-10 use
+const keys = Array.from(fs.readFileSync(SITE + "/tests/tests.js", "utf8").matchAll(/^ {4}"([a-z0-9-]+)": "/gm), (match) => match[1]);
+
+for (const width of [1200, 375]) {
+  const page = await browser.newPage(width);
+
+  // Without an ID, a test sends the person to the ID form, then on to the test
+  await page.goto(site.url + "caps-5/");
+  await page.waitForURL(/tests\/\?next=caps-5/);
+  await page.fill("#participant-id", "TEST01");
+  await page.click("#btn-continue");
+  await page.waitForURL(/caps-5\/$/);
+  check(width + ": a direct link asks for the ID, then opens the test", true);
+
+  const problems = [];
+  for (const key of keys) {
+    await page.goto(site.url + "tests/?next=" + key);
+    await page.waitForURL((url) => !url.pathname.includes("/tests/")).catch(() => problems.push(key + " did not open"));
+    await page.waitForSelector("h1");
+    if (!await fits(page)) problems.push(key + " is too wide");
+  }
+  check(width + ": all " + keys.length + " tests open and fit", !problems.length, problems);
+
+  // The Tests page, the home page, and the list of keys must agree
+  await page.goto(site.url + "tests/");
+  const listed = await page.locator(".test-list a").count();
+  await page.goto(site.url);
+  const home = await page.locator("#all-tests a[href*='next=']").count();
+  check(width + ": both menus list every test", home === keys.length && listed === keys.length, { listed, home, keys: keys.length });
+  check(width + ": home page fits", await fits(page));
+  await page.goto(site.url + "tests/records.html");
+  check(width + ": session records page fits", await fits(page));
+}
+await browser.finish();

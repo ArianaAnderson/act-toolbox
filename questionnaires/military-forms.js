@@ -15,7 +15,7 @@
      CES        Keane and others 1989. National Center for PTSD.
                 https://www.ptsd.va.gov/professional/assessment/te-measures/ces.asp
      DRRI-2 WE-SF  Vogt, Bovin, Smith, and Kulka 2022. National Center for PTSD.
-                https://www.ptsd.va.gov/professional/assessment/deployment/DRRI-2-SF.asp
+                https://www.ptsd.va.gov/professional/assessment/deployment/DRRI-2.asp
      MIDS       Norman and others 2023. National Center for PTSD.
                 https://www.ptsd.va.gov/professional/assessment/te-measures/mids.asp
                 Cut score: https://pubmed.ncbi.nlm.nih.gov/38655683/
@@ -31,6 +31,15 @@
                 https://www.reginfo.gov/public/do/DownloadDocument?objectID=122904702
                 Item sources and permissions:
                 https://www.reginfo.gov/public/do/DownloadDocument?objectID=153086302
+     PROMIS-29  PROMIS-29 Profile v2.1, PROMIS Health Organization, copyright
+                2008-2018. Items: https://research.nih.gov/sites/default/files/migrated_media/2026-09/promis-29-profile-crf.pdf
+                Scoring manual, June 17, 2026, appendix 1:
+                https://healthmeasures.net/pdfs/PROMIS%20Adult%20Profile%20Scoring%20Manual_17June2026.pdf
+     PANAS      Watson, Clark, and Tellegen 1988. Copyright American
+                Psychological Association.
+                https://scienceofbehaviorchange.org/wp-content/uploads/2019/10/PANAS.Watson.1988.pdf
+                Dr. Anderson confirmed permission to use PROMIS and PANAS,
+                December 30, 2026. Others who copy this site need their own.
      Session ratings  Topics and 0 to 10 scale from the published description.
                 The official page layout was not found, so this is NOT the
                 official form.
@@ -340,6 +349,99 @@
       return { score: total, max: 35, details: { satisfaction_range: range }, text: "Lowest possible is 5. Range: " + range.toLowerCase() + ".", note: "Higher means more satisfied with life." };
     }
   };
+
+  // PROMIS-29. Seven topics with 4 items each, then one pain rating. Each topic
+  // is added up (4 to 20) and turned into a T-score with the table in the
+  // scoring manual. T-scores average 50 in the US general population, and
+  // every 10 points is one standard deviation.
+  const HOW_OFTEN = ["Never", "Rarely", "Sometimes", "Often", "Always"];
+  const HOW_USUAL = ["Never", "Rarely", "Sometimes", "Usually", "Always"];
+  const HOW_MUCH = ["Not at all", "A little bit", "Somewhat", "Quite a bit", "Very much"];
+  const PAST_WEEK = "in the past 7 days\u2026";
+  // table: the T-score for a total of 4, then 5, and so on up to 20
+  const PROMIS_TOPICS = [
+    { column: "physical_function_t", name: "Physical function",
+      table: [22.5, 26.6, 28.9, 30.5, 31.9, 33.2, 34.4, 35.6, 36.7, 37.9, 39.2, 40.5, 41.9, 43.5, 45.5, 48.3, 57.0],
+      choices: ["Without any difficulty", "With a little difficulty", "With some difficulty", "With much difficulty", "Unable to do"], descending: true,
+      items: ["Are you able to do chores such as vacuuming or yard work?", "Are you able to go up and down stairs at a normal pace?",
+        "Are you able to go for a walk of at least 15 minutes?", "Are you able to run errands and shop?"] },
+    { column: "anxiety_t", name: "Anxiety", when: PAST_WEEK,
+      table: [40.3, 48.0, 51.2, 53.7, 55.8, 57.7, 59.5, 61.4, 63.4, 65.3, 67.3, 69.3, 71.2, 73.3, 75.4, 77.9, 81.6],
+      choices: HOW_OFTEN,
+      items: ["I felt fearful", "I found it hard to focus on anything other than my anxiety", "My worries overwhelmed me", "I felt uneasy"] },
+    { column: "depression_t", name: "Depression", when: PAST_WEEK,
+      table: [41.0, 49.0, 51.8, 53.9, 55.7, 57.3, 58.9, 60.5, 62.2, 63.9, 65.7, 67.5, 69.4, 71.2, 73.3, 75.7, 79.4],
+      choices: HOW_OFTEN,
+      items: ["I felt worthless", "I felt helpless", "I felt depressed", "I felt hopeless"] },
+    { column: "fatigue_t", name: "Fatigue", when: "during the past 7 days\u2026",
+      table: [33.7, 39.7, 43.1, 46.0, 48.6, 51.0, 53.1, 55.1, 57.0, 58.8, 60.7, 62.7, 64.6, 66.7, 69.0, 71.6, 75.8],
+      choices: HOW_MUCH,
+      items: ["I feel fatigued", "I have trouble starting things because I am tired", "How run-down did you feel on average?", "How fatigued were you on average?"] },
+    { column: "sleep_disturbance_t", name: "Sleep disturbance", when: PAST_WEEK,
+      table: [32.0, 37.5, 41.1, 43.8, 46.2, 48.4, 50.5, 52.4, 54.3, 56.1, 57.9, 59.8, 61.7, 63.8, 66.0, 68.8, 73.3],
+      choices: HOW_MUCH,
+      // The first two describe good sleep, so their first answer is worth the most.
+      items: [{ text: "My sleep quality was", choices: ["Very poor", "Poor", "Fair", "Good", "Very good"], descending: true },
+        { text: "My sleep was refreshing.", descending: true }, "I had a problem with my sleep", "I had difficulty falling asleep"] },
+    { column: "social_participation_t", name: "Ability to participate in social roles and activities",
+      table: [27.5, 31.8, 34.0, 35.7, 37.3, 38.8, 40.5, 42.3, 44.2, 46.2, 48.1, 50.0, 51.9, 53.7, 55.8, 58.3, 64.2],
+      choices: HOW_USUAL, descending: true,
+      items: ["I have trouble doing all of my regular leisure activities with others", "I have trouble doing all of the family activities that I want to do",
+        "I have trouble doing all of my usual work (include work at home)", "I have trouble doing all of the activities with friends that I want to do"] },
+    { column: "pain_interference_t", name: "Pain interference", when: PAST_WEEK,
+      table: [41.6, 49.6, 52.0, 53.9, 55.6, 57.1, 58.5, 59.9, 61.2, 62.5, 63.8, 65.2, 66.6, 68.0, 69.7, 71.6, 75.6],
+      choices: HOW_MUCH,
+      items: ["How much did pain interfere with your day to day activities?", "How much did pain interfere with work around the home?",
+        "How much did pain interfere with your ability to participate in social activities?", "How much did pain interfere with your household chores?"] }
+  ];
+  forms["promis-29"] = {
+    name: "PROMIS-29", first: 1, plain: true, stacked: false,
+    lead: "PROMIS-29 Profile v2.1. 29 questions about health and daily life. This takes about 5 minutes.",
+    instructions: "Please respond to each question or statement by choosing one answer.",
+    choices: HOW_MUCH,
+    items: PROMIS_TOPICS.flatMap((topic) => topic.items.map((item, i) => Object.assign(
+      { choices: topic.choices, descending: topic.descending, heading: i === 0 ? topic.name + (topic.when ? ": " + topic.when : "") : "" },
+      typeof item === "string" ? { text: item } : item
+    ))).concat({
+      text: "How would you rate your pain on average?", note: "0 = no pain, 10 = worst pain imaginable", heading: "Pain intensity: " + PAST_WEEK,
+      choices: Array.from({ length: 11 }, (_, number) => String(number)), first: 0, scale: true
+    }),
+    score: (values) => {
+      const details = {};
+      // Topic 0 is items 1 to 4, topic 1 is items 5 to 8, and so on.
+      PROMIS_TOPICS.forEach((topic, i) => { details[topic.column] = topic.table[sum(values.slice(4 * i, 4 * i + 4)) - 4]; });
+      details.pain_intensity = values[28];
+      return {
+        score: "", max: "", details: details,
+        text: "T-scores: " + PROMIS_TOPICS.map((topic) => topic.name.toLowerCase() + " " + details[topic.column]).join(", ") + ". Pain intensity " + values[28] + " of 10.",
+        note: "50 is average for the US general population, and 10 points is one standard deviation. Higher means more of what is named: better for physical function and social roles, worse for the others. There is no total."
+      };
+    }
+  };
+
+  // PANAS, 20 feelings. The two forms differ only in the time they ask about.
+  const PANAS_WORDS = ["Interested", "Distressed", "Excited", "Upset", "Strong", "Guilty", "Scared", "Hostile", "Enthusiastic", "Proud",
+    "Irritable", "Alert", "Ashamed", "Inspired", "Nervous", "Determined", "Attentive", "Jittery", "Active", "Afraid"];
+  const PANAS_POSITIVE = [1, 3, 5, 9, 10, 12, 14, 16, 17, 19];  // the other ten are negative
+  [["panas", "PANAS past week", "you have felt this way during the past week"],
+    ["panas-now", "PANAS right now", "you feel this way right now, that is, at the present moment"]].forEach(([key, name, time]) => {
+    forms[key] = {
+      name: name, first: 1,
+      lead: "20 words about feelings. This takes about 3 minutes.",
+      instructions: "This scale consists of a number of words that describe different feelings and emotions. Read each item and then mark the appropriate answer for that word. Indicate to what extent " + time + ".",
+      choices: ["Very slightly or not at all", "A little", "Moderately", "Quite a bit", "Extremely"],
+      items: asItems(PANAS_WORDS),
+      score: (values) => {
+        const positive = sum(values.filter((_, i) => PANAS_POSITIVE.includes(i + 1)));
+        const negative = sum(values) - positive;
+        return {
+          score: "", max: "", details: { positive_affect: positive, negative_affect: negative },
+          text: "Positive affect " + positive + ", negative affect " + negative + ". Each runs from 10 to 50.",
+          note: "The two scores are separate and are not added together. Higher means more of that kind of feeling. There are no cut points."
+        };
+      }
+    };
+  });
 
   // Session ratings. The before and after forms are the same apart from the name.
   // [column in the record, words on the page, what 0 means, what 10 means]

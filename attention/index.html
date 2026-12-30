@@ -79,16 +79,16 @@
     <section class="step" id="step-done" aria-labelledby="done-title" hidden>
       <h1 id="done-title" tabindex="-1">Test finished</h1>
       <p class="lead">Thank you. Your answers have been recorded.</p>
+      <p class="hint" data-save-status role="status"></p>
+      <div data-score>
+        <div class="score-number" id="score-number"></div>
+        <p id="score-text"></p>
+        <p class="hint">Percent of letters answered correctly. Response times depend on the device, so compare a participant only with their own visits on the same device.</p>
+      </div>
       <div class="actions">
         <a class="btn primary" href="../tests/">Back to all tests</a>
         <button class="btn secondary" id="btn-save" type="button">Save a copy</button>
       </div>
-      <details class="staff">
-        <summary>For study staff: score</summary>
-        <div class="score-number" id="score-number"></div>
-        <p id="score-text"></p>
-        <p class="hint">Percent of letters answered correctly. Response times depend on the device, so compare a participant only with their own visits on the same device.</p>
-      </details>
     </section>
   </main>
 
@@ -97,5 +97,7 @@
   <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
   <script src="attention.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
 </body>
 </html>

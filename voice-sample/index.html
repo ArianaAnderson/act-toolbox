@@ -22,7 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/act.css">
 </head>
-<body>
+<!-- data-test picks the introduction in ../assets/about.js -->
+<body data-test="voice-sample">
   <div class="topline"></div>
 
   <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
@@ -86,19 +87,22 @@
     <!-- Finished -->
     <section class="step" id="step-done" aria-labelledby="done-title" hidden>
       <h1 id="done-title" tabindex="-1">Recording finished</h1>
-      <p class="lead">Thank you. Please keep this page open until the voice measures are done.</p>
+      <p class="lead">Thank you. Your voice measures will appear here.</p>
       <p id="score-status" role="status"></p>
       <div class="progress" id="score-progress" aria-hidden="true" hidden><span></span></div>
+      <p class="hint" data-save-status role="status"></p>
+      <div data-score>
+        <p class="hint">These are measurements, not a diagnosis. Compare a participant with their own earlier visits on the same device.</p>
+        <!-- What the last row of the table means. Accuracy: arousal-model/README.md -->
+        <p class="hint">Voice arousal shows how activated the voice sounds, from 0 to 100. It was learned from actors, misses much acted fear, and has not been tested in PTSD. It is not a stress score.</p>
+        <div class="table-scroll"><table><tbody id="measures"></tbody></table></div>
+      </div>
       <div class="actions">
         <button class="btn primary" id="btn-save" type="button">Save recording</button>
         <a class="btn secondary" href="../tests/">Back to all tests</a>
       </div>
       <details class="staff">
-        <summary>For study staff: voice measures and recording</summary>
-        <p class="hint">These are measurements, not a diagnosis. Compare a participant with their own earlier visits on the same device.</p>
-        <!-- What the last row of the table means. Accuracy: arousal-model/README.md -->
-        <p class="hint">Voice arousal shows how activated the voice sounds, from 0 to 100. It was learned from actors, misses much acted fear, and has not been tested in PTSD. It is not a stress score.</p>
-        <div class="table-scroll"><table><tbody id="measures"></tbody></table></div>
+        <summary>For study staff: emotion estimate and recording</summary>
         <h3>Emotion estimate, exploratory</h3>
         <p class="hint">This model learned from actors and TV scenes. It is often wrong about everyday conversation and has not been tested in PTSD, so do not use it for decisions. The first use downloads about 200 MB, or 70 MB on a phone or tablet. Phones use a simpler version, so compare visits only on the same kind of device.</p>
         <p id="affect-status" role="status"></p>
@@ -113,7 +117,10 @@
   <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
   <script src="../assets/voice.js"></script>
+  <script src="../assets/wait.js"></script>
   <script src="../assets/review.js"></script>
   <script src="voice-sample.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
 </body>
 </html>

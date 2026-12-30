@@ -209,9 +209,9 @@ const ACTVoice = (function () {
     worker.addEventListener("message", ({ data }) => {
       const job = jobs.get(data.id);
       // Download progress has no job number, so every waiting job hears it.
-      if (data.type === "progress") jobs.forEach((item) => item.onProgress("Getting the speech model. This happens once in each browser.", data.percent / 100));
+      if (data.type === "progress") jobs.forEach((item) => item.onProgress("Getting the speech model. This happens once in each browser.", data.percent / 100, "download"));
       if (!job) return;
-      if (data.type === "part") job.onProgress("Listening to the recording.", (data.done + 0.5) / data.total);
+      if (data.type === "part") job.onProgress("Listening to the recording.", (data.done + 0.5) / data.total, "listen");
       if (data.type === "result") { jobs.delete(data.id); job.resolve(data); }
       if (data.type === "error") { jobs.delete(data.id); job.reject(new Error(data.message)); }
     });
@@ -225,6 +225,7 @@ const ACTVoice = (function () {
   }
 
   // Give the worker one job. Returns a promise of its result message.
+  // onProgress(message, fraction, stage): stage is "download" or "listen".
   function runJob(message, onProgress) {
     return new Promise((resolve, reject) => {
       lastJob += 1;

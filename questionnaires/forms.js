@@ -15,12 +15,14 @@
      stacked       true for one answer per line, false for a row of answers
      scale         true for a 0 to 10 row of small buttons
      items         { text, note, choices, optional, label, heading, show, number,
-                   plain, stacked }. NOT_ASSESSED is stored blank.
+                   plain, stacked, scale, first, descending }.
+                   NOT_ASSESSED is stored blank.
                      optional  function (values), true when it may be skipped
                      label     used in place of the item's place in the list
                      heading   shown above the item, to begin a new part
                      show      function (values), true when it should be asked
                      number    asks for a whole number from 0 to this limit
+                     descending  true when the first answer is worth the most
      score(values) returns { score, max, details, text, note, safety }
                      details  extra columns for the session record
                      safety   message for the finished screen, if needed
@@ -40,6 +42,7 @@
      PSS-10 Perceived Stress Scale, Cohen and Williamson 1988. Copyrighted. Free
             for nonprofit academic research. The authors ask each study to
             request permission, at no charge. Commercial use needs a license.
+            Dr. Anderson confirmed permission for this study, December 30, 2026.
             https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html
             Scoring: https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/stress-measures/perceived-stress.html
      Military and Creative Forces forms are in military-forms.js.

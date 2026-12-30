@@ -23,8 +23,6 @@
                         Based on Ricker and Axelrod 1994, described in
                         https://pmc.ncbi.nlm.nih.gov/articles/PMC2858599/
                         Difference: nobody corrects mistakes during the test.
-     Color and Word     Original items using the Stroop method. This is NOT the
-                        published Golden form, so its norms do not apply.
      Story Recall       Original story written for this website. No norms.
      Action Fluency     Name things people do, for one minute.
      Reading Aloud      Aesop, "The North Wind & the Sun", Library of Congress:
@@ -73,64 +71,6 @@ const SPOKEN_TASKS = (function () {
         trails_a_seconds: A.seconds, trails_a_correct: A.correct, trails_a_errors: A.errors,
         trails_b_seconds: B.seconds, trails_b_correct: B.correct, trails_b_errors: B.errors,
         trails_b_minus_a: Number((B.seconds - A.seconds).toFixed(1))
-      }
-    })
-  };
-
-  /* ---- Color and Word (Stroop method) -------------------------------------- */
-
-  // The three colors, and how many items each part shows
-  const COLORS = ["red", "blue", "green"];
-  const ITEMS = 100;
-
-  // A fixed order that looks random, the same for everyone. No color appears
-  // twice in a row, so a missed item can be noticed.
-  function colorOrder(seed) {
-    let state = seed;
-    const order = [];
-    while (order.length < ITEMS) {
-      state = (state * 48271) % 2147483647;
-      const color = COLORS[state % 3];
-      if (color !== order[order.length - 1]) order.push(color);
-    }
-    return order;
-  }
-  const WORD_ORDER = colorOrder(11);
-  const PATCH_ORDER = colorOrder(29);
-  const INK_ORDER = colorOrder(47);
-  // Each word is one of the two colors that do not match its ink.
-  const INK_WORDS = INK_ORDER.map((ink, i) => COLORS.filter((color) => color !== ink)[WORD_ORDER[i] === "red" || (WORD_ORDER[i] === "blue" && i % 2) ? 0 : 1]);
-
-  // Fills the grid. label and ink are functions of the position.
-  const colorGrid = (label, ink) => (box) => {
-    const grid = make("div", { className: "color-grid" });
-    for (let i = 0; i < ITEMS; i += 1) grid.append(make("span", { textContent: label(i), className: "ink-" + ink(i) }));
-    box.append(grid);
-  };
-  // Anyone who reaches the end starts again at the top.
-  const scoreColors = (order) => (item) => {
-    const result = S.sequence(S.colors(item.transcript), order.concat(order));
-    return Object.assign(result, { summary: result.correct + " correct, " + errorText(result.errors) });
-  };
-
-  const stroop = {
-    name: "Color and Word",
-    lead: "Read words and name colors as quickly as you can. Three parts, 45 seconds each.",
-    text: "Go across each row, from left to right. If you make a mistake, say the right answer and keep going. If you reach the end, start again at the top.",
-    tip: "This test needs color vision. Tell the study team if you have trouble telling red, green, and blue apart.",
-    parts: [
-      { key: "words", title: "Read the words", text: "Read the words out loud as quickly as you can.", prompt: "Read the words", seconds: 45, show: colorGrid((i) => WORD_ORDER[i], () => "black"), score: scoreColors(WORD_ORDER) },
-      { key: "colors", title: "Name the colors", text: "Say the color of each set of marks as quickly as you can.", prompt: "Name the colors", seconds: 45, show: colorGrid(() => "XXXX", (i) => PATCH_ORDER[i]), score: scoreColors(PATCH_ORDER) },
-      { key: "ink", title: "Name the ink color", text: "Each word is printed in a color that does not match it. Say the color of the ink. Do not read the word.", prompt: "Name the ink color, not the word", seconds: 45, show: colorGrid((i) => INK_WORDS[i], (i) => INK_ORDER[i]), score: scoreColors(INK_ORDER) }
-    ],
-    finish: ({ words, colors, ink }) => ({
-      score: ink.correct, text: "Ink colors named correctly. Words read: " + words.correct + ". Colors named: " + colors.correct + ".",
-      note: "The speech model can drop or repeat words when someone speaks quickly. Check these transcripts against the recording. These are not the published items, so published norms do not apply.",
-      details: {
-        stroop_words: words.correct, stroop_words_errors: words.errors,
-        stroop_colors: colors.correct, stroop_colors_errors: colors.errors,
-        stroop_ink: ink.correct, stroop_ink_errors: ink.errors,
-        stroop_ink_minus_colors: ink.correct - colors.correct
       }
     })
   };
@@ -267,6 +207,6 @@ const SPOKEN_TASKS = (function () {
 
   return {
     "hearing-check": hearing, "story-recall": storyRecall, "story-later": storyLater,
-    "oral-trails": oralTrails, "stroop": stroop, "action-fluency": actionFluency, "reading": reading
+    "oral-trails": oralTrails, "action-fluency": actionFluency, "reading": reading
   };
 })();

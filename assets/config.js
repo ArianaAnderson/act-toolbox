@@ -31,6 +31,11 @@ const ACT_CONFIG = {
   // give it a new folder, so browsers do not keep using the old one.
   affectModels: ["affect-models/whisper-v1", "affect-models/wavlm-v1"],
 
+  // true shows each score to whoever took the test, on its last page. false
+  // hides them there; they are still sent to the study database. The forms that
+  // a rater fills in always show their scores.
+  showScores: true,
+
   // Minutes between the Word List test and its delayed recall.
   wordListDelayMinutes: 20,
 

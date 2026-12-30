@@ -28,6 +28,7 @@ These started as copies of the original files. Explanatory comments were added, 
   - Full names still count, such as "billy goat", "paint horse", and "belgian horse". So does "doe", but not "does".
   - Kept because they are often said as animals: jaguar, mustang, ray, sole, swift, drill, pointer, lab, oscar, morgan, persian, siamese, and newfoundland.
 - December 29, 2026: Dr. Anderson confirmed that starfish and jellyfish are not fish. "Fish, jellyfish" scores 2.
+- December 30, 2026: added "collie", "husky", and "dachshund" to `Doglist.csv`, at Dr. Anderson's request. "Dog" and one of these now count as one animal, not two. The website also began showing subscales, which do not change the Animals Score.
 
 ## Changes to the scoring script
 

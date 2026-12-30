@@ -284,7 +284,7 @@
     });
     review.setRecord(recordId);
     byId("done-title").textContent = "Test finished";
-    byId("done-lead").textContent = "Thank you. Please keep this page open until scoring is done.";
+    byId("done-lead").textContent = "Thank you. Your score will appear here.";
     byId("staff-warning").hidden = true;
     showStep("step-done");
     saveScores();

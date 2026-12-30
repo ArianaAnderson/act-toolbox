@@ -14,6 +14,7 @@
      2. Find names that need a size word ("great dane"), remove other size
         words, then find animals, longest names first (countAnimals).
      3. Count each animal once (removeOverlaps).
+     4. Work out the subscales. They do not change the score.
 
    Used by recorder.js as: await ACTScorer.load(); ACTScorer.score(text)
    ========================================================================== */
@@ -25,11 +26,11 @@ const ACTScorer = (function () {
 
   // Category words, and the list that holds the members of each category.
   const CATEGORIES = [
-    { words: ["dog", "dogs"], file: "Doglist.csv" },
-    { words: ["bird", "birds"], file: "BirdList2.csv" },
-    { words: ["horse", "horses"], file: "HorseList.csv" },
-    { words: ["snake", "snakes"], file: "SnakeList2.csv" },
-    { words: ["fish", "fishes"], file: "FishList.csv" }
+    { key: "dogs", words: ["dog", "dogs"], file: "Doglist.csv" },
+    { key: "birds", words: ["bird", "birds"], file: "BirdList2.csv" },
+    { key: "horses", words: ["horse", "horses"], file: "HorseList.csv" },
+    { key: "snakes", words: ["snake", "snakes"], file: "SnakeList2.csv" },
+    { key: "fish", words: ["fish", "fishes"], file: "FishList.csv" }
   ];
 
   // Plurals that do not follow a spelling rule.
@@ -127,17 +128,22 @@ const ACTScorer = (function () {
     });
   }
 
-  // Returns the animals found, each listed once however often it was said.
+  // Returns { found, times, rest }: the animals found, each listed once however
+  // often it was said; how many times each was said; and the words left over.
   // Each animal is removed once found, so "tree frog" is not counted again as
   // "frog". Only whole words match, so "crowded" is not "crow".
   function countAnimals(text) {
     let remaining = " " + text + " ";
     const found = [];
+    const times = {};
+    // How many words are in some text
+    const size = (words) => words.trim().split(/ +/).filter(Boolean).length;
     // If this animal was said, note it and remove it from the words left
     const find = (animal) => {
       const shorter = removeWhole(remaining, animal);
       if (shorter === remaining) return;
       found.push(animal);
+      times[animal] = (size(remaining) - size(shorter)) / size(animal);
       remaining = shorter;
     };
     lists.sizeNames.forEach(find);
@@ -145,7 +151,7 @@ const ACTScorer = (function () {
       remaining = remaining.replace(new RegExp(" " + word + "(?= )", "g"), " ");
     });
     lists.animals.forEach(find);
-    return found;
+    return { found: found, times: times, rest: remaining.trim().split(/ +/).filter(Boolean) };
   }
 
   /* ---- Step 3: count each animal once ------------------------------------ */
@@ -158,6 +164,11 @@ const ACTScorer = (function () {
     if (one.endsWith("f") && many === one.slice(0, -1) + "ves") return true;  // wolf, wolves
     if (one.endsWith("us") && many === one.slice(0, -2) + "i") return true;   // hippopotamus, hippopotami
     return false;
+  }
+
+  // Is this animal in the list for one category?
+  function isMember(name, index) {
+    return Array.from(lists.members[index]).some((member) => name === member || isPlural(member, name) || isPlural(name, member));
   }
 
   // Returns the names that count.
@@ -176,21 +187,64 @@ const ACTScorer = (function () {
     // Rule 3: drop the category word when one of its members was named.
     CATEGORIES.forEach((category, index) => {
       if (!kept.some((name) => category.words.includes(name))) return;
-      const members = Array.from(lists.members[index]);
-      const memberNamed = kept.some((name) => !category.words.includes(name) &&
-        members.some((member) => name === member || isPlural(member, name) || isPlural(name, member)));
+      const memberNamed = kept.some((name) => !category.words.includes(name) && isMember(name, index));
       if (memberNamed) kept = kept.filter((name) => !category.words.includes(name));
     });
     return kept;
   }
 
+  /* ---- Subscales ------------------------------------------------------------ */
+
+  // The extra counts that Animals_11_28_22.py reports, and how many of the
+  // animals that earned a point belong to each category. None of these change
+  // the Animals Score. Meanings: docs/DATA_DICTIONARY.md
+  function subscales(text, spoken, kept) {
+    const said = text.split(" ").filter(Boolean);
+    const isSize = new Set(lists.sizeWords);
+    const result = {};
+    let grouped = 0;
+    CATEGORIES.forEach((category, index) => {
+      // The category word counts too, if it earned the point: "fish"
+      const count = kept.filter((name) => category.words.includes(name) || isMember(name, index)).length;
+      result["animals_" + category.key] = count;
+      grouped += count;
+    });
+    result.animals_other = kept.length - grouped;  // the category lists do not overlap
+    // Did they stay with one kind the whole time, such as only dogs? Needs at
+    // least two animals. "No" also covers animals outside the five categories.
+    const only = CATEGORIES.find((category) => kept.length > 1 && result["animals_" + category.key] === kept.length);
+    result.animals_one_kind = only ? only.key : "No";
+    // 1 if both the category and a member were said: "dog, beagle"
+    CATEGORIES.forEach((category, index) => {
+      const both = spoken.found.some((name) => category.words.includes(name)) && spoken.found.some((name) => !category.words.includes(name) && isMember(name, index));
+      result["overlap_" + category.key] = both ? 1 : 0;
+    });
+    const total = Object.values(spoken.times).reduce((sum, times) => sum + times, 0);
+    result.animals_said = total;
+    // An animal in both forms, such as "cat, cats"
+    result.plural_overlaps = spoken.found.filter((name) => spoken.found.some((other) => isPlural(other, name))).length;
+    // An animal said again with a new size word, such as "big dog, little dog",
+    // is a set-loss error, not a plain repeat.
+    const phrases = new Set(said.map((word, i) => (i > 0 && spoken.times[word] > 1 && isSize.has(said[i - 1]) ? said[i - 1] + " " + word : "")).filter(Boolean));
+    result.animal_repeats = Math.max(0, total - spoken.found.length - phrases.size);
+    result.animal_set_loss = total - spoken.found.length + result.plural_overlaps;
+    const others = spoken.rest.filter((word) => word !== "s" && word !== "es");
+    result.other_words = others.length;
+    result.other_word_repeats = others.length - new Set(others).size;
+    result.total_set_loss = result.animal_set_loss + result.other_words;
+    result.total_repeats = result.animal_repeats + result.other_word_repeats;
+    result.other_words_said = others.join(" ");
+    return result;
+  }
+
   /* ---- Everything together ------------------------------------------------ */
 
   // Returns the score, the animals in the order they were said, the names
-  // removed as overlaps, and the tidied transcript.
+  // removed as overlaps, the subscales, and the tidied transcript.
   function score(transcript) {
     const text = tidyTranscript(transcript);
-    const found = countAnimals(text);
+    const spoken = countAnimals(text);
+    const found = spoken.found;
     const kept = removeOverlaps(found);
     // Where a name first appears in what was said
     const position = (name) => (" " + text).indexOf(" " + name);
@@ -200,6 +254,7 @@ const ACTScorer = (function () {
       score: kept.length,
       counted: kept.slice().sort(bySpokenOrder),
       removed: found.filter((name) => !kept.includes(name)).sort(bySpokenOrder),
+      subscales: subscales(text, spoken, kept),
       transcript: text
     };
   }

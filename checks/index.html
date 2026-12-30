@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Browser check, for staff
+  ========================
+  Shows whether THIS browser, computer, or phone can run the tests. It is the
+  only way to check real Safari and a real phone. self-check.js does the work.
+  It never creates a participant record on the live website.
+-->
+<html lang="en">
+<head>
+  <!-- For staff, so search engines are asked not to list it -->
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser check | Auditory Core Test</title>
+  <meta name="description" content="Checks whether this browser can run the ACT tests.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<body>
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="../tests/">All tests</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>Browser check</h1>
+    <p class="lead">See whether this browser can run the ACT tests. Open this page on each kind of phone or computer you plan to use.</p>
+    <div class="notice" id="notice" role="alert" hidden></div>
+    <ul class="tips">
+      <li>Do not run this during a participant's visit.</li>
+      <li>Nothing is saved or sent. Your recording stays on this page.</li>
+      <li>This does not replace taking one full practice visit as TEST01.</li>
+    </ul>
+    <p><button class="btn primary" id="btn-pages" type="button">1. Check the pages</button></p>
+    <p><button class="btn primary" id="btn-record" type="button">2. Check recording and speech to text</button></p>
+    <p class="hint">Part 2 asks for the microphone, then records 5 seconds. Say: one, two, three, four, five. The first time, it downloads the speech model, about 250 MB on a computer or 80 MB on a phone.</p>
+    <!-- One line per check, added by self-check.js -->
+    <h2>Results</h2>
+    <p id="progress" role="status">Not started.</p>
+    <ul id="results"></ul>
+    <audio id="playback" controls hidden></audio>
+    <!-- Each page of the website is opened here, out of sight, one at a time -->
+    <div id="frame-box" class="check-frame" aria-hidden="true"></div>
+  </main>
+
+  <!-- Load order matters: settings and shared helpers, then this page -->
+  <script src="../assets/config.js"></script>
+  <script src="../assets/session.js"></script>
+  <script src="../assets/voice.js"></script>
+  <script src="self-check.js"></script>
+</body>
+</html>

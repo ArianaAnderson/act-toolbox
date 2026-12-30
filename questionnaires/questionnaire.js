@@ -2,8 +2,8 @@
    Questionnaires: build the form, check it, score it, and save it
    ==========================================================================
    The form comes from the web address (?form=pcl-5), and from forms.js or
-   military-forms.js. Every item must be answered before finishing. Participants see a thank you,
-   not a score. The score is in a closed section for study staff.
+   military-forms.js. Every item must be answered before finishing. The last page shows
+   the score, unless showScores in config.js is false.
    ========================================================================== */
 
 (function () {
@@ -37,7 +37,12 @@
   byId("form-lead").textContent = form.lead;
   // A blank line in the instructions starts a new paragraph
   form.instructions.split("\n\n").forEach((text) => byId("form-instructions").append(make("p", { textContent: text })));
-  const first = form.first || 0;  // what the first answer is worth
+  // What the answer in one position is worth. Answers usually count up from
+  // `first`. With `descending`, the last answer on the list is worth `first`.
+  const valueAt = (item, position) => {
+    const lowest = item.first ?? form.first ?? 0;
+    return lowest + (item.descending ? (item.choices || form.choices).length - 1 - position : position);
+  };
   // What an item is called on the page and in the record: its label or its place
   const labelOf = (i) => form.items[i].label || String(i + 1);
 
@@ -69,12 +74,12 @@
       group.append(field);
     } else {
       const stacked = item.stacked ?? form.stacked ?? !form.choices;
-      const list = make("div", { className: "choices" + (stacked ? " stacked" : "") + (form.scale ? " scale" : "") });
+      const list = make("div", { className: "choices" + (stacked ? " stacked" : "") + (form.scale || item.scale ? " scale" : "") });
       // Up to five answers fit in a row. Six or seven are shown in two rows.
-      list.style.setProperty("--columns", form.scale || choices.length <= 5 ? choices.length : Math.ceil(choices.length / 2));
+      list.style.setProperty("--columns", form.scale || item.scale || choices.length <= 5 ? choices.length : Math.ceil(choices.length / 2));
       choices.forEach((text, position) => {
         const label = make("label", { className: "choice" });
-        const value = first + position;
+        const value = valueAt(item, position);
         // Show the number beside words, as on the printed forms.
         const wordsOnly = form.multiple || form.plain || item.plain || text === ACT_FORMS.NOT_ASSESSED || String(value) === text;
         label.append(make("input", { type: form.multiple ? "checkbox" : "radio", name: name, value: String(value) }),
@@ -161,7 +166,9 @@
     const values = form.items.map((item, i) => {
       if (form.multiple) return answers.getAll("item-" + (i + 1)).map(Number);
       if (item.number || chosen[i] === null) return chosen[i];
-      return (item.choices || form.choices)[chosen[i] - first] === ACT_FORMS.NOT_ASSESSED ? null : chosen[i];
+      // Is the chosen answer the one that means "Not assessed"?
+      const blank = (item.choices || form.choices).indexOf(ACT_FORMS.NOT_ASSESSED);
+      return blank >= 0 && chosen[i] === valueAt(item, blank) ? null : chosen[i];
     });
     const result = form.score(values);
     savedRow = Object.assign({
@@ -182,7 +189,7 @@
     byId("score-note").textContent = result.note;
     if (form.rater) {
       byId("done-lead").textContent = "The ratings have been recorded.";
-      byId("staff").open = true;
+      byId("staff").hidden = false;
     }
     byId("safety").textContent = result.safety || "";
     byId("safety").hidden = !result.safety;

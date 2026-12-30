@@ -16,7 +16,8 @@
 
      box       element that receives the recordings
      saveAll   button that saves every recording as a file
-     status    element that receives progress messages
+     status    element that receives progress messages, from wait.js
+     progress  the progress bar
      testName  used in file names, for example "FAS"
      score     function (item) that returns { summary, words }
                  summary  one line of text, such as "12 words"
@@ -48,21 +49,17 @@ const ACTReview = (function () {
     const unsaved = () => items.some((item) => !item.saved);
 
     /* ---- Status line --------------------------------------------------- */
-    // message and fraction (0 to 1) come from the worker while it listens.
-    function showStatus(message, fraction) {
+    const wait = ACTWait.create(options.status, options.progress);
+
+    // Say how long is left, or that the work is done. Runs when a recording is
+    // added or finished, and when listening begins after a download.
+    function showStatus() {
       if (busy()) {
-        const left = waiting().length;
-        const text = (message || "Listening to the recordings.") + " " + left + (left === 1 ? " recording" : " recordings") + " left. Please keep this page open.";
-        // Only change the text when needed, so screen readers do not repeat it.
-        if (options.status.textContent !== text) options.status.textContent = text;
+        wait.start(waiting().reduce((sum, item) => sum + item.recording.seconds, 0));
       } else if (failed().length) {
-        options.status.textContent = "Some recordings could not be turned into words. The recordings are not affected. Study staff can try again or type the words below.";
+        wait.stop("Some recordings could not be turned into words. The recordings are not affected. Study staff can try again or type the words below.");
       } else {
-        options.status.textContent = items.length ? "The recordings have been scored." : "";
-      }
-      if (options.progress) {
-        options.progress.hidden = !busy();
-        options.progress.firstElementChild.style.transform = "scaleX(" + (fraction || 0) + ")";
+        wait.stop(items.length ? "Scoring is done." : "");
       }
     }
 
@@ -97,7 +94,13 @@ const ACTReview = (function () {
       item.view.retry.hidden = true;
       showStatus();
       try {
-        const answer = await ACTVoice.transcribe(item.recording.speechAudio, showStatus, undefined, options.connected);
+        let began = 0;           // when listening to this recording began
+        let downloaded = false;  // true if it had to wait for the speech model
+        const answer = await ACTVoice.transcribe(item.recording.speechAudio, (message, fraction, stage) => {
+          if (stage === "download" && !began) { downloaded = true; wait.downloading(fraction); }
+          if (stage === "listen" && !began) { began = Date.now(); if (downloaded) showStatus(); }
+        }, undefined, options.connected);
+        if (began) ACTWait.learn((Date.now() - began) / 1000, item.recording.seconds);
         item.state = "done";
         item.automatic = answer.text;
         item.voice = answer.voice;

@@ -40,7 +40,16 @@ NICoE's list describes its whole treatment program, not only its arts therapies.
 | [Mississippi Scale](https://www.ptsd.va.gov/professional/assessment/adult-sr/mississippi-scale-m-ptsd.asp) | Combat-related PTSD in veterans | 35 to 175. Ten items reversed |
 | [MIDS](https://www.ptsd.va.gov/professional/assessment/te-measures/mids.asp) | Moral injury | 0 to 72. [Cut score 27](https://pubmed.ncbi.nlm.nih.gov/38655683/) |
 | [CES](https://www.ptsd.va.gov/professional/assessment/te-measures/ces.asp) | Combat exposure | 0 to 41, weighted |
-| [DRRI-2 Warfare Exposure, short](https://www.ptsd.va.gov/professional/assessment/deployment/DRRI-2-SF.asp) | Exposure in the most recent deployment | 9 to 54. No cut point |
+| [DRRI-2 Warfare Exposure, short](https://www.ptsd.va.gov/professional/assessment/deployment/DRRI-2.asp) | Exposure in the most recent deployment | 9 to 54. No cut point |
+
+Added December 30, 2026. Dr. Anderson states that she has permission for both. Keep that permission on file: [PROMIS terms require written approval for web portals](https://healthmeasures.net/wp-content/uploads/2026/11/Terms-of-Use_HM_approved_Updated-Copyright-Notices.pdf), and this repository is public.
+
+| Form | Measures | Score |
+|---|---|---|
+| PROMIS-29 | Seven areas of health, and pain | A T score for each area, where 50 is the average of the reference group, and pain from 0 to 10. For anxiety, depression, fatigue, sleep, and pain, higher is worse. For physical function and social life, higher is better |
+| PANAS, past week or right now | Pleasant and unpleasant feelings | Two scores, each 10 to 50 |
+
+The published toolkit does not say which PROMIS form it used, so PROMIS-29 was chosen for its breadth. Two PANAS time frames are offered: past week for change over time, right now for change within a session.
 
 ## Which to choose
 
@@ -63,7 +72,5 @@ Mississippi Scale items 8, 10, and 15 ask about death, suicide, and not being ab
 |---|---|---|
 | Epworth Sleepiness Scale | [Needs a license](https://eprovide.mapi-trust.org/instruments/epworth-sleepiness-scale), and [electronic versions need an agreement](https://epworthsleepinessscale.com/licenses/) | License |
 | HIT-6 | [Generally needs a license, with prior approval for electronic use](https://doi.org/10.1177/03331024261506173) | License from QualityMetric |
-| PANAS | [Copyrighted by the American Psychological Association](https://eprovide.mapi-trust.org/instruments/positive-and-negative-affect-schedule) | Permission |
-| PROMIS | [Its terms limit giving it to others and require written approval for web portals](https://healthmeasures.net/wp-content/uploads/2026/11/Terms-of-Use_HM_approved_Updated-Copyright-Notices.pdf). This repository is public. The papers above do not say which PROMIS forms were used | Approval from help@healthmeasures.net, and a choice of forms |
 
 Questions and scoring are in `questionnaires/military-forms.js`.

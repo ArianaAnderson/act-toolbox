@@ -1,0 +1,8 @@
+{
+  "name": "act-checks",
+  "private": true,
+  "description": "Automated browser checks for the ACT website. The website itself does not use this file.",
+  "type": "module",
+  "scripts": { "test": "node run-all.mjs", "browsers": "playwright install chromium firefox webkit" },
+  "dependencies": { "playwright": "^1.50.0" }
+}

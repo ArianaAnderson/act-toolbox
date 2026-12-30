@@ -22,7 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/act.css">
 </head>
-<body>
+<!-- data-test picks the introduction in ../assets/about.js -->
+<body data-test="caps-5">
   <div class="topline"></div>
 
   <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
@@ -87,6 +88,7 @@
     <section class="step" id="step-done" aria-labelledby="done-title" hidden>
       <h1 id="done-title" tabindex="-1">Saved</h1>
       <p class="lead">For study staff. Do not show this page to the participant.</p>
+      <p class="hint" data-save-status role="status"></p>
       <div class="score-number" id="score-number"></div>
       <p id="score-details"></p>
       <!-- Shown if the interviewer rated the interview invalid -->
@@ -110,5 +112,7 @@
   <script src="../assets/session.js"></script>
   <script src="scoring.js"></script>
   <script src="caps-5.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
 </body>
 </html>

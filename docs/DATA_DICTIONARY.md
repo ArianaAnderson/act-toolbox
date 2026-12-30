@@ -57,6 +57,22 @@ For tests with several recordings, each value is the average across them. Descri
 | `animals_counted` | Animals that earned a point |
 | `overlaps_removed` | Repeats and overlaps that did not |
 
+Subscales. None of them change the Animals Score. The `overlap_` columns and the set-loss and repeat counts follow `Animals_11_28_22.py`. The counts by kind were added for the website.
+
+| Column | Meaning |
+|---|---|
+| `animals_dogs`, `animals_birds`, `animals_horses`, `animals_snakes`, `animals_fish` | Points from each kind, by the lists in `animal-naming/scoring/`. An animal missing from a list counts as other |
+| `animals_other` | Points from every other animal. The six counts add up to the score |
+| `animals_one_kind` | The kind, such as dogs, if every point came from it. Otherwise No |
+| `overlap_dogs`, `overlap_birds`, `overlap_horses`, `overlap_snakes`, `overlap_fish` | 1 if they said both the word and one of its kinds, such as dog and beagle |
+| `animals_said` | Animals said, counting repeats |
+| `animal_repeats` | Animals said again |
+| `plural_overlaps` | Animals said in both singular and plural. The Python script also counts some irregular plurals, such as mice, when the singular was not said; the website does not |
+| `animal_set_loss` | Repeats plus singular and plural pairs |
+| `other_words`, `other_word_repeats`, `other_words_said` | Words that are not animals: how many, how many repeated, and which |
+| `total_set_loss` | `animal_set_loss` plus `other_words` |
+| `total_repeats` | `animal_repeats` plus `other_word_repeats` |
+
 ## Digit Span
 
 | Column | Meaning |
@@ -116,7 +132,7 @@ For tests with several recordings, each value is the average across them. Descri
 | Hearing Check | Words repeated, out of 8 |
 | Story Recall; Story Recall, later | Ideas recalled, out of 25 |
 | Oral Trail Making | Seconds for part B. **Lower is better** |
-| Color and Word | Ink colors named correctly in 45 seconds |
+| Color and Word (before December 30, 2026) | Ink colors named correctly in 45 seconds. Replaced by Stroop, below |
 | Action Fluency | Different words in 60 seconds |
 | Reading Aloud | Percent of the passage matched |
 
@@ -129,11 +145,24 @@ For tests with several recordings, each value is the average across them. Descri
 | `trails_a_correct`, `trails_b_correct` | Items said in the right order, out of 25 |
 | `trails_a_errors`, `trails_b_errors` | Items that were wrong or skipped |
 | `trails_b_minus_a` | Part B seconds minus part A seconds |
-| `stroop_words`, `stroop_colors`, `stroop_ink` | Correct answers in each 45-second part |
+| `stroop_words`, `stroop_colors`, `stroop_ink` | Old Color and Word test only: correct answers in each 45-second part |
 | `stroop_words_errors`, `stroop_colors_errors`, `stroop_ink_errors` | Wrong or skipped items. A mistake the person corrects also counts here |
 | `stroop_ink_minus_colors` | Ink minus colors. Further below 0 means more trouble ignoring the word |
 | `repeats`, `words_counted` | Action Fluency: repeated words, and words that earned a point |
 | `reading_seconds`, `words_per_minute` | Reading Aloud: time until the button was pressed, and matched words per minute |
+
+## Stroop
+
+`score` is the percent of 60 test words answered with the right ink color. Not comparable with the older Color and Word test, or with paper norms.
+
+| Column | Meaning |
+|---|---|
+| `stroop_match_correct`, `stroop_differ_correct` | Right answers when word and ink matched, and when they differed. 30 of each |
+| `stroop_match_ms`, `stroop_differ_ms` | Typical response time for right answers, in milliseconds |
+| `stroop_effect_ms` | The difference. Higher means more trouble ignoring the word |
+| `stroop_read_word` | Times they chose the word instead of its ink |
+| `no_answer`, `too_fast` | Words with no answer, and answers too quick to be real |
+| `trials` | Every word, its ink, the answer, and the time |
 
 ## Go/No-Go and 2-Back
 
@@ -210,6 +239,15 @@ The page follows the past-month version.
 | `dissociation_score` | Items 29 and 30, 0 to 8 |
 | `onset_months`, `duration_months` | Months from the event to first symptoms, and how long they lasted |
 | `global_validity`, `global_severity`, `global_improvement` | Interviewer's overall ratings. Validity of 4 means do not use the scores |
+
+### PROMIS-29 and PANAS
+
+| Column | Meaning |
+|---|---|
+| `physical_function_t`, `social_participation_t` | T scores. Higher is better |
+| `anxiety_t`, `depression_t`, `fatigue_t`, `sleep_disturbance_t`, `pain_interference_t` | T scores. Higher is worse |
+| `pain_intensity` | 0 to 10 |
+| `positive_affect`, `negative_affect` | PANAS, 10 to 50 each |
 
 ## Links to outside standards
 
