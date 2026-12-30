@@ -7,7 +7,7 @@ This describes what the software does. It is not a HIPAA certification. UCLA mus
 | Information | Where it goes |
 |---|---|
 | Voice recording | Stays in the browser until saved. Sent to the study's Google Drive only if `uploadRecordings` is on |
-| Words, scores, answers | This browser, and the study's Google Sheet if storage is set up |
+| Words, scores, answers | This browser, and the study's private Google Sheet, in Dr. Anderson's personal Gmail account for now |
 | Speech, emotion, and scoring models | Downloaded to the browser. Audio is not sent to them |
 | Fonts, speech software, models | Come from Google Fonts, jsDelivr, and Hugging Face, which see the visitor's internet address |
 
@@ -26,6 +26,8 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 
 ## Known limits
 
+- **Storage is in a personal Gmail account**, which has no HIPAA agreement with Google. Use test data only until UCLA approves it.
+- **The storage script can reach all Sheets and Drive files in that account**, because Google offers no narrower choice for it. Its code uses only the study Sheet and recordings folder.
 - **No participant login.** An ID is not proof of identity. Someone who knows the storage address and an approved ID could send a false record.
 - **No usage limit on storage.** The address is public, so it could be flooded with false records.
 - **Records in the browser are not encrypted.** Anyone using the same browser can open them. Delete them after use on shared computers.

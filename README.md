@@ -13,7 +13,7 @@ The Auditory Core Test is a research software platform under development at the 
 
 All tests below run in the browser at the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/). Recordings are transcribed and scored on the participant's own device.
 
-Private storage in a Google Sheet is built but **not connected yet**, so scores stay in each browser until [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md) is followed. This is a research prototype. Automatic scores have not been validated against trained human scorers.
+**Private storage is connected.** Scores from every test go to the private Google Sheet "ACT study data" in Dr. Anderson's personal Gmail account, and a copy stays in the browser. Voice recordings are not uploaded. Personal Gmail has no HIPAA agreement, so use test data only until UCLA approves the storage. See [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md). This is a research prototype. Automatic scores have not been validated against trained human scorers.
 
 | Test | Folder |
 |---|---|
@@ -47,7 +47,7 @@ Shared files in assets/:
 
 Where scores go:
    session.js --> this browser
-              --> storage/Code.gs --> private Google Sheet (once connected)
+              --> storage/Code.gs --> private Google Sheet
 
 Original method, separate from the website, run by hand on a computer:
    WAV recording --> animal-naming/scoring/Animals_11_28_22.py --> score text file

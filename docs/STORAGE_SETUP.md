@@ -2,7 +2,9 @@
 
 Scores go from the website to a private Google Sheet. The website can add records but cannot read them. Only people you share the Sheet with can see scores.
 
-**Current status: not connected.** Until step 4 is done, scores stay in each participant's browser.
+**Current status: connected on December 29, 2026.** Scores go to the Sheet "ACT study data" in Dr. Anderson's personal Gmail account, shared with no one else. Recording upload is off. The Participants tab is empty, so any ID is accepted.
+
+**Use test data only for now.** Personal Gmail has no HIPAA agreement with Google. Before collecting participant data, get UCLA's approval or repeat the steps below in an approved UCLA account. To disconnect, set `storageUrl` in [`assets/config.js`](../assets/config.js) to `""`.
 
 ## Before you start
 
@@ -12,10 +14,10 @@ Scores go from the website to a private Google Sheet. The website can add record
 ## Steps
 
 1. Create a blank Google Sheet named "ACT study data". Do not share it with "anyone with the link".
-2. In the Sheet, open **Extensions > Apps Script**. Delete what is there, paste all of [`storage/Code.gs`](../storage/Code.gs), and save. Choose the `setUp` function, press **Run**, and approve the permissions. Three tabs appear in the Sheet: Records, History, and Participants.
-3. Press **Deploy > New deployment > Web app**. Set "Execute as" to **Me** and "Who has access" to **Anyone**. Copy the address that ends in `/exec`. "Anyone" is needed because participants do not sign in. It allows adding records, not reading them. If UCLA's settings do not offer "Anyone", ask UCLA IT.
+2. In the Sheet, open **Extensions > Apps Script**. Delete what is there, paste all of [`storage/Code.gs`](../storage/Code.gs), and save. Choose the `setUp` function, press **Run**, and approve the permissions. Google warns that the app is not verified, because it is your own script, and asks for access to all Sheets and Drive files. The script uses only this Sheet and its recordings folder. Three tabs appear in the Sheet: Records, History, and Participants.
+3. Press **Deploy > New deployment > Web app**. Set "Execute as" to **Me** and "Who has access" to **Anyone**. Google asks for the same permissions once more. Copy the address that ends in `/exec`. "Anyone" is needed because participants do not sign in. It allows adding records, not reading them. If UCLA's settings do not offer "Anyone", ask UCLA IT.
 4. Put the address in `storageUrl` in [`assets/config.js`](../assets/config.js) and commit. To also send voice recordings to Drive, set `uploadRecordings` to `true`.
-5. Take a test as `TEST01`. Check that a row appears in the Records tab, then delete it.
+5. Take a test as `TEST01`. Check that a row appears in the Records and History tabs, then delete both.
 
 ## Limit who can submit
 
@@ -40,4 +42,4 @@ Paste the new code, then use **Deploy > Manage deployments > Edit > New version*
 
 ## Testing status
 
-`Code.gs` was tested against an imitation of Google's services. It has not yet run in a real Google account.
+On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections, the approved ID list, and recording uploads.
