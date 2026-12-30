@@ -1,9 +1,13 @@
 /* ==========================================================================
    Voice Sample: one minute of free speech, measured for vocal affect
    ==========================================================================
-   Records, then stores the measures from ../assets/vocal.js. The emotion
-   estimate runs only when study staff choose it, because it is exploratory and
-   needs another download. Voice arousal, also exploratory, is always included.
+   Records, then stores the measures from ../assets/vocal.js. Two estimates of
+   emotion are separate, because words and voice can disagree:
+     - Emotion in the words runs by itself once the speech is transcribed, and
+       again if staff correct the transcript.
+     - Emotion in the voice runs only when study staff choose it, because it is
+       another large download.
+   Both are exploratory. So is voice arousal, which is always included.
    ========================================================================== */
 
 (function () {
@@ -32,7 +36,9 @@
     words_per_minute: "Words per minute",
     voice_arousal: "Voice arousal, exploratory (0 to 100)"
   };
-  // Labels used by the emotion models
+  // Emotion in the words: the name of each, as it is stored and as it is shown
+  const WORD_EMOTIONS = { happiness: "Happiness", sadness: "Sadness", anger: "Anger", fear: "Fear", disgust: "Disgust", surprise: "Surprise or curiosity", neutral: "Neutral" };
+  // Labels used by the voice emotion models
   const EMOTIONS = { ANG: "Anger", DIS: "Disgust", FEA: "Fear", HAP: "Happiness", NEU: "Neutral", SAD: "Sadness" };
 
   // Shortcut to find an element on the page by its id
@@ -43,6 +49,9 @@
   let current = null;
   let running = false;
   let recordId = "";
+  // The transcript last checked for emotion, and whether a check is running
+  let wordsRead = null;
+  let reading = false;
 
   // Show one screen, hide the others, and move focus to its heading
   function showStep(id) {
@@ -75,16 +84,51 @@
     const details = review.commonDetails();
     details.words_per_minute = Math.round(countWords(item.transcript) * 60 / item.recording.seconds);
     if (!ACT.updateRecord(recordId, details)) showNotice(ACT.STORAGE_WARNING);
-    byId("measures").replaceChildren(...Object.keys(LABELS).filter((name) => details[name] !== undefined).map((name) => {
+    fillTable("measures", Object.keys(LABELS).filter((name) => details[name] !== undefined).map((name) => [LABELS[name], details[name]]));
+    readWords(item.transcript);
+  }
+
+  // Fill a table with rows of [name, value]
+  function fillTable(id, rows) {
+    byId(id).replaceChildren(...rows.map(([name, amount]) => {
       const row = document.createElement("tr");
       const label = document.createElement("th");
       label.scope = "row";
-      label.textContent = LABELS[name];
+      label.textContent = name;
       const value = document.createElement("td");
-      value.textContent = details[name];
+      value.textContent = amount;
       row.append(label, value);
       return row;
     }));
+  }
+
+  // Estimate emotion from what was said, then store and show it. A failure here
+  // never affects the recording or the other measures.
+  async function readWords(text) {
+    if (text === wordsRead) return;
+    wordsRead = text;
+    reading = true;
+    const status = byId("words-status");
+    byId("btn-words").hidden = true;
+    fillTable("word-emotions", []);
+    status.textContent = "Please wait while we look for emotion in the words. The first time takes longer.";
+    let shares = null;
+    let failed = false;
+    try { shares = (await ACTVoice.readWords(text)).affect; } catch (error) { failed = true; }
+    if (text !== wordsRead) return;  // the transcript changed, so a newer check is running
+    reading = false;
+    // Blank values replace any from an earlier version of the transcript.
+    const details = { words_emotion_model: shares ? ACT_CONFIG.wordEmotionModel : "" };
+    Object.keys(WORD_EMOTIONS).forEach((name) => { details["words_" + name + "_pct"] = shares ? Number((shares[name] * 100).toFixed(1)) : ""; });
+    if (!ACT.updateRecord(recordId, details)) showNotice(ACT.STORAGE_WARNING);
+    byId("btn-words").hidden = !failed;
+    if (failed) status.textContent = "Emotion in the words could not be estimated. Check the internet connection, then try again.";
+    else if (!shares) status.textContent = "There were too few words to estimate emotion.";
+    else {
+      status.textContent = "";
+      const sorted = Object.keys(WORD_EMOTIONS).sort((a, b) => shares[b] - shares[a]);
+      fillTable("word-emotions", sorted.map((name) => [WORD_EMOTIONS[name], Math.round(shares[name] * 100) + "%"]));
+    }
   }
 
   // Runs only when staff press the button. Shows each emotion as a percent.
@@ -170,7 +214,9 @@
   byId("btn-start").addEventListener("click", run);
   byId("btn-stop").addEventListener("click", () => { if (current) current.stop(); });
   byId("btn-affect").addEventListener("click", estimateEmotion);
+  // Try again: forget the last text, so the same words are checked once more
+  byId("btn-words").addEventListener("click", () => { wordsRead = null; readWords(review.items[0].transcript); });
   // Ask before leaving with work unfinished or a recording not saved
-  window.addEventListener("beforeunload", (event) => { if (running || review.busy() || review.unsaved()) event.preventDefault(); });
+  window.addEventListener("beforeunload", (event) => { if (running || reading || review.busy() || review.unsaved()) event.preventDefault(); });
   byId("btn-mic").disabled = false;
 })();

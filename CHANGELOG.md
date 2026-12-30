@@ -5,6 +5,7 @@ Changes that affect what participants see or how scores compare. For every chang
 ## December 30, 2026
 
 **Added**
+- Emotion in the words, for the Voice Sample. It runs by itself after transcription
 - Interim terms of use: commercial and grant-funded use need an agreement
 - Statistical analyses page and Project materials page
 - Reaction Time results, both parts, on the Session records page

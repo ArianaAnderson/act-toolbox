@@ -27,7 +27,7 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 | Digit Span | `digit-span/` |
 | Rey Auditory Verbal Learning Test, two versions | `word-list/` |
 | FAS (letter fluency) | `verbal-fluency/` |
-| Voice Sample (voice measures, exploratory voice arousal and emotion estimates) | `voice-sample/` |
+| Voice Sample (voice measures, and exploratory estimates of voice arousal, emotion in the words, and emotion in the voice) | `voice-sample/` |
 | Hearing Check, Story Recall (two parts), Oral Trail Making, Action Fluency, Reading Aloud, Talk About Art | `spoken-tasks/` |
 | Stroop | `stroop/` |
 | Go/No-Go, 2-Back | `attention/` |
@@ -136,7 +136,8 @@ Shared files in assets/:
    voice tests         voice.js --> transcriber.js --> vocal.js
    Voice Sample and
    Reading Aloud       transcriber.js --> arousal.js --> arousal-model.js
-   Voice Sample        transcriber.js --> voice-sample/affect-models/  (emotion estimate)
+   Voice Sample        transcriber.js --> word-emotion.js              (emotion in the words)
+                       transcriber.js --> voice-sample/affect-models/  (emotion in the voice)
    FAS, Rey list,
    Voice Sample,
    Stroop, and
@@ -192,7 +193,8 @@ Original method, separate from the website, run by hand on a computer:
 | `act.css` | Colors, fonts, buttons, and layout for the test pages. |
 | `session.js` | Remembers the participant ID, keeps session records, sends them to storage, checks access codes, names files, and builds CSV files. |
 | `voice.js` | Microphone, recording, WAV files, and spoken instructions. |
-| `transcriber.js` | Turns recordings into words inside the browser, with the Whisper speech model. Also runs the emotion model. |
+| `transcriber.js` | Turns recordings into words inside the browser, with the Whisper speech model. Also runs the emotion models. |
+| `word-emotion.js` | Rules that turn a transcript into seven emotions, for the Voice Sample. |
 | `vocal.js` | Measures pitch, loudness, brightness, pauses, and voice quality. |
 | `arousal.js` | Turns the voice measures into voice arousal, from 0 to 100. |
 | `arousal-model.js` | The numbers `arousal.js` uses. Made by `train_arousal.py`; do not edit by hand. |
@@ -273,7 +275,17 @@ The 15 new words in each version's yes or no part were chosen for this site. The
 | File | Purpose |
 |---|---|
 | `index.html` | Instructions, recording, and result screens. |
-| `voice-sample.js` | Records 60 seconds of speech, and shows voice measures and the optional emotion estimate. |
+| `voice-sample.js` | Records 60 seconds of speech, and shows voice measures, emotion in the words, and the optional estimate of emotion in the voice. |
+
+### `voice-sample/word-emotion/`: how emotion in the words was checked
+
+The website does not use these files. Its rules are in `assets/word-emotion.js`.
+
+| File | Purpose |
+|---|---|
+| `README.md` | Method, public model used, accuracy, and limits. |
+| `test_word_emotion.py` | Tests the model and rules on public text. |
+| `results.json` | Accuracy figures it writes. |
 
 ### `voice-sample/arousal-model/`: how voice arousal was made and checked
 
@@ -429,6 +441,7 @@ These take every test in a real browser and compare the scores with the right an
 | `security.mjs` | Common security and privacy mistakes. Not an outside review. |
 | `storage.mjs`, `fake-google.mjs` | Sending scores, using an imitation of Google. |
 | `speech.mjs` | The real speech model on one recording. |
+| `words.mjs` | The real "emotion in the words" model on made-up sentences. |
 | `timing.mjs` | How long each spoken test takes to score. Stroop is timed by `stroop.mjs`. |
 | `live.mjs` | Takes every test on the public website as TEST01, to confirm that scores reach the Google Sheet. **Saves rows.** |
 | `index.html`, `self-check.js` | A page that checks the browser it is opened in, for phones and Safari. |
@@ -458,7 +471,7 @@ These take every test in a real browser and compare the scores with the right an
 
 ## How automatic scoring works
 
-1. The browser downloads an open speech model, OpenAI's Whisper, from Hugging Face, and the library that runs it from jsDelivr. This is about 250 MB on computers and 80 MB on phones and tablets, normally once per browser.
+1. The browser downloads an open speech model, OpenAI's Whisper, from Hugging Face, and the library that runs it from jsDelivr. This is about 250 MB on computers and 80 MB on phones and tablets, normally once per browser. The Voice Sample downloads about 125 MB more to find emotion in the words.
 2. `transcriber.js` cuts the recording at pauses and turns it into words. The audio does not leave the browser.
 3. The test's own scorer counts the words. Animal Naming uses the word lists in `animal-naming/scoring/`.
 4. The score, transcript, and words counted are added to the session record. Corrected transcripts are marked "Edited", and the automatic words are kept beside them.

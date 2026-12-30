@@ -5,7 +5,7 @@
   One minute of free speech, for measuring the voice. Page content only.
     - voice-sample.js        runs the recording and shows the measures
     - ../assets/vocal.js     how pitch, loudness, and pauses are measured
-    - ../assets/voice.js     microphone, recording, speech to text, emotion model
+    - ../assets/voice.js     microphone, recording, speech to text, emotion models
     - ../assets/review.js    recording and transcript on the last screen
 -->
 <html lang="en">
@@ -47,7 +47,7 @@
     <!-- Instructions -->
     <section class="step" id="step-welcome" aria-labelledby="welcome-title">
       <h1 id="welcome-title" tabindex="-1">Voice Sample</h1>
-      <p class="lead">Talk for one minute in your normal voice. We measure how your voice sounds.</p>
+      <p class="lead">Talk for one minute in your normal voice. We measure how your voice sounds and the emotion in your words.</p>
       <div class="instructions"><p>Tell me about what you did yesterday, from the time you woke up until you went to bed.</p></div>
       <ul class="tips">
         <li>There are no right or wrong answers.</li>
@@ -87,7 +87,7 @@
     <!-- Finished -->
     <section class="step" id="step-done" aria-labelledby="done-title" hidden>
       <h1 id="done-title" tabindex="-1">Recording finished</h1>
-      <p class="lead">Thank you. Your voice measures will appear here.</p>
+      <p class="lead">Thank you. Your results will appear here.</p>
       <p id="score-status" role="status"></p>
       <div class="progress" id="score-progress" aria-hidden="true" hidden><span></span></div>
       <p class="hint" data-save-status role="status"></p>
@@ -96,17 +96,23 @@
         <!-- What the last row of the table means. Accuracy: arousal-model/README.md -->
         <p class="hint">Voice arousal shows how activated the voice sounds, from 0 to 100. It was learned from actors, misses much acted fear, and has not been tested in PTSD. It is not a stress score.</p>
         <div class="table-scroll"><table><tbody id="measures"></tbody></table></div>
+        <!-- Filled in by readWords() in voice-sample.js. Accuracy: word-emotion/README.md -->
+        <h2>Emotion in the words</h2>
+        <p class="hint">This looks at what was said, not how it sounded. It is a computer estimate and is often wrong. It shows the emotion of the topics, which may not be how the person feels.</p>
+        <p id="words-status" role="status"></p>
+        <div class="table-scroll"><table><tbody id="word-emotions"></tbody></table></div>
+        <button class="btn secondary" id="btn-words" type="button" hidden>Try again</button>
       </div>
       <div class="actions">
         <button class="btn primary" id="btn-save" type="button">Save recording</button>
         <a class="btn secondary" href="../tests/">Back to all tests</a>
       </div>
       <details class="staff">
-        <summary>For study staff: emotion estimate and recording</summary>
-        <h3>Emotion estimate, exploratory</h3>
-        <p class="hint">This model learned from actors and TV scenes. It is often wrong about everyday conversation and has not been tested in PTSD, so do not use it for decisions. The first use downloads about 200 MB, or 70 MB on a phone or tablet. Phones use a simpler version, so compare visits only on the same kind of device.</p>
+        <summary>For study staff: emotion in the voice, and the recording</summary>
+        <h3>Emotion in the voice, exploratory</h3>
+        <p class="hint">This listens to how the person sounds, not what they said. It learned from actors and TV scenes. It is often wrong about everyday conversation and has not been tested in PTSD, so do not use it for decisions. The first use downloads about 200 MB, or 70 MB on a phone or tablet. Phones use a simpler version, so compare visits only on the same kind of device.</p>
         <p id="affect-status" role="status"></p>
-        <button class="btn secondary" id="btn-affect" type="button">Estimate emotion</button>
+        <button class="btn secondary" id="btn-affect" type="button">Estimate emotion in the voice</button>
         <div id="review"></div>
       </details>
     </section>

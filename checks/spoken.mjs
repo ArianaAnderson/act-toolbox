@@ -23,7 +23,9 @@ const HEARD = {
 const site = await serveSite({
   edits: [
     // Speak instantly, remembering what was said, and skip the model download
-    ["voice.js", "", ";window.said = []; ACTVoice.speak = async (text) => { said.push(text); }; ACTVoice.loadSpeechModel = () => {};"],
+    ["voice.js", "", ";window.said = []; ACTVoice.speak = async (text) => { said.push(text); }; ACTVoice.loadSpeechModel = () => {};" +
+      // Emotion in the words: happy if a word says so, and null for very few words
+      " window.readings = []; ACTVoice.readWords = async (text) => { readings.push(text); if (window.failWords) throw new Error(); const happy = /happy/.test(text) ? 0.7 : 0.1; return { affect: text.split(' ').length < 5 ? null : { happiness: happy, sadness: 0.05, anger: 0.05, fear: 0.05, disgust: 0.05, surprise: 0.05, neutral: 0.75 - happy } }; };"],
     ["review.js", "", `;(() => { const create = ACTReview.create; ACTReview.create = (options) => {
       const view = create(options); const add = view.add;
       view.add = (part) => { ACTVoice.transcribe = async () => ({ text: (${JSON.stringify(HEARD)})[part.key] || ${JSON.stringify(LIST_1 + " " + LIST_2)}, voice: { voice_pitch_hz: 120 } }); return add(part); };
@@ -143,6 +145,22 @@ await page.waitForTimeout(300);
 r = await lastRecord(page);
 await checkLastPage("Voice Sample");
 check("Voice Sample saves voice measures", r.voice_pitch_hz === 120, r);
+check("Voice Sample stores emotion in the words", r.words_happiness_pct === 10 && r.words_neutral_pct === 65 && r.words_emotion_model.includes("go_emotions"), r);
+check("Voice Sample shows emotion in the words", (await page.locator("#word-emotions tr").count()) === 7 && (await page.textContent("#word-emotions tr")).startsWith("Neutral"));
+// A corrected transcript is read again, and too few words clears the old values
+await page.click("details.staff summary");
+const correct = async (text) => { await page.fill("#review textarea", text); await page.click("#review button:text(\"Update score\")"); await page.waitForTimeout(150); return lastRecord(page); };
+r = await correct("I was so happy to see my sister");
+check("a corrected transcript changes the emotion in the words", r.words_happiness_pct === 70 && (await page.textContent("#word-emotions tr")).startsWith("Happiness"), r);
+r = await correct("too short");
+check("too few words gives no emotion result", r.words_happiness_pct === "" && r.words_emotion_model === "" && /too few/.test(await page.textContent("#words-status")), r);
+await page.evaluate(() => { window.failWords = true; });
+r = await correct("I was happy but the model did not load");
+check("a failed download offers Try again", await page.isVisible("#btn-words") && r.words_happiness_pct === "" && r.voice_pitch_hz === 120, r);
+await page.evaluate(() => { window.failWords = false; });
+await page.click("#btn-words");
+await page.waitForTimeout(150);
+check("Try again works", (await lastRecord(page)).words_happiness_pct === 70 && !(await page.isVisible("#btn-words")));
 
 /* ---- The spoken tasks --------------------------------------------- */
 for (const [task, right] of [

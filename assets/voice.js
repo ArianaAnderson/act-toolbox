@@ -11,6 +11,7 @@
      ACTVoice.loadSpeechModel(model)      start the download early
      ACTVoice.transcribe(audio, ...)      recording to words and voice measures
      ACTVoice.estimateAffect(audio, ...)  recording to emotion estimates
+     ACTVoice.readWords(text)             transcript to emotion estimates
      ACTVoice.speak(text)                 say something aloud
 
    Audio never leaves the browser through this file. transcriber.js does the
@@ -262,6 +263,12 @@ const ACTVoice = (function () {
     return runJob({ type: "affect", models: affectModels, audio: audio }, onProgress);
   }
 
+  // Emotion in what was said, rather than how. Promise of { affect }, for
+  // example { affect: { happiness: 0.6, neutral: 0.4 } }, or null if too few words.
+  function readWords(text) {
+    return runJob({ type: "words", model: ACT_CONFIG.wordEmotionModel, version: ACT_CONFIG.wordEmotionVersion, text: text });
+  }
+
   /* ---- Speaking ----------------------------------------------------------- */
 
   // Say something with the browser's built-in voice. Finishes when the voice
@@ -280,6 +287,6 @@ const ACTVoice = (function () {
   return {
     defaultModel, affectModels, isHandheld,
     openMicrophone, closeMicrophone, record,
-    loadSpeechModel, transcribe, estimateAffect, speak
+    loadSpeechModel, transcribe, estimateAffect, readWords, speak
   };
 })();

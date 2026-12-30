@@ -121,7 +121,7 @@ const ABOUT_TESTS = {
 
   "voice-sample": {
     title: "Voice Sample",
-    measures: "How you sound when you talk freely, such as your pitch, loudness, speed, and pauses. A computer also estimates the emotion in your voice.",
+    measures: "How you sound when you talk freely, such as your pitch, loudness, speed, and pauses. A computer also writes down your words and estimates the emotion in them, such as happy or sad.",
     made: "It was made for ACT.",
     purpose: "Researchers are studying whether the voice can show changes in mental health. These results are experimental and cannot diagnose anything.",
     sources: [["Review of speech analysis in mental health", "https://europepmc.org/article/MED/41280186"]]

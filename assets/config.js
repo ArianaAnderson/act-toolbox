@@ -31,6 +31,12 @@ const ACT_CONFIG = {
   // give it a new folder, so browsers do not keep using the old one.
   affectModels: ["affect-models/whisper-v1", "affect-models/wavlm-v1"],
 
+  // The language model that finds emotion in the words of the Voice Sample, about
+  // 125 MB. The version is fixed, so an update cannot change the results.
+  // Accuracy: voice-sample/word-emotion/README.md
+  wordEmotionModel: "SamLowe/roberta-base-go_emotions-onnx",
+  wordEmotionVersion: "90ee0c1c4796d370e68968687b8ba51fc11224f4",
+
   // true shows each score to whoever took the test, on its last page. false
   // hides them there; they are still sent to the study database. The forms that
   // a rater fills in always show their scores.

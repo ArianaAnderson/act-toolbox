@@ -11,7 +11,8 @@
    What is downloaded, once per browser (it is then kept in the cache):
      - Transformers.js, the library that runs the model, from jsDelivr
      - Whisper, OpenAI's open speech model, from Hugging Face
-     - For the Voice Sample only, ACT's own emotion model, from this website
+     - For the Voice Sample only, a model that finds emotion in the words, from
+       Hugging Face, and ACT's own voice emotion models, from this website
    Model names are set in config.js.
 
    Messages from the page (voice.js, or recorder.js in animal-naming):
@@ -22,12 +23,15 @@
                                               speech, and adds voice arousal
      { type: "affect", id, models, audio }    estimate emotion from the voice.
                                               models is a list; they are averaged
+     { type: "words", id, model, version, text }
+                                              estimate emotion from the words
    Messages back to the page:
      { type: "progress", percent }            download progress
      { type: "ready" }                        model is ready
      { type: "part", id, done, total }        progress through the recording
      { type: "result", id, text, voice }      finished transcript, voice measures
-     { type: "result", id, affect }           emotion estimates that add to 1
+     { type: "result", id, affect }           emotion estimates that add to 1. From
+                                              words, null if there are too few
      { type: "error", id, message }           something failed
 
    Scoring is separate, in each test's own folder.
@@ -35,6 +39,7 @@
 
 import { measureVoice } from "./vocal.js";
 import { findArousal } from "./arousal.js";
+import { splitSentences, addUp, averageShares } from "./word-emotion.js";
 // The version is fixed so an update to the library cannot change the results.
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0";
 
@@ -83,11 +88,12 @@ let queue = Promise.resolve();  // work is done one job at a time, in order
 /* ---- Load a model -------------------------------------------------------- */
 
 // task is the kind of model, in the words Transformers.js uses. Asking twice
-// returns the same model rather than downloading it again.
-function load(model, task) {
+// returns the same model rather than downloading it again. version is optional,
+// and picks one fixed version of a model on Hugging Face.
+function load(model, task, version) {
   if (models.has(model)) return models.get(model);
   const files = {};  // bytes downloaded so far, for each file of the model
-  // Speech models come from Hugging Face, and the emotion model from this site.
+  // The voice emotion models come from this site, and all others from Hugging Face.
   // Jobs run one at a time, so this cannot change in the middle of a download.
   const onThisSite = task === "audio-classification";
   env.allowLocalModels = onThisSite;
@@ -95,6 +101,7 @@ function load(model, task) {
     device: "wasm",  // runs in every current browser, with or without a graphics card
     dtype: "q8",     // compressed model: a smaller download with similar accuracy
     local_files_only: onThisSite,  // never look elsewhere for the emotion model
+    revision: version || "main",
     progress_callback: (event) => {
       if (event.status !== "progress" || !event.total) return;
       // Files arrive side by side, so add them up for one percentage.
@@ -208,16 +215,30 @@ async function estimateAffect(id, models, audio) {
   postMessage({ type: "result", id: id, affect: affect });
 }
 
+/* ---- Estimate emotion from the words ------------------------------------- */
+
+// Reads the transcript one sentence at a time. Returns, for example,
+// { happiness: 0.5, neutral: 0.4, ... }. The text stays on this device.
+async function readWords(id, model, version, text) {
+  const sentences = splitSentences(text);
+  if (!sentences.length) { postMessage({ type: "result", id: id, affect: null }); return; }
+  const classify = await load(model, "text-classification", version);
+  const scored = [];
+  for (const sentence of sentences) scored.push({ text: sentence, shares: addUp(await classify(sentence, { top_k: null })) });
+  postMessage({ type: "result", id: id, affect: averageShares(scored) });
+}
+
 /* ---- Messages from the page ---------------------------------------------- */
 
 self.addEventListener("message", (event) => {
-  const { type, id, model, models, audio, connected } = event.data;
+  const { type, id, model, models, audio, connected, version, text } = event.data;
   // Each job waits for the one before it.
   queue = queue.then(async () => {
     try {
       if (type === "load") { await loadSpeech(model); postMessage({ type: "ready" }); }
       if (type === "transcribe") await transcribe(id, model, audio, connected);
       if (type === "affect") await estimateAffect(id, models, audio);
+      if (type === "words") await readWords(id, model, version, text);
     } catch (error) {
       postMessage({ type: "error", id: id, message: String(error && error.message || error) });
     }

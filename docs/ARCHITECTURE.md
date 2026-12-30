@@ -235,6 +235,8 @@ A number from 0 to 100 for how activated a voice sounds. It is shown for Voice S
 
 ## 9. Model B: emotion estimate
 
+This model listens to the voice. A separate public model, not trained by ACT, estimates emotion from the transcript: [`word-emotion/README.md`](../voice-sample/word-emotion/README.md).
+
 Shares for anger, disgust, fear, happiness, neutral, and sadness, which add to 100%. Staff start it with a button on the Voice Sample page. Full details: [`affect-training/README.md`](../voice-sample/affect-training/README.md).
 
 ### 9.1 Design

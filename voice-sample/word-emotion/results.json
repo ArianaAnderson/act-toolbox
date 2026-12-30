@@ -1,0 +1,285 @@
+{
+ "emotions": [
+  "anger",
+  "disgust",
+  "fear",
+  "happiness",
+  "sadness",
+  "surprise",
+  "neutral"
+ ],
+ "meld_test": {
+  "texts": 2610,
+  "balanced_accuracy": 0.27,
+  "interval_95": [
+   0.252,
+   0.287
+  ],
+  "chance": 0.143,
+  "found": {
+   "anger": 0.139,
+   "disgust": 0.015,
+   "fear": 0.02,
+   "happiness": 0.475,
+   "sadness": 0.178,
+   "surprise": 0.523,
+   "neutral": 0.539
+  },
+  "correct_when_named": {
+   "anger": 0.293,
+   "disgust": 0.5,
+   "fear": 0.071,
+   "happiness": 0.347,
+   "sadness": 0.407,
+   "surprise": 0.277,
+   "neutral": 0.538
+  },
+  "confusion_rows_truth": [
+   [
+    48,
+    0,
+    3,
+    43,
+    12,
+    56,
+    183
+   ],
+   [
+    10,
+    1,
+    0,
+    4,
+    5,
+    11,
+    37
+   ],
+   [
+    7,
+    0,
+    1,
+    10,
+    2,
+    12,
+    18
+   ],
+   [
+    8,
+    1,
+    0,
+    191,
+    5,
+    27,
+    170
+   ],
+   [
+    17,
+    0,
+    4,
+    28,
+    37,
+    41,
+    81
+   ],
+   [
+    13,
+    0,
+    0,
+    25,
+    3,
+    147,
+    93
+   ],
+   [
+    61,
+    0,
+    6,
+    249,
+    27,
+    236,
+    677
+   ]
+  ]
+ },
+ "meld_test_5_words_or_more": {
+  "texts": 1691,
+  "balanced_accuracy": 0.252,
+  "interval_95": [
+   0.231,
+   0.273
+  ],
+  "chance": 0.143,
+  "found": {
+   "anger": 0.135,
+   "disgust": 0.0,
+   "fear": 0.026,
+   "happiness": 0.494,
+   "sadness": 0.167,
+   "surprise": 0.442,
+   "neutral": 0.501
+  },
+  "correct_when_named": {
+   "anger": 0.288,
+   "disgust": 0.0,
+   "fear": 0.1,
+   "happiness": 0.334,
+   "sadness": 0.38,
+   "surprise": 0.175,
+   "neutral": 0.52
+  },
+  "confusion_rows_truth": [
+   [
+    32,
+    0,
+    3,
+    31,
+    8,
+    45,
+    118
+   ],
+   [
+    7,
+    0,
+    0,
+    4,
+    5,
+    9,
+    30
+   ],
+   [
+    5,
+    0,
+    1,
+    8,
+    1,
+    9,
+    15
+   ],
+   [
+    6,
+    1,
+    0,
+    124,
+    4,
+    22,
+    94
+   ],
+   [
+    10,
+    0,
+    3,
+    24,
+    27,
+    36,
+    62
+   ],
+   [
+    8,
+    0,
+    0,
+    11,
+    3,
+    61,
+    55
+   ],
+   [
+    43,
+    0,
+    3,
+    169,
+    23,
+    166,
+    405
+   ]
+  ]
+ },
+ "isear": {
+  "texts": 5182,
+  "balanced_accuracy": 0.343,
+  "interval_95": [
+   0.331,
+   0.355
+  ],
+  "chance": 0.2,
+  "found": {
+   "anger": 0.207,
+   "disgust": 0.138,
+   "fear": 0.259,
+   "happiness": 0.505,
+   "sadness": 0.606
+  },
+  "correct_when_named": {
+   "anger": 0.736,
+   "disgust": 0.966,
+   "fear": 0.941,
+   "happiness": 0.784,
+   "sadness": 0.588,
+   "surprise": 0.0,
+   "neutral": 0.0
+  },
+  "confusion_rows_truth": [
+   [
+    218,
+    2,
+    4,
+    43,
+    158,
+    29,
+    599
+   ],
+   [
+    58,
+    143,
+    5,
+    30,
+    98,
+    33,
+    672
+   ],
+   [
+    7,
+    2,
+    270,
+    23,
+    129,
+    68,
+    544
+   ],
+   [
+    1,
+    1,
+    4,
+    531,
+    39,
+    62,
+    413
+   ],
+   [
+    12,
+    0,
+    4,
+    50,
+    604,
+    57,
+    269
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ }
+}

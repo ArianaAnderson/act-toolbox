@@ -135,8 +135,9 @@ export async function openBrowser(site, { allow = /fonts\.(googleapis|gstatic)\.
   console.log("Browser: " + name + " " + browser.version());
 
   // A new visitor with nothing stored. width 375 is the size of a phone.
+  // ACT_PROXY=1 is for a computer whose network replaces site certificates.
   async function newPage(width = 1200) {
-    const context = await browser.newContext({ viewport: { width: width, height: width < 500 ? 740 : 900 } });
+    const context = await browser.newContext({ ignoreHTTPSErrors: Boolean(process.env.ACT_PROXY), viewport: { width: width, height: width < 500 ? 740 : 900 } });
     await context.route((url) => !["localhost", "127.0.0.1"].includes(url.hostname) && !allow.test(url.href), (route) => route.abort());
     if (microphone) await context.addInitScript(imitateMicrophone, voiceUrl);
     const page = await context.newPage();
