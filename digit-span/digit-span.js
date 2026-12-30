@@ -1,14 +1,19 @@
 /* ==========================================================================
    Digit Span Test
    ==========================================================================
-   Follows the rules of the original prototype,
-   prototype/DigitSequence_01_25_24.py:
+   Follows the same rules as prototype/DigitSequence_01_25_24.py:
      - Digits are random, 1 to 9. A digit may repeat.
      - Sets start at 3 digits.
      - At each length: two forward trials, then two reverse trials.
      - Each correct answer earns one point.
-     - The test stops after two errors IN TOTAL, across both directions.
-     - Otherwise the next round is one digit longer.
+     - Standard stopping rule: a direction ends when both of its trials at
+       one length are wrong. One error at a length does not end it.
+     - Forward and reverse stop separately. If one ends, the other continues,
+       one digit longer each round. The test ends when both have ended.
+     - Forward and reverse are scored separately, and added for the total.
+
+   Before December 30, 2026, the test ended after two errors in total. Records
+   made under the standard rule have a stopping_rule value.
 
    Differences from the prototype:
      - Answers can be spoken or entered on a keypad. Speech is turned into
@@ -27,7 +32,7 @@
   /* ---- Test rules ---------------------------------------------------------- */
   const START_LENGTH = 3;       // digits in the first set
   const TRIALS_PER_DIRECTION = 2; // trials per direction at each length
-  const MAX_ERRORS = 2;         // total errors that end the test
+  const STOPPING_RULE = "Both trials wrong at one length, each direction separately";  // stored with the scores
   const DIGIT_INTERVAL = 1000;  // milliseconds between the starts of digits
 
   /* ---- Page elements ------------------------------------------------------- */
@@ -178,21 +183,28 @@
     return true;
   }
 
-  const countErrors = () => trials.filter((trial) => !trial.correct).length;
+  // Points in one direction.
+  const points = (direction) => trials.filter((trial) => trial.correct && trial.direction === direction).length;
 
-  // The full test, in the same order as the prototype.
+  // The full test: forward, then reverse, at each length.
   async function runTest() {
     trials = [];
     startedDate = new Date();
     running = true;
-    for (let length = START_LENGTH; ; length += 1) {
-      for (const reverse of [false, true]) {
+    let active = [false, true];  // directions still going: false is forward, true is reverse
+    for (let length = START_LENGTH; active.length; length += 1) {
+      const passed = [];
+      for (const reverse of active) {
+        let correct = 0;
         for (let i = 0; i < TRIALS_PER_DIRECTION; i += 1) {
           if (!await runTrial(length, reverse)) return finish("Stopped early");
-          if (countErrors() >= MAX_ERRORS) return finish("Complete");
+          correct += trials[trials.length - 1].correct;
         }
+        if (correct > 0) passed.push(reverse);  // both wrong ends this direction
       }
+      active = passed;
     }
+    finish("Complete");
   }
 
   // Longest set answered correctly in one direction, or 0 if none.
@@ -212,13 +224,16 @@
       status: status,
       score: score,
       trials_given: trials.length,
+      score_forward: points("forward"),
+      score_reverse: points("reverse"),
       longest_forward: longest("forward"),
       longest_reverse: longest("reverse"),
+      stopping_rule: STOPPING_RULE,
       seconds: Math.round((Date.now() - startedDate) / 1000),
       // Compact trial list, for example "forward 527 answered 527 by voice (1)"
       trials: trials.map((t) => t.direction + " " + t.presented + " answered " + (t.response || "nothing") + " by " + t.answered_by + " (" + t.correct + ")").join("; ")
     });
-    byId("done-summary").textContent = "You repeated " + score + " of " + trials.length + " sets correctly. Thank you.";
+    byId("done-summary").textContent = "You repeated " + score + " of " + trials.length + " sets correctly: " + points("forward") + " forward and " + points("reverse") + " in reverse. Thank you.";
     if (!kept) {
       byId("notice").textContent = ACT.STORAGE_WARNING;
       byId("notice").hidden = false;

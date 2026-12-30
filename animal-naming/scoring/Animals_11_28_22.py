@@ -2,8 +2,9 @@
 # ==========================================================================
 # ANIMAL NAMING: FULL TRANSCRIPTION AND SCORING SCRIPT (2022)
 # ==========================================================================
-# DO NOT CHANGE THE SCORING RULES without Dr. Anderson's approval. The one
-# approved change, December 29, 2026, is marked "COUNT EACH ANIMAL ONCE".
+# DO NOT CHANGE THE SCORING RULES without Dr. Anderson's approval. Changes
+# approved December 29, 2026 are marked "COUNT EACH ANIMAL ONCE" and "HOW
+# ANIMALS ARE FOUND".
 #
 # Input : one voice recording (default sample_recording.m4a, or argument 1)
 # Output: <recording>_Animals_Score.txt, plus temporary audio chunks
@@ -142,60 +143,93 @@ print(output)
 # myText is opened but nothing is written to it, so <name>_text.txt is empty.
 myText = open(os.path.splitext(filename)[0]+'_text.txt','w')
 
+# ---- HOW ANIMALS ARE FOUND ----
+# Changed December 29, 2026 at Dr. Anderson's request:
+#   - Only whole words match. Before, "crowded" counted as "crow", and size
+#     words were removed from inside other words ("stallion" lost "tall").
+#   - Names that need their size word are found first: "great dane" scores 1.
+#     Before, "great" was removed and nothing was left to count.
+# The website uses the same method, in ../scorer.js.
+
+# Read one word list. Keeps letters, digits, and single names, in lower case.
+def readWordList(list_file):
+    with open(list_file, "r", encoding='utf-8-sig') as file:
+        names=[re.sub(r'[^A-Za-z0-9 ]+', '', str(row)).lower().strip() for row in csv.reader(file, delimiter=",")]
+    return [name for name in names if name]
+
+# The ways a name can end when there is more than one. Most plurals are
+# already in the list; this covers the rest, such as "octopi".
+def nameForms(name):
+    forms=[name]
+    if not name.endswith("s"):
+        forms.append(name+"s")
+    if name.endswith(("s","x","z","ch","sh","o")):
+        forms.append(name+"es")
+    if name.endswith("y"):
+        forms.append(name[:-1]+"ies")
+    if name.endswith("f"):
+        forms.append(name[:-1]+"ves")
+    if name.endswith("us"):
+        forms.append(name[:-2]+"i")
+    return forms
+
+# Remove a name, as whole words. Returns the new text and how many were found.
+# Extra spaces are left, so the words on each side cannot join together.
+def removeWhole(text, name):
+    count=0
+    for form in nameForms(name):
+        if " "+form+" " in text:
+            text, times=re.subn(" "+form+"(?= )", " ", text)
+            count=count+times
+    return text, count
+
+# Names that need their size word, such as "great dane". Without it, nothing
+# left in the name is an animal. "Giant panda" is not one, because "panda" is
+# an animal, so "giant panda, panda" is still one animal.
+def findSizeNames(animals, size_words):
+    is_animal=set(animals)
+    is_size=set(size_words)
+    size_names=[]
+    for name in animals:
+        words=name.split(" ")
+        rest=[word for word in words if word not in is_size]
+        if len(rest)==len(words):
+            continue
+        parts=[" ".join(rest[a:b]) for a in range(len(rest)) for b in range(a+1, len(rest)+1)]
+        if not any(part in is_animal for part in parts):
+            size_names.append(name)
+    return size_names
+
 # Takes a transcript. Returns a table of the animals found and how many times
-# each was said. Size words are removed first, then each animal is removed
-# once counted, so "tree frog" is not counted again as "frog".
+# each was said. Each animal is removed once counted, so "tree frog" is not
+# counted again as "frog".
 def countAnimals(myString):
+    size_words=readWordList("./SizeAdjectives.csv")
+    search_list=readWordList("./animals_Sorted.csv")
+    counts=[0]*len(search_list)
+    # Plain words with single spaces: "zebra's" becomes "zebras"
+    long_string=re.sub("['\u2018\u2019]", "", myString.lower())
+    long_string=" "+re.sub(r'[^a-z0-9]+', ' ', long_string).strip()+" "
+
+    # Names that need their size word
+    for name in findSizeNames(search_list, size_words):
+        long_string, times=removeWhole(long_string, name)
+        if times>0:
+            counts[search_list.index(name)]=times
+
     ##Remove size words so giant panda and panda aren't different animals
-    file = open("./SizeAdjectives.csv", "r",encoding='utf-8-sig')
-    size_words = list(csv.reader(file, delimiter=","))
-    file.close()
-    search_list=size_words
-    arr0 = [0] * len(search_list)
-    myString=myString.lower()
-    long_string = myString.lower()
-    #print(long_string)
-    df = pd.DataFrame()
+    for size_name in size_words:
+        long_string=re.sub(" "+size_name+"(?= )", " ", long_string)
+
+    # Every other animal, longest names first
     for x in range(len(search_list)):
-        ##Get size word from list, remove extra characters, make lower.
-        size_name=re.sub(r'[^A-Za-z0-9 ]+', '', str(search_list[x])).lower()
-        y=long_string.count(size_name)
-        if y>0:
-            #print(y)
-            arr0[x]=y
-            query = long_string
-            stopwords = size_name
-            shorter_string=query.replace(stopwords,'')
-            long_string=shorter_string
-    ####NOW:  Need to find whether animal names LIST is contained in text files
-    file = open("./animals_Sorted.csv", "r",encoding='utf-8-sig')
-    #file = open("./BirdList2.csv", "r",encoding='utf-8-sig')
-    data = list(csv.reader(file, delimiter=","))
-    file.close()
-    search_list=data
-    arr0 = [0] * len(search_list)
-    #long_string = myString.lower()' 
-    long_string = " "+long_string.lower()+" "
-    df = pd.DataFrame()
-    for x in range(len(search_list)):
-        animal_name=" "+re.sub(r'[^A-Za-z0-9 ]+', '', str(search_list[x])).lower()+" ".lstrip()
-        y=long_string.count(animal_name)
-        ##Make sure not look at fragments- e.g. "ou" is an animal in the word "mountain"
-        #if y>0 and (long_string[index-1].isspace() or long_string[index+len(animal_name)].isspace()):        
-        if y>0:
-           # print(y)
-            arr0[x]=y
-           # print(animal_name+" Strikes Again")
-            query = long_string
-            stopwords = animal_name.strip()
-            shorter_string=query.replace(stopwords,'')
-            long_string=shorter_string  
-    d = {'Animals':search_list,'Count':arr0}
-    df = pd.DataFrame(d)
+        long_string, times=removeWhole(long_string, search_list[x])
+        counts[x]=counts[x]+times
+    df = pd.DataFrame({'Animals':search_list,'Count':counts})
     words_used=df.loc[df['Count']>0]
     return words_used
 
-    
+
 # Takes the table from countAnimals. Returns how many animals appear in both
 # singular and plural form, such as "cat" and "cats".
 def countPlurals(myDF_fromCountAnimals):   
@@ -533,6 +567,7 @@ total_animals=sum(words_used['Count']>0)
 # Added December 29, 2026 at Dr. Anderson's request. Before this date the
 # Animals Score was total_animals, so these overlaps earned extra points.
 #   Rule 1. Singular and plural are one animal:       cat, cats            = 1
+#           So are names that differ only in spaces:  blue jay, bluejays   = 1
 #   Rule 2. All kinds of poodle are one animal:       poodle, toy poodle   = 1
 #   Rule 3. A category is not counted when a member
 #           of it was also named:                     dog, german shepherd = 1
@@ -558,8 +593,10 @@ def isPlural(one, many):
 
 # Takes the animal names found. Returns (names that count, names removed).
 def removeOverlaps(names):
-    # Rule 1: drop a plural when its singular was also said
-    kept=[n for n in names if not any(isPlural(other,n) for other in names)]
+    # Rule 1: drop a plural when its singular was also said, and a name that
+    # differs only in its spaces
+    joined=[n.replace(" ","") for n in names]
+    kept=[n for i, n in enumerate(names) if not any(isPlural(other,joined[i]) for other in joined) and joined[i] not in joined[:i]]
 
     # Rule 2: keep only the first poodle. "standard poodle" is found as "poodle".
     poodles=[n for n in kept if "poodle" in n.split() or "poodles" in n.split()]

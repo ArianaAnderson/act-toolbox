@@ -27,7 +27,7 @@ Suggested order: Animal Naming, Digit Span, Word List part 1, Voice Sample and P
 | HAM-A, HAM-D | Anxiety and depression, trained rater | After the interview |
 | CAPS-5 scores | Entry of ratings from the official interview | After the interview |
 
-Times are estimates.
+Times are estimates. Digit Span takes longer for people who remember long sets, because each direction continues until both tries at one length are wrong.
 
 ## Checking scores
 

@@ -117,7 +117,9 @@ CSV word lists cannot hold comments without changing scoring, so they are descri
 |---|---|
 | `index.html` | Instructions, sound check, listening, keypad, and result screens. |
 | `digit-span.js` | Speaks the digits, runs the trials, scores them, and saves the results. |
-| `prototype/DigitSequence_01_25_24.py` | Original Python prototype. The website follows its rules. |
+| `prototype/DigitSequence_01_25_24.py` | Python prototype. The website follows the same rules. |
+
+Digit Span uses the standard stopping rule: a direction ends when both tries at one length are wrong. Forward and reverse stop and are scored separately.
 
 ### `word-list/`: Word List Test
 

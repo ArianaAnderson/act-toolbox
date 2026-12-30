@@ -11,7 +11,8 @@
 
    Order of work:
      1. Tidy the transcript (tidyTranscript).
-     2. Remove size words, then find animals, longest names first (countAnimals).
+     2. Find names that need a size word ("great dane"), remove other size
+        words, then find animals, longest names first (countAnimals).
      3. Count each animal once (removeOverlaps).
 
    Used by recorder.js as: await ACTScorer.load(); ACTScorer.score(text)
@@ -34,7 +35,7 @@ const ACTScorer = (function () {
   // Plurals that do not follow a spelling rule.
   const IRREGULAR_PLURALS = { mouse: "mice", goose: "geese", ox: "oxen" };
 
-  let lists = null;     // filled by load(): { sizeWords, animals, members }
+  let lists = null;     // filled by load(): { sizeWords, sizeNames, animals, members }
   let loading = null;   // the load in progress, so the files are read only once
 
   /* ---- Reading the word lists -------------------------------------------- */
@@ -44,8 +45,9 @@ const ACTScorer = (function () {
 
   // One entry per line. Blank lines are skipped. The files have one column,
   // so commas and quotation marks can be removed with the other punctuation.
+  // trim() removes stray spaces, so "moth " and "moth" are the same.
   function readList(text) {
-    return text.split(/\r\n|\r|\n/).filter((line) => line !== "").map(clean);
+    return text.split(/\r\n|\r|\n/).map((line) => clean(line).trim()).filter((line) => line !== "");
   }
 
   async function fetchList(name) {
@@ -61,7 +63,7 @@ const ACTScorer = (function () {
         ["SizeAdjectives.csv", "animals_Sorted.csv"]
           .concat(CATEGORIES.map((category) => category.file)).map(fetchList));
       // The category lists start with a heading, "Breed", which is not a member.
-      lists = { sizeWords, animals, members: members.map((list) => new Set(list.slice(1).map((name) => name.trim()))) };
+      lists = { sizeWords, animals, sizeNames: findSizeNames(animals, sizeWords), members: members.map((list) => new Set(list.slice(1))) };
     })().catch((error) => { loading = null; throw error; });
     return loading;
   }
@@ -81,20 +83,65 @@ const ACTScorer = (function () {
 
   /* ---- Step 2: find the animals ------------------------------------------ */
 
-  // Returns the animals found, each listed once however often it was said. Each animal is removed once found, so "tree frog" is
-  // not counted again as "frog".
-  function countAnimals(text) {
-    let remaining = text.toLowerCase();
-    lists.sizeWords.forEach((word) => { remaining = remaining.replaceAll(word, ""); });
-    remaining = " " + remaining + " ";
+  // The ways a name can end when there is more than one. Most plurals are
+  // already in the list; this covers the rest, such as "octopi".
+  function forms(name) {
+    const all = [name];
+    if (!name.endsWith("s")) all.push(name + "s");
+    if (/(s|x|z|ch|sh|o)$/.test(name)) all.push(name + "es");
+    if (name.endsWith("y")) all.push(name.slice(0, -1) + "ies");
+    if (name.endsWith("f")) all.push(name.slice(0, -1) + "ves");
+    if (name.endsWith("us")) all.push(name.slice(0, -2) + "i");
+    return all;
+  }
 
-    const found = [];
-    lists.animals.forEach((animal) => {
-      // Only the space before the name is required, as in the Python script.
-      if (!remaining.includes(" " + animal)) return;
-      found.push(animal);
-      remaining = remaining.replaceAll(animal.trim(), "");
+  // Remove a name, as whole words. Returns the new text, or the same text if
+  // it was not there. Extra spaces are left, so the words on each side cannot
+  // join into another animal.
+  function removeWhole(text, name) {
+    let result = text;
+    forms(name).forEach((form) => {
+      if (result.includes(" " + form + " ")) result = result.replace(new RegExp(" " + form + "(?= )", "g"), " ");
     });
+    return result;
+  }
+
+  // Names that need their size word, such as "great dane". Without it, nothing
+  // left in the name is an animal. "Giant panda" is not one, because "panda"
+  // is an animal, so "giant panda, panda" is still one animal.
+  function findSizeNames(animals, sizeWords) {
+    const isAnimal = new Set(animals);
+    const isSize = new Set(sizeWords);
+    return animals.filter((name) => {
+      const words = name.split(" ");
+      const rest = words.filter((word) => !isSize.has(word));
+      if (rest.length === words.length) return false;
+      for (let start = 0; start < rest.length; start += 1) {
+        for (let end = start + 1; end <= rest.length; end += 1) {
+          if (isAnimal.has(rest.slice(start, end).join(" "))) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  // Returns the animals found, each listed once however often it was said.
+  // Each animal is removed once found, so "tree frog" is not counted again as
+  // "frog". Only whole words match, so "crowded" is not "crow".
+  function countAnimals(text) {
+    let remaining = " " + text + " ";
+    const found = [];
+    const find = (animal) => {
+      const shorter = removeWhole(remaining, animal);
+      if (shorter === remaining) return;
+      found.push(animal);
+      remaining = shorter;
+    };
+    lists.sizeNames.forEach(find);
+    lists.sizeWords.forEach((word) => {
+      remaining = remaining.replace(new RegExp(" " + word + "(?= )", "g"), " ");
+    });
+    lists.animals.forEach(find);
     return found;
   }
 
@@ -112,8 +159,11 @@ const ACTScorer = (function () {
 
   // Returns the names that count.
   function removeOverlaps(names) {
-    // Rule 1: drop a plural when its singular was also said.
-    let kept = names.filter((name) => !names.some((other) => isPlural(other, name)));
+    // Rule 1: drop a plural when its singular was also said, and a name that
+    // differs only in its spaces. "Blue jay, bluejay, bluejays" is one animal.
+    const joined = (name) => name.replaceAll(" ", "");
+    let kept = names.filter((name, index) => !names.some((other, otherIndex) =>
+      isPlural(joined(other), joined(name)) || (otherIndex < index && joined(other) === joined(name))));
 
     // Rule 2: keep only the first poodle.
     const extraPoodles = kept.filter((name) =>
@@ -137,8 +187,7 @@ const ACTScorer = (function () {
   // removed as overlaps, and the tidied transcript.
   function score(transcript) {
     const text = tidyTranscript(transcript);
-    // trim() removes stray spaces in the word lists, so "moth " and "moths" match.
-    const found = countAnimals(text).map((name) => name.trim());
+    const found = countAnimals(text);
     const kept = removeOverlaps(found);
     const position = (name) => (" " + text).indexOf(" " + name);
     const bySpokenOrder = (a, b) => position(a) - position(b);

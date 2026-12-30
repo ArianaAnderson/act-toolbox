@@ -1,8 +1,14 @@
 # ==========================================================================
-# DIGIT SPAN: ORIGINAL PYTHON PROTOTYPE (January 25, 2024)
+# DIGIT SPAN: PYTHON PROTOTYPE (January 25, 2024, stopping rule updated
+# December 29, 2026)
 # ==========================================================================
 # Kept for reference. The website version is ../digit-span.js and follows the
-# rules in digit_span_test() below. All code here is the original.
+# rules in digit_span_test() below.
+#
+# Change approved by Dr. Anderson: digit_span_test() now uses the standard
+# stopping rule. It used to stop after two errors in total. It also reports
+# forward and reverse points, and the score is out of the trials given, not
+# twice that number. All other code is the original.
 #
 # Runs in a terminal with a microphone and speakers. Speaks random digits,
 # listens to the answer, transcribes it with Google, and scores it.
@@ -132,84 +138,57 @@ def recognize_speech(audio):
 def generate_sequence(length):
     return [random.randint(1, 9) for _ in range(length)]
 
+# Give one trial. Returns 1 if the answer is right, 0 if not.
+def run_trial(length, reverse):
+    digit_sequence = generate_sequence(length)
+    print(digit_sequence)
+    if reverse:
+        speak_sequence_reverse(digit_sequence)
+        expected = digit_sequence[::-1]
+    else:
+        speak_sequence(digit_sequence)
+        expected = digit_sequence
+    audio = record_audio()
+    user_input = recognize_speech(audio)
+    if user_input == "".join(str(x) for x in expected):
+        print("Correct! One point earned.")
+        return 1
+    print("Incorrect! No points earned.")
+    return 0
+
 # The test: two forward then two reverse trials at each length, starting at 3.
-# One point per correct answer. Stops after two errors in total.
+# One point per correct answer.
+# Standard stopping rule: a direction ends when both of its trials at one
+# length are wrong. The other direction continues until the same happens.
 def digit_span_test():
     print("Welcome to the Digit Span Test!")
 
-
-    max_errors = 2  # Number of allowed errors for each sequence length
-
-    score = 0
-    myerrors = 0
+    trials_per_direction = 2  # Trials at each length, in each direction
+    scores = {"forward": 0, "reverse": 0}
+    active = ["forward", "reverse"]  # Directions still going
     trials = 0
-    
     n = 3  # Initial sequence length
 
-    while myerrors <= max_errors:
-        # Two forward trials
-        for _ in range(2):
-            digit_sequence = generate_sequence(n)
-            print(digit_sequence)
-            speak_sequence(digit_sequence)
-           # user_input = get_user_input(n)
-            audio = record_audio()
-            user_input=recognize_speech(audio)
-            digit_sequence_string="".join(str(x) for x in digit_sequence)
-            trials +=1
-            if user_input == digit_sequence_string:
-                print("Correct! One point earned.")
-                score += 1
-            if user_input !=  digit_sequence_string:
-                print("Incorrect! No points earned.")
-                myerrors +=1
-            if myerrors >= max_errors:
-                print(myerrors)  
-                print("Too many errors.")
-                print(max_errors)
-                print("\nDigit Span Test completed! Your final score is {} out of {}.".format(score, 2*trials))
-                return score
-              #  return
-              # Terminate if too many errors
-
-        # Two reverse trials
-        for _ in range(2):
-            digit_sequence = generate_sequence(n)
-            print(digit_sequence)
-            speak_sequence_reverse(digit_sequence)
-            audio = record_audio()
-            user_input=recognize_speech(audio)
-            reversed_sequence = digit_sequence[::-1]
-        #    user_input_reversed = get_user_input(n, reverse=True)
-            digit_sequence_string="".join(str(x) for x in reversed_sequence)
-            trials +=1
-            if user_input !=  digit_sequence_string:
-                print("Incorrect! No points earned.")
-                myerrors +=1
-            if myerrors >= max_errors:
-                print(myerrors)  
-                print("Too many errors.")
-                print(max_errors)
-                # Display final score
-                print("\nDigit Span Test completed! Your final score is {} out of {}.".format(score, 2*trials))
-                return score
-         
-            if user_input ==  digit_sequence_string:
-                print("Correct! One point earned.")
-                score += 1    
-                
-        print("Total Errors", myerrors)  
-        
-        print("Total points", score  )
-
-        print("All trials passed for length {n}. Proceeding to next round.".format(n))
-        n += 1   
-        
-        
-
+    while active:
+        passed = []
+        for direction in active:
+            correct = 0
+            for _ in range(trials_per_direction):
+                correct += run_trial(n, direction == "reverse")
+                trials += 1
+            scores[direction] += correct
+            if correct > 0:
+                passed.append(direction)
+            else:
+                print("Both {} trials missed at length {}. The {} part is finished.".format(direction, n, direction))
+        active = passed
+        n += 1
 
     # Display final score
+    score = scores["forward"] + scores["reverse"]
     print("\nDigit Span Test completed! Your final score is {} out of {}.".format(score, trials))
+    print("Forward: {}. Reverse: {}.".format(scores["forward"], scores["reverse"]))
+    return score
 
 if __name__ == "__main__":
     digit_span_test()

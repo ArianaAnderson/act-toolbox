@@ -19,10 +19,22 @@ These started as copies of the original files. Explanatory comments were added, 
 - December 29, 2026: added "poodle" to `Doglist.csv`.
 - December 29, 2026: removed eight entries from `Doglist.csv` that are not domestic dogs: amazon river dolphin pink dolphin, spiny dogfish shark, dogfish shark, spiny dogfish, dog salmon, raccoon dog, bush dog, and african wild dog. All eight remain in `animals_Sorted.csv`, so they still count as animals. Saying "dog" plus one of them now scores 2.
 - December 29, 2026: added dogfish, dogfish shark, spiny dogfish, spiny dogfish shark, and dog salmon to `FishList.csv`, and "pink dolphin" to `animals_Sorted.csv`.
+- December 29, 2026: removed "mountain" and "mountains" from `animals_Sorted.csv`, and "mountain" from `BirdList2.csv`. "Mountain lion" and similar names still count.
+- December 29, 2026: added 18 names to `FishList.csv`: salmon, atlantic salmon, sockeye salmon, coho salmon, king salmon, pink salmon, anchovy, barracuda, eel, haddock, koi, perch, pike, piranha, pufferfish, seahorse, sole, and stingray. Saying "fish" plus one of them now scores 1.
 
-## Change to the scoring script
+## Changes to the scoring script
 
 December 29, 2026, approved by Dr. Anderson: the Animals Score in `Animals_11_28_22.py` now counts each animal once. Before, overlaps were reported but still earned points, so earlier scores may be higher. Rescore older recordings before comparing them with new ones. `Animals_11_28_24.py` does not produce a score and was not changed.
+
+December 29, 2026, at Dr. Anderson's request, in `Animals_11_28_22.py` and `../scorer.js`:
+
+- Only whole words match. "Crowded" no longer counts as "crow", and "stallion" no longer loses "tall".
+- Names that need their size word are found before size words are removed, so "great dane" scores 1. "Giant panda, panda" still scores 1.
+- Names that differ only in spaces are one animal, so "blue jay, bluejays" scores 1.
+- Regular plurals missing from the list, such as "hippopotami", now count.
+- "Bighorn sheep, sheep" now scores 2, like "tree frog, frog". Before, "big" was removed from inside "bighorn".
+
+These changes can raise or lower a score. Rescore older transcripts before comparing them with new ones.
 
 Some names in the word lists end with a stray space, such as "moth ". The overlap rules now ignore it, so "moth, moths" is one animal.
 
@@ -40,6 +52,9 @@ The category rule covers dog, bird, horse, snake, and fish, using their word lis
 
 ## Known gaps
 
+- Some everyday words are on the animal list and count when said, such as "list", "does", "human", "yellow", "spot", "paint", "queen", and "miniature". They were left for Dr. Anderson to decide.
+- Starfish and jellyfish are not on the fish list, so "fish, jellyfish" scores 2.
+- Names with accented letters, such as "löwchen", do not match.
 - `Animals_11_28_22.py` uses `DataFrame.append`, which was removed in pandas 2.0, so it needs an older pandas version.
 - `Animals_11_28_22.py` also uses `pandas.value_counts`, which is not available in pandas 3.
 - The scripts expect ffmpeg at `/usr/local/bin/ffmpeg`.

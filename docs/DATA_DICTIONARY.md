@@ -60,6 +60,8 @@ For tests with several recordings, each value is the average across them. Descri
 |---|---|
 | `score` | Number sets answered correctly |
 | `trials_given` | Number sets presented |
+| `score_forward`, `score_reverse` | Sets answered correctly in each direction |
+| `stopping_rule` | Rule used to end the test. Blank in records from before December 30, 2026, which stopped after two errors in total. Do not compare those scores directly with later ones |
 | `longest_forward`, `longest_reverse` | Longest set answered correctly in each direction |
 | `trials` | Every trial: direction, numbers, answer, how it was given, and 1 if correct |
 
