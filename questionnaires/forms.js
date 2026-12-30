@@ -15,7 +15,7 @@
                    the item may be skipped
      score(values) returns { score, max, details, text, note, safety }
                      details  extra columns for the session record
-                     safety   message to show at once, if needed
+                     safety   message for the finished screen, if needed
 
    SOURCES
      PCL-5  National Center for PTSD, public domain. Items are word for word.
@@ -39,7 +39,9 @@ const ACT_FORMS = (function () {
   "use strict";
 
   const NOT_ASSESSED = "Not assessed.";
+  // Adds the answers. Blank ones ("not assessed") count as 0
   const sum = (values) => values.reduce((total, value) => total + (value || 0), 0);
+  // true or false as a word, for the stored record
   const yesNo = (value) => (value ? "yes" : "no");
 
   // DSM-5 PTSD symptom groups, by item number. PCL-5 and CAPS-5 use the same.
@@ -60,6 +62,7 @@ const ACT_FORMS = (function () {
     return { details, enough, text };
   }
 
+  // PCL-5, PTSD symptoms in the past month, answered by the participant
   const pcl5 = {
     name: "PCL-5",
     lead: "20 questions about the past month. This takes about 5 to 10 minutes.",
@@ -104,6 +107,8 @@ const ACT_FORMS = (function () {
   const PHQ_CHOICES = ["Not at all", "Several days", "More than half the days", "Nearly every day"];
   const PHQ_INSTRUCTIONS = "Over the last 2 weeks, how often have you been bothered by any of the following problems?";
 
+  // PHQ-9, depression. Items 1 to 9 are scored. Item 9 asks about self-harm, so
+  // any answer above "Not at all" shows a safety message on the finished screen.
   const phq9 = {
     name: "PHQ-9",
     lead: "Questions about your mood over the last 2 weeks. This takes about 3 minutes.",
@@ -138,6 +143,7 @@ const ACT_FORMS = (function () {
     }
   };
 
+  // GAD-7, worry and anxiety, by the same authors as the PHQ-9
   const gad7 = {
     name: "GAD-7",
     lead: "7 questions about worry over the last 2 weeks. This takes about 2 minutes.",
@@ -189,6 +195,7 @@ const ACT_FORMS = (function () {
       "Any other very stressful event or experience"
     ].map((text) => ({ text: text })),
     score: (values) => {
+      // How many events have this answer. 0 is "Happened to me".
       const count = (position) => values.filter((answers) => answers.includes(position)).length;
       return {
         score: "", max: "",
@@ -199,6 +206,7 @@ const ACT_FORMS = (function () {
     }
   };
 
+  // HAM-A, anxiety, completed by a trained rater. Each item is [name, description].
   const hamA = {
     name: "HAM-A", rater: true,
     lead: "Hamilton Anxiety Rating Scale. 14 items.",
@@ -233,6 +241,8 @@ const ACT_FORMS = (function () {
     }
   };
 
+  // HAM-D, depression, completed by a trained rater. Each item is
+  // [name, description, answers], because every item has its own answers.
   const hamD = {
     name: "HAM-D", rater: true,
     lead: "Hamilton Depression Rating Scale. 17 items, about the past week.",

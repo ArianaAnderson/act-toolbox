@@ -11,7 +11,9 @@
 const SpokenScoring = (function () {
   "use strict";
 
+  // Lower case, with straight apostrophes
   const clean = (text) => text.toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  // The separate words in some text
   const words = (text) => clean(text).match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
 
   /* ---- Items said in a known order ---------------------------------------- */
@@ -43,6 +45,7 @@ const SpokenScoring = (function () {
 
   // Spellings the speech model may use for a color word.
   const COLOR_SOUNDS = { read: "red", reed: "red", reds: "red", blew: "blue", blues: "blue", greene: "green", greens: "green" };
+  // Only the color names, in the order said
   const colors = (text) => words(text).map((word) => COLOR_SOUNDS[word] || word).filter((word) => ["red", "blue", "green"].includes(word));
 
   /* ---- Oral Trail Making: numbers and letters ------------------------------ */
@@ -56,6 +59,7 @@ const SpokenScoring = (function () {
   function counting(text) {
     const found = [];
     let last = 0;  // last number heard
+    // Add a number, and remember it to separate digits that ran together
     const add = (number) => { found.push(String(number)); last = number; };
     const joined = clean(text).replace(/twenty[\s-]+(one|two|three|four|five)\b/g, (all, unit) => String(20 + NUMBER_WORDS.indexOf(unit)));
     (joined.match(/\d+|[a-z]+/g) || []).forEach((piece) => {
@@ -101,6 +105,7 @@ const SpokenScoring = (function () {
   // ending is only removed if a vowel is left, which protects "sing" and "bed".
   // Irregular forms such as "went" are not matched to "go".
   function root(word) {
+    // Remove an ending, unless what is left has no vowel
     const trim = (text, ending) => { const rest = text.replace(ending, ""); return /[aeiouy]/.test(rest) ? rest : text; };
     let base = word.replace(/([^aeiou])(ies|ied)$/, "$1y").replace(/(sh|ch|ss|x)es$/, "$1");
     if (!/eed$/.test(base)) base = trim(base, /(ing|ed)$/);  // keep "need" and "feed"

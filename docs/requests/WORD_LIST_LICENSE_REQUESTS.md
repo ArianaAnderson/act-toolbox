@@ -20,7 +20,7 @@ Use the Rey (RAVLT), which is already on the site. The HVLT-R and CVLT are optio
 - NIH HEAL says it is [copyrighted](https://heal.nih.gov/files/CDEs/2023-09/ravlt-copyright-statement.docx) and sends users to Mapi Research Trust.
 - Mapi's page says WPS owns the handbook and record forms, but [not the word lists](https://eprovide.mapi-trust.org/instruments/rey-auditory-verbal-learning-test). Various sources hold the rights to those lists.
 
-This site uses Lists A and B as printed in an [NIH study form](https://repository.niddk.nih.gov/media/studies/look-ahead/Forms/Look_AHEAD_Cognitive_Function/CF1_Rey%20Auditory%20Verbal%20Learning%20Test%20(AVLT).pdf). It does not use the WPS handbook text or forms. Its yes or no words were written for this site.
+This site uses Lists A and B as printed in an [NIH study form](https://repository.niddk.nih.gov/media/studies/look-ahead/Forms/Look_AHEAD_Cognitive_Function/CF1_Rey%20Auditory%20Verbal%20Learning%20Test%20(AVLT).pdf). It does not use the WPS handbook text or forms. The yes or no words were written for this site.
 
 **Send through:** the contact option on [WPS's RAVLT page](https://www.wpspublish.com/ravlt-rey-auditory-verbal-learning-test). Also ask UCLA's copyright or technology transfer office to confirm.
 
@@ -35,7 +35,7 @@ This site uses Lists A and B as printed in an [NIH study form](https://repositor
 > 1. Does WPS claim any rights in Lists A and B?
 > 2. If so, what permission do we need for this use? If not, do you know who holds them?
 > 3. May we call the task the "Rey Auditory Verbal Learning Test"? Is a trademark notice needed?
-> 4. Which alternate word lists may be used for repeat visits, and who holds their rights?
+> 4. For repeat visits we also use the alternate lists by Geffen and colleagues, as printed in Hawkins et al. (2004), Form 7. Do you know who holds the rights to those?
 >
 > Thank you,
 > Ariana Anderson, PhD
@@ -43,7 +43,7 @@ This site uses Lists A and B as printed in an [NIH study form](https://repositor
 
 **Limits to plan for:**
 
-- The site has one version of the lists. Using the same list again produces [practice effects](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488610/), so repeat visits need a second version.
+- The site has two versions, because using the same list again produces [practice effects](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488610/). Version 2 is the Geffen lists, as printed in that paper (Form 7). Their rights also need checking.
 - Alternate versions are [not always equally hard](https://pmc.ncbi.nlm.nih.gov/articles/PMC3574868/). Balance their order and check for differences.
 - Published norms may not apply to a self-run browser test.
 

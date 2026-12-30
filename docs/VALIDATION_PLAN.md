@@ -90,7 +90,8 @@ Test 20 separate people before the main study. Use their recordings to fix scori
 - [ ] UCLA approves where data are kept. **The current Gmail spreadsheet is for test data only.**
 - [ ] A clinician is named to respond when PHQ-9 item 9 is above 0, with a written same-day procedure.
 - [ ] CAPS-5 received and interviewers trained.
-- [ ] Word-list rights checked and a second Rey version added.
+- [x] Second Rey version added. Staff must set the version by hand for people assigned to start with version 2.
+- [ ] Word-list rights checked, for both versions.
 - [ ] Second versions chosen for Animal Naming, FAS, and Digit Span.
 - [ ] Tested on Safari, Firefox, iPhone, and Android.
 

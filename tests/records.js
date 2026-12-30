@@ -12,17 +12,25 @@
   // the order it was first stored. docs/DATA_DICTIONARY.md explains each one.
   const FIRST_COLUMNS = ["record_id", "participant", "visit", "test", "started", "status", "score", "score_max", "score_source"];
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });  // textContent, so stored text can never run as code
+  // Today as 2026-12-30, for file names
   const today = () => new Date().toISOString().slice(0, 10);
   let confirmDelete = false;  // true after the first click on Delete
 
+  // Word List records also say which words were used, because the two versions
+  // may not be equally hard.
+  const describeTest = (record) => record.test + (record.word_list_version ? ", version " + record.word_list_version : "");
+
+  // The score as text, with the highest possible score if there is one
   function describeScore(record) {
     if (record.score === undefined) return "Not scored";
     const outOf = record.trials_given || record.score_max;  // Digit Span is out of the trials given
     return outOf ? record.score + " of " + outOf : String(record.score);
   }
 
+  // Whether this record has reached the private Google Sheet
   function describeStorage(record, unsent) {
     if (!ACT.storageOn()) return "This browser";
     return unsent.includes(record.record_id) ? "Waiting to send" : "Sent";
@@ -40,7 +48,7 @@
         : "Scores are also sent to private study storage.";
     byId("rows").replaceChildren(...records.map((record) => {
       const row = document.createElement("tr");
-      row.append(...[record.participant, record.visit, record.test, new Date(record.started).toLocaleString(),
+      row.append(...[record.participant, record.visit, describeTest(record), new Date(record.started).toLocaleString(),
         record.status, describeScore(record), describeStorage(record, unsent)].map((value) => make("td", value)));
       return row;
     }));
@@ -74,14 +82,18 @@
     }));
   }
 
+  // Every column used by any record, main ones first
   function allColumns(records) {
     return [...new Set(FIRST_COLUMNS.concat(...records.map((record) => Object.keys(record))))];
   }
+
+  /* ---- Buttons ---------------------------------------------------------------- */
 
   byId("who").addEventListener("change", showVisits);
   byId("btn-send").addEventListener("click", ACT.sendRecords);
   document.addEventListener("act-sent", showRecords);
 
+  // One spreadsheet row for each record
   byId("btn-download").addEventListener("click", () => {
     const records = ACT.getRecords();
     ACT.downloadText("ACT_records_" + today() + ".csv", ACT.toCsv(allColumns(records), records));

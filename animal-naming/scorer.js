@@ -50,6 +50,7 @@ const ACTScorer = (function () {
     return text.split(/\r\n|\r|\n/).map((line) => clean(line).trim()).filter((line) => line !== "");
   }
 
+  // Download one word list from scoring/.
   async function fetchList(name) {
     const response = await fetch(LIST_FOLDER + name);
     if (!response.ok) throw new Error("Word list not found: " + name);
@@ -132,6 +133,7 @@ const ACTScorer = (function () {
   function countAnimals(text) {
     let remaining = " " + text + " ";
     const found = [];
+    // If this animal was said, note it and remove it from the words left
     const find = (animal) => {
       const shorter = removeWhole(remaining, animal);
       if (shorter === remaining) return;
@@ -190,7 +192,9 @@ const ACTScorer = (function () {
     const text = tidyTranscript(transcript);
     const found = countAnimals(text);
     const kept = removeOverlaps(found);
+    // Where a name first appears in what was said
     const position = (name) => (" " + text).indexOf(" " + name);
+    // Sorts names into the order they were said
     const bySpokenOrder = (a, b) => position(a) - position(b);
     return {
       score: kept.length,

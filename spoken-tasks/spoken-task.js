@@ -10,6 +10,7 @@
 (function () {
   "use strict";
 
+  // Which test: the web address ends in, for example, ?task=stroop
   const key = new URLSearchParams(location.search).get("task");
   const task = Object.hasOwn(SPOKEN_TASKS, key) ? SPOKEN_TASKS[key] : null;
   if (!task) { location.replace("../tests/"); return; }
@@ -17,7 +18,9 @@
   if (!participant) return;
 
   const COUNTDOWN_SECONDS = 3;
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  // Wait for a number of milliseconds
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let position = 0;       // which part is next
   let current = null;     // the recording in progress
@@ -26,11 +29,13 @@
   let startedDate = null;
   let info = {};          // for a test that follows another: { first, minutes }
 
+  // Show one screen, hide the others, and move focus to its heading
   function showStep(id) {
     document.querySelectorAll(".step").forEach((step) => { step.hidden = step.id !== id; });
     window.scrollTo(0, 0);
     byId(id).querySelector("h1").focus({ preventScroll: true });
   }
+  // Show a message at the top. Empty text hides it.
   function showNotice(message) {
     byId("notice").textContent = message;
     byId("notice").hidden = !message;
@@ -66,9 +71,10 @@
 
   /* ---- Scores -------------------------------------------------------------- */
 
+  // The staff section: recordings, words, and scores for each part
   const review = ACTReview.create({
     box: byId("review"), saveAll: byId("btn-save"), status: byId("score-status"), progress: byId("score-progress"),
-    participant: participant, testName: task.name.replace(/[^A-Za-z]/g, ""),
+    participant: participant, testName: task.name.replace(/[^A-Za-z]/g, ""), connected: task.connected,
     score: (item) => Object.assign(task.parts.find((part) => part.key === item.key).score(item), { seconds: Number(item.recording.seconds.toFixed(1)) }),
     onChange: saveScores
   });
@@ -94,6 +100,7 @@
 
   /* ---- Running the test ----------------------------------------------------- */
 
+  // Runs when "Set up microphone" is pressed
   async function setUp() {
     showNotice("");
     if (!readyToFollow()) return;
@@ -108,6 +115,7 @@
     byId("btn-mic").disabled = false;
   }
 
+  // Instructions for the next part
   function showPart() {
     const part = task.parts[position];
     byId("part-title").textContent = part.title;
@@ -117,6 +125,7 @@
     showStep("step-part");
   }
 
+  // One part: play the words or count down, record, then move on
   async function runPart() {
     byId("btn-part").disabled = true;
     running = true;
@@ -157,6 +166,8 @@
     else finish();
   }
 
+  // After the last part: store the session and show the last screen.
+  // The score is added when the words are ready.
   function finish() {
     running = false;
     ACTVoice.closeMicrophone();

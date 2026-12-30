@@ -53,6 +53,12 @@
           <input id="visit" name="visit" type="number" inputmode="numeric" min="1" max="99" value="1" aria-describedby="visit-help" required>
           <p class="hint" id="visit-help">Leave this as 1 if this is your first time.</p>
         </div>
+        <!-- Shown only if requireAccessCode is on in ../assets/config.js -->
+        <div class="field" id="code-field" hidden>
+          <label for="access-code">Access code</label>
+          <input id="access-code" name="access-code" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="code-help">
+          <p class="hint" id="code-help">Your study team gave you this with your ID.</p>
+        </div>
         <!-- Off until tests.js is ready. Otherwise an early click would reload the page and put the ID in the web address. -->
         <button class="btn primary" id="btn-continue" type="submit" disabled>Continue</button>
       </form>

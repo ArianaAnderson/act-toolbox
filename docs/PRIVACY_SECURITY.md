@@ -20,6 +20,7 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 - Storage accepts records but never sends any back
 - Access to scores is controlled by who the Google Sheet is shared with
 - Optional list of approved participant IDs
+- Optional personal access codes, off for now. A code is checked by storage and is never placed in a score record
 - Checks on field names, sizes, and file types. Submitted text cannot run as a formula
 - Every version of a record is kept in the History tab
 - `.gitignore` blocks common recording and score files from this public repository
@@ -28,7 +29,8 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 
 - **Storage is in a personal Gmail account**, which has no HIPAA agreement with Google. Use test data only until UCLA approves it.
 - **The storage script can reach all Sheets and Drive files in that account**, because Google offers no narrower choice for it. Its code uses only the study Sheet and recordings folder.
-- **No participant login.** An ID is not proof of identity. Someone who knows the storage address and an approved ID could send a false record.
+- **No participant login.** Access codes are off, so an ID is not proof of identity. Someone who knows the storage address and an approved ID could send a false record.
+- **Access codes are a light check, not a full login.** They are plain text in the Participants tab, and in the browser until a record is sent. Nothing limits wrong attempts, so use random codes of 8 or more characters. If storage cannot be reached, the person may continue, and storage checks the code before saving. Codes control what storage accepts; anyone can still open the public test pages.
 - **No usage limit on storage.** The address is public, so it could be flooded with false records.
 - **Records in the browser are not encrypted.** Anyone using the same browser can open them. Delete them after use on shared computers.
 - **A voice can identify a person**, even with a coded file name. Free speech may also contain names.
@@ -40,9 +42,9 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 - [ ] Protocol and consent cover the storage used, voice recordings, and emotion estimates
 - [ ] Approved ID list is filled in, with IDs that are hard to guess
 - [ ] Google Sheet and Drive folder are shared only with study staff, with two-step sign-in
-- [ ] Safety plan names who reviews PCL-5 and HAM-D scores, and how soon
+- [ ] Safety plan names who reviews PHQ-9, PCL-5, and HAM-D answers, and how soon
 - [ ] UCLA security review is done
 
 ## Tests done so far
 
-Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. No outside security review or penetration test has been done.
+Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. With access codes on, wrong and missing codes were refused, a correct code was accepted, and a record made offline was sent later with its code. No outside security review or penetration test has been done.

@@ -16,7 +16,10 @@
 
    Messages from the page (voice.js, or recorder.js in animal-naming):
      { type: "load", model }                  download and prepare the model
-     { type: "transcribe", id, model, audio } audio is 16,000 samples a second
+     { type: "transcribe", id, model, audio, connected }
+                                              audio is 16,000 samples a second.
+                                              connected is true for ordinary
+                                              speech, and adds voice arousal
      { type: "affect", id, model, audio }     estimate emotion from the voice
    Messages back to the page:
      { type: "progress", percent }            download progress
@@ -29,8 +32,9 @@
    Scoring is separate, in each test's own folder.
    ========================================================================== */
 
-// The version is fixed so an update to the library cannot change the results.
 import { measureVoice } from "./vocal.js";
+import { findArousal } from "./arousal.js";
+// The version is fixed so an update to the library cannot change the results.
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0";
 
 env.allowLocalModels = false;  // the model is on Hugging Face, not in this repo
@@ -49,6 +53,8 @@ let queue = Promise.resolve();  // work is done one job at a time, in order
 
 /* ---- Load a model -------------------------------------------------------- */
 
+// task is the kind of model, in the words Transformers.js uses. Asking twice
+// returns the same model rather than downloading it again.
 function load(model, task) {
   if (models.has(model)) return models.get(model);
   const files = {};  // bytes downloaded so far, for each file of the model
@@ -57,7 +63,9 @@ function load(model, task) {
     dtype: "q8",     // compressed model: a smaller download with similar accuracy
     progress_callback: (event) => {
       if (event.status !== "progress" || !event.total) return;
+      // Files arrive side by side, so add them up for one percentage.
       files[event.file] = { loaded: event.loaded, total: event.total };
+      // Total of "loaded" or "total" bytes over all files
       const sum = (key) => Object.values(files).reduce((total, file) => total + file[key], 0);
       postMessage({ type: "progress", percent: Math.floor(100 * sum("loaded") / sum("total")) });
     }
@@ -68,6 +76,7 @@ function load(model, task) {
   return loading;
 }
 
+// The speech-to-text model
 const loadSpeech = (model) => load(model, "automatic-speech-recognition");
 
 /* ---- Split the recording at pauses --------------------------------------- */
@@ -112,7 +121,9 @@ function hasSound(audio) {
 
 /* ---- Transcribe ---------------------------------------------------------- */
 
-async function transcribe(id, model, audio) {
+// Words and voice measures for one recording. Word lists and single answers
+// are not connected speech, so voice arousal is not worked out for them.
+async function transcribe(id, model, audio, connected) {
   const transcriber = await loadSpeech(model);
   const parts = splitAtPauses(audio).filter(hasSound);
   const text = [];
@@ -121,7 +132,10 @@ async function transcribe(id, model, audio) {
     const result = await transcriber(parts[i]);
     text.push(result.text.trim());
   }
-  postMessage({ type: "result", id: id, text: text.join(" "), voice: measureVoice(audio) });
+  const voice = measureVoice(audio);
+  const arousal = connected ? findArousal(audio) : undefined;
+  if (arousal !== undefined) voice.voice_arousal = arousal;
+  postMessage({ type: "result", id: id, text: text.join(" "), voice: voice });
 }
 
 /* ---- Estimate emotion ---------------------------------------------------- */
@@ -147,11 +161,12 @@ async function estimateAffect(id, model, audio) {
 /* ---- Messages from the page ---------------------------------------------- */
 
 self.addEventListener("message", (event) => {
-  const { type, id, model, audio } = event.data;
+  const { type, id, model, audio, connected } = event.data;
+  // Each job waits for the one before it.
   queue = queue.then(async () => {
     try {
       if (type === "load") { await loadSpeech(model); postMessage({ type: "ready" }); }
-      if (type === "transcribe") await transcribe(id, model, audio);
+      if (type === "transcribe") await transcribe(id, model, audio, connected);
       if (type === "affect") await estimateAffect(id, model, audio);
     } catch (error) {
       postMessage({ type: "error", id: id, message: String(error && error.message || error) });

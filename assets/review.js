@@ -23,13 +23,16 @@
                  words    optional [{ text, counted, reason }], shown as
                           buttons. Pressing one counts or uncounts that word.
      onChange  function (items) that runs after every new score
+     connected optional. true for ordinary speech, which adds voice arousal
    ========================================================================== */
 
 const ACTReview = (function () {
   "use strict";
 
+  // Shortcut for a new page element with its details filled in
   const make = (tag, details) => Object.assign(document.createElement(tag), details || {});
 
+  // One review section. Each test page makes one.
   function create(options) {
     const items = [];       // one for each recording
     let recordId = "";
@@ -37,11 +40,15 @@ const ACTReview = (function () {
 
     // Words still being transcribed, and recordings that failed.
     const waiting = () => items.filter((item) => item.state === "waiting");
+    // Recordings that could not be turned into words
     const failed = () => items.filter((item) => item.state === "failed");
+    // True while any recording is still being listened to
     const busy = () => waiting().length > 0;
+    // True if any recording exists only in this page
     const unsaved = () => items.some((item) => !item.saved);
 
     /* ---- Status line --------------------------------------------------- */
+    // message and fraction (0 to 1) come from the worker while it listens.
     function showStatus(message, fraction) {
       if (busy()) {
         const left = waiting().length;
@@ -84,12 +91,13 @@ const ACTReview = (function () {
       options.onChange(items);
     }
 
+    // Turn one recording into words, then score it. Runs again for Try again.
     async function transcribe(item) {
       item.state = "waiting";
       item.view.retry.hidden = true;
       showStatus();
       try {
-        const answer = await ACTVoice.transcribe(item.recording.speechAudio, showStatus);
+        const answer = await ACTVoice.transcribe(item.recording.speechAudio, showStatus, undefined, options.connected);
         item.state = "done";
         item.automatic = answer.text;
         item.voice = answer.voice;
@@ -105,6 +113,8 @@ const ACTReview = (function () {
 
     /* ---- Building the page --------------------------------------------- */
 
+    // Add one recording: build its player, word buttons, and text box, then
+    // start listening to it.
     function add(details) {
       number += 1;
       const recording = details.recording;

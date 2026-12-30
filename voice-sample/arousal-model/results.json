@@ -1,0 +1,60 @@
+{
+  "train_actors": 72,
+  "train_clips": 4881,
+  "test_actors": 19,
+  "test_clips": 1285,
+  "test_actor_ids": [
+    1014,
+    1019,
+    1021,
+    1025,
+    1029,
+    1030,
+    1032,
+    1048,
+    1049,
+    1062,
+    1063,
+    1071,
+    1072,
+    1073,
+    1076,
+    1078,
+    1080,
+    1081,
+    1083
+  ],
+  "test_auc": 0.807,
+  "test_auc_95ci": [
+    0.775,
+    0.845
+  ],
+  "test_balanced_accuracy": 0.745,
+  "test_sensitivity": 0.683,
+  "test_specificity": 0.806,
+  "test_auc_by_sex": {
+    "Female": 0.839,
+    "Male": 0.798
+  },
+  "called_high_by_emotion": {
+    "ANG": 0.917,
+    "FEA": 0.408,
+    "HAP": 0.725,
+    "NEU": 0.288,
+    "SAD": 0.114
+  },
+  "test_auc_within_actor": 0.841,
+  "long_speech": {
+    "recordings": 95,
+    "mean_seconds": 34,
+    "auc": 0.877,
+    "auc_within_actor": 0.939,
+    "mean_by_emotion": {
+      "ANG": 81.1,
+      "FEA": 50,
+      "HAP": 66.7,
+      "NEU": 41.6,
+      "SAD": 31.3
+    }
+  }
+}

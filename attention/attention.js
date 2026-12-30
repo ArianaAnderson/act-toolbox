@@ -48,6 +48,7 @@
     }
   };
 
+  // One random letter from a string of letters
   function pick(letters) { return letters[Math.floor(Math.random() * letters.length)]; }
 
   // A shuffled list of true and false with the given number of trues. The
@@ -61,14 +62,18 @@
     return Array(firstFalse).fill(false).concat(list);
   }
 
+  // Which test: the web address ends in ?task=go-no-go or ?task=n-back
   const key = new URLSearchParams(location.search).get("task");
   const task = Object.hasOwn(TASKS, key) ? TASKS[key] : null;
   if (!task) { location.replace("../tests/"); return; }
   const participant = ACT.requireParticipant(key);
   if (!participant) return;
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  // Wait for a number of milliseconds
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  // Wait until the browser is about to redraw the screen
   const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
   let trial = null;          // the letter being answered: { shownAt, time }
   let running = false;
@@ -76,12 +81,14 @@
   let savedRow = null;       // the finished record, for "Save a copy"
   let startedDate = null;
 
+  // Show one screen, hide the others, and move focus to its heading
   function showStep(id) {
     document.querySelectorAll(".step").forEach((step) => { step.hidden = step.id !== id; });
     window.scrollTo(0, 0);
     byId(id).querySelector("h1").focus({ preventScroll: true });
   }
 
+  // Fill in the wording for this test
   document.title = task.name + " | Auditory Core Test";
   byId("welcome-title").textContent = task.name;
   byId("welcome-lead").textContent = task.lead;
@@ -133,6 +140,7 @@
 
   /* ---- Scoring --------------------------------------------------------------- */
 
+  // Turn the answers into the numbers that are stored
   function score(answers) {
     const pressed = (item) => item.time !== null;
     const go = answers.filter((item) => item.press);
@@ -177,11 +185,13 @@
 
   /* ---- Order of the test ------------------------------------------------------ */
 
+  // Ten letters with feedback. Practice is not scored or stored.
   async function practice() {
     await run(task.makeList(PRACTICE_LETTERS), true);
     showStep("step-between");
   }
 
+  // The real test: run it, score it, store it, and show the last screen
   async function test() {
     startedDate = new Date();
     interrupted = false;
@@ -202,6 +212,8 @@
     showStep("step-done");
   }
 
+  /* ---- Connect the buttons and keys ---- */
+
   byId("btn-practice").addEventListener("click", practice);
   byId("btn-again").addEventListener("click", practice);
   byId("btn-test").addEventListener("click", test);
@@ -214,6 +226,7 @@
   byId("btn-save").addEventListener("click", () => {
     ACT.downloadText(ACT.fileName(participant, task.name.replace(/[^A-Za-z0-9]/g, ""), startedDate, "csv"), ACT.toCsv(Object.keys(savedRow), [savedRow]));
   });
+  // Letters cannot be seen if the page is hidden, so the test is marked
   document.addEventListener("visibilitychange", () => { if (document.hidden && running) interrupted = true; });
   window.addEventListener("beforeunload", (event) => { if (running) event.preventDefault(); });
   byId("btn-practice").disabled = false;

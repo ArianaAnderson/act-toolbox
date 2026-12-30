@@ -35,11 +35,17 @@
   const next = new URLSearchParams(location.search).get("next");
   const nextPage = next && Object.hasOwn(TEST_PAGES, next) ? TEST_PAGES[next] : "";
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
   const notice = byId("notice");
   const idInput = byId("participant-id");
   const visitInput = byId("visit");
 
+  const codeInput = byId("access-code");
+  // Access codes need storage, because storage holds the list of codes.
+  const needCode = ACT_CONFIG.requireAccessCode && ACT.storageOn();
+
+  // Show an error at the top. Empty text hides it.
   function showNotice(message) {
     notice.textContent = message;
     notice.hidden = !message;
@@ -57,7 +63,7 @@
   }
 
   // Check the form. Store the ID only when both answers are valid.
-  byId("id-form").addEventListener("submit", (event) => {
+  byId("id-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const id = idInput.value.trim();
     const visit = Number(visitInput.value);
@@ -73,8 +79,21 @@
       return;
     }
 
+    const code = needCode ? codeInput.value.trim() : "";
+    if (needCode) {
+      // Checking takes a moment, so stop a second click from starting another.
+      byId("btn-continue").disabled = true;
+      const answer = code ? await ACT.checkAccess(id, code) : "no";
+      byId("btn-continue").disabled = false;
+      if (answer === "no") {
+        showNotice("This ID and access code do not match. Check both, or ask your study team.");
+        codeInput.focus();
+        return;
+      }
+    }
+
     try {
-      ACT.setParticipant(id, visit);
+      ACT.setParticipant(id, visit, code);
     } catch (error) {
       showNotice("This browser is blocking storage, so the ID cannot be kept. Turn off private browsing or try another browser.");
       return;
@@ -105,6 +124,7 @@
   }
 
   // Everything is connected, so the form can now be used.
+  byId("code-field").hidden = !needCode;
   showCurrentStep();
   byId("btn-continue").disabled = false;
 })();

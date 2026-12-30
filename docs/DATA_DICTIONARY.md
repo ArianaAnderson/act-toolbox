@@ -41,10 +41,12 @@ For tests with several recordings, each value is the average across them. Descri
 | `voice_loudness_sd_db` | How much the loudness varies |
 | `voice_loudness_change_db` | Average loudness change between neighboring moments. Related to shimmer, but not the same measure |
 | `voice_hnr_db` | Harmonics-to-noise ratio. Lower can mean a rougher or breathier voice, or a noisy room |
+| `voice_brightness_db` | Loudness of high sounds (1000 to 5000 Hz) minus low sounds (50 to 1000 Hz). Closer to 0 often means a louder or more strained voice |
 | `voice_speech_pct` | Share of the recording with speech |
 | `voice_pauses` | Number of pauses |
 | `voice_longest_pause_s` | Longest pause, in seconds |
 | `voice_first_response_s` | Time before the first speech, in seconds |
+| `voice_arousal` | Voice Sample and Reading Aloud only. How activated the voice sounds, 0 to 100. Exploratory; **not a stress, anxiety, or PTSD score**. Method and accuracy: [`arousal-model/README.md`](../voice-sample/arousal-model/README.md) |
 
 ## Animal Naming
 
@@ -81,6 +83,7 @@ For tests with several recordings, each value is the average across them. Descri
 
 | Column | Meaning |
 |---|---|
+| `word_list_version` | Words used: 1 is the original Rey lists, 2 is the Geffen alternate lists. Blank in older records, which all used version 1 |
 | `score` | Total of rounds 1 to 5, out of 75 |
 | `recall_a1` to `recall_a7`, `recall_b1` | Words recalled, out of 15 |
 | `repeats_...` | Repeated correct words |
@@ -160,3 +163,14 @@ For tests with several recordings, each value is the average across them. Descri
 | `at_or_above_31` | PCL-5: total of 31 or more |
 | `psychic_anxiety`, `somatic_anxiety` | HAM-A subtotals |
 | `suicide_item` | HAM-D item 3. Any value above 0 needs the study's safety plan |
+
+## Links to outside standards
+
+| Item | Standard |
+|---|---|
+| PHQ-9 `score` | [LOINC 44261-6](https://loinc.org/44261-6) |
+| GAD-7 `score` | [LOINC 70274-6](https://loinc.org/70274-6) |
+| `started`, `ended`, `received` | ISO 8601 dates and times, in UTC |
+| The software itself | [CodeMeta](https://codemeta.github.io/) (`codemeta.json`) and [Citation File Format](https://citation-file-format.github.io/) (`CITATION.cff`) |
+
+Other measures have not been matched to a standard code. Do not assume a code exists.

@@ -15,13 +15,15 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 
 **Private storage is connected.** Scores from every test go to the private Google Sheet "ACT study data" in Dr. Anderson's personal Gmail account, and a copy stays in the browser. Voice recordings are not uploaded. Personal Gmail has no HIPAA agreement, so use test data only until UCLA approves the storage. See [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md). This is a research prototype. Automatic scores have not been validated against trained human scorers.
 
+**Access codes are built but off.** Participants enter a study ID only. See [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md) to turn codes on.
+
 | Test | Folder |
 |---|---|
 | Animal Naming | `animal-naming/` |
 | Digit Span | `digit-span/` |
-| Word List (Rey Auditory Verbal Learning Test) | `word-list/` |
+| Word List (Rey Auditory Verbal Learning Test), two versions | `word-list/` |
 | FAS (letter fluency) | `verbal-fluency/` |
-| Voice Sample (voice measures, experimental emotion estimate) | `voice-sample/` |
+| Voice Sample (voice measures, exploratory voice arousal and emotion estimates) | `voice-sample/` |
 | Hearing Check, Story Recall (two parts), Oral Trail Making, Color and Word (Stroop method), Action Fluency, Reading Aloud | `spoken-tasks/` |
 | Go/No-Go, 2-Back | `attention/` |
 | PCL-5, PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
@@ -46,6 +48,8 @@ tests/index.html + tests.js  (participant ID, then choose a test)
 Shared files in assets/:
    every test page     act.css, config.js, session.js
    voice tests         voice.js --> transcriber.js --> vocal.js
+   Voice Sample and
+   Reading Aloud       transcriber.js --> arousal.js --> arousal-model.js
    FAS, Word List,
    Voice Sample, and
    spoken-tasks/       review.js
@@ -54,6 +58,9 @@ Shared files in assets/:
 Where scores go:
    session.js --> this browser
               --> storage/Code.gs --> private Google Sheet
+
+How the voice arousal model was made, run by hand on a computer:
+   CREMA-D recordings --> voice-sample/arousal-model/ --> assets/arousal-model.js
 
 Original method, separate from the website, run by hand on a computer:
    WAV recording --> animal-naming/scoring/Animals_11_28_22.py --> score text file
@@ -67,6 +74,8 @@ Original method, separate from the website, run by hand on a computer:
 |---|---|
 | `index.html` | ACT home page. Its styles are inside the file. |
 | `README.md` | This guide. |
+| `CITATION.cff` | How to cite this software. GitHub reads it for the "Cite this repository" button. |
+| `codemeta.json` | Software description in the CodeMeta standard, for research catalogs. JSON cannot hold comments. |
 | `.gitignore` | Keeps voice recordings, transcripts, and score files out of GitHub. |
 | `.nojekyll` | Tells GitHub Pages to publish the files exactly as they are. |
 
@@ -74,12 +83,14 @@ Original method, separate from the website, run by hand on a computer:
 
 | File | Purpose |
 |---|---|
-| `config.js` | Study settings: storage address, recording upload, speech models, Word List and Story Recall delays. |
+| `config.js` | Study settings: storage address, recording upload, speech models, Word List and Story Recall delays, access codes. |
 | `act.css` | Colors, fonts, buttons, and layout for the test pages. |
-| `session.js` | Remembers the participant ID, keeps session records, sends them to storage, names files, and builds CSV files. |
+| `session.js` | Remembers the participant ID, keeps session records, sends them to storage, checks access codes, names files, and builds CSV files. |
 | `voice.js` | Microphone, recording, WAV files, and spoken instructions. |
 | `transcriber.js` | Turns recordings into words inside the browser, with the Whisper speech model. Also runs the emotion model. |
-| `vocal.js` | Measures pitch, loudness, pauses, and voice quality. |
+| `vocal.js` | Measures pitch, loudness, brightness, pauses, and voice quality. |
+| `arousal.js` | Turns the voice measures into voice arousal, from 0 to 100. |
+| `arousal-model.js` | The numbers `arousal.js` uses. Made by `train_arousal.py`; do not edit by hand. |
 | `review.js` | Staff section for playing recordings, correcting words, and saving files. |
 
 ### `tests/`: the Tests tab
@@ -87,7 +98,7 @@ Original method, separate from the website, run by hand on a computer:
 | File | Purpose |
 |---|---|
 | `index.html` | Participant ID form and list of tests. |
-| `tests.js` | Checks the ID and opens the chosen test. |
+| `tests.js` | Checks the ID, and the access code if used, and opens the chosen test. |
 | `records.html` | Session records page for the study team. |
 | `records.js` | Lists, downloads, and deletes session records. |
 
@@ -132,10 +143,12 @@ Digit Span uses the standard stopping rule: a direction ends when both tries at 
 | File | Purpose |
 |---|---|
 | `index.html` | Screens for both parts. |
-| `word-list.js` | Speaks the lists, records recall, runs part 2, and saves scores. |
-| `words.js` | The words and the scoring rules. |
+| `word-list.js` | Chooses the word version, speaks the lists, records recall, runs part 2, and saves scores. |
+| `words.js` | Both versions of the words, and the scoring rules. |
 
-The 15 new words in the yes or no part were chosen for this site. They are not the published recognition form, so published norms for that part do not apply.
+Version 1 uses the original Rey lists. Version 2 uses the [Geffen alternate lists](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488610/). Odd visits get version 1 and even visits get version 2, unless staff choose. Part 2 always uses the version from part 1.
+
+The 15 new words in each version's in the yes or no part were chosen for this site. They are not the published recognition form, so published norms for that part do not apply.
 
 ### `verbal-fluency/`: FAS
 
@@ -151,6 +164,19 @@ The 15 new words in the yes or no part were chosen for this site. They are not t
 |---|---|
 | `index.html` | Instructions, recording, and result screens. |
 | `voice-sample.js` | Records 60 seconds of speech, and shows voice measures and the optional emotion estimate. |
+
+### `voice-sample/arousal-model/`: how voice arousal was made and checked
+
+The website does not use these files.
+
+| File | Purpose |
+|---|---|
+| `README.md` | Data, method, results, limits, and steps to repeat it. |
+| `extract_features.mjs` | Step 1. Measures every public recording with the website's own code. |
+| `train_arousal.py` | Step 2. Fits the model, checks it on new speakers, and writes `assets/arousal-model.js`. |
+| `check_long_speech.mjs` | Step 3. Checks longer speech. |
+| `read_wav.mjs` | Opens WAV files for steps 1 and 3. |
+| `results.json` | Accuracy figures written by steps 2 and 3. |
 
 ### `spoken-tasks/`: seven spoken tests on one page
 

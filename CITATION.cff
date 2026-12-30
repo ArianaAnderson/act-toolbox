@@ -1,0 +1,19 @@
+# How to cite this software, in the Citation File Format.
+# GitHub reads this file for the "Cite this repository" button.
+# No license is listed because one has not been chosen yet.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Auditory Core Test (ACT) Toolbox"
+abstract: "Research prototype for remote, voice-based assessment of cognition, psychiatric symptoms, and vocal affect. Not clinically validated."
+authors:
+  - family-names: Anderson
+    given-names: Ariana
+    affiliation: "University of California, Los Angeles"
+repository-code: "https://github.com/ArianaAnderson/act-toolbox"
+url: "https://arianaanderson.github.io/act-toolbox/"
+keywords:
+  - neuropsychology
+  - speech
+  - cognition
+  - PTSD

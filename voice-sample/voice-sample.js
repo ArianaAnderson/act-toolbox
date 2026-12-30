@@ -3,7 +3,7 @@
    ==========================================================================
    Records, then stores the measures from ../assets/vocal.js. The emotion
    estimate runs only when study staff choose it, because it is exploratory and
-   needs another download.
+   needs another download. Voice arousal, also exploratory, is always included.
    ========================================================================== */
 
 (function () {
@@ -23,26 +23,33 @@
     voice_loudness_db: "Loudness (dB, relative)",
     voice_loudness_sd_db: "Loudness variation (dB)",
     voice_loudness_change_db: "Loudness unsteadiness (dB)",
+    voice_brightness_db: "Brightness, high against low sound (dB)",
     voice_hnr_db: "Voice clarity, harmonics to noise (dB)",
     voice_speech_pct: "Time spent speaking (%)",
     voice_pauses: "Pauses of half a second or more",
     voice_longest_pause_s: "Longest pause (seconds)",
     voice_first_response_s: "Time before speaking (seconds)",
-    words_per_minute: "Words per minute"
+    words_per_minute: "Words per minute",
+    voice_arousal: "Voice arousal, exploratory (0 to 100)"
   };
   // Labels used by the emotion model
   const EMOTIONS = { ANG: "Anger", CAL: "Calm", DIS: "Disgust", FEA: "Fear", HAP: "Happiness", NEU: "Neutral", SAD: "Sadness", SUR: "Surprise" };
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  // Wait for a number of milliseconds
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  // The recording in progress, whether one is running, and the stored record
   let current = null;
   let running = false;
   let recordId = "";
 
+  // Show one screen, hide the others, and move focus to its heading
   function showStep(id) {
     document.querySelectorAll(".step").forEach((step) => { step.hidden = step.id !== id; });
     byId(id).querySelector("h1").focus();
   }
+  // Show a message at the top. Empty text hides it.
   function showNotice(message) {
     byId("notice").textContent = message;
     byId("notice").hidden = !message;
@@ -50,15 +57,18 @@
 
   /* ---- Measures ----------------------------------------------------------- */
 
+  // Number of words in some text
   const countWords = (text) => (text.match(/[A-Za-z0-9']+/g) || []).length;
 
+  // The staff section: the recording, its words, and corrections
   const review = ACTReview.create({
     box: byId("review"), saveAll: byId("btn-save"), status: byId("score-status"), progress: byId("score-progress"),
-    participant: participant, testName: "VoiceSample",
+    participant: participant, testName: "VoiceSample", connected: true,
     score: (item) => ({ summary: countWords(item.transcript) + " words" }),
     onChange: saveMeasures
   });
 
+  // Store the measures and list them for staff. Runs again after a correction.
   function saveMeasures() {
     const item = review.items[0];
     if (!recordId || !item || item.state === "waiting") return;
@@ -77,6 +87,7 @@
     }));
   }
 
+  // Runs only when staff press the button. Shows each emotion as a percent.
   async function estimateEmotion() {
     const status = byId("affect-status");
     byId("btn-affect").disabled = true;
@@ -99,6 +110,7 @@
 
   /* ---- Recording ----------------------------------------------------------- */
 
+  // Runs when "Set up microphone" is pressed
   async function setUp() {
     showNotice("");
     byId("btn-mic").disabled = true;
@@ -112,6 +124,7 @@
     byId("btn-mic").disabled = false;
   }
 
+  // Count down, record, store the session, and show the last screen
   async function run() {
     running = true;
     byId("countdown").textContent = COUNTDOWN_SECONDS;
@@ -151,10 +164,13 @@
     showStep("step-done");
   }
 
+  /* ---- Connect the buttons ---- */
+
   byId("btn-mic").addEventListener("click", setUp);
   byId("btn-start").addEventListener("click", run);
   byId("btn-stop").addEventListener("click", () => { if (current) current.stop(); });
   byId("btn-affect").addEventListener("click", estimateEmotion);
+  // Ask before leaving with work unfinished or a recording not saved
   window.addEventListener("beforeunload", (event) => { if (running || review.busy() || review.unsaved()) event.preventDefault(); });
   byId("btn-mic").disabled = false;
 })();

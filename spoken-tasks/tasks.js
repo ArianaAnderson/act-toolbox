@@ -7,6 +7,7 @@
      tip         optional extra line in the list of tips
      follows     optional name of the test that must come first
      next        optional line on the last screen
+     connected   optional. true for ordinary speech, which adds voice arousal
      parts       [{ key, title, text, prompt, seconds, say, show, score }]
                    seconds  longest recording
                    say      words spoken by the browser just before recording
@@ -36,17 +37,22 @@ const SPOKEN_TASKS = (function () {
   "use strict";
 
   const S = SpokenScoring;
+  // Shortcut for a new page element with its details filled in
   const make = (tag, details) => Object.assign(document.createElement(tag), details || {});
+  // Whole percent, or 0 if there is nothing to divide by
   const percent = (part, whole) => (whole ? Math.round(100 * part / whole) : 0);
+  // "1 error" or "2 errors"
   const errorText = (count) => count + (count === 1 ? " error" : " errors");
   // Names of the words or ideas that earned a point
   const listCounted = (result) => result.words.filter((word) => word.counted).map((word) => word.text).join(", ");
 
   /* ---- Oral Trail Making --------------------------------------------------- */
 
+  // Part A: "1" to "25". Part B: 1, a, 2, b, and so on, ending at 13.
   const COUNT = Array.from({ length: 25 }, (_, i) => String(i + 1));
   const SWITCH = COUNT.slice(0, 13).flatMap((number, i) => (i < 12 ? [number, "abcdefghijkl"[i]] : [number]));
 
+  // Scores a part against the order it should be said in
   const scoreCounting = (expected) => (item) => {
     const result = S.sequence(S.counting(item.transcript), expected);
     return Object.assign(result, { summary: result.correct + " of 25 in order, " + errorText(result.errors) });
@@ -73,6 +79,7 @@ const SPOKEN_TASKS = (function () {
 
   /* ---- Color and Word (Stroop method) -------------------------------------- */
 
+  // The three colors, and how many items each part shows
   const COLORS = ["red", "blue", "green"];
   const ITEMS = 100;
 
@@ -130,6 +137,7 @@ const SPOKEN_TASKS = (function () {
 
   /* ---- Story Recall --------------------------------------------------------- */
 
+  // Read aloud by the browser. If this changes, change IDEAS to match.
   const STORY = "Maria drove a bakery truck in the town of Ashford. On a rainy Tuesday morning, she stopped near a bridge, because a small brown dog was sitting in the road. It wore a blue collar, but it had no name tag. She gave it half of her cheese sandwich, and took it to the school across the street. A boy named Daniel ran outside. The dog was his, and it had been missing for three weeks. The next day, his grandmother sent Maria a basket of peaches.";
 
   // The 25 ideas that earn a point, with the wordings that count.
@@ -143,6 +151,7 @@ const SPOKEN_TASKS = (function () {
     ["missing", /\b(missing|lost|gone|disappeared)\b/], ["three weeks", /\b(three|3) weeks\b/],
     ["grandmother", /\bgrand(mother|ma|mom)\b/], ["basket", /\bbasket\b/], ["peaches", /\bpeach(es)?\b/]
   ];
+  // Counts the ideas in the words said, or as changed by staff
   const scoreStory = (item) => {
     const result = S.story(item.transcript, IDEAS, item.choices);
     return Object.assign(result, { summary: result.score + " of " + IDEAS.length + " ideas" });
@@ -209,6 +218,7 @@ const SPOKEN_TASKS = (function () {
 
   const reading = {
     name: "Reading Aloud",
+    connected: true,
     lead: "Read a short passage out loud in your normal voice.",
     text: "Read at your usual speed. If you make a mistake, keep going. Everyone reads the same words, so voices can be compared fairly.",
     parts: [{

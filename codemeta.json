@@ -1,0 +1,39 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "type": "SoftwareSourceCode",
+  "name": "Auditory Core Test (ACT) Toolbox",
+  "description": "Research prototype for remote, voice-based assessment of cognition, psychiatric symptoms, and vocal affect. Not clinically validated.",
+  "author": [
+    {
+      "type": "Person",
+      "givenName": "Ariana",
+      "familyName": "Anderson",
+      "affiliation": {
+        "type": "Organization",
+        "name": "University of California, Los Angeles"
+      }
+    }
+  ],
+  "codeRepository": "https://github.com/ArianaAnderson/act-toolbox",
+  "url": "https://arianaanderson.github.io/act-toolbox/",
+  "programmingLanguage": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Python",
+    "Google Apps Script"
+  ],
+  "runtimePlatform": "Web browser",
+  "developmentStatus": "wip",
+  "funder": {
+    "type": "Organization",
+    "name": "Brain & Behavior Research Foundation"
+  },
+  "funding": "Grant #34030",
+  "keywords": [
+    "neuropsychology",
+    "speech",
+    "cognition",
+    "PTSD"
+  ]
+}

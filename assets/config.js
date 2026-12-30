@@ -14,6 +14,11 @@ const ACT_CONFIG = {
   // folder. Turn on only if the approved protocol covers storing voices there.
   uploadRecordings: false,
 
+  // true asks each participant for an access code as well as an ID. First fill
+  // in the Participants tab and publish the current storage/Code.gs, or nobody
+  // can start. Steps: docs/STORAGE_SETUP.md
+  requireAccessCode: false,
+
   // Speech models, from most to least accurate. Any Whisper model from Hugging
   // Face in ONNX format works, so newer ones can be tried here.
   largeSpeechModel: "onnx-community/whisper-small.en",  // about 250 MB, for computers

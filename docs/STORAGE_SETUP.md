@@ -25,13 +25,25 @@ The address is visible in the public website code, so someone could send false r
 
 A refused record stays in that browser and is listed as "Waiting to send" on the Session records page.
 
+## Turn on access codes (optional)
+
+A personal code makes it harder to send a record under someone else's ID. **Follow this order**, or participants will be able to continue without a real check.
+
+1. Update the live script: paste all of [`storage/Code.gs`](../storage/Code.gs), save, then **Deploy > Manage deployments > Edit > New version > Deploy**. The script connected on December 29, 2026 is older and does not check codes.
+2. In the Participants tab, type `access_code` in cell B1. Format both columns as plain text.
+3. List each participant ID with its own random code of 8 or more characters. A blank code means that ID needs none.
+4. Set `requireAccessCode` to `true` in [`assets/config.js`](../assets/config.js) and commit.
+5. Try a wrong code, then the right one.
+
+See [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md) for the limits.
+
 ## What is stored
 
 | Tab or folder | Contents |
 |---|---|
 | Records | One row for each test session. Later corrections update the same row. |
 | History | Every version of every record, with the time received. |
-| Participants | Approved participant IDs. Optional. |
+| Participants | Approved participant IDs and access codes. Optional. |
 | ACT recordings (private) | Drive folder with voice recordings, only if turned on. |
 
 [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) explains the columns.
@@ -42,4 +54,4 @@ Paste the new code, then use **Deploy > Manage deployments > Edit > New version*
 
 ## Testing status
 
-On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. An Animal Naming test taken as `TEST01` also arrived. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections, the approved ID list, and recording uploads.
+On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. An Animal Naming test taken as `TEST01` also arrived. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections, the approved ID list, access codes, and recording uploads.

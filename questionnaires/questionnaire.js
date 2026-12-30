@@ -9,18 +9,22 @@
 (function () {
   "use strict";
 
+  // Which form: the web address ends in, for example, ?form=pcl-5
   const key = new URLSearchParams(location.search).get("form");
   const form = Object.hasOwn(ACT_FORMS.forms, key) ? ACT_FORMS.forms[key] : null;
   if (!form) { location.replace("../tests/"); return; }
   const participant = ACT.requireParticipant(key);
   if (!participant) return;
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  // Shortcut for a new page element with its details filled in
   const make = (tag, details) => Object.assign(document.createElement(tag), details || {});
   const startedDate = new Date();
   let changed = false;   // true once something is answered and not yet saved
   let savedRow = null;   // the finished record, for "Save a copy"
 
+  // Show a message at the top. Empty text hides it.
   function showNotice(message) {
     byId("notice").textContent = message;
     byId("notice").hidden = !message;
@@ -43,6 +47,7 @@
     byId("questions").append(field);
   }
 
+  // One group of answers for each question
   form.items.forEach((item, i) => {
     const choices = item.choices || form.choices;
     const group = make("fieldset", { className: "question", id: "question-" + (i + 1), tabIndex: -1 });
@@ -61,6 +66,7 @@
     group.append(list);
     byId("questions").append(group);
   });
+  // Runs each time an answer is chosen
   byId("form").addEventListener("change", (event) => {
     changed = true;
     const group = event.target.closest(".question");
@@ -81,6 +87,7 @@
 
   /* ---- Finish --------------------------------------------------------------- */
 
+  // Runs when Finish is pressed: check, score, store, and show the last screen
   byId("form").addEventListener("submit", (event) => {
     event.preventDefault();
     const answers = new FormData(byId("form"));
@@ -138,11 +145,13 @@
     window.scrollTo(0, 0);
   });
 
+  // Save one spreadsheet row with every answer
   byId("btn-save").addEventListener("click", () => {
     changed = false;
     ACT.downloadText(ACT.fileName(participant, form.name.replace("-", ""), startedDate, "csv"), ACT.toCsv(Object.keys(savedRow), [savedRow]));
   });
 
+  // Ask before leaving with answers that are not stored
   window.addEventListener("beforeunload", (event) => { if (changed) event.preventDefault(); });
   byId("btn-finish").disabled = false;
 })();

@@ -11,7 +11,7 @@ What the proposal and abstract describe, and where it stands.
 | Animal Naming | Done | `animal-naming/` |
 | Digit Span | Done, voice or keypad answers | `digit-span/` |
 | FAS | Done | `verbal-fluency/` |
-| Hopkins or Rey verbal learning | Done with the Rey, the main choice. A rights check is drafted. The Hopkins and CVLT are optional and need a license | `word-list/` |
+| Hopkins or Rey verbal learning | Done with the Rey, the main choice, in two versions for repeat visits. A rights check is drafted. The Hopkins and CVLT are optional and need a license | `word-list/` |
 | PCL-5 | Done | `questionnaires/` |
 | HAM-A, HAM-D | Done, completed by a trained rater. The abstract calls them self-reports, but they are clinician ratings | `questionnaires/` |
 | PHQ-9, GAD-7 | Done. Self-reports of depression and anxiety, added because HAM-A and HAM-D need a trained rater | `questionnaires/` |
@@ -20,8 +20,8 @@ What the proposal and abstract describe, and where it stands.
 | Episodic memory for a story | Done. Added to go with the Word List | `spoken-tasks/` |
 | Hearing and equipment check | Done. Added; not a medical hearing test | `spoken-tasks/` |
 | CAPS-5 | Partial. Score entry only; the interview must be requested from the National Center for PTSD | `questionnaires/` |
-| Vocal pitch, tone, tension, stress | Partial. Pitch, loudness, pauses, and voice quality are measured. No validated measure of tension or stress | `assets/vocal.js` |
-| Affect recognition trained on public data | Partial. Uses an existing public model, trained on acted speech. Reading Aloud gives the same words for every voice. The lab's own model is not retrained or included | `voice-sample/` |
+| Vocal pitch, tone, tension, stress | Partial. Pitch, loudness, brightness, pauses, and voice quality are measured. Voice arousal is an exploratory stand-in for tension. It is not a validated stress measure, and misses much acted fear | `assets/vocal.js`, `assets/arousal.js` |
+| Affect recognition trained on public data | Partial. The voice arousal model was trained for this project on CREMA-D, a public set of acted speech, and checked on new speakers. The emotion estimate is an existing public model. Neither is tested in PTSD. The lab's own model is not retrained or included | `voice-sample/arousal-model/` |
 
 ## Platform
 
@@ -31,14 +31,15 @@ What the proposal and abstract describe, and where it stands.
 | Spoken instructions and items | Done | `assets/voice.js` |
 | Replaceable speech models | Done, one setting | `assets/config.js` |
 | Modular design | Done | One folder for each test or group of tests |
-| Persistent identifiers and metadata standards | Partial. Permanent IDs, schema version, and data dictionary. Not mapped to an outside standard | `docs/DATA_DICTIONARY.md` |
+| Persistent identifiers and metadata standards | Partial. Permanent IDs, schema version, data dictionary, CodeMeta and citation files, and LOINC codes for PHQ-9 and GAD-7. Other measures are not matched, and there is no DOI yet | `docs/DATA_DICTIONARY.md`, `codemeta.json`, `CITATION.cff` |
 | Longitudinal follow-up | Done | Visit numbers and visit comparison |
-| Practice effects | Partial. Change is shown, not corrected. The Word List has one form only | `tests/records.html` |
+| Practice effects | Partial. Change is shown, not corrected. The Word List has two versions, by visit. Story Recall and FAS have one | `tests/records.html`, `word-list/words.js` |
 | Central storage of scores and recordings | Scores: connected, in personal Gmail for now. Recordings: built, turned off | `storage/Code.gs`, `docs/STORAGE_SETUP.md` |
-| Authentication and authorization | Partial. Staff access is through Google. Participants use codes, not logins | `docs/PRIVACY_SECURITY.md` |
+| Authentication and authorization | Partial. Staff access is through Google. Participants use study IDs. Personal access codes are built and tested against an imitation of Google, but off until the live storage script is updated | `docs/PRIVACY_SECURITY.md`, `docs/STORAGE_SETUP.md` |
 | HIPAA-level privacy | Needs UCLA approval | `docs/PRIVACY_SECURITY.md` |
 | Security testing | Partial. Developer checks only | `docs/PRIVACY_SECURITY.md` |
 | Documentation, user guide, training | Done | `docs/` |
+| Open-source release | Partial. The code is public, but has no license yet, so others have no clear right to reuse it. Needs a decision by Dr. Anderson and UCLA | `README.md` |
 
 ## Still needed for validation
 

@@ -60,6 +60,19 @@
       <!-- Off until the script is ready, so an early click is not lost. -->
       <button class="btn primary" id="btn-mic" type="button" disabled>Set up microphone</button>
       <p class="hint">You will hear a short test message. Your browser will ask to use the microphone.</p>
+      <!-- Which set of words to use. Set from the visit number. Hidden in part 2,
+           which must use the same words as part 1. -->
+      <details class="staff" id="version-field">
+        <summary>For study staff: word version</summary>
+        <div class="field">
+          <label for="word-version">Words to use</label>
+          <select id="word-version" aria-describedby="version-help">
+            <option value="1">Version 1</option>
+            <option value="2">Version 2</option>
+          </select>
+          <p class="hint" id="version-help">Chosen from the visit number: version 1 for odd visits, version 2 for even visits. Change it only if your study plan says so.</p>
+        </div>
+      </details>
       <p class="hint" id="restart-line" hidden><button class="btn secondary" id="btn-restart" type="button">Start a new test instead</button></p>
     </section>
 

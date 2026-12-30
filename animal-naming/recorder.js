@@ -39,6 +39,7 @@
   const SPEECH_SAMPLE_RATE = 16000;  // samples per second the speech model needs
 
   /* ---- Page elements ----------------------------------------------------- */
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
   const steps = document.querySelectorAll(".step");
   const levelBars = document.querySelectorAll(".level-fill");
@@ -105,6 +106,8 @@
 
   /* ---- Step 1: microphone permission ------------------------------------- */
 
+  // Runs when "Set up microphone" is pressed. Asks permission, starts the level
+  // bar, and moves to the ready screen.
   async function setUpMicrophone() {
     showNotice("");
     startTranscriber();  // begin the download now, so scoring is quicker later
@@ -193,6 +196,7 @@
 
   /* ---- Steps 2 and 3: countdown, then record ----------------------------- */
 
+  // Runs when "Start" is pressed. Counts down, then starts the recording.
   async function startTest() {
     showNotice("");
     showStep("step-countdown");
@@ -242,6 +246,8 @@
 
   /* ---- Step 4: turn the recording into a WAV file ------------------------ */
 
+  // Runs once the recording stops. Makes the file, stores the session record,
+  // shows the last screen, and starts scoring.
   async function prepareFile(pieces) {
     releaseMicrophone();
     if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
@@ -312,6 +318,7 @@
   function makeWav(audio, sampleCount) {
     const HEADER_BYTES = 44;
     const view = new DataView(new ArrayBuffer(HEADER_BYTES + sampleCount * 2));
+    // Put letters into the file, one byte each
     const writeText = (offset, text) => {
       for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
     };
@@ -368,6 +375,7 @@
     transcriber.postMessage({ type: "load", model: SPEECH_MODEL });
   }
 
+  // The worker could not start. Close it, so the next try begins fresh.
   function transcriberFailed() {
     if (transcriber) transcriber.terminate();
     transcriber = null;
@@ -394,6 +402,7 @@
     transcriber.postMessage({ type: "transcribe", id: scoringId, model: SPEECH_MODEL, audio: speechAudio });
   }
 
+  // Status line and bar while scoring. fraction is 0 to 1.
   function showScoreProgress(message, fraction) {
     byId("score-status").textContent = message;
     byId("score-progress").hidden = false;
@@ -474,6 +483,7 @@
 
   /* ---- Step 5: save or record again -------------------------------------- */
 
+  // Go back to the first screen. The session record already made is kept.
   function recordAgain() {
     // An unsaved recording needs a second click before it is thrown away.
     if (unsaved && !confirmDiscard) {

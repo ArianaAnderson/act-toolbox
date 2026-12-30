@@ -17,6 +17,7 @@
 const FASScorer = (function () {
   "use strict";
 
+  // Turns a list of words into a set, which is quick to search
   const set = (text) => new Set(text.split(" "));
 
   // Usually filler or joining words rather than answers.

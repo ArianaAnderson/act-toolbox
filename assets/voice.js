@@ -1,7 +1,8 @@
 /* ==========================================================================
    ACT voice tools, shared by the spoken tests
    ==========================================================================
-   Used by verbal-fluency/, word-list/, voice-sample/, and digit-span/.
+   Used by verbal-fluency/, word-list/, voice-sample/, spoken-tasks/, and
+   digit-span/.
    Animal Naming came first and has its own copy of these steps in recorder.js.
 
      ACTVoice.openMicrophone()            ask permission and start the level bar
@@ -70,6 +71,7 @@ const ACTVoice = (function () {
     heardVoice = false;
     let told = false;
     const bars = document.querySelectorAll(".level-fill");
+    // Runs before each screen redraw until closeMicrophone() removes analyser.
     (function drawLevel() {
       if (!analyser) return;
       const samples = new Float32Array(analyser.fftSize);
@@ -83,6 +85,7 @@ const ACTVoice = (function () {
     })();
   }
 
+  // Turn the microphone off. The browser's recording light goes out.
   function closeMicrophone() {
     if (stream) stream.getTracks().forEach((track) => track.stop());
     stream = null;
@@ -98,7 +101,7 @@ const ACTVoice = (function () {
   // options.onTick(secondsLeft, fractionDone) runs several times a second.
   function record(seconds, options) {
     const settings = options || {};
-    const pieces = [];
+    const pieces = [];       // recorded audio, as the browser delivers it
     const recorder = new MediaRecorder(stream);
     let startedAt = 0;
     let startedDate = null;
@@ -106,8 +109,9 @@ const ACTVoice = (function () {
     let timer = 0;
     heardVoice = false;  // now tracks this recording only
 
+    // Safe to call twice, for example by the timer and the button
     const stop = () => { if (recorder.state !== "inactive") recorder.stop(); };
-    onLost = stop;
+    onLost = stop;  // keep what was said if the microphone is unplugged
 
     const finished = new Promise((resolve, reject) => {
       recorder.addEventListener("dataavailable", (event) => { if (event.data.size) pieces.push(event.data); });
@@ -166,6 +170,7 @@ const ACTVoice = (function () {
   function makeWav(audio, sampleCount) {
     const HEADER_BYTES = 44;
     const view = new DataView(new ArrayBuffer(HEADER_BYTES + sampleCount * 2));
+    // Put letters into the file, one byte each
     const text = (offset, value) => Array.from(value).forEach((letter, i) => view.setUint8(offset + i, letter.charCodeAt(0)));
     // Standard WAV header. "true" means little-endian, which WAV requires.
     text(0, "RIFF");
@@ -191,10 +196,12 @@ const ACTVoice = (function () {
 
   /* ---- Listening: speech to text and voice analysis ------------------------ */
 
-  let worker = null;
-  let lastJob = 0;
+  let worker = null;       // transcriber.js, once started
+  let lastJob = 0;         // number of the newest job
   const jobs = new Map();  // job number -> { resolve, reject, onProgress }
 
+  // Start transcriber.js in the background and pass its messages to the job
+  // each one belongs to.
   function startWorker() {
     if (worker) return;
     worker = new Worker("../assets/transcriber.js", { type: "module" });
@@ -216,6 +223,7 @@ const ACTVoice = (function () {
     });
   }
 
+  // Give the worker one job. Returns a promise of its result message.
   function runJob(message, onProgress) {
     return new Promise((resolve, reject) => {
       lastJob += 1;
@@ -230,17 +238,19 @@ const ACTVoice = (function () {
     });
   }
 
+  // Download the model while the participant reads the instructions.
   function loadSpeechModel(model) {
     try { startWorker(); worker.postMessage({ type: "load", model: model || defaultModel }); } catch (error) { /* transcribe() reports it */ }
   }
 
   // Promise of { text, voice }. Rejects if the recording cannot be transcribed.
-  function transcribe(audio, onProgress, model) {
+  // connected is true for ordinary speech, which adds voice arousal.
+  function transcribe(audio, onProgress, model, connected) {
     if (!audio) return Promise.reject(new Error("The recording could not be prepared."));
-    return runJob({ type: "transcribe", model: model || defaultModel, audio: audio }, onProgress);
+    return runJob({ type: "transcribe", model: model || defaultModel, audio: audio, connected: Boolean(connected) }, onProgress);
   }
 
-  // Promise of { affect }.
+  // Promise of { affect }, for example { affect: { NEU: 0.7, SAD: 0.3 } }.
   function estimateAffect(audio, onProgress) {
     return runJob({ type: "affect", model: ACT_CONFIG.affectModel, audio: audio }, onProgress);
   }

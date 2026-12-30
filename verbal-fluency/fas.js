@@ -18,7 +18,9 @@
   const TEST_SECONDS = 60;
   const COUNTDOWN_SECONDS = 3;
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  // Wait for a number of milliseconds
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let position = 0;          // which letter is next
   let current = null;        // the recording in progress
@@ -27,10 +29,12 @@
   let startedDate = null;
   let endedEarly = false;    // true if any letter was stopped before a minute
 
+  // Show one screen, hide the others, and move focus to its heading
   function showStep(id) {
     document.querySelectorAll(".step").forEach((step) => { step.hidden = step.id !== id; });
     byId(id).querySelector("h1").focus();
   }
+  // Show a message at the top. Empty text hides it.
   function showNotice(message) {
     byId("notice").textContent = message;
     byId("notice").hidden = !message;
@@ -38,6 +42,7 @@
 
   /* ---- Scores ------------------------------------------------------------ */
 
+  // The staff section: recordings, words, and scores for each letter
   const review = ACTReview.create({
     box: byId("review"), saveAll: byId("btn-save"), status: byId("score-status"), progress: byId("score-progress"),
     participant: participant, testName: "FAS",
@@ -48,6 +53,7 @@
     onChange: saveScores
   });
 
+  // Words counted for one letter, or "" if it is not ready
   const letterScore = (key) => {
     const item = review.items.find((entry) => entry.key === key);
     return item && item.result && item.state !== "waiting" ? item.result.score : "";
@@ -74,6 +80,7 @@
 
   /* ---- Running the test -------------------------------------------------- */
 
+  // Runs when "Set up microphone" is pressed
   async function setUp() {
     showNotice("");
     byId("btn-mic").disabled = true;
@@ -88,12 +95,14 @@
     byId("btn-mic").disabled = false;
   }
 
+  // The screen before each letter. It does not say which letter is next.
   function showLetterIntro() {
     byId("letter-title").textContent = "Letter " + (position + 1) + " of " + LETTERS.length;
     byId("btn-letter").disabled = false;
     showStep("step-letter");
   }
 
+  // One letter: count down, record for a minute, then move on
   async function runLetter() {
     byId("btn-letter").disabled = true;
     running = true;
@@ -131,6 +140,8 @@
     else finish();
   }
 
+  // After the last letter: store the session and show the last screen.
+  // The total is added when the words are ready.
   function finish() {
     running = false;
     ACTVoice.closeMicrophone();
@@ -144,6 +155,8 @@
     saveScores();
     showStep("step-done");
   }
+
+  /* ---- Connect the buttons ---- */
 
   byId("btn-mic").addEventListener("click", setUp);
   byId("btn-start").addEventListener("click", showLetterIntro);

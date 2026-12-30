@@ -36,8 +36,10 @@
   const DIGIT_INTERVAL = 1000;  // milliseconds between the starts of digits
 
   /* ---- Page elements ------------------------------------------------------- */
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
   const steps = document.querySelectorAll(".step");
+  // Wait for a number of milliseconds
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   /* ---- State --------------------------------------------------------------- */
@@ -73,6 +75,7 @@
 
   /* ---- Answering ----------------------------------------------------------- */
 
+  // Show the digits so far. Done and Delete work only when there are some.
   function showTyped() {
     byId("answer").textContent = typed;
     byId("btn-submit").disabled = typed === "" || listening;
@@ -99,6 +102,7 @@
 
   // Words the speech model may write for a spoken digit.
   const SPOKEN = { one: 1, won: 1, two: 2, to: 2, too: 2, three: 3, tree: 3, four: 4, for: 4, fore: 4, five: 5, six: 6, sex: 6, seven: 7, eight: 8, ate: 8, nine: 9 };
+  // "five, two, 7" becomes "527". Words that are not digits are skipped.
   const findDigits = (text) => (text.toLowerCase().match(/[a-z]+|[1-9]/g) || []).map((part) => SPOKEN[part] || (/[1-9]/.test(part) ? part : "")).join("");
 
   // First press starts listening, second press stops. It also stops by itself.
@@ -144,12 +148,16 @@
     showTyped();
   }
 
+  // Keypad and keyboard. These do nothing unless an answer is expected and the
+  // microphone is not listening. 20 digits is more than any set.
   function addDigit(digit) {
     if (submitAnswer && !listening && typed.length < 20) { typed += digit; showTyped(); }
   }
+  // Remove the last digit
   function deleteDigit() {
     if (submitAnswer && !listening) { typed = typed.slice(0, -1); showTyped(); }
   }
+  // Submit the digits shown
   function done() {
     if (submitAnswer && !listening && typed) submitAnswer(typed);
   }

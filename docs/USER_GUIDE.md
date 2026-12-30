@@ -9,7 +9,7 @@
 
 ## Giving tests
 
-1. Open the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/). Enter the participant ID and visit number.
+1. Open the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/). Enter the participant ID and visit number, and the access code if your study uses them. Use the correct visit number, because it chooses the Word List version.
 2. Choose a test and follow the screen.
 3. Keep the page open until it says scoring is done. This can take a few minutes.
 4. Save the recordings. They are not kept after the page closes.
@@ -41,7 +41,7 @@ Keep tests that use many words, such as FAS, out of both waits, because their wo
 | Go/No-Go | Impulse control and attention | 4 minutes |
 | 2-Back | Working memory | 4 minutes |
 | Reading Aloud | Voice measures with the same words for everyone | 2 minutes |
-| Voice Sample | Pitch, loudness, pauses, experimental emotion estimate | 2 minutes |
+| Voice Sample | Pitch, loudness, pauses, exploratory voice arousal and emotion estimates | 2 minutes |
 | PCL-5 | PTSD symptoms, self-report | 5 to 10 minutes |
 | PHQ-9 | Depression symptoms, self-report | 3 minutes |
 | GAD-7 | Anxiety symptoms, self-report | 2 minutes |
@@ -71,7 +71,7 @@ Go/No-Go and 2-Back: do not use a score marked "Interrupted". Response times dep
 
 ## Safety
 
-- PHQ-9 question 9 asks about thoughts of death or self-harm. If the answer is above 0, the participant sees a message to tell the study team, with 988 and 911. **Nobody is alerted automatically.** Decide who checks every PHQ-9, how soon, and what they do, before giving it to anyone at home.
+- PHQ-9 question 9 asks about thoughts of death or self-harm. If the answer is above 0, the participant sees a message, after pressing Finish, to tell the study team, with 988 and 911. **Nobody is alerted automatically.** Decide who checks every PHQ-9, how soon, and what they do, before giving it to anyone at home.
 - LEC-5 asks about assault, combat, and death. Tell participants they can stop.
 - HAM-D shows an alert when the suicide item is above 0. Follow the study's safety plan before the participant leaves.
 - The PCL-5 has no suicide question, and nobody is alerted to a high score. Decide who reviews scores, and how soon.
@@ -80,13 +80,18 @@ Go/No-Go and 2-Back: do not use a score marked "Interrupted". Response times dep
 
 [Session records](https://arianaanderson.github.io/act-toolbox/tests/records.html) lists the sessions in that browser, compares visits, and downloads CSV or JSON. After a shared computer is used, download the records, then delete them.
 
-A higher score at a later visit can be practice rather than improvement. The Word List uses the same words every visit, so practice effects are likely.
+A higher score at a later visit can be practice rather than improvement. The Word List changes words between visits: version 1 on odd visits, version 2 on even visits. This reduces practice effects but does not remove them. Visit 3 repeats the words from visit 1.
+
+To use another version, open "For study staff: word version" before part 1. If half the participants should start with version 2, staff must choose it for them. The two versions are [not guaranteed to be equally hard](https://pmc.ncbi.nlm.nih.gov/articles/PMC3574868/), so compare visits with care.
+
+**Voice arousal** (Voice Sample and Reading Aloud) is a number from 0 to 100 for how activated a voice sounds. It is exploratory. Compare a person only with their own earlier visits, on the same device. Do not read it as stress, anxiety, or PTSD, and do not take a low number as a sign that someone is calm: the model missed more than half of acted fear.
 
 ## Practice checklist for new staff
 
 - [ ] Complete every test as `TRAINING1`
 - [ ] Correct one transcript and confirm the record says "Edited"
 - [ ] Finish both parts of the Word List and of Story Recall
+- [ ] Start the Word List as visit 2 and confirm it shows version 2
 - [ ] Complete one PHQ-9 with question 9 above 0 and read the message shown
 - [ ] Enter one HAM-D with the suicide item above 0 and find the safety alert
 - [ ] Download the records, then delete them
@@ -99,4 +104,5 @@ A higher score at a later visit can be practice rather than improvement. The Wor
 | No spoken words | Check the volume and mute switch, or try another browser |
 | Scoring fails | Check the internet connection. Save the recording first; the words can be typed in by hand |
 | Part 2 of the Word List or Story Recall is missing | Use the same browser, participant ID, and visit number |
+| ID and access code do not match | Check both in the Participants tab. Capital letters matter |
 | "Waiting to send" | Check the internet and the approved ID list, then reopen the page |

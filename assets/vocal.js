@@ -20,6 +20,8 @@
      voice_loudness_sd_db      how much loudness varies
      voice_loudness_change_db  average loudness change between neighboring frames
      voice_hnr_db              harmonics to noise; low means breathy or hoarse
+     voice_brightness_db       energy at 1 to 5 kHz compared with 50 Hz to 1 kHz.
+                               Rises when someone pushes or strains their voice
      voice_speech_pct          share of the recording with speech
      voice_pauses              number of silences of at least 0.5 seconds
      voice_longest_pause_s     longest silence, in seconds
@@ -32,18 +34,27 @@ const STEP = 160;               // 10 ms
 const LOWEST_PITCH = 75;        // Hz
 const HIGHEST_PITCH = 400;      // Hz
 const VOICED_LEVEL = 0.5;       // how regular a frame must be to count as voiced
-const PAUSE_SECONDS = 0.5;
+const PAUSE_SECONDS = 0.5;      // shortest silence that counts as a pause
+const FFT_SIZE = 1024;          // samples in each frequency analysis (64 ms, zero-padded)
 
+/* ---- Small math helpers --------------------------------------------------- */
+
+// Average
 const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
+// Middle value. Less affected by a few extreme values than the average
 const median = (values) => values.slice().sort((a, b) => a - b)[Math.floor(values.length / 2)];
+// Standard deviation, dividing by n
 const spread = (values) => { const m = mean(values); return Math.sqrt(mean(values.map((v) => (v - m) ** 2))); };
+// Round to a number of decimal places
 const round = (value, places) => Number(value.toFixed(places));
 
 // Smooth window, and how much of it overlaps itself at each delay. Dividing by
 // this removes the window's own effect on the autocorrelation.
 const WINDOW = Float32Array.from({ length: FRAME }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * (i + 0.5) / FRAME));
+// Shortest and longest pitch periods to look for, in samples
 const SHORTEST = Math.floor(SAMPLE_RATE / HIGHEST_PITCH);
 const LONGEST = Math.ceil(SAMPLE_RATE / LOWEST_PITCH);
+// How closely a frame matches a copy of itself moved by `lag` samples.
 function correlate(frame, lag) {
   let sum = 0;
   for (let i = 0; i + lag < FRAME; i += 1) sum += frame[i] * frame[i + lag];
@@ -77,6 +88,57 @@ function findPitch(audio, start) {
   const shift = (a - c) / (2 * (a - 2 * b + c)) || 0;
   return { hz: SAMPLE_RATE / (best + shift), strength: Math.min(b, 0.9999) };
 }
+
+/* ---- Brightness: high against low frequencies ----------------------------- */
+
+// Fast Fourier transform, in place. Splits a sound into its frequencies.
+// real and imaginary each hold FFT_SIZE numbers (a power of 2).
+function fourier(real, imaginary) {
+  // Put the samples in bit-reversed order, which the steps below need.
+  for (let i = 1, j = 0; i < FFT_SIZE; i += 1) {
+    let bit = FFT_SIZE >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) [real[i], real[j]] = [real[j], real[i]];  // imaginary is all 0 at the start
+  }
+  // Combine pairs, then groups of 4, 8, and so on.
+  for (let size = 2; size <= FFT_SIZE; size *= 2) {
+    const half = size / 2;
+    for (let k = 0; k < half; k += 1) {
+      const cos = Math.cos(-2 * Math.PI * k / size);
+      const sin = Math.sin(-2 * Math.PI * k / size);
+      for (let i = k; i < FFT_SIZE; i += size) {
+        const j = i + half;
+        const re = real[j] * cos - imaginary[j] * sin;
+        const im = real[j] * sin + imaginary[j] * cos;
+        real[j] = real[i] - re;
+        imaginary[j] = imaginary[i] - im;
+        real[i] += re;
+        imaginary[i] += im;
+      }
+    }
+  }
+}
+
+// Energy at 1 to 5 kHz minus energy at 50 Hz to 1 kHz, in decibels, for one
+// frame. Known as the alpha ratio.
+function findBrightness(audio, start) {
+  const real = new Float64Array(FFT_SIZE);
+  const imaginary = new Float64Array(FFT_SIZE);
+  for (let i = 0; i < FRAME; i += 1) real[i] = audio[start + i] * WINDOW[i];
+  fourier(real, imaginary);
+  let low = 1e-10;   // avoids dividing by 0 or taking the log of 0
+  let high = 1e-10;
+  for (let i = 1; i < FFT_SIZE / 2; i += 1) {
+    const hz = i * SAMPLE_RATE / FFT_SIZE;
+    const energy = real[i] ** 2 + imaginary[i] ** 2;
+    if (hz >= 50 && hz < 1000) low += energy;
+    else if (hz >= 1000 && hz <= 5000) high += energy;
+  }
+  return 10 * Math.log10(high / low);
+}
+
+/* ---- All measures ---------------------------------------------------------- */
 
 // audio: Float32Array at 16,000 samples per second. Returns {} if no speech.
 export function measureVoice(audio) {
@@ -143,6 +205,7 @@ export function measureVoice(audio) {
     voice_pitch_sd_semitones: round(spread(pitch.map((hz) => 12 * Math.log2(hz / middle))), 2),
     voice_pitch_change_pct: round(100 * mean(neighbors.map(([a, b]) => Math.abs(a.hz - b.hz) / ((a.hz + b.hz) / 2))), 2),
     voice_loudness_change_db: round(mean(neighbors.map(([a, b]) => Math.abs(a.db - b.db))), 2),
+    voice_brightness_db: round(mean(voiced.map((frame) => findBrightness(audio, frame.start))), 1),
     voice_hnr_db: round(mean(voiced.map((frame) => 10 * Math.log10(frame.strength / (1 - frame.strength)))), 1)
   });
 }

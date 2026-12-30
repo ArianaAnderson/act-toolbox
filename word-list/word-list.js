@@ -9,6 +9,10 @@
      A7         List A is recalled without hearing it again
      Recognition: 45 words, "was this on the first list?"
 
+   Two versions of the words (words.js). Odd visits use version 1 and even
+   visits version 2, unless staff choose. Part 2 always uses the version stored
+   in part 1.
+
    Words are spoken one second apart. Recall lasts up to 60 seconds.
    Both parts share one session record. Part 1 stores the time it ended, so
    part 2 works after the page is closed, in the same browser.
@@ -28,10 +32,13 @@
   const WAITING = "Waiting for part 2";
 
   // Wording follows the Look AHEAD form named in words.js.
+  // FIRST is said before round 1, AGAIN before rounds 2 to 5, SECOND_LIST before
+  // list B, and RECALL when the first list is not played again.
   const FIRST = "I am going to read a list of words. Listen carefully, for when I stop you are to repeat back as many words as you can remember. It doesn't matter in what order you repeat them, just try to remember as many as you can.";
   const AGAIN = "Now I am going to read the same words again, and once again, when I stop I want you to tell me as many words as you can remember, including words you said the first time. It doesn't matter in what order you say them, just say as many words as you can remember, whether or not you said them before.";
   const SECOND_LIST = "Now I am going to read a second list of words. Listen carefully, for when I stop you are to repeat back as many words as you can remember. It doesn't matter in what order you repeat them, just try to remember as many as you can.";
   const RECALL = "Now tell me all the words you can remember from the first list, the list I repeated a number of times.";
+  // One round. key names its columns, list is A or B, play means speak the words.
   const trial = (key, list, title, text, play) => ({ key: key, list: list, title: title, text: text, play: play });
   const PART_1 = [
     trial("A1", "A", "Round 1 of 7", FIRST, true),
@@ -44,39 +51,48 @@
   ];
   const PART_2 = [trial("A7", "A", "Remember the first list", RECALL, false)];
 
+  // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
+  // Wait for a number of milliseconds
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let trials = PART_1;       // the trials of the part being given
-  let position = 0;
+  let position = 0;          // which trial is next
+  let version = WordList.versionForVisit(participant.visit);
   let current = null;        // the recording in progress
-  let running = false;
+  let running = false;       // true while leaving would lose the test
   let recordId = "";         // set at once in part 2, and at the end of part 1
   let startedDate = null;
   let endedAt = null;        // when the last recall of part 1 ended
   let delayMinutes = 0;      // true length of the delay, stored with the scores
 
+  // Show one screen, and move keyboard and screen reader focus to its title.
   function showStep(id) {
     document.querySelectorAll(".step").forEach((step) => { step.hidden = step.id !== id; });
     byId(id).querySelector("h1").focus();
   }
+  // Show an error or warning at the top. Empty text hides it.
   function showNotice(message) {
     byId("notice").textContent = message;
     byId("notice").hidden = !message;
   }
+  // This test's stored record, read again each time so it is current.
   const getRecord = () => ACT.getRecords().find((record) => record.record_id === recordId);
 
   /* ---- Scores ------------------------------------------------------------ */
 
+  // The list of recordings, with transcripts that staff can correct.
   const review = ACTReview.create({
     box: byId("review"), saveAll: byId("btn-save"), status: byId("score-status"), progress: byId("score-progress"),
     participant: participant, testName: "WordList",
     score: (item) => {
-      const result = WordList.scoreRecall(item.transcript, item.key[0], item.choices);
+      const result = WordList.scoreRecall(item.transcript, item.key[0], version, item.choices);
       return Object.assign(result, { summary: result.score + " of 15 recalled" });
     },
     onChange: saveScores
   });
 
+  // Work out every score that is ready, and store it. Runs after each
+  // transcript and each correction, so it must be safe to repeat.
   function saveScores() {
     if (!recordId) return;
     const before = getRecord() || {};
@@ -98,6 +114,7 @@
       details["repeats_" + key] = item.result.repeats;
       details["intrusions_" + key] = item.result.intrusions.length + item.result.otherList.length;
     });
+    // Totals use both parts, so combine what was stored with what is new.
     const now = Object.assign({}, before, details);
     const learning = ["a1", "a2", "a3", "a4", "a5"].map((key) => now["recall_" + key]);
     if (!learning.includes(undefined)) {
@@ -110,9 +127,12 @@
     showScores(Object.assign(now, details));
   }
 
+  // Write the scores as plain sentences in the staff section.
   function showScores(record) {
     const lines = [];
+    // Add one line, unless there is no value yet
     const add = (label, value) => { if (value !== undefined && value !== "") lines.push(label + ": " + value); };
+    add("Word version", version);
     add("Total learning, rounds 1 to 5", record.score === undefined ? undefined : record.score + " of 75");
     add("Each round", ["a1", "a2", "a3", "a4", "a5"].map((key) => record["recall_" + key] ?? "?").join(", "));
     add("Second list", record.recall_b1);
@@ -124,8 +144,10 @@
 
   /* ---- Microphone and sound ----------------------------------------------- */
 
+  // Say a test phrase, so people can set the volume.
   const playTest = () => { window.speechSynthesis.cancel(); ACTVoice.speak("Testing. One, two, three."); };
 
+  // First button: check the sound, then ask for the microphone.
   async function setUp() {
     showNotice("");
     if (!window.speechSynthesis) {
@@ -146,6 +168,7 @@
 
   /* ---- Recall trials ------------------------------------------------------ */
 
+  // Instructions for the next round
   function showTrial() {
     const now = trials[position];
     byId("trial-title").textContent = now.title;
@@ -155,6 +178,7 @@
     showStep("step-trial");
   }
 
+  // One round: speak the list if needed, record the recall, then move on.
   async function runTrial() {
     byId("btn-trial").disabled = true;
     running = true;
@@ -165,7 +189,7 @@
       showStep("step-listen");
       window.speechSynthesis.cancel();
       await wait(800);
-      for (const word of now.list === "B" ? WordList.LIST_B : WordList.LIST_A) {
+      for (const word of WordList.VERSIONS[version][now.list.toLowerCase()]) {
         // Wait for both the voice and the full interval before the next word.
         await Promise.all([ACTVoice.speak(word), wait(WORD_INTERVAL)]);
       }
@@ -196,6 +220,7 @@
     else runRecognition();
   }
 
+  // Store part 1 and tell the participant when to come back.
   function finishPart1() {
     running = false;
     ACTVoice.closeMicrophone();
@@ -203,7 +228,7 @@
     recordId = ACT.addRecord({
       participant: participant.id, visit: participant.visit, test: "Word List",
       started: startedDate.toISOString(), status: WAITING, part_1_ended: endedAt.toISOString(),
-      seconds: Math.round((endedAt - startedDate) / 1000)
+      seconds: Math.round((endedAt - startedDate) / 1000), word_list_version: version
     });
     review.setRecord(recordId);
     byId("done-title").textContent = "Part 1 is finished";
@@ -215,6 +240,7 @@
 
   /* ---- Part 2: yes or no questions ---------------------------------------- */
 
+  // A copy in random order, every order equally likely (Fisher-Yates).
   function shuffle(list) {
     const mixed = list.slice();
     for (let i = mixed.length - 1; i > 0; i -= 1) {
@@ -224,12 +250,14 @@
     return mixed;
   }
 
+  // 45 words, one at a time. Only the 15 from list A should get a yes.
   async function runRecognition() {
     ACTVoice.closeMicrophone();
+    const lists = WordList.VERSIONS[version];
     const questions = shuffle([].concat(
-      WordList.LIST_A.map((word) => ({ word: word, from: "A" })),
-      WordList.LIST_B.map((word) => ({ word: word, from: "B" })),
-      WordList.NEW_WORDS.map((word) => ({ word: word, from: "new" }))
+      lists.a.map((word) => ({ word: word, from: "A" })),
+      lists.b.map((word) => ({ word: word, from: "B" })),
+      lists.newWords.map((word) => ({ word: word, from: "new" }))
     ));
     showStep("step-recognition");
     for (let i = 0; i < questions.length; i += 1) {
@@ -237,11 +265,13 @@
       byId("recognition-count").textContent = (i + 1) + " of " + questions.length;
       window.speechSynthesis.cancel();
       ACTVoice.speak(questions[i].word);
+      // Wait here until one of the two buttons is chosen.
       questions[i].yes = await new Promise((resolve) => {
         byId("btn-yes").onclick = () => resolve(true);
         byId("btn-no").onclick = () => resolve(false);
       });
     }
+    // Yes answers to words from one source: "A", "B", or "new"
     const countYes = (from) => questions.filter((question) => question.from === from && question.yes).length;
     running = false;
     ACT.updateRecord(recordId, {
@@ -262,6 +292,7 @@
 
   /* ---- Which part comes next ---------------------------------------------- */
 
+  // Whole minutes since part 1 ended
   const minutesSince = (record) => Math.floor((Date.now() - new Date(record.part_1_ended)) / 60000);
 
   // If part 1 is stored for this participant and visit, offer part 2.
@@ -274,11 +305,15 @@
       return;
     }
     trials = PART_2;
+    // Records from before version 2 existed have no version, and used version 1.
+    version = waiting.word_list_version || 1;
+    byId("version-field").hidden = true;
     recordId = waiting.record_id;
     byId("welcome-title").textContent = "Word List Test, part 2";
     byId("welcome-lead").textContent = "Say the words you remember from the first list, then answer some yes or no questions. This takes about 5 minutes.";
     byId("later-note").hidden = true;
     byId("restart-line").hidden = false;
+    // Keep the button off until the delay has passed. Check every 5 seconds.
     (function checkTime() {
       const left = DELAY_MINUTES - minutesSince(waiting);
       byId("btn-mic").disabled = left > 0;
@@ -288,15 +323,23 @@
     })();
   }
 
+  /* ---- Connect the page ----------------------------------------------------- */
+
+  // Staff can override the version, for example to follow a random order.
+  byId("word-version").value = version;
+  byId("word-version").addEventListener("change", (event) => { version = Number(event.target.value); });
+
   byId("btn-mic").addEventListener("click", setUp);
   byId("btn-replay").addEventListener("click", playTest);
   byId("btn-start").addEventListener("click", () => { window.speechSynthesis.cancel(); showTrial(); });
   byId("btn-trial").addEventListener("click", runTrial);
   byId("btn-stop").addEventListener("click", () => { if (current) current.stop(); });
+  // Give up on part 2 and start over. The old record is kept.
   byId("btn-restart").addEventListener("click", () => {
     ACT.updateRecord(recordId, { status: "Part 2 not done" });
     location.reload();
   });
+  // Ask before leaving with work unfinished or recordings not saved.
   window.addEventListener("beforeunload", (event) => { if (running || review.busy() || review.unsaved()) event.preventDefault(); });
   choosePart();
 })();
