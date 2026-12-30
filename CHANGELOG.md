@@ -1,0 +1,25 @@
+# Changelog
+
+Changes that affect what participants see or how scores compare. For every change, see the [commit history](https://github.com/ArianaAnderson/act-toolbox/commits/main).
+
+## December 30, 2026
+
+**Added**
+- Reaction Time, for processing speed
+- ERQ, for how people manage emotions
+- Scoring an Animal Naming recording made earlier
+- Practice pattern on the Session records page
+- Optional encrypted study server, not installed anywhere yet
+- CAPS-5 interview ratings, military, Creative Forces, addiction, pain, and loneliness forms, PROMIS-29, PANAS, and PSS-10
+- Veterans and PTSD page, and an introduction to every test
+- Contributing guide, security contact, issue forms, and a workshop plan
+
+**Changed**
+- "Word List" is now shown as "Rey Auditory Verbal Learning Test". The words, scoring, and web address did not change. It is still stored as "Word List", so old and new rows match
+- **Stroop replaced Color and Word**, and answers are spoken. Do not compare the two
+- **Digit Span** now stops each direction separately. Do not compare with earlier scores
+- **New emotion models.** Compare only rows with the same `affect_model`
+
+## December 29, 2026
+
+- Scores connected to the private Google Sheet

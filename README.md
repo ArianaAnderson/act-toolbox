@@ -15,19 +15,24 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 
 **Private storage is connected.** Scores from every test go to the private Google Sheet "ACT study data" in Dr. Anderson's personal Gmail account, and a copy stays in the browser. Voice recordings are not uploaded. Personal Gmail has no HIPAA agreement, so use test data only until UCLA approves the storage. See [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md). This is a research prototype. Automatic scores have not been validated against trained human scorers.
 
+**A recording made earlier can be scored.** On the Animal Naming page, staff open "For study staff: score a recording you already have".
+
+**An encrypted study server is built but not installed.** It could replace the Google Sheet once UCLA approves and runs it. See [`server/README.md`](server/README.md).
+
 **Access codes are built but off.** Participants enter a study ID only. See [`docs/STORAGE_SETUP.md`](docs/STORAGE_SETUP.md) to turn codes on.
 
 | Test | Folder |
 |---|---|
 | Animal Naming | `animal-naming/` |
 | Digit Span | `digit-span/` |
-| Word List (Rey Auditory Verbal Learning Test), two versions | `word-list/` |
+| Rey Auditory Verbal Learning Test, two versions | `word-list/` |
 | FAS (letter fluency) | `verbal-fluency/` |
 | Voice Sample (voice measures, exploratory voice arousal and emotion estimates) | `voice-sample/` |
 | Hearing Check, Story Recall (two parts), Oral Trail Making, Action Fluency, Reading Aloud, Talk About Art | `spoken-tasks/` |
 | Stroop | `stroop/` |
 | Go/No-Go, 2-Back | `attention/` |
-| PCL-5, PSS-10 (stress), PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
+| Reaction Time (processing speed) | `reaction-time/` |
+| PCL-5, PSS-10 (stress), PHQ-9, GAD-7, LEC-5, ERQ (managing emotions) | `questionnaires/` |
 | Alcohol, drugs, and gambling: AUDIT-C, TAPS, CUDIT-R (cannabis), BBGS (gambling), BAM (progress in addiction treatment) | `questionnaires/` |
 | PEG (pain), UCLA-3 (loneliness) | `questionnaires/` |
 | Military and veterans: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI | `questionnaires/` |
@@ -75,7 +80,7 @@ The same map as a picture: [`docs/workflow-map.png`](docs/workflow-map.png).
 
 - Send the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/) for the full menu, or a link to one test, such as `https://arianaanderson.github.io/act-toolbox/tests/?next=digit-span`. The link asks for the ID and visit, then opens that test. The last word is the test's key in `tests/tests.js`.
 - While access codes are off, any ID works, so check for typing mistakes. With codes on, list the person in the Google Sheet first.
-- Use the same browser, ID, and visit for both parts of Word List and Story Recall.
+- Use the same browser, ID, and visit for both parts of the Rey word list and Story Recall.
 - The website does not run over the telephone. For paper or phone answers, staff must enter them.
 - CAPS-5, HAM-A, and HAM-D start with a trained interviewer, not with the participant.
 
@@ -85,9 +90,9 @@ Checked on December 30, 2026. Use Chrome or Edge on a computer for study visits.
 
 | Browser | What was checked |
 |---|---|
-| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check. On December 30, 2026, every test then on the public website was also taken in Chrome on a Mac, and storage accepted every score. The 8 tests added later that day were then taken on the public website in Chromium on Linux, and storage accepted them too |
+| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check. On December 30, 2026, every test was also taken on the public website, in Chrome on a Mac or, for the 10 added later that day, in Chromium on Linux. Storage accepted every score |
 | Firefox | Every test, from start to score, by an automated check |
-| Safari 18.6 on a Mac | The 36 test pages that existed that morning open, and 14 sampled form scores were right. The 8 added later were checked only in Safari's engine. **Recording has not been tested**, because Safari needs a person to allow the microphone |
+| Safari 18.6 on a Mac | The 36 test pages that existed that morning open, and 14 sampled form scores were right. The 10 added later were checked only in Safari's engine. **Recording has not been tested**, because Safari needs a person to allow the microphone |
 | iPhones and Android phones | **Not tested.** Only the layout was checked, at a phone's screen size |
 | A Windows computer | **Not tested**, but Chrome and Edge there use the same engine |
 
@@ -118,6 +123,7 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- spoken-tasks/    index.html --> spoken-task.js   --> tasks.js --> scoring.js
    |-- stroop/          index.html --> stroop.js       --> scoring.js
    |-- attention/       index.html --> attention.js
+   |-- reaction-time/   index.html --> reaction-time.js
    |-- questionnaires/  index.html --> questionnaire.js --> forms.js + military-forms.js + addiction-forms.js
    |-- caps-5/          index.html --> caps-5.js        --> scoring.js
    |-- veterans/        index.html  (information page, links to tests)
@@ -129,7 +135,7 @@ Shared files in assets/:
    Voice Sample and
    Reading Aloud       transcriber.js --> arousal.js --> arousal-model.js
    Voice Sample        transcriber.js --> voice-sample/affect-models/  (emotion estimate)
-   FAS, Word List,
+   FAS, Rey list,
    Voice Sample,
    Stroop, and
    spoken-tasks/       review.js
@@ -137,7 +143,8 @@ Shared files in assets/:
 
 Where scores go:
    session.js --> this browser
-              --> storage/Code.gs --> private Google Sheet
+              --> storage/Code.gs --> private Google Sheet      (used now)
+              or  server/app.py   --> encrypted study server    (optional, not installed)
 
 How the voice arousal model was made, run by hand on a computer:
    CREMA-D recordings --> voice-sample/arousal-model/ --> assets/arousal-model.js
@@ -157,16 +164,28 @@ Original method, separate from the website, run by hand on a computer:
 |---|---|
 | `index.html` | ACT home page. Its styles are inside the file. |
 | `README.md` | This guide. |
+| `CHANGELOG.md` | Changes that affect participants or how scores compare. |
+| `CONTRIBUTING.md` | How others can report problems, suggest tests, or change the code. |
+| `SECURITY.md` | How to report a security problem privately. |
 | `CITATION.cff` | How to cite this software. GitHub reads it for the "Cite this repository" button. |
 | `codemeta.json` | Software description in the CodeMeta standard, for research catalogs. JSON cannot hold comments. |
-| `.gitignore` | Keeps voice recordings, transcripts, and score files out of GitHub. |
+| `.gitignore` | Keeps voice recordings, transcripts, score files, and server data and keys out of GitHub. |
 | `.nojekyll` | Tells GitHub Pages to publish the files exactly as they are. |
+
+### `.github/`: forms for people who want to help
+
+| File | Purpose |
+|---|---|
+| `ISSUE_TEMPLATE/config.yml` | Settings for the "New issue" page. |
+| `ISSUE_TEMPLATE/problem.yml` | Form for reporting a problem. |
+| `ISSUE_TEMPLATE/suggestion.yml` | Form for suggesting a test or change. |
+| `pull_request_template.md` | Checklist for code changes. |
 
 ### `assets/`: shared by the tests
 
 | File | Purpose |
 |---|---|
-| `config.js` | Study settings: storage address, recording upload, speech models, Word List and Story Recall delays, access codes. |
+| `config.js` | Study settings: storage address, recording upload, speech models, Rey word list and Story Recall delays, access codes. |
 | `act.css` | Colors, fonts, buttons, and layout for the test pages. |
 | `session.js` | Remembers the participant ID, keeps session records, sends them to storage, checks access codes, names files, and builds CSV files. |
 | `voice.js` | Microphone, recording, WAV files, and spoken instructions. |
@@ -186,14 +205,14 @@ Original method, separate from the website, run by hand on a computer:
 | `about.html` | About the tests: every introduction on one page. |
 | `tests.js` | Checks the ID, and the access code if used, and opens the chosen test. |
 | `records.html` | Session records page for the study team. |
-| `records.js` | Lists, downloads, and deletes session records. |
+| `records.js` | Lists, compares, downloads, and deletes session records, and describes practice patterns. |
 
 ### `animal-naming/`: Animal Naming Test
 
 | File | Purpose |
 |---|---|
-| `index.html` | Instructions, microphone check, countdown, recording, and save screens. |
-| `recorder.js` | Records for 60 seconds, saves the audio as a WAV file, and shows the score. |
+| `index.html` | Instructions, microphone check, countdown, recording, and save screens. Staff section for scoring an existing recording. |
+| `recorder.js` | Records for 60 seconds, or opens a recording made earlier, then saves a WAV file and shows the score. |
 | `scorer.js` | Applies the scoring rules to the words. Gives the same score as `Animals_11_28_22.py` for the same transcript. |
 
 ### `animal-naming/scoring/`: scoring, do not change the rules without Dr. Anderson's approval
@@ -224,7 +243,9 @@ CSV word lists cannot hold comments without changing scoring, so they are descri
 
 Digit Span uses the standard stopping rule: a direction ends when both tries at one length are wrong. Forward and reverse stop and are scored separately.
 
-### `word-list/`: Word List Test
+### `word-list/`: Rey Auditory Verbal Learning Test
+
+The folder, web address, and stored test name are still "Word List", so links work and old and new scores match.
 
 | File | Purpose |
 |---|---|
@@ -323,7 +344,16 @@ One word every 3 seconds. The person says each ink color aloud while one recordi
 | `index.html` | Instructions, practice, letters, and result screens. |
 | `attention.js` | Rules, letter timing, response times, and scoring for both tests. |
 
-### `questionnaires/`: 28 forms on one page
+### `reaction-time/`: Reaction Time
+
+Follows the [Deary-Liewald task](https://doi.org/10.3758/s13428-010-0024-1): one square, then a choice of four. It measures processing speed.
+
+| File | Purpose |
+|---|---|
+| `index.html` | Instructions, practice, squares, and result screens. |
+| `reaction-time.js` | Both parts: timing, keys or taps, and scoring. |
+
+### `questionnaires/`: 29 forms on one page
 
 The web address picks the form, for example `questionnaires/?form=pcl-m`.
 
@@ -331,7 +361,7 @@ The web address picks the form, for example `questionnaires/?form=pcl-m`.
 |---|---|
 | `index.html` | One page used by every form. |
 | `questionnaire.js` | Builds the form, hides questions that do not apply, checks for missing answers, and saves the score. |
-| `forms.js` | Questions, answers, scoring rules, and sources for PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5, HAM-A, and HAM-D. Also explains how a form is written. |
+| `forms.js` | Questions, answers, scoring rules, and sources for PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5, ERQ, HAM-A, and HAM-D. Also explains how a form is written. |
 | `military-forms.js` | The same for the military and Creative Forces forms. |
 | `addiction-forms.js` | The same for AUDIT-C, TAPS, CUDIT-R, BBGS, BAM, PEG, and UCLA-3. |
 
@@ -357,6 +387,19 @@ For trained interviewers, after giving the official interview. The interview que
 |---|---|
 | `Code.gs` | Google Apps Script that puts scores in a private Google Sheet. Runs at Google, not on this website. |
 
+### `server/`: optional encrypted study server
+
+Not used yet. It would replace the Google Sheet, on a computer UCLA approves. Setup and limits: [`server/README.md`](server/README.md).
+
+| File | Purpose |
+|---|---|
+| `README.md` | How to try it, install it, and back it up. |
+| `app.py` | Receives scores and recordings, encrypts them, and gives staff a sign-in page. |
+| `test_app.py` | 22 checks of the server, including attempts to misuse it. |
+| `requirements.txt` | The Python packages it needs. |
+| `templates/` | The staff pages: `base.html` (shared frame), `sign-in.html`, `records.html`, `participants.html`, `activity.html`. |
+| `static/staff.css` | How the staff pages look. |
+
 ### `checks/`: automated checks
 
 These take every test in a real browser and compare the scores with the right answers. Except for `live.mjs`, they cannot reach the study's Google Sheet. The website does not use them, except `index.html`.
@@ -370,7 +413,10 @@ These take every test in a real browser and compare the scores with the right an
 | `about.mjs` | Every test has an introduction. |
 | `animals.mjs` | Animals Score and subscales. |
 | `forms.mjs` | Every questionnaire's score. |
-| `stroop.mjs`, `caps-5.mjs`, `spoken.mjs` | The other tests, from start to score. |
+| `stroop.mjs`, `caps-5.mjs`, `spoken.mjs`, `reaction-time.mjs` | The other tests, from start to score. |
+| `files.mjs` | Scoring a recording made earlier, and the practice pattern. |
+| `server.mjs` | The website and the study server together. |
+| `security.mjs` | Common security and privacy mistakes. Not an outside review. |
 | `storage.mjs`, `fake-google.mjs` | Sending scores, using an imitation of Google. |
 | `speech.mjs` | The real speech model on one recording. |
 | `timing.mjs` | How long each spoken test takes to score. Stroop is timed by `stroop.mjs`. |
@@ -385,6 +431,7 @@ These take every test in a real browser and compare the scores with the right an
 |---|---|
 | `ARCHITECTURE.md` | Full report: how ACT is built, where each part lives, and how the voice models were trained and tested, with datasets and results. |
 | `USER_GUIDE.md` | How to give tests and check scores, with a staff training checklist. |
+| `WORKSHOP.md` | Draft webinar, hands-on workshop, and conference abstract. Nothing is scheduled. |
 | `STORAGE_SETUP.md` | Steps to connect the private Google Sheet. |
 | `DATA_DICTIONARY.md` | Meaning of every stored column. |
 | `PRIVACY_SECURITY.md` | Where information goes, protections, known limits, and approvals needed. |
@@ -416,6 +463,13 @@ The original Animal Naming Python script sends audio to Google and combines seve
 5. Add the new files to the tables above, and new columns to `docs/DATA_DICTIONARY.md`.
 
 To try it locally, run `python3 -m http.server` in this folder and open `http://localhost:8000/tests/`.
+
+## Help and support
+
+- **Giving tests:** the [user guide](docs/USER_GUIDE.md), with common problems and a staff checklist.
+- **Problems and ideas:** the [issues page](https://github.com/ArianaAnderson/act-toolbox/issues/new/choose). It is public, so never include participant information.
+- **Changing the code:** [`CONTRIBUTING.md`](CONTRIBUTING.md). **What changed:** [`CHANGELOG.md`](CHANGELOG.md).
+- **Teaching others:** [`docs/WORKSHOP.md`](docs/WORKSHOP.md).
 
 ## Website
 

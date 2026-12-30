@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Word List Test: runs both parts
+   Rey Auditory Verbal Learning Test: runs both parts
    ==========================================================================
    Part 1
      A1 to A5   List A is spoken, then recalled, five times
@@ -226,6 +226,7 @@
     ACTVoice.closeMicrophone();
     endedAt = new Date();
     recordId = ACT.addRecord({
+      // Stored as "Word List" so new records match older ones. Pages show the full name.
       participant: participant.id, visit: participant.visit, test: "Word List",
       started: startedDate.toISOString(), status: WAITING, part_1_ended: endedAt.toISOString(),
       seconds: Math.round((endedAt - startedDate) / 1000), word_list_version: version
@@ -309,7 +310,7 @@
     version = waiting.word_list_version || 1;
     byId("version-field").hidden = true;
     recordId = waiting.record_id;
-    byId("welcome-title").textContent = "Word List Test, part 2";
+    byId("welcome-title").textContent = "Rey Auditory Verbal Learning Test, part 2";
     byId("welcome-lead").textContent = "Say the words you remember from the first list, then answer some yes or no questions. This takes about 5 minutes.";
     byId("later-note").hidden = true;
     byId("restart-line").hidden = false;

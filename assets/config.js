@@ -36,7 +36,7 @@ const ACT_CONFIG = {
   // a rater fills in always show their scores.
   showScores: true,
 
-  // Minutes between the Word List test and its delayed recall.
+  // Minutes between the Rey word list and its delayed recall.
   wordListDelayMinutes: 20,
 
   // Minutes between Story Recall and its later part.

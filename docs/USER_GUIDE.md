@@ -9,7 +9,7 @@
 
 ## Giving tests
 
-1. Open the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/). Enter the participant ID and visit number, and the access code if your study uses them. Use the correct visit number, because it chooses the Word List version.
+1. Open the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/). Enter the participant ID and visit number, and the access code if your study uses them. Use the correct visit number, because it chooses the version of the Rey word list.
 2. Choose a test and follow the screen.
 3. Keep the page open until it says scoring is done. This can take a few minutes.
 4. Save the recordings. They are not kept after the page closes.
@@ -17,9 +17,9 @@
 Suggested order. Choose only the tests your study needs; all of them together are too long for one sitting.
 
 1. Hearing Check, Animal Naming, Digit Span
-2. Word List part 1
-3. During the 20-minute wait: Go/No-Go, 2-Back, and the questionnaires
-4. Word List part 2
+2. Rey Auditory Verbal Learning Test, part 1
+3. During the 20-minute wait: Go/No-Go, 2-Back, Reaction Time, and the questionnaires
+4. Rey Auditory Verbal Learning Test, part 2
 5. Story Recall
 6. During the 20-minute wait: Oral Trail Making, Stroop
 7. Story Recall, later
@@ -31,7 +31,7 @@ Keep tests that use many words, such as FAS, out of both waits, because their wo
 |---|---|---|
 | Animal Naming | Verbal fluency by category | 2 minutes |
 | Digit Span | Attention, short-term and working memory | 5 minutes |
-| Word List (Rey) | Learning and episodic memory | 10 minutes, then 5 after a wait |
+| Rey Auditory Verbal Learning Test | Learning and episodic memory | 10 minutes, then 5 after a wait |
 | FAS | Verbal fluency by letter, executive function | 5 minutes |
 | Hearing Check | Sound and microphone. Not a medical test | 1 minute |
 | Story Recall | Memory for a story | 3 minutes, then 2 after a wait |
@@ -40,12 +40,14 @@ Keep tests that use many words, such as FAS, out of both waits, because their wo
 | Action Fluency | Naming actions, executive function | 2 minutes |
 | Go/No-Go | Impulse control and attention | 4 minutes |
 | 2-Back | Working memory | 4 minutes |
+| Reaction Time | Processing speed. One square, then four | 5 minutes |
 | Reading Aloud | Voice measures with the same words for everyone | 2 minutes |
 | Voice Sample | Pitch, loudness, pauses, exploratory voice arousal and emotion estimates | 2 minutes |
 | PCL-5 | PTSD symptoms, self-report | 5 to 10 minutes |
 | PHQ-9 | Depression symptoms, self-report | 3 minutes |
 | GAD-7 | Anxiety symptoms, self-report | 2 minutes |
 | PSS-10 | Stress over the last month, self-report | 3 minutes |
+| ERQ | How a person manages emotions, self-report. Two scores, no total | 3 minutes |
 | LEC-5 | Kinds of stressful events, self-report. No total score | 5 minutes |
 | PC-PTSD-5 | Short PTSD screen | 2 minutes |
 | PCL-M | Military PTSD symptoms, older DSM-IV form | 5 minutes |
@@ -75,10 +77,10 @@ Times are estimates. Digit Span takes longer for people who remember long sets, 
 Automatic transcripts contain mistakes, and noise can produce words nobody said. For every recording used as research data:
 
 1. Open "For study staff" on the finished page and play the recording.
-2. Correct the words, then choose **Update score**. For FAS, Word List, Story Recall, and Action Fluency, choose a word to count it or stop counting it.
+2. Correct the words, then choose **Update score**. For FAS, the Rey word list, Story Recall, and Action Fluency, choose a word to count it or stop counting it.
 3. The record is marked "Edited". The automatic words are kept beside it.
 
-FAS: check names of people and places, small words such as "and", and numbers. Word List: check that the staff section is closed before the participant returns for part 2. The same applies to Story Recall.
+FAS: check names of people and places, small words such as "and", and numbers. Rey word list: check that the staff section is closed before the participant returns for part 2. The same applies to Story Recall.
 
 Oral Trail Making: time runs until "I am finished" is pressed, so watch for a late press. Mistakes are not corrected during the test, unlike the usual version.
 
@@ -86,7 +88,20 @@ Stroop: the staff box has one answer for each of the 64 words, in order. Correct
 
 Action Fluency: the website cannot tell whether a word is an action. Stop counting any that are not.
 
-Go/No-Go and 2-Back: do not use a score marked "Interrupted". Response times depend on the device, so use the same one at every visit.
+Go/No-Go, 2-Back, and Reaction Time: do not use a score marked "Interrupted". Response times depend on the device, so use the same one at every visit.
+
+Reaction Time: a lower number is better. Use a keyboard when possible, and do not compare keyboard with touch.
+
+## Scoring a recording you already have
+
+Animal Naming only.
+
+1. On the Tests page, enter the ID and visit that belong to the recording. Open Animal Naming.
+2. Open "For study staff: score a recording you already have".
+3. Choose the sound file, add the date it was recorded if known, and press **Score this file**. WAV, MP3, and M4A usually work.
+4. Check the words against the recording, as for any other test.
+
+Only the first 60 seconds are scored, so start the file where the minute begins. The file is not uploaded unless recording upload is turned on, and its name is not stored.
 
 ## Safety
 
@@ -125,7 +140,9 @@ The [Veterans and PTSD page](https://arianaanderson.github.io/act-toolbox/vetera
 
 [Session records](https://arianaanderson.github.io/act-toolbox/tests/records.html) lists the sessions in that browser, compares visits, and downloads CSV or JSON. After a shared computer is used, download the records, then delete them.
 
-A higher score at a later visit can be practice rather than improvement. The Word List changes words between visits: version 1 on odd visits, version 2 on even visits. This reduces practice effects but does not remove them. Visit 3 repeats the words from visit 1.
+**Practice pattern** says whether the latest visit was better or worse than the first, on tests that people often do better on with practice. For Oral Trail Making and Reaction Time, lower is better, and the column allows for that. No gain can be informative too, but one small change is not a sign of illness.
+
+A higher score at a later visit can be practice rather than improvement. The Rey test changes words between visits: version 1 on odd visits, version 2 on even visits. This reduces practice effects but does not remove them. Visit 3 repeats the words from visit 1.
 
 To use another version, open "For study staff: word version" before part 1. If half the participants should start with version 2, staff must choose it for them. The two versions are [not guaranteed to be equally hard](https://pmc.ncbi.nlm.nih.gov/articles/PMC3574868/), so compare visits with care.
 
@@ -137,11 +154,14 @@ To use another version, open "For study staff: word version" before part 1. If h
 
 - [ ] Complete every test as `TRAINING1`
 - [ ] Correct one transcript and confirm the record says "Edited"
-- [ ] Finish both parts of the Word List and of Story Recall
-- [ ] Start the Word List as visit 2 and confirm it shows version 2
+- [ ] Finish both parts of the Rey test and of Story Recall
+- [ ] Start the Rey test as visit 2 and confirm it shows version 2
 - [ ] Complete one PHQ-9 with question 9 above 0 and read the message shown
 - [ ] Enter one HAM-D with the suicide item above 0 and find the safety alert
+- [ ] Score one made-up Animal Naming recording from a file
 - [ ] Download the records, then delete them
+
+To teach a group, use the [workshop plan](WORKSHOP.md).
 
 ## Common problems
 
@@ -150,6 +170,8 @@ To use another version, open "For study staff: word version" before part 1. If h
 | Microphone is blocked | Allow the microphone in the browser's site settings, then reload |
 | No spoken words | Check the volume and mute switch, or try another browser |
 | Scoring fails | Check the internet connection. Save the recording first; the words can be typed in by hand |
-| Part 2 of the Word List or Story Recall is missing | Use the same browser, participant ID, and visit number |
+| Part 2 of the Rey test or Story Recall is missing | Use the same browser, participant ID, and visit number |
 | ID and access code do not match | Check both in the Participants tab. Capital letters matter |
 | "Waiting to send" | Check the internet and the approved ID list, then reopen the page |
+
+Something else? Report it on the [issues page](https://github.com/ArianaAnderson/act-toolbox/issues/new/choose). It is public, so leave out all participant information.

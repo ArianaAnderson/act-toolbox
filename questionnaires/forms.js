@@ -46,6 +46,12 @@
             Dr. Anderson confirmed permission for this study, December 30, 2026.
             https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html
             Scoring: https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/stress-measures/perceived-stress.html
+     ERQ    Emotion Regulation Questionnaire, Gross and John 2003. The authors hold
+            the copyright. Free for noncommercial research with a citation. Items,
+            order, and scoring:
+            https://ascpractice.camden.gov.uk/media/3094/emotional-regulation-questionnaire-erq.pdf
+            The two scores are averages, with no total:
+            https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/other-psychological-measures/emotion-regulation.html
      Military and Creative Forces forms are in military-forms.js.
      Alcohol, drug, gambling, pain, and loneliness forms are in addiction-forms.js.
      The CAPS-5 has its own folder: ../caps-5/
@@ -212,6 +218,37 @@ const ACT_FORMS = (function () {
     })
   };
 
+  // Two averages and no total. The authors ask that the item order not change.
+  const ERQ_SUPPRESSION = [2, 4, 6, 9];  // every other item is reappraisal
+  const erq = {
+    name: "ERQ", first: 1,
+    lead: "Emotion Regulation Questionnaire. 10 statements. This takes about 3 minutes.",
+    instructions: "We would like to ask you some questions about your emotional life, in particular, how you control (that is, regulate and manage) your emotions. The questions involve two distinct aspects of your emotional life. One is your emotional experience, or what you feel like inside. The other is your emotional expression, or how you show your emotions in the way you talk, gesture, or behave. Some of the following questions may seem similar to one another, but they differ in important ways.",
+    choices: ["Strongly disagree", "2", "3", "Neutral", "5", "6", "Strongly agree"],
+    items: [
+      "When I want to feel more positive emotion (such as joy or amusement), I change what I\u2019m thinking about.",
+      "I keep my emotions to myself.",
+      "When I want to feel less negative emotion (such as sadness or anger), I change what I\u2019m thinking about.",
+      "When I am feeling positive emotions, I am careful not to express them.",
+      "When I\u2019m faced with a stressful situation, I make myself think about it in a way that helps me stay calm.",
+      "I control my emotions by not expressing them.",
+      "When I want to feel more positive emotion, I change the way I\u2019m thinking about the situation.",
+      "I control my emotions by changing the way I think about the situation I\u2019m in.",
+      "When I am feeling negative emotions, I make sure not to express them.",
+      "When I want to feel less negative emotion, I change the way I\u2019m thinking about the situation."
+    ].map((text) => ({ text: text })),
+    score: (values) => {
+      const suppression = sum(values.filter((value, i) => ERQ_SUPPRESSION.includes(i + 1))) / 4;
+      const reappraisal = Number((sum(values.filter((value, i) => !ERQ_SUPPRESSION.includes(i + 1))) / 6).toFixed(2));
+      return {
+        score: "",
+        details: { reappraisal_mean: reappraisal, suppression_mean: suppression },
+        text: "Changing how you think (reappraisal): " + reappraisal + " of 7. Not showing feelings (suppression): " + suppression + " of 7.",
+        note: "Higher means the strategy is used more. There is no total score, and there are no cutoffs. This is not a diagnosis."
+      };
+    }
+  };
+
   // Several answers may be chosen for each event, except "Doesn't apply",
   // which clears the others. Each value is a list of answer positions.
   const lec5 = {
@@ -320,5 +357,5 @@ const ACT_FORMS = (function () {
   };
 
   // sum and yesNo are also used by military-forms.js
-  return { NOT_ASSESSED, sum, yesNo, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "pss-10": pss10 } };
+  return { NOT_ASSESSED, sum, yesNo, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "pss-10": pss10, "erq": erq } };
 })();

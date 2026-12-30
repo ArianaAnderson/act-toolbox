@@ -10,6 +10,8 @@
      6. Scores the recording automatically and shows the result. The words can
         be corrected and scored again.
 
+   Staff can also score a recording they already have. It skips steps 1 to 3.
+
    What it does NOT do:
      - It does not upload audio, unless ../assets/config.js turns that on. The
        recording stays in browser memory and is lost when the page closes.
@@ -28,6 +30,7 @@
   /* ---- Settings ---------------------------------------------------------- */
   const TEST_SECONDS = 60;       // length of the test
   const COUNTDOWN_SECONDS = 3;   // countdown before recording starts
+  const MAX_FILE_MB = 100;       // larger files can use up the browser's memory
   const VOICE_LEVEL = 0.02;      // loudness (0 to 1) that counts as "we can hear you"
 
   // Subscales, in the order shown. scorer.js works them out.
@@ -261,8 +264,7 @@
 
   /* ---- Step 4: turn the recording into a WAV file ------------------------ */
 
-  // Runs once the recording stops. Makes the file, stores the session record,
-  // shows the last screen, and starts scoring.
+  // Runs once the recording stops. Makes the file, then finishes the session.
   async function prepareFile(pieces) {
     releaseMicrophone();
     if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
@@ -292,6 +294,45 @@
       }
     }
 
+    finishSession(file, extension, seconds, {});
+  }
+
+  /* ---- A recording made earlier ------------------------------------------ */
+
+  // Runs when staff choose "Score this file". Uses the first 60 seconds, and
+  // then does everything a live recording does. Any sound file this browser can
+  // play will work.
+  async function scoreFile() {
+    const chosen = byId("file-choice").files[0];
+    showNotice("");
+    if (!chosen) { showNotice("Choose a sound file first."); return; }
+    if (chosen.size > MAX_FILE_MB * 1e6) { showNotice("This file is larger than " + MAX_FILE_MB + " MB. Cut it to one minute, then try again."); return; }
+    byId("btn-file").disabled = true;
+    try {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      const audio = await audioContext.decodeAudioData(await chosen.arrayBuffer());
+      const sampleCount = Math.min(audio.length, TEST_SECONDS * audio.sampleRate);
+      const seconds = sampleCount / audio.sampleRate;
+      speechAudio = await makeSpeechAudio(audio, seconds);
+      heardVoice = speechAudio.some((value) => Math.abs(value) > VOICE_LEVEL);
+      startedDate = new Date();
+      // The original file name is not stored, because it could hold a real name.
+      finishSession(makeWav(audio, sampleCount), "wav", seconds, {
+        recording_source: "file", recorded_date: byId("file-date").value, original_seconds: Math.round(audio.duration)
+      });
+    } catch (error) {
+      showNotice("This browser could not read that file. Try a WAV, MP3, or M4A file.");
+    } finally {
+      byId("btn-file").disabled = false;
+    }
+  }
+
+  /* ---- The last screen, for both kinds of recording ---------------------- */
+
+  // Stores the session record, shows the last screen, and starts scoring.
+  // extra holds details stored only for a recording that came from a file.
+  function finishSession(file, extension, seconds, extra) {
+    const fromFile = extra.recording_source === "file";
     recordedSeconds = seconds;
     if (fileUrl) URL.revokeObjectURL(fileUrl);  // free the previous recording
     fileUrl = URL.createObjectURL(file);
@@ -301,20 +342,22 @@
     saveLink.download = ACT.fileName(participant, "AnimalNaming", startedDate, extension);
 
     // Keep a record of the session in this browser. The audio is not included.
-    const kept = ACT.addRecord({
+    const kept = ACT.addRecord(Object.assign({
       participant: participant.id,
       visit: participant.visit,
       test: "Animal Naming",
       started: startedDate.toISOString(),
-      status: seconds >= TEST_SECONDS - 1 ? "Complete" : "Stopped early",
+      // A shorter file is not marked as stopped early, because nobody can tell why
+      status: fromFile || seconds >= TEST_SECONDS - 1 ? "Complete" : "Stopped early",
       seconds: Math.round(seconds),
       file: saveLink.download
-    });
-    unsaved = true;
+    }, extra));
+    unsaved = !fromFile;  // staff already have the original file
     confirmDiscard = false;
-    againButton.textContent = "Record again";
+    againButton.textContent = fromFile ? "Back to the start" : "Record again";
+    byId("done-title").textContent = fromFile ? "The file is ready" : "Your recording is ready";
 
-    byId("done-summary").textContent = "You recorded " + Math.round(seconds) + " seconds. Listen to check that your voice is clear, then save it.";
+    byId("done-summary").textContent = fromFile ? "Using " + Math.round(seconds) + " seconds of the file." + (extra.original_seconds > TEST_SECONDS ? " The rest was left out, because the test is one minute." : "") : "You recorded " + Math.round(seconds) + " seconds. Listen to check that your voice is clear, then save it.";
     if (!kept) showNotice(ACT.STORAGE_WARNING);
     // Goes to the study's private folder only if config.js allows it.
     else {
@@ -324,7 +367,7 @@
       });
     }
     if (!heardVoice) {
-      showNotice("We heard very little sound. Play the recording back, and record again if you cannot hear yourself.");
+      showNotice(fromFile ? "This file has very little sound. Play it back before using the score." : "We heard very little sound. Play the recording back, and record again if you cannot hear yourself.");
     }
     showStep("step-done");
     scoreRecording();
@@ -523,6 +566,7 @@
   startButton.addEventListener("click", startTest);
   stopButton.addEventListener("click", finishRecording);
   againButton.addEventListener("click", recordAgain);
+  byId("btn-file").addEventListener("click", scoreFile);
   byId("btn-rescore").addEventListener("click", () => updateScore(false));
   byId("btn-retry").addEventListener("click", scoreRecording);
   saveLink.addEventListener("click", () => { unsaved = false; showNotice(""); });
@@ -534,5 +578,6 @@
   });
 
   // Everything is connected, so the first button can now be used.
-  document.getElementById("btn-mic").disabled = false;
+  byId("btn-mic").disabled = false;
+  byId("btn-file").disabled = false;
 })();

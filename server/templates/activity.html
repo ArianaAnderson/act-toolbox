@@ -1,0 +1,10 @@
+{# The last 500 sign-ins, views, downloads, and changes. #}
+{% set title = "Activity log" %}
+{% extends "base.html" %}
+{% block content %}
+<p class="hint">The latest 500 entries. Times are UTC.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Time</th><th>Staff</th><th>What happened</th></tr></thead>
+  <tbody>{% for time, staff, action in rows %}<tr><td>{{ time }}</td><td>{{ staff }}</td><td>{{ action }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

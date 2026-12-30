@@ -1,0 +1,29 @@
+{# Frame shared by every staff page. Flask escapes all stored text, so it cannot run as code. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | ACT study server</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">
+</head>
+<body>
+  <header>
+    <b>ACT study server</b>
+    {% if session.name %}
+    <a href="{{ url_for('records') }}">Records</a>
+    <a href="{{ url_for('participant_list') }}">Participants</a>
+    <a href="{{ url_for('activity') }}">Activity log</a>
+    <form method="post" action="{{ url_for('sign_out') }}">
+      <input type="hidden" name="form_key" value="{{ session.form_key }}">
+      <button>Sign out {{ session.name }}</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    <h1>{{ title }}</h1>
+    {% for message in get_flashed_messages() %}<p class="notice" role="alert">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

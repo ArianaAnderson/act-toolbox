@@ -92,6 +92,20 @@ if (!spokenOnly) {
     });
   }
 
+  // Both parts. The same key is pressed over and over, so most answers in part 2
+  // are wrong. That is fine here: this only checks that a score is stored.
+  await take("Reaction Time", "reaction-time/", async () => {
+    for (const key of [" ", "z"]) {
+      await page.waitForSelector("#btn-practice:visible:enabled");
+      const timer = setInterval(() => page.keyboard.press(key).catch(() => {}), 400);
+      await page.click("#btn-practice");
+      await page.waitForSelector("#step-between:not([hidden])", { timeout: 120000 });
+      await page.click("#btn-test");
+      await page.waitForFunction(() => document.getElementById("step-run").hidden, null, { timeout: 400000 });
+      clearInterval(timer);
+    }
+  });
+
   await take("CAPS-5", "caps-5/", async () => {
     const pick = (name, value) => page.check(`[name="${name}"][value="${value}"]`);
     await page.fill("#rater", "R1");

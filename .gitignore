@@ -18,3 +18,9 @@ __pycache__/
 
 # Checks: downloaded tools
 node_modules
+
+# Study server: data and key must never be published
+act-data/
+act-key/
+*.enc
+*.db

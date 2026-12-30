@@ -172,4 +172,8 @@ export async function openBrowser(site, { allow = /fonts\.(googleapis|gstatic)\.
 export const lastRecord = (page) => page.evaluate(() => ACT.getRecords().at(-1));
 
 // Does anything stick out past the side of the screen?
-export const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+// Waits for the page to load and be drawn twice, so its styles are in place.
+export const fits = async (page) => {
+  await page.waitForLoadState("load");
+  return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(document.documentElement.scrollWidth <= innerWidth)))));
+};

@@ -1,0 +1,24 @@
+# The form for suggesting a test or a change.
+name: Suggest a test or change
+description: Ideas from researchers, clinicians, and participants.
+body:
+  - type: markdown
+    attributes:
+      value: "**This page is public.** Do not include participant information."
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help, and who is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: For a test, where is it published, and is it free to use?
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: I did not include any participant information.
+          required: true

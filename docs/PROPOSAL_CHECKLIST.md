@@ -8,7 +8,7 @@ What the proposal and abstract describe, and where it stands.
 
 | Proposal | Status | Where |
 |---|---|---|
-| Animal Naming | Done | `animal-naming/` |
+| Animal Naming | Done, live or from a recording made earlier | `animal-naming/` |
 | Digit Span | Done, voice or keypad answers | `digit-span/` |
 | FAS | Done | `verbal-fluency/` |
 | Hopkins or Rey verbal learning | Done with the Rey, the main choice, in two versions for repeat visits. A rights check was sent to WPS and is not answered yet. The Hopkins and CVLT are optional and need a license | `word-list/` |
@@ -17,9 +17,12 @@ What the proposal and abstract describe, and where it stands.
 | PHQ-9, GAD-7 | Done. Self-reports of depression and anxiety, added because HAM-A and HAM-D need a trained rater | `questionnaires/` |
 | LEC-5 | Done. Trauma exposure, added to go with the PCL-5 | `questionnaires/` |
 | Executive function and attention | Done. Oral Trail Making, Stroop, Action Fluency, Go/No-Go, and 2-Back, added to go with FAS and Digit Span | `spoken-tasks/`, `stroop/`, `attention/` |
-| Episodic memory for a story | Done. Added to go with the Word List | `spoken-tasks/` |
+| Episodic memory for a story | Done. Added to go with the Rey test | `spoken-tasks/` |
 | Hearing and equipment check | Done. Added; not a medical hearing test | `spoken-tasks/` |
 | CAPS-5 | Done for ratings and scoring, which match the official form. The interview is free for this use and has been received. It is given from the official form, not on this website. Interviewers still need training | `caps-5/` |
+| Processing speed | Done with Reaction Time. The proposal names this problem in PTSD, and nothing measured it directly | `reaction-time/` |
+| Emotion regulation | Done with the ERQ questionnaire. Named in the abstract as a problem in PTSD | `questionnaires/forms.js` |
+| Decision-making, planning, negativity bias | Not built. The proposal names these as problems in PTSD, but does not promise tests of them | `docs/TEST_IDEAS.md` |
 | Stress | Done with the PSS-10. The authors ask each study to send a free permission request | `questionnaires/` |
 | Military and Creative Forces measures | Done. Added: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, PROMIS-29, PANAS, session ratings, and the Creative Forces survey | `questionnaires/`, `docs/MILITARY_MEASURES.md` |
 | Addiction, pain, and loneliness | Done. Added: AUDIT-C, TAPS, CUDIT-R, BBGS, BAM, PEG, and UCLA-3, because these problems often come with PTSD | `questionnaires/addiction-forms.js` |
@@ -37,12 +40,16 @@ What the proposal and abstract describe, and where it stands.
 | Modular design | Done | One folder for each test or group of tests |
 | Persistent identifiers and metadata standards | Partial. Permanent IDs, schema version, data dictionary, CodeMeta and citation files, and LOINC codes for PHQ-9 and GAD-7. Other measures are not matched, and there is no DOI yet | `docs/DATA_DICTIONARY.md`, `codemeta.json`, `CITATION.cff` |
 | Longitudinal follow-up | Done | Visit numbers and visit comparison |
-| Practice effects | Partial. Change is shown, not corrected. The Word List has two versions, by visit. Story Recall and FAS have one | `tests/records.html`, `word-list/words.js` |
-| Central storage of scores and recordings | Scores: connected, in personal Gmail for now. Recordings: built, turned off | `storage/Code.gs`, `docs/STORAGE_SETUP.md` |
-| Authentication and authorization | Partial. Staff access is through Google. Participants use study IDs. Personal access codes work on the live storage script, but are off until the study team lists its participants | `docs/PRIVACY_SECURITY.md`, `docs/STORAGE_SETUP.md` |
-| HIPAA-level privacy | Needs UCLA approval | `docs/PRIVACY_SECURITY.md` |
-| Security testing | Partial. Developer checks only | `docs/PRIVACY_SECURITY.md` |
-| Documentation, user guide, training | Done | `docs/` |
+| Practice effects | Partial. The records page says whether a person did better, worse, or did not gain. This is not compared with what is normal, because there are no norms yet. The Rey test has two versions, by visit. Story Recall and FAS have one | `tests/records.html`, `word-list/words.js` |
+| Central storage of scores | Done for testing. Connected, in personal Gmail for now | `storage/Code.gs`, `docs/STORAGE_SETUP.md` |
+| Voice recordings on a home server | Built and tested, not installed. An encrypted study server keeps scores and recordings. UCLA must approve and run it | `server/` |
+| Authentication and authorization | Partial. Staff access is through Google, or a sign-in on the study server. Participants use study IDs. Personal access codes work on the live storage script, but are off until the study team lists its participants | `docs/PRIVACY_SECURITY.md`, `docs/STORAGE_SETUP.md` |
+| HIPAA-level privacy | Needs UCLA approval. The study server adds encryption, sign-in, and an activity log, which help but do not make it compliant | `docs/PRIVACY_SECURITY.md`, `server/README.md` |
+| Security testing | Partial. Developer checks, now automated. The proposal calls for intensive internal testing before release, and UCLA should also review it | `checks/security.mjs`, `server/test_app.py` |
+| Documentation, user guide, training materials | Done | `docs/` |
+| Community feedback and support | Ready. Issue forms, contributing guide, security contact, and changelog. Nobody has used them yet | `CONTRIBUTING.md`, `.github/` |
+| Webinars, workshops, conference talks | Drafted, none held | `docs/WORKSHOP.md` |
+| Release through the NNN | Not started. Needs Dr. Anderson to arrange it | |
 | Open-source release | Partial. The code is public, but has no license yet, so others have no clear right to reuse it. Needs a decision by Dr. Anderson and UCLA | `README.md` |
 
 ## Still needed for validation
@@ -59,3 +66,4 @@ Nothing here has been sent.
 - `requests/CAPS5_REQUEST.md`: the CAPS-5 request and the VA's answer
 - `requests/WORD_LIST_LICENSE_REQUESTS.md`: Rey rights check, and optional Hopkins and CVLT requests
 - `VALIDATION_PLAN.md`: study design to test accuracy, with `validation_sample_size.py` for the sample size
+- `WORKSHOP.md`: webinar and workshop plan, and a draft conference abstract

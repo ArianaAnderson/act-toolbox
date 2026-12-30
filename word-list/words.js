@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Word List Test: the words and the scoring rules
+   Rey Auditory Verbal Learning Test: the words and the scoring rules
    ==========================================================================
    There are two versions, so a repeat visit does not reuse the same words.
 

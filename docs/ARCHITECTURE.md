@@ -27,7 +27,7 @@ How the Auditory Core Test (ACT) is built, where each part lives, and how its em
 
 - ACT is a website of cognitive tests, questionnaires, and voice analysis. There is nothing to install.
 - **The analysis runs on the participant's own device.** Speech to text, scoring, and emotion models are downloaded to the browser. Recordings are not sent out for analysis.
-- Scores go to a private Google Sheet. The website can add records but cannot read them.
+- Scores go to a private Google Sheet. The website can add records but cannot read them. An encrypted study server is also built, but not installed.
 - Three kinds of speech model are used:
 
 | Model | Job | Trained by | Training data |
@@ -79,14 +79,15 @@ flowchart LR
   GS -.-> DRIVE
 ```
 
-There is no ACT server. The website is a set of plain files, and the only code that runs outside the browser is one Google script.
+ACT runs without its own server today. The website is a set of plain files, and the only code that runs outside the browser is one Google script. The optional [study server](../server/README.md) can take the place of the Google parts of this diagram.
 
 | Choice | Reason | Cost |
 |---|---|---|
 | Analysis in the browser | Recordings need not leave the device, and there is no server to run | First use needs a large download, and older devices are slow |
 | Plain HTML, CSS, and JavaScript, no build step | Every published file can be read as it is | Some code repeats |
 | One folder for each test or group | A test can be added or replaced alone | Shared changes touch `assets/`, which affects all tests |
-| Google Sheet for storage | Private, familiar, no database to manage | Needs UCLA approval; not a clinical database |
+| Google Sheet for storage now | Private, familiar, no database to manage | Needs UCLA approval; not a clinical database |
+| Optional study server | Encrypted, staff sign-in, activity log, on a computer the study controls | Someone must install, update, and back it up |
 
 ## 3. Where each part lives
 
@@ -105,9 +106,11 @@ The [main README](../README.md) lists the purpose of every file. This is the map
 | Voice arousal: calculation and trained numbers | `assets/arousal.js`, `assets/arousal-model.js` | Browser, background worker |
 | Emotion models, trained files | `voice-sample/affect-models/` | Browser, background worker |
 | Staff corrections | `assets/review.js` | Browser |
-| Each test | `animal-naming/`, `digit-span/`, `verbal-fluency/`, `word-list/`, `voice-sample/`, `spoken-tasks/`, `stroop/`, `attention/`, `questionnaires/`, `caps-5/` | Browser |
+| Each test | `animal-naming/`, `digit-span/`, `verbal-fluency/`, `word-list/`, `voice-sample/`, `spoken-tasks/`, `stroop/`, `attention/`, `reaction-time/`, `questionnaires/`, `caps-5/` | Browser |
 | Animal word lists and original Python scoring | `animal-naming/scoring/` | Lists: browser. Python: by hand |
-| Storage | `storage/Code.gs` | Google |
+| Storage in use | `storage/Code.gs` | Google |
+| Optional encrypted storage | `server/` | A study's own server. Not installed |
+| Automated checks | `checks/`, `server/test_app.py` | By hand, on a computer |
 | Training and testing of voice arousal | `voice-sample/arousal-model/` | By hand, on a computer |
 | Training and testing of the emotion estimate | `voice-sample/affect-training/` | By hand, on a computer |
 | Guides, data dictionary, validation plan | `docs/` | Reading only |
@@ -149,7 +152,8 @@ sequenceDiagram
 
 - Every session gets a permanent random ID. A later correction updates the same row, and earlier versions stay in the History tab.
 - If the connection fails, the record waits in the browser and is tried again on the next page.
-- Digit Span, Go/No-Go, 2-Back, and the questionnaires can be answered without a voice recording.
+- Animal Naming can also score a recording made earlier. It skips the microphone steps, and the rest is the same.
+- Digit Span, Go/No-Go, 2-Back, Reaction Time, and the questionnaires can be answered without a voice recording.
 
 ## 5. The tests and how they are scored
 
@@ -158,7 +162,7 @@ sequenceDiagram
 | Animal Naming | Different animals in 60 seconds | Longest names first, each animal once. A category such as "dog" does not count if a member was named | `animal-naming/scorer.js` |
 | Digit Span | Sets answered correctly | Two forward and two reverse trials at each length, from 3 digits. A direction ends after two errors at one length | `digit-span/digit-span.js` |
 | FAS | Different words over three minutes | Repeats, changed endings, names, and numbers do not count | `verbal-fluency/scorer.js` |
-| Word List (Rey) | Words recalled over five rounds, out of 75 | Also a second list, 20-minute recall, and yes or no recognition. Two versions | `word-list/words.js` |
+| Rey Auditory Verbal Learning Test | Words recalled over five rounds, out of 75 | Also a second list, 20-minute recall, and yes or no recognition. Two versions | `word-list/words.js` |
 | Voice Sample | None; voice measures | One minute of free speech | `voice-sample/voice-sample.js` |
 | Hearing Check | Words repeated, out of 8 | Equipment check, not a medical test | `spoken-tasks/` |
 | Story Recall, now and later | Ideas recalled, out of 25 | Matches key words for each idea | `spoken-tasks/scoring.js` |
@@ -168,7 +172,8 @@ sequenceDiagram
 | Reading Aloud | Percent of passage matched | Same sequence method | `spoken-tasks/scoring.js` |
 | Talk About Art | Words said; voice measures | Free speech. Not a graded test | `spoken-tasks/tasks.js` |
 | Go/No-Go, 2-Back | Percent correct | Also d-prime and response times | `attention/attention.js` |
-| PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5 | Published totals; LEC-5 has counts only | Self-report | `questionnaires/forms.js` |
+| Reaction Time | Average time to choose among four squares. Lower is better | Follows the Deary-Liewald task. Also simple reaction time, errors, and variation | `reaction-time/reaction-time.js` |
+| PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5, ERQ | Published totals; LEC-5 has counts only, and ERQ has two averages | Self-report | `questionnaires/forms.js` |
 | PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, PROMIS-29, PANAS | Published scoring | Self-report. See [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) | `questionnaires/military-forms.js` |
 | Session ratings, Creative Forces survey | No total; each rating or part is stored | Self-report | `questionnaires/military-forms.js` |
 | AUDIT-C, CUDIT-R, BBGS, PEG, UCLA-3 | Published scoring | Self-report | `questionnaires/addiction-forms.js` |
@@ -176,7 +181,7 @@ sequenceDiagram
 | HAM-A, HAM-D | Published totals | Entered by a trained rater | `questionnaires/forms.js` |
 | CAPS-5 interview ratings | Severity 0 to 80, and each diagnostic rule | Entered by a trained interviewer. The interview questions are not included | `caps-5/scoring.js` |
 
-All stored columns are defined in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md). Items written for this site have no published norms: Stroop, Story Recall, Go/No-Go, 2-Back, and the new words in Word List recognition.
+All stored columns are defined in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md). Items written for this site have no published norms: Stroop, Story Recall, Go/No-Go, 2-Back, and the new words in Rey recognition. Reaction Time follows a published task, but its norms do not apply.
 
 ## 6. Speech to text
 
@@ -393,6 +398,8 @@ Code: `assets/session.js` in the browser and `storage/Code.gs` at Google. Setup:
 | Sheet, Participants tab | Approved IDs and access codes. Empty now, so any ID is accepted | Set by staff |
 | Drive folder | Recordings, **turned off** | Not used |
 
+**Optional study server.** `server/app.py` accepts the same messages, so changing `storageUrl` is enough to switch. It encrypts data with AES-256-GCM before writing it, keeps the key in a separate file, and gives staff a sign-in, downloads, an activity log, and a way to erase one participant. It is not installed.
+
 Current account: Dr. Anderson's personal Gmail, for test data only.
 
 ## 11. Privacy and security
@@ -401,7 +408,7 @@ Current account: Dr. Anderson's personal Gmail, for test data only.
 - Study codes are used instead of names.
 - The Google script accepts records and never returns stored data. It checks IDs, field names, and sizes, and stops submitted text from running as a formula.
 - Access codes work on the live script but are off.
-- **Main gaps:** personal Gmail has no HIPAA agreement, participants do not log in, records in the browser are not encrypted, and there has been no outside security review.
+- **Main gaps:** personal Gmail has no HIPAA agreement, participants do not log in, records in the browser are not encrypted, and there has been no outside security review. The study server would close the storage gap, once UCLA approves and runs it.
 
 Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 
@@ -409,10 +416,11 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 
 | Checked | How |
 |---|---|
-| Every test, start to finish | Automated Chromium browser at computer and phone screen sizes |
+| Every test, start to finish | Automated Chromium, Firefox, and WebKit, the engine inside Safari, mostly with a stand-in for speech to text. In WebKit, a stand-in also replaces the microphone, and only Stroop's scoring was checked |
 | Emotion models on the live website | Automated Chromium browser |
 | Animal Naming scorer | Same score as the Python script for the same transcript |
-| Google storage | Digit Span and Animal Naming on the live site; access codes on the live script; other tests against an imitation |
+| Google storage | Every test on the live site as TEST01; access codes on the live script |
+| Study server | 22 checks of its own, and the website sending to it on one computer |
 | Models A and B | Speakers not used in training, except that MELD's test shares TV actors |
 
 | Not checked |
@@ -420,7 +428,8 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 | Automatic scores against trained human scorers |
 | Remote against in-person testing |
 | Speech-to-text errors on ACT recordings |
-| Safari, Firefox, or a physical phone |
+| Recording in real Safari, a physical phone, or a Windows PC |
+| The study server on a real network |
 | Any model in people with PTSD |
 
 [`VALIDATION_PLAN.md`](VALIDATION_PLAN.md) is a draft study to close the clinical gaps.
@@ -434,9 +443,11 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 | Lab's own affect model | Not included. New models were trained on public data instead |
 | Validated stress measure | PSS-10 questionnaire added. No validated measure of stress from voice; voice arousal is an exploratory stand-in |
 | CAPS-5 interview | All ratings and scoring are built and match the official form. The questions are read from that form, not from this website |
-| HIPAA-level storage | Needs UCLA approval and account |
-| Security testing | Developer checks only |
+| HIPAA-level storage | An encrypted server is built. UCLA must approve and run it, or approve another account |
+| Security testing | Developer checks only, now automated. No outside review |
 | Open-source release | Code is public but has no license yet |
+| Webinars, workshops, conference talks | Materials drafted in [`WORKSHOP.md`](WORKSHOP.md). None held |
+| Release through the NNN | Not started |
 | Clinical validation | Planned, not started |
 
 ## 14. Changing the system
@@ -450,7 +461,7 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 | A spoken test | `spoken-tasks/tasks.js` |
 | Voice measures | `assets/vocal.js`, then retrain Model A, which depends on them |
 | Emotion models | Retrain, save in a new folder such as `whisper-v2`, and update `affectModels` in `assets/config.js` |
-| Storage script | `storage/Code.gs`, then publish a new version at Google |
+| Storage script | `storage/Code.gs`, then publish a new version at Google. Make the same change in `server/app.py` |
 
 To run the site on a computer: `python3 -m http.server` in the main folder, then open `http://localhost:8000/tests/`.
 

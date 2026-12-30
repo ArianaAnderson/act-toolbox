@@ -7,6 +7,7 @@ These open the website in a real browser, take each test like a participant, and
 ```bash
 cd checks
 npm install
+pip install -r ../server/requirements.txt   # only server.mjs needs this
 npm run browsers      # downloads Chromium, Firefox, and WebKit
 node run-all.mjs      # every check in all three browsers
 node pages.mjs webkit # one check in one browser
@@ -16,7 +17,7 @@ node pages.mjs webkit # one check in one browser
 
 ## Check the public website
 
-`node live.mjs voice.wav chromium` takes every test on the public website as TEST01 and **saves about 35 rows in the study's Google Sheet**. Add `ACT_ONLY=spoken` for the spoken tests only. For Stroop, run `ACT_LIVE=1 node stroop.mjs voices chromium`. Leave TEST01 out of every analysis.
+`node live.mjs voice.wav chromium` takes every test on the public website as TEST01 and **saves about 45 rows in the study's Google Sheet**. Add `ACT_ONLY=spoken` for the spoken tests only. For Stroop, run `ACT_LIVE=1 node stroop.mjs voices chromium`. Leave TEST01 out of every analysis.
 
 ## What they cannot show
 

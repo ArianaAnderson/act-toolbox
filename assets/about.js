@@ -46,7 +46,7 @@ const ABOUT_TESTS = {
     sources: [["Origins of the Wechsler subtests", "https://www.psyarxiv.org/files/osf/9z8xv_v1/8/Subtest%20origins.pdf"]]
   },
   "word-list": {
-    title: "Word List (Rey Auditory Verbal Learning Test)",
+    title: "Rey Auditory Verbal Learning Test (RAVLT)",
     measures: "How well you learn a list of words you hear, and how well you remember it later.",
     made: "Swiss psychologist André Rey developed it in the 1940s and 1950s from a 15-word test by his teacher, Édouard Claparède. Edith Taylor published an English version in 1959.",
     purpose: "It is used to study learning and memory, and to find memory problems.",
@@ -109,6 +109,14 @@ const ABOUT_TESTS = {
     sources: [["Review of n-back tasks", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12715002"]]
   },
 
+  "reaction-time": {
+    title: "Reaction Time",
+    measures: "How quickly you respond. The first part has one square. The second part has four, so you must also choose. This is called processing speed.",
+    made: "It follows the Deary-Liewald task, published by Ian Deary, David Liewald, and Jack Nissan in 2011. ACT wrote this version, so published norms do not apply.",
+    purpose: "Processing speed can be slower in PTSD and other conditions, and it affects scores on other timed tests.",
+    sources: [["Deary and others, 2011", "https://doi.org/10.3758/s13428-010-0024-1"]]
+  },
+
   /* ---- Voice --------------------------------------------------------------- */
 
   "voice-sample": {
@@ -164,6 +172,13 @@ const ABOUT_TESTS = {
     sources: [["National Center for PTSD", "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp"]]
   },
 
+  "erq": {
+    title: "ERQ (Emotion Regulation Questionnaire)",
+    measures: "Two ways of managing emotions: changing how you think about a situation, and not showing what you feel.",
+    made: "James Gross and Oliver John published it in 2003.",
+    purpose: "Researchers use it to study how people manage emotions. PTSD can make this harder.",
+    sources: [["About the ERQ, Carnegie Mellon University", "https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/other-psychological-measures/emotion-regulation.html"], ["Description, American Psychological Association", "https://doi.org/10.1037/t06463-000"]]
+  },
   "peg": {
     title: "PEG (pain scale)",
     measures: "How strong your pain is, and how much it gets in the way of enjoying life and daily activity.",

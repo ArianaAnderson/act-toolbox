@@ -1,0 +1,10 @@
+# Settings for the "New issue" page. Blank issues are off, so that everyone
+# sees the warning about participant information.
+blank_issues_enabled: false
+contact_links:
+  - name: User guide
+    url: https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/USER_GUIDE.md
+    about: How to give tests, check scores, and fix common problems.
+  - name: Security problem
+    url: https://github.com/ArianaAnderson/act-toolbox/blob/main/SECURITY.md
+    about: Report it privately, not here.

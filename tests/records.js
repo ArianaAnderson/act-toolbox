@@ -19,9 +19,27 @@
   const today = () => new Date().toISOString().slice(0, 10);
   let confirmDelete = false;  // true after the first click on Delete
 
-  // Word List records also say which words were used, because the two versions
-  // may not be equally hard.
-  const describeTest = (record) => record.test + (record.word_list_version ? ", version " + record.word_list_version : "");
+  // The Rey list is stored under its first name, "Word List", so that old and
+  // new records match. Pages show its full name.
+  const testName = (stored) => (stored === "Word List" ? "Rey Auditory Verbal Learning Test" : stored);
+  // Its records also say which words were used, because the two versions may
+  // not be equally hard.
+  const describeTest = (record) => testName(record.test) + (record.word_list_version ? ", version " + record.word_list_version : "");
+
+  // Tests that people often do better on the second time, because of practice.
+  // 1 means a higher score is better, -1 means a lower score is (times).
+  // Questionnaires, ratings, and free speech are left out: they have no practice.
+  const PRACTICE_TESTS = {
+    "Animal Naming": 1, "Digit Span": 1, "Word List": 1, "FAS": 1, "Story Recall": 1, "Story Recall, later": 1,
+    "Action Fluency": 1, "Stroop": 1, "Go/No-Go": 1, "2-Back": 1, "Oral Trail Making": -1, "Reaction Time": -1
+  };
+
+  // Describes the change from the first visit to the latest, without judging it.
+  function describePractice(test, change) {
+    if (!Object.hasOwn(PRACTICE_TESTS, test)) return "Not a practice test";
+    const gain = change * PRACTICE_TESTS[test];
+    return gain > 0 ? "Better than first visit" : gain < 0 ? "Worse than first visit" : "No gain";
+  }
 
   // The score as text, with the highest possible score if there is one
   function describeScore(record) {
@@ -66,18 +84,20 @@
     const records = ACT.getRecords().filter((record) => record.participant === byId("who").value && record.score !== undefined);
     const visits = [...new Set(records.map((record) => record.visit))].sort((a, b) => a - b);
     const head = document.createElement("tr");
-    head.append(make("th", "Test"), ...visits.map((visit) => make("th", "Visit " + visit)), make("th", "Change"));
+    head.append(make("th", "Test"), ...visits.map((visit) => make("th", "Visit " + visit)), make("th", "Change"), make("th", "Practice pattern"));
     byId("visit-head").replaceChildren(head);
     byId("visit-rows").replaceChildren(...[...new Set(records.map((record) => record.test))].map((test) => {
       const scores = visits.map((visit) => {
         const record = records.findLast((item) => item.test === test && item.visit === visit);
-        return record ? Number(record.score) : null;
+        // An interrupted test, or one with no total, has no score to compare
+        return record && record.score !== "" && record.status !== "Interrupted" ? Number(record.score) : null;
       });
       const known = scores.filter((score) => score !== null);
-      const change = known[known.length - 1] - known[0];
+      const change = Number((known[known.length - 1] - known[0]).toFixed(2));
       const row = document.createElement("tr");
-      row.append(make("td", test), ...scores.map((score) => make("td", score === null ? "" : score)),
-        make("td", known.length < 2 ? "" : change > 0 ? "+" + change : change));
+      row.append(make("td", testName(test)), ...scores.map((score) => make("td", score === null ? "" : score)),
+        make("td", known.length < 2 ? "" : change > 0 ? "+" + change : change),
+        make("td", known.length < 2 ? "" : describePractice(test, change)));
       return row;
     }));
   }

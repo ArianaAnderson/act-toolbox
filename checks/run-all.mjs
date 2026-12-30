@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const folder = path.dirname(fileURLToPath(import.meta.url));
 const browsers = process.argv.length > 2 ? process.argv.slice(2) : ["chromium", "firefox", "webkit"];
-const checks = ["pages", "about", "animals", "forms", "stroop", "caps-5", "spoken", "storage"];
+const checks = ["pages", "about", "animals", "forms", "stroop", "caps-5", "spoken", "reaction-time", "files", "storage", "server", "security"];
 let failed = 0;
 
 for (const browser of browsers) {

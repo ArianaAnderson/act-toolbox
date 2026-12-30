@@ -1,0 +1,4 @@
+# What the study server needs. Versions are fixed so every copy behaves the same.
+Flask==3.1.3
+cryptography==51.0.1
+gunicorn==27.0.1

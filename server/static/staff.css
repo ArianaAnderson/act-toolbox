@@ -1,0 +1,17 @@
+/* Styles for the staff pages of the ACT study server. Same colors as the website. */
+body { margin: 0; color: #102842; font: 17px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1100px; margin: auto; padding: 16px 20px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; border-bottom: 1px solid #d8e5ec; }
+header b { margin-right: auto; color: #073363; }
+a { color: #0c5b9b; }
+h1 { color: #073363; font-size: 1.7rem; }
+h2 { margin-top: 40px; color: #073363; font-size: 1.25rem; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+input, textarea { display: block; box-sizing: border-box; width: 100%; max-width: 420px; padding: 10px; border: 1px solid #526372; border-radius: 6px; font: inherit; }
+button { margin-top: 16px; padding: 10px 18px; border: 0; border-radius: 6px; background: #073363; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+header form button { margin: 0; padding: 6px 12px; }
+.scroll { overflow-x: auto; }   /* wide tables move inside their own box */
+table { width: 100%; min-width: 560px; border-collapse: collapse; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #d8e5ec; text-align: left; vertical-align: top; }
+.notice { padding: 12px 16px; border-left: 4px solid #b3261e; background: #eef5fb; }
+.hint { color: #526372; }

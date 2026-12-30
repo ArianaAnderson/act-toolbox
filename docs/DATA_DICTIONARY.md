@@ -6,15 +6,15 @@ Meaning of each column in the Google Sheet and in the CSV and JSON downloads. Sc
 
 | Column | Meaning |
 |---|---|
-| `received` | When storage last received the record (Google Sheet only, UTC) |
+| `received` | When storage last received the record (Google Sheet or study server, UTC) |
 | `record_id` | Permanent random ID for the session |
 | `schema_version` | Version of this dictionary |
 | `participant` | Study-assigned code, never a name |
 | `visit` | Visit number, for follow-up |
-| `test` | Test name |
+| `test` | Test name. The Rey Auditory Verbal Learning Test is stored as "Word List", its first name here, so old and new rows match |
 | `started` | Start time (UTC, ISO 8601) |
 | `ended` | End time, for tests in `spoken-tasks/` (UTC, ISO 8601) |
-| `status` | Complete, Interrupted (the page was hidden during Go/No-Go or 2-Back, so do not use the score), Stopped early, Waiting for part 2, or Part 2 not done |
+| `status` | Complete, Interrupted (the page was hidden during Go/No-Go, 2-Back, or Reaction Time, so do not use the score), Stopped early, Waiting for part 2, or Part 2 not done |
 | `seconds` | Length of the session. For Animal Naming, FAS, Voice Sample, and tests in `spoken-tasks/`, recorded time |
 | `score` | Main score, described for each test below |
 | `score_source` | Automatic, or Edited if staff changed the words or what counts |
@@ -56,6 +56,9 @@ For tests with several recordings, each value is the average across them. Descri
 | `automatic_score` | Score before any correction |
 | `animals_counted` | Animals that earned a point |
 | `overlaps_removed` | Repeats and overlaps that did not |
+| `recording_source` | `file` if staff scored a recording made earlier. Blank for a live test |
+| `recorded_date` | For a file: the date it was recorded, if staff entered it. `started` is when it was scored |
+| `original_seconds` | For a file: its full length. Only the first 60 seconds are scored |
 
 Subscales. None of them change the Animals Score. The `overlap_` columns and the set-loss and repeat counts follow `Animals_11_28_22.py`. The counts by kind were added for the website.
 
@@ -93,7 +96,7 @@ Subscales. None of them change the Animals Score. The `overlap_` columns and the
 | `repeats` | Repeated words |
 | `words_counted` | Words that earned a point |
 
-## Word List (Rey Auditory Verbal Learning Test)
+## Rey Auditory Verbal Learning Test (stored as "Word List")
 
 `a1` to `a5` are the five learning rounds, `b1` is the second list, `a6` is recall after the second list, and `a7` is recall after the delay.
 
@@ -186,6 +189,23 @@ Only the pitch, loudness, and harmonics voice measures are stored, because the p
 | `too_fast` | Presses under 100 milliseconds. Left out of the response times |
 | `trials` | Every letter, `+` if it needed a press or `-` if not, then the response time if pressed |
 
+## Reaction Time
+
+`score` is the average time in part 2, the choice of four squares, in milliseconds. **Lower is better.** It is the same number as `choice_ms`. Times include delays from the screen and keyboard, which differ by device, so published norms do not apply.
+
+Each column comes twice: `simple_` for part 1, one square, and `choice_` for part 2.
+
+| Column | Meaning |
+|---|---|
+| `simple_ms`, `choice_ms` | Average time of right answers, in milliseconds |
+| `simple_sd_ms`, `choice_sd_ms` | How much those times vary |
+| `simple_correct`, `choice_correct` | Right answers, out of 20 and 40 |
+| `simple_errors`, `choice_errors` | Wrong square. Always 0 in part 1 |
+| `simple_no_answer`, `choice_no_answer` | No answer within 5 seconds |
+| `simple_too_fast`, `choice_too_fast` | Answers under 100 milliseconds. Left out of the times |
+| `simple_early`, `choice_early` | Presses before the cross appeared |
+| `simple_trials`, `choice_trials` | Every trial, such as `3>3:412`: the square with the cross, the square pressed, and the time. `none` means no answer |
+
 ## Questionnaires and ratings
 
 | Column | Meaning |
@@ -202,6 +222,7 @@ Only the pitch, loudness, and harmonics voice measures are stored, because the p
 | `at_or_above_31` | PCL-5: total of 31 or more |
 | `psychic_anxiety`, `somatic_anxiety` | HAM-A subtotals |
 | `suicide_item` | HAM-D item 3, where any value above 0 needs the study's safety plan. Mississippi Scale item 10, where any value above 1 does |
+| `reappraisal_mean`, `suppression_mean` | ERQ: averages from 1 to 7, for changing how one thinks about a situation, and for hiding feelings. There is no total. Higher means used more, not better or worse |
 
 The PSS-10 adds no columns of its own. Its `score` runs from 0 to 40, with items 4, 5, 7, and 8 reversed. `item_answers` holds the answers as chosen, before reversing.
 

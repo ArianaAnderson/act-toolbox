@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  Reaction Time
+  =============
+  Page content only. reaction-time.js holds the timing and scoring.
+  Part 1 has one square and one key. Part 2 has four of each. Both use the same
+  screens: step-welcome, step-run (practice, then the test), step-between, and
+  step-done at the end.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reaction Time | Auditory Core Test</title>
+  <meta name="description" content="A timed test of how quickly you respond.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<!-- data-test picks the introduction in ../assets/about.js -->
+<body data-test="reaction-time">
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="../tests/">All tests</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Participant ID and visit, filled in by session.js -->
+    <p class="participant" id="participant-bar"></p>
+    <!-- Errors and warnings appear here -->
+    <div class="notice" id="notice" role="alert" hidden></div>
+    <noscript><div class="notice">This page needs JavaScript. Please turn it on and reload.</div></noscript>
+
+    <!-- Instructions for each part, filled in by reaction-time.js -->
+    <section class="step" id="step-welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" tabindex="-1">Reaction Time</h1>
+      <p class="lead" id="welcome-lead"></p>
+      <div class="instructions"><p id="welcome-text"></p></div>
+      <ul class="tips">
+        <li>Rest your fingers on the keys. On a phone or tablet, tap the square instead.</li>
+        <li>You will practice first.</li>
+        <li>Turn off notifications and stay on this page until the end.</li>
+        <li data-storage-note="answers"></li>
+      </ul>
+      <!-- Off until the script is ready, so an early click is not lost. -->
+      <button class="btn primary" id="btn-practice" type="button" disabled>Start practice</button>
+    </section>
+
+    <!-- The squares, in practice and in the test. reaction-time.js adds them -->
+    <section class="step center" id="step-run" aria-labelledby="run-title" hidden>
+      <h1 class="small-title" id="run-title" tabindex="-1">Practice</h1>
+      <div class="reaction-squares" id="squares"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+
+    <!-- After practice -->
+    <section class="step" id="step-between" aria-labelledby="between-title" hidden>
+      <h1 id="between-title" tabindex="-1">Practice finished</h1>
+      <p class="lead" id="between-text"></p>
+      <div class="actions">
+        <button class="btn primary" id="btn-test" type="button">Start the test</button>
+        <button class="btn secondary" id="btn-again" type="button">Practice again</button>
+      </div>
+    </section>
+
+    <!-- Finished -->
+    <section class="step" id="step-done" aria-labelledby="done-title" hidden>
+      <h1 id="done-title" tabindex="-1">Test finished</h1>
+      <p class="lead">Thank you. Your answers have been recorded.</p>
+      <p class="hint" data-save-status role="status"></p>
+      <div data-score>
+        <div class="score-number" id="score-number"></div>
+        <p id="score-text"></p>
+        <p class="hint">Average time with four squares, right answers only, in thousandths of a second. Lower is faster. Times depend on the device, so compare a person only with their own visits on the same device.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="../tests/">Back to all tests</a>
+        <button class="btn secondary" id="btn-save" type="button">Save a copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/session.js"></script>
+  <script src="reaction-time.js"></script>
+  <!-- The introduction: what the test measures, who made it, what it is for -->
+  <script src="../assets/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{# The list of approved IDs and codes, and erasing one person's data. #}
+{% set title = "Participants" %}
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+  <input type="hidden" name="form_key" value="{{ session.form_key }}">
+  <label for="people">Approved IDs, one on each line</label>
+  <textarea id="people" name="people" rows="12" spellcheck="false">{{ people }}</textarea>
+  <p class="hint">To require an access code, add a comma and a code of 8 or more characters: K7Q2M9, plum-river-81. An empty list accepts any ID.</p>
+  <button>Save the list</button>
+</form>
+
+<h2>Erase one participant</h2>
+<p>Removes every record, earlier version, and recording for that ID. This cannot be undone. It does not take the ID off the list above, or change backups and files already downloaded.</p>
+<form method="post" action="{{ url_for('erase') }}">
+  <input type="hidden" name="form_key" value="{{ session.form_key }}">
+  <label for="participant">Participant ID</label>
+  <input id="participant" name="participant" autocomplete="off" required>
+  <label for="again">Type the ID again</label>
+  <input id="again" name="again" autocomplete="off" required>
+  <button>Erase everything for this ID</button>
+</form>
+{% endblock %}

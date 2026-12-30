@@ -1,0 +1,23 @@
+{# Every record, newest first, with downloads. #}
+{% set title = "Records" %}
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('records_csv') }}">Download CSV</a>, one row for each session. <a href="{{ url_for('records_json') }}">Download JSON</a>, with every earlier version.</p>
+<p class="hint">Downloaded files are not encrypted. Keep them only where the study allows. In the CSV, text that begins with =, +, -, or @ gets a leading ' so a spreadsheet cannot run it.</p>
+{% if records %}
+<div class="scroll"><table>
+  <thead><tr><th>Participant</th><th>Visit</th><th>Test</th><th>Started (UTC)</th><th>Status</th><th>Score</th><th>Recordings</th></tr></thead>
+  <tbody>
+  {% for record in records %}
+  <tr>
+    <td>{{ record.participant }}</td><td>{{ record.visit }}</td><td>{{ record.test }}</td><td>{{ record.started }}</td><td>{{ record.status }}</td>
+    <td>{{ record.score if record.score is defined else "" }}</td>
+    <td>{% for file in recordings.get(record.record_id, []) %}<a href="{{ url_for('recording', file_id=file.id) }}">{{ file.name }}</a><br>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p>No records yet.</p>
+{% endif %}
+{% endblock %}

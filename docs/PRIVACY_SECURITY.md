@@ -6,7 +6,7 @@ This describes what the software does. It is not a HIPAA certification. UCLA mus
 
 | Information | Where it goes |
 |---|---|
-| Voice recording | Stays in the browser until saved. Sent to the study's Google Drive only if `uploadRecordings` is on |
+| Voice recording | Stays in the browser until saved. A file chosen for scoring also stays there. Sent to the study's Google Drive only if `uploadRecordings` is on |
 | Words, scores, answers | This browser, and the study's private Google Sheet, in Dr. Anderson's personal Gmail account for now |
 | Speech, emotion, and scoring models | Downloaded to the browser. Audio is not sent to them |
 | Fonts, speech software, models | Come from Google Fonts, jsDelivr, and Hugging Face, which see the visitor's internet address. The emotion models come from this website |
@@ -23,6 +23,7 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 - Optional personal access codes, off for now. A code is checked by storage and is never placed in a score record
 - Checks on field names, sizes, and file types. Submitted text cannot run as a formula
 - Every version of a record is kept in the History tab
+- An [encrypted study server](../server/README.md) is ready to replace the Google Sheet, but not installed. It adds encryption on disk, staff sign-in, limits on repeated tries, an activity log, and erasing one participant
 - `.gitignore` blocks common recording and score files from this public repository
 
 ## Known limits
@@ -56,4 +57,8 @@ In Talk About Art and Voice Sample, people may say names or describe events. The
 
 ## Tests done so far
 
-Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. With access codes on, wrong and missing codes were refused, a correct code was accepted, and a record made offline was sent later with its code. The ID list and codes were then checked on the live Google script, with the same results. No outside security review or penetration test has been done.
+Against an imitation of Google's services: malformed requests, unapproved IDs, unexpected field names, and recordings with no matching record were refused. Formula text stayed text, and `007` kept its zeros. With access codes on, wrong and missing codes were refused, a correct code was accepted, and a record made offline was sent later with its code. The ID list and codes were then checked on the live Google script, with the same results. 
+
+On December 30, 2026, `checks/security.mjs` was added. It looks for passwords, keys, recordings, and databases in the public files, for stored text that could run as code, and for connections to unexpected websites. The study server has 22 checks of its own, covering misuse such as guessing passwords, changing another person's record, moving encrypted data, and forged forms.
+
+**These are the developer's own checks.** No outside security review or penetration test has been done.

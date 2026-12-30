@@ -153,7 +153,7 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
 .participant { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: .95rem; }
 .participant a { color: var(--blue); }
 /* Space between a status message and the button after it */
-.hint + .btn { margin-top: 20px; }
+.hint + .btn, .staff .hint + .field { margin-top: 20px; }
 
 /* ---- Participant ID form ---- */
 .field { margin-bottom: 20px; }
@@ -262,6 +262,12 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 .feedback { min-height: 1.6em; font-weight: 700; }
 .press { width: 100%; min-height: 130px; font-size: 1.4rem; touch-action: manipulation; }
 .press.pressed { background: var(--blue); }
+
+/* ---- Reaction Time: one or four squares in a row ---- */
+.reaction-squares { display: flex; justify-content: center; gap: clamp(6px, 2vw, 16px); margin: 32px 0; }
+.reaction-square { flex: 0 1 130px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; touch-action: manipulation; }
+.reaction-square .cross { display: grid; place-items: center; aspect-ratio: 1; border: 3px solid var(--navy); border-radius: 8px; background: #fff; font-size: clamp(3rem, 14vw, 6rem); line-height: 1; overflow: hidden; }
+.reaction-square small { display: block; margin-top: 8px; font-size: 1rem; }
 
 /* ---- Browser check page for staff ---- */
 /* Off to the side, not display: none, because hidden pages do not draw */

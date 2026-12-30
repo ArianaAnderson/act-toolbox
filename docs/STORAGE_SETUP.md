@@ -1,5 +1,12 @@
 # Private score storage: setup
 
+There are two choices. This guide covers the first.
+
+| Choice | Status | Best for |
+|---|---|---|
+| Private Google Sheet | **In use** | Testing now, or a study whose Google account UCLA approves |
+| [Encrypted study server](../server/README.md) | Built, not installed | A study that must keep data on its own computer. UCLA IT must run it |
+
 Scores go from the website to a private Google Sheet. The website can add records but cannot read them. Only people you share the Sheet with can see scores.
 
 **Current status: connected on December 29, 2026.** Scores go to the Sheet "ACT study data" in Dr. Anderson's personal Gmail account, shared with no one else. Recording upload is off. The Participants tab is empty, so any ID is accepted.
@@ -10,6 +17,15 @@ Scores go from the website to a private Google Sheet. The website can add record
 
 - Choose the Google account that will own the data. A UCLA Google Workspace account is preferred. Ask UCLA IT whether Google Sheets, Drive, and Apps Script are covered for your data type. A personal Gmail account has no HIPAA agreement with Google.
 - Check that the approved protocol and consent form allow storage in Google Sheets, and storage of voice recordings in Google Drive if you turn that on.
+
+## Where to see the scores
+
+1. Sign in to Google as the account that owns the Sheet.
+2. Open **ACT study data** in Google Drive.
+3. Use the **Records** tab: one row for each session.
+4. To download, choose **File > Download**. CSV saves only the open tab.
+
+The Sheet's link is not written here because this page is public. Voice recordings are not in the Sheet. Rows for `TEST01` are tests, so leave them out of every analysis.
 
 ## Steps
 
@@ -54,6 +70,6 @@ Paste the new code, then use **Deploy > Manage deployments > Edit > New version*
 
 ## Testing status
 
-On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. An Animal Naming test taken as `TEST01` also arrived. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections and recording uploads.
+On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. By December 30, 2026, every test had been taken as `TEST01` on the public website, and storage accepted each score. Score corrections and recording uploads were checked only against an imitation of Google's services.
 
 The approved ID list and access codes were checked on the live script the same day, with a temporary ID that was then removed. The right code was accepted. Wrong codes, missing codes, and unlisted IDs were refused. The website itself was tested with codes only against the imitation.

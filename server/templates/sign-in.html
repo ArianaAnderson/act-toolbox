@@ -1,0 +1,13 @@
+{# Staff sign-in. Accounts are made on the server with add-staff. #}
+{% set title = "Staff sign-in" %}
+{% extends "base.html" %}
+{% block content %}
+{% if problem %}<p class="notice" role="alert">{{ problem }}</p>{% endif %}
+<form method="post">
+  <label for="name">Name</label>
+  <input id="name" name="name" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button>Sign in</button>
+</form>
+{% endblock %}

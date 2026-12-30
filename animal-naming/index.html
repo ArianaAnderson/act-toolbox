@@ -81,6 +81,21 @@
       <!-- Off until the script is ready, so an early click is not lost. -->
       <button class="btn primary" id="btn-mic" disabled type="button">Set up microphone</button>
       <p class="hint">Your browser will ask for permission to use the microphone.</p>
+
+      <!-- Staff only: the same scoring, for a recording made somewhere else -->
+      <details class="staff">
+        <summary>For study staff: score a recording you already have</summary>
+        <p class="hint">Check that the ID and visit at the top belong to this recording. The first 60 seconds are scored on this device, the same way as a live test.</p>
+        <div class="field">
+          <label for="file-choice">Sound file</label>
+          <input id="file-choice" type="file" accept="audio/*,.wav,.mp3,.m4a,.mp4,.ogg,.webm,.flac,.aac">
+        </div>
+        <div class="field">
+          <label for="file-date">Date it was recorded, if known</label>
+          <input id="file-date" type="date">
+        </div>
+        <button class="btn secondary" id="btn-file" type="button" disabled>Score this file</button>
+      </details>
     </section>
 
     <!-- SCREEN 2: microphone check -->
