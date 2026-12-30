@@ -8,7 +8,7 @@
 const ACT_CONFIG = {
   // Web address of the private score storage (Google Sheet). Steps to create
   // it are in docs/STORAGE_SETUP.md. Empty means scores stay in the browser.
-  storageUrl: "",
+  storageUrl: "https://script.google.com/macros/s/AKfycbyUROvNAUqwjRl06ql1XLHP_zEu-hZe6JQgh5tYTlvsHEN4mR0Wu0oWx3rRVPCmYYCBuQ/exec",
 
   // true also sends voice recordings to the study's private Google Drive
   // folder. Turn on only if the approved protocol covers storing voices there.
