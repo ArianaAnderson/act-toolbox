@@ -22,12 +22,15 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 | Word List (Rey Auditory Verbal Learning Test) | `word-list/` |
 | FAS (letter fluency) | `verbal-fluency/` |
 | Voice Sample (voice measures, experimental emotion estimate) | `voice-sample/` |
-| PCL-5, HAM-A, HAM-D, CAPS-5 score entry | `questionnaires/` |
+| Hearing Check, Story Recall (two parts), Oral Trail Making, Color and Word (Stroop method), Action Fluency, Reading Aloud | `spoken-tasks/` |
+| Go/No-Go, 2-Back | `attention/` |
+| PCL-5, PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
+| HAM-A, HAM-D, CAPS-5 score entry, for trained raters | `questionnaires/` |
 
 ## How the files fit together
 
 ```text
-index.html  (home page, "Tests" tab)
+index.html  (home page, "Tests" tab, list of all tests)
    |
 tests/index.html + tests.js  (participant ID, then choose a test)
    |-- animal-naming/   index.html --> recorder.js      --> scorer.js + scoring/ word lists
@@ -35,6 +38,8 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- word-list/       index.html --> word-list.js     --> words.js
    |-- verbal-fluency/  index.html --> fas.js           --> scorer.js
    |-- voice-sample/    index.html --> voice-sample.js
+   |-- spoken-tasks/    index.html --> spoken-task.js   --> tasks.js --> scoring.js
+   |-- attention/       index.html --> attention.js
    |-- questionnaires/  index.html --> questionnaire.js --> forms.js
    |-- tests/records.html --> records.js   (compare visits, download, delete)
 
@@ -42,7 +47,8 @@ Shared files in assets/:
    every test page     act.css, config.js, session.js
    voice tests         voice.js --> transcriber.js --> vocal.js
    FAS, Word List,
-   and Voice Sample    review.js
+   Voice Sample, and
+   spoken-tasks/       review.js
    (Animal Naming has its own recording and review code, and shares transcriber.js.)
 
 Where scores go:
@@ -68,7 +74,7 @@ Original method, separate from the website, run by hand on a computer:
 
 | File | Purpose |
 |---|---|
-| `config.js` | Study settings: storage address, recording upload, speech models, Word List delay. |
+| `config.js` | Study settings: storage address, recording upload, speech models, Word List and Story Recall delays. |
 | `act.css` | Colors, fonts, buttons, and layout for the test pages. |
 | `session.js` | Remembers the participant ID, keeps session records, sends them to storage, names files, and builds CSV files. |
 | `voice.js` | Microphone, recording, WAV files, and spoken instructions. |
@@ -146,11 +152,31 @@ The 15 new words in the yes or no part were chosen for this site. They are not t
 | `index.html` | Instructions, recording, and result screens. |
 | `voice-sample.js` | Records 60 seconds of speech, and shows voice measures and the optional emotion estimate. |
 
-### `questionnaires/`: PCL-5, HAM-A, HAM-D, CAPS-5 scores
+### `spoken-tasks/`: seven spoken tests on one page
+
+The web address picks the test, for example `spoken-tasks/?task=stroop`.
 
 | File | Purpose |
 |---|---|
-| `index.html` | One page used by all four forms. |
+| `index.html` | Instructions, microphone check, recording, and result screens. |
+| `tasks.js` | Wording, items, sources, and stored details for each test. |
+| `scoring.js` | Rules that turn words into scores. |
+| `spoken-task.js` | Runs the test, checks the story delay, and saves scores. |
+
+The Color and Word items and the story were written for this site. Published norms do not apply to them.
+
+### `attention/`: Go/No-Go and 2-Back
+
+| File | Purpose |
+|---|---|
+| `index.html` | Instructions, practice, letters, and result screens. |
+| `attention.js` | Rules, letter timing, response times, and scoring for both tests. |
+
+### `questionnaires/`: PCL-5, PHQ-9, GAD-7, LEC-5, HAM-A, HAM-D, CAPS-5 scores
+
+| File | Purpose |
+|---|---|
+| `index.html` | One page used by all seven forms. |
 | `questionnaire.js` | Builds the form, checks for missing answers, and saves the score. |
 | `forms.js` | Questions, answers, scoring rules, and sources. |
 
@@ -182,9 +208,9 @@ The original Animal Naming Python script sends audio to Google and combines seve
 
 ## Adding a test
 
-1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A questionnaire only needs a new entry in `questionnaires/forms.js`.
-2. Call `ACT.requireParticipant("your-folder")` at the start and `ACT.addRecord(...)` at the end.
-3. Add the test to `TEST_PAGES` in `tests/tests.js`, and a list item in `tests/index.html`.
+1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A simple spoken test only needs a new entry in `spoken-tasks/tasks.js`. A questionnaire only needs a new entry in `questionnaires/forms.js`.
+2. Call `ACT.requireParticipant("your-key")` at the start and `ACT.addRecord(...)` at the end.
+3. Add the test to `TEST_PAGES` in `tests/tests.js`, a list item in `tests/index.html`, and a link in "All tests" in the main `index.html`.
 4. Add the new files to the tables above, and new columns to `docs/DATA_DICTIONARY.md`.
 
 To try it locally, run `python3 -m http.server` in this folder and open `http://localhost:8000/tests/`.

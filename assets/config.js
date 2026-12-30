@@ -24,5 +24,8 @@ const ACT_CONFIG = {
   affectModel: "onnx-community/Speech-Emotion-Classification-ONNX",
 
   // Minutes between the Word List test and its delayed recall.
-  wordListDelayMinutes: 20
+  wordListDelayMinutes: 20,
+
+  // Minutes between Story Recall and its later part.
+  storyDelayMinutes: 20
 };

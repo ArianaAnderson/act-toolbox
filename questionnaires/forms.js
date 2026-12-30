@@ -7,8 +7,12 @@
      lead          one line under the title
      instructions  shown in the box
      choices       answers used by every item, unless the item has its own
-     items         { text, note, choices }. An answer is worth its position,
-                   starting at 0. The answer NOT_ASSESSED is stored blank.
+     multiple      true if several answers may be chosen. The last answer then
+                   clears the others, and each value is a list of positions
+     items         { text, note, choices, optional }. An answer is worth its
+                   position, starting at 0. NOT_ASSESSED is stored blank.
+                   optional is a function (values) that returns true when
+                   the item may be skipped
      score(values) returns { score, max, details, text, note, safety }
                      details  extra columns for the session record
                      safety   message to show at once, if needed
@@ -16,6 +20,11 @@
    SOURCES
      PCL-5  National Center for PTSD, public domain. Items are word for word.
             https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp
+     PHQ-9, GAD-7  Free to copy and display. Items are word for word.
+            https://www.phqscreeners.com/select-screener
+            Ranges: https://www.phqscreeners.com/images/sites/g/files/g10016261/f/201412/instructions.pdf
+     LEC-5  Standard version, National Center for PTSD, public domain.
+            https://www.ptsd.va.gov/professional/assessment/te-measures/life_events_checklist.asp
      HAM-A  Hamilton 1959, public domain.
             https://education.parkinson.org/sites/default/files/media/2025-02/HAMILTON-ANXIETY.pdf
      HAM-D  Hamilton 1960, 17 items, public domain.
@@ -86,6 +95,106 @@ const ACT_FORMS = (function () {
         details: Object.assign(ptsd.details, { symptom_pattern_met: yesNo(ptsd.enough), at_or_above_31: yesNo(total >= 31) }),
         text: ptsd.text + " DSM-5 symptom pattern met: " + yesNo(ptsd.enough) + ". At or above 31: " + yesNo(total >= 31) + ".",
         note: "A total of 31 to 33 or higher suggests probable PTSD. The symptom pattern counts items answered Moderately or higher. Neither is a diagnosis, which needs a clinical interview."
+      };
+    }
+  };
+
+  // Attributed as the authors ask: developed by Drs. Robert L. Spitzer, Janet
+  // B.W. Williams, Kurt Kroenke and colleagues, with a grant from Pfizer Inc.
+  const PHQ_CHOICES = ["Not at all", "Several days", "More than half the days", "Nearly every day"];
+  const PHQ_INSTRUCTIONS = "Over the last 2 weeks, how often have you been bothered by any of the following problems?";
+
+  const phq9 = {
+    name: "PHQ-9",
+    lead: "Questions about your mood over the last 2 weeks. This takes about 3 minutes.",
+    instructions: PHQ_INSTRUCTIONS,
+    choices: PHQ_CHOICES,
+    items: [
+      "Little interest or pleasure in doing things",
+      "Feeling down, depressed, or hopeless",
+      "Trouble falling or staying asleep, or sleeping too much",
+      "Feeling tired or having little energy",
+      "Poor appetite or overeating",
+      "Feeling bad about yourself \u2014 or that you are a failure or have let yourself or your family down",
+      "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "Moving or speaking so slowly that other people could have noticed? Or the opposite \u2014 being so fidgety or restless that you have been moving around a lot more than usual",
+      "Thoughts that you would be better off dead or of hurting yourself in some way"
+    ].map((text) => ({ text: text })).concat({
+      // Not part of the score, and may be skipped when there were no problems.
+      text: "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      choices: ["Not difficult at all", "Somewhat difficult", "Very difficult", "Extremely difficult"],
+      optional: (values) => values.slice(0, 9).every((value) => value === 0)
+    }),
+    score: (values) => {
+      const total = sum(values.slice(0, 9));
+      const range = ["None or minimal", "Mild", "Moderate", "Moderately severe", "Severe"][Math.min(4, Math.floor(total / 5))];
+      return {
+        score: total, max: 27,
+        details: { severity_range: range, self_harm_item: values[8], difficulty_item: values[9] ?? "" },
+        text: "Range: " + range.toLowerCase() + ". Self-harm item: " + values[8] + " of 3.",
+        note: "Published ranges start at 5, 10, 15, and 20. A score of 10 or more is a flag for a possible condition, not a diagnosis.",
+        safety: values[8] > 0 ? "You said you have had thoughts of being better off dead or of hurting yourself. You do not have to face this alone. Please tell the study team now. This page does not alert anyone for you. In the United States, you can call or text 988 at any time for free crisis support. If you might act on these thoughts, call 911 or go to the nearest emergency room." : ""
+      };
+    }
+  };
+
+  const gad7 = {
+    name: "GAD-7",
+    lead: "7 questions about worry over the last 2 weeks. This takes about 2 minutes.",
+    instructions: PHQ_INSTRUCTIONS,
+    choices: PHQ_CHOICES,
+    items: [
+      "Feeling nervous, anxious, or on edge",
+      "Not being able to stop or control worrying",
+      "Worrying too much about different things",
+      "Trouble relaxing",
+      "Being so restless that it\u2019s hard to sit still",
+      "Becoming easily annoyed or irritable",
+      "Feeling afraid as if something awful might happen"
+    ].map((text) => ({ text: text })),
+    score: (values) => {
+      const total = sum(values);
+      const range = ["Minimal", "Mild", "Moderate", "Severe"][Math.min(3, Math.floor(total / 5))];
+      return {
+        score: total, max: 21, details: { severity_range: range }, text: "Range: " + range.toLowerCase() + ".",
+        note: "Published ranges start at 5, 10, and 15. A score of 10 or more is a flag for a possible condition, not a diagnosis."
+      };
+    }
+  };
+
+  // Several answers may be chosen for each event, except "Doesn't apply",
+  // which clears the others. Each value is a list of answer positions.
+  const lec5 = {
+    name: "LEC-5", multiple: true,
+    lead: "17 kinds of stressful events. This takes about 5 minutes. You can stop at any time.",
+    instructions: "Listed below are a number of difficult or stressful things that sometimes happen to people. For each event check one or more of the boxes to indicate that: (a) it happened to you personally; (b) you witnessed it happen to someone else; (c) you learned about it happening to a close family member or close friend; (d) you were exposed to it as part of your job (for example, paramedic, police, military, or other first responder); (e) you\u2019re not sure if it fits; or (f) it doesn\u2019t apply to you. Be sure to consider your entire life (growing up as well as adulthood) as you go through the list of events.",
+    choices: ["Happened to me", "Witnessed it", "Learned about it", "Part of my job", "Not sure", "Doesn\u2019t apply"],
+    items: [
+      "Natural disaster (for example, flood, hurricane, tornado, earthquake)",
+      "Fire or explosion",
+      "Transportation accident (for example, car accident, boat accident, train wreck, plane crash)",
+      "Serious accident at work, home, or during recreational activity",
+      "Exposure to toxic substance (for example, dangerous chemicals, radiation)",
+      "Physical assault (for example, being attacked, hit, slapped, kicked, beaten up)",
+      "Assault with a weapon (for example, being shot, stabbed, threatened with a knife, gun, bomb)",
+      "Sexual assault (rape, attempted rape, made to perform any type of sexual act through force or threat of harm)",
+      "Other unwanted or uncomfortable sexual experience",
+      "Combat or exposure to a war-zone (in the military or as a civilian)",
+      "Captivity (for example, being kidnapped, abducted, held hostage, prisoner of war)",
+      "Life-threatening illness or injury",
+      "Severe human suffering",
+      "Sudden violent death (for example, homicide, suicide)",
+      "Sudden accidental death",
+      "Serious injury, harm, or death you caused to someone else",
+      "Any other very stressful event or experience"
+    ].map((text) => ({ text: text })),
+    score: (values) => {
+      const count = (position) => values.filter((answers) => answers.includes(position)).length;
+      return {
+        score: "", max: "",
+        details: { events_happened: count(0), events_witnessed: count(1), events_learned: count(2), events_job: count(3), events_not_sure: count(4) },
+        text: "Kinds of events. Happened: " + count(0) + ". Witnessed: " + count(1) + ". Learned about: " + count(2) + ". Part of job: " + count(3) + ". Not sure: " + count(4) + ".",
+        note: "The LEC-5 has no total score. These counts are descriptive. They do not show whether an event meets the definition of trauma, which needs an interview."
       };
     }
   };
@@ -177,5 +286,5 @@ const ACT_FORMS = (function () {
     }
   };
 
-  return { NOT_ASSESSED, forms: { "pcl-5": pcl5, "ham-a": hamA, "ham-d": hamD, "caps-5": caps5 } };
+  return { NOT_ASSESSED, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "caps-5": caps5 } };
 })();

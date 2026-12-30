@@ -42,4 +42,4 @@ Paste the new code, then use **Deploy > Manage deployments > Edit > New version*
 
 ## Testing status
 
-On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections, the approved ID list, and recording uploads.
+On December 29, 2026, a Digit Span test taken as `TEST01` on the live website reached the Records and History tabs in the real Google account. The test rows were then deleted. An Animal Naming test taken as `TEST01` also arrived. The other tests send scores the same way, but were checked only against an imitation of Google's services. So were score corrections, the approved ID list, and recording uploads.

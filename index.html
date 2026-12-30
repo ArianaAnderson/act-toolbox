@@ -38,6 +38,13 @@
     @media(max-width:480px){.wrap{width:min(100% - 28px,1160px)}header{height:70px}.brand b{font-size:.92rem}.nav-cta{padding:8px 12px;font-size:.8rem}h1{font-size:3.5rem}.hero p{font-size:1.03rem}.sound-card{padding:26px}.test-copy h2{font-size:2.45rem}.actions{flex-direction:column}.btn{width:100%}}
     /* Less movement for people who ask for it */
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
+    /* List of every test */
+    .all-tests{padding:80px 0}
+    .all-tests h2{font-family:"Newsreader",serif;font-size:clamp(2rem,4vw,3rem);margin:0 0 28px;color:var(--navy)}
+    .test-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px}
+    .test-groups h3{margin:0 0 8px;font-size:1.05rem;color:var(--navy)}
+    .test-groups ul{margin:0;padding:0;list-style:none}
+    .test-groups a{display:block;padding:9px 0;color:var(--blue);font-weight:600}
   </style>
 </head>
 <body>
@@ -87,8 +94,45 @@
     <!-- Animal Naming Test: both links ask for a participant ID, then open the test -->
     <section class="animals" id="research">
       <div class="wrap test-panel">
-        <div class="test-copy"><div class="eyebrow">First assessment module</div><h2>Animal Naming Test</h2><p>Participants name as many animals as possible in one minute. You can take the test in your browser now. The recording is transcribed and scored automatically, and researchers can correct the transcript.</p><p>Digit Span, Word List, FAS, Voice Sample, and symptom questionnaires are also on the <a href="tests/" style="color:inherit">Tests page</a>.</p><a class="btn" href="tests/?next=animal-naming">Take the Animal Naming Test <span aria-hidden="true">→</span></a></div>
+        <div class="test-copy"><div class="eyebrow">First assessment module</div><h2>Animal Naming Test</h2><p>Participants name as many animals as possible in one minute. You can take the test in your browser now. The recording is transcribed and scored automatically, and researchers can correct the transcript.</p><p>Every other test is in the <a href="#all-tests" style="color:inherit">list of all tests</a>.</p><a class="btn" href="tests/?next=animal-naming">Take the Animal Naming Test <span aria-hidden="true">→</span></a></div>
         <div class="test-demo"><div class="mini"><div class="mini-top"><span>Animal naming</span><span>60 seconds</span></div><div class="timer">01:00</div><div>Say as many animal names as you can.</div><div class="meter" aria-hidden="true"><i style="--h:9px"></i><i style="--h:19px"></i><i style="--h:31px"></i><i style="--h:16px"></i><i style="--h:38px"></i><i style="--h:25px"></i><i style="--h:12px"></i><i style="--h:33px"></i><i style="--h:20px"></i><i style="--h:9px"></i><i style="--h:27px"></i><i style="--h:15px"></i></div><a class="record" href="tests/?next=animal-naming">Open the recorder</a><div class="soon">Scored in your browser.</div></div></div>
+      </div>
+    </section>
+    <!-- Every test. Each link asks for a participant ID, then opens the test. -->
+    <section class="all-tests" id="all-tests">
+      <div class="wrap">
+        <h2>All tests</h2>
+        <div class="test-groups">
+          <div><h3>Memory and thinking</h3><ul>
+            <li><a href="tests/?next=animal-naming">Animal Naming</a></li>
+            <li><a href="tests/?next=digit-span">Digit Span</a></li>
+            <li><a href="tests/?next=word-list">Word List</a></li>
+            <li><a href="tests/?next=fas">FAS</a></li>
+            <li><a href="tests/?next=story-recall">Story Recall</a></li>
+            <li><a href="tests/?next=story-later">Story Recall, later</a></li>
+            <li><a href="tests/?next=oral-trails">Oral Trail Making</a></li>
+            <li><a href="tests/?next=stroop">Color and Word</a></li>
+            <li><a href="tests/?next=action-fluency">Action Fluency</a></li>
+            <li><a href="tests/?next=go-no-go">Go/No-Go</a></li>
+            <li><a href="tests/?next=n-back">2-Back</a></li>
+          </ul></div>
+          <div><h3>Voice and sound</h3><ul>
+            <li><a href="tests/?next=hearing-check">Hearing Check</a></li>
+            <li><a href="tests/?next=voice-sample">Voice Sample</a></li>
+            <li><a href="tests/?next=reading">Reading Aloud</a></li>
+          </ul></div>
+          <div><h3>Questionnaires</h3><ul>
+            <li><a href="tests/?next=pcl-5">PCL-5</a></li>
+            <li><a href="tests/?next=phq-9">PHQ-9</a></li>
+            <li><a href="tests/?next=gad-7">GAD-7</a></li>
+            <li><a href="tests/?next=lec-5">LEC-5</a></li>
+          </ul></div>
+          <div><h3>For trained raters</h3><ul>
+            <li><a href="tests/?next=ham-a">HAM-A</a></li>
+            <li><a href="tests/?next=ham-d">HAM-D</a></li>
+            <li><a href="tests/?next=caps-5">CAPS-5 scores</a></li>
+          </ul></div>
+        </div>
       </div>
     </section>
     <!-- Project support: UCLA, NNN, and BBRF -->

@@ -14,7 +14,18 @@
 3. Keep the page open until it says scoring is done. This can take a few minutes.
 4. Save the recordings. They are not kept after the page closes.
 
-Suggested order: Animal Naming, Digit Span, Word List part 1, Voice Sample and PCL-5 during the 20-minute wait, Word List part 2, then FAS. FAS and Animal Naming should not fall inside the wait, because their words can mix with the list.
+Suggested order. Choose only the tests your study needs; all of them together are too long for one sitting.
+
+1. Hearing Check, Animal Naming, Digit Span
+2. Word List part 1
+3. During the 20-minute wait: Go/No-Go, 2-Back, and the questionnaires
+4. Word List part 2
+5. Story Recall
+6. During the 20-minute wait: Oral Trail Making, Color and Word
+7. Story Recall, later
+8. FAS, Action Fluency, Voice Sample, Reading Aloud
+
+Keep tests that use many words, such as FAS, out of both waits, because their words can mix with the list or the story.
 
 | Test | Measures | Time |
 |---|---|---|
@@ -22,8 +33,19 @@ Suggested order: Animal Naming, Digit Span, Word List part 1, Voice Sample and P
 | Digit Span | Attention, short-term and working memory | 5 minutes |
 | Word List (Rey) | Learning and episodic memory | 10 minutes, then 5 after a wait |
 | FAS | Verbal fluency by letter, executive function | 5 minutes |
+| Hearing Check | Sound and microphone. Not a medical test | 1 minute |
+| Story Recall | Memory for a story | 3 minutes, then 2 after a wait |
+| Oral Trail Making | Task switching | 3 minutes |
+| Color and Word | Ignoring a habit, by the Stroop method. Needs color vision | 4 minutes |
+| Action Fluency | Naming actions, executive function | 2 minutes |
+| Go/No-Go | Impulse control and attention | 4 minutes |
+| 2-Back | Working memory | 4 minutes |
+| Reading Aloud | Voice measures with the same words for everyone | 2 minutes |
 | Voice Sample | Pitch, loudness, pauses, experimental emotion estimate | 2 minutes |
 | PCL-5 | PTSD symptoms, self-report | 5 to 10 minutes |
+| PHQ-9 | Depression symptoms, self-report | 3 minutes |
+| GAD-7 | Anxiety symptoms, self-report | 2 minutes |
+| LEC-5 | Kinds of stressful events, self-report. No total score | 5 minutes |
 | HAM-A, HAM-D | Anxiety and depression, trained rater | After the interview |
 | CAPS-5 scores | Entry of ratings from the official interview | After the interview |
 
@@ -34,13 +56,23 @@ Times are estimates. Digit Span takes longer for people who remember long sets, 
 Automatic transcripts contain mistakes, and noise can produce words nobody said. For every recording used as research data:
 
 1. Open "For study staff" on the finished page and play the recording.
-2. Correct the words, then choose **Update score**. For FAS and Word List, choose a word to count it or stop counting it.
+2. Correct the words, then choose **Update score**. For FAS, Word List, Story Recall, and Action Fluency, choose a word to count it or stop counting it.
 3. The record is marked "Edited". The automatic words are kept beside it.
 
-FAS: check names of people and places, small words such as "and", and numbers. Word List: check that the staff section is closed before the participant returns for part 2.
+FAS: check names of people and places, small words such as "and", and numbers. Word List: check that the staff section is closed before the participant returns for part 2. The same applies to Story Recall.
+
+Oral Trail Making: time runs until "I am finished" is pressed, so watch for a late press. Mistakes are not corrected during the test, unlike the usual version.
+
+Color and Word: fast speech is hard to transcribe. Check every recording.
+
+Action Fluency: the website cannot tell whether a word is an action. Stop counting any that are not.
+
+Go/No-Go and 2-Back: do not use a score marked "Interrupted". Response times depend on the device, so use the same one at every visit.
 
 ## Safety
 
+- PHQ-9 question 9 asks about thoughts of death or self-harm. If the answer is above 0, the participant sees a message to tell the study team, with 988 and 911. **Nobody is alerted automatically.** Decide who checks every PHQ-9, how soon, and what they do, before giving it to anyone at home.
+- LEC-5 asks about assault, combat, and death. Tell participants they can stop.
 - HAM-D shows an alert when the suicide item is above 0. Follow the study's safety plan before the participant leaves.
 - The PCL-5 has no suicide question, and nobody is alerted to a high score. Decide who reviews scores, and how soon.
 
@@ -54,7 +86,8 @@ A higher score at a later visit can be practice rather than improvement. The Wor
 
 - [ ] Complete every test as `TRAINING1`
 - [ ] Correct one transcript and confirm the record says "Edited"
-- [ ] Finish both parts of the Word List
+- [ ] Finish both parts of the Word List and of Story Recall
+- [ ] Complete one PHQ-9 with question 9 above 0 and read the message shown
 - [ ] Enter one HAM-D with the suicide item above 0 and find the safety alert
 - [ ] Download the records, then delete them
 
@@ -65,5 +98,5 @@ A higher score at a later visit can be practice rather than improvement. The Wor
 | Microphone is blocked | Allow the microphone in the browser's site settings, then reload |
 | No spoken words | Check the volume and mute switch, or try another browser |
 | Scoring fails | Check the internet connection. Save the recording first; the words can be typed in by hand |
-| Part 2 of the Word List is missing | Use the same browser, participant ID, and visit number |
+| Part 2 of the Word List or Story Recall is missing | Use the same browser, participant ID, and visit number |
 | "Waiting to send" | Check the internet and the approved ID list, then reopen the page |

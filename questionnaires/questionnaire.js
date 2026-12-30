@@ -49,11 +49,13 @@
     group.append(make("legend", { textContent: (i + 1) + ". " + item.text }));
     if (item.note) group.append(make("p", { className: "hint", textContent: item.note }));
     const list = make("div", { className: form.choices ? "choices" : "choices stacked" });
+    // Up to five answers fit in a row. Six are shown in two rows of three.
+    list.style.setProperty("--columns", choices.length > 5 ? 3 : choices.length);
     choices.forEach((text, value) => {
       const label = make("label", { className: "choice" });
       // Show the number beside words, as on the printed forms.
-      const words = String(value) === text ? text : text === ACT_FORMS.NOT_ASSESSED ? text : value + (item.choices ? ". " : "\n") + text;
-      label.append(make("input", { type: "radio", name: "item-" + (i + 1), value: String(value) }), make("span", { textContent: words }));
+      const words = form.multiple || String(value) === text ? text : text === ACT_FORMS.NOT_ASSESSED ? text : value + (item.choices ? ". " : "\n") + text;
+      label.append(make("input", { type: form.multiple ? "checkbox" : "radio", name: "item-" + (i + 1), value: String(value) }), make("span", { textContent: words }));
       list.append(label);
     });
     group.append(list);
@@ -63,7 +65,19 @@
     changed = true;
     const group = event.target.closest(".question");
     if (group) group.classList.remove("missing");
+    // The last answer means "none of these", so it cannot be combined.
+    if (form.multiple && group && event.target.checked) {
+      const boxes = Array.from(group.querySelectorAll("input"));
+      const none = boxes[boxes.length - 1];
+      boxes.forEach((box) => { if (box !== event.target && (event.target === none || box === none)) box.checked = false; });
+    }
   });
+
+  // One answer as stored in item_answers.
+  function describe(value, item) {
+    if (form.multiple) return value.map((position) => form.choices[position]).join(" + ");
+    return value ?? (item.optional ? "not answered" : "not assessed");
+  }
 
   /* ---- Finish --------------------------------------------------------------- */
 
@@ -77,7 +91,12 @@
       byId("rater").focus();
       return;
     }
-    const missing = form.items.map((item, i) => i + 1).filter((number) => answers.get("item-" + number) === null);
+    // The chosen position for each item, or null if nothing was chosen.
+    const chosen = form.items.map((item, i) => (answers.has("item-" + (i + 1)) ? Number(answers.get("item-" + (i + 1))) : null));
+    const missing = form.items.map((item, i) => i + 1).filter((number) => {
+      const item = form.items[number - 1];
+      return chosen[number - 1] === null && !(item.optional && item.optional(chosen));
+    });
     document.querySelectorAll(".question").forEach((group, i) => group.classList.toggle("missing", missing.includes(i + 1)));
     if (missing.length) {
       showNotice("Please answer every question. Not answered yet: " + missing.join(", ") + ".");
@@ -87,7 +106,8 @@
 
     // An answer is worth its position. "Not assessed" has no value.
     const values = form.items.map((item, i) => {
-      const value = Number(answers.get("item-" + (i + 1)));
+      if (form.multiple) return answers.getAll("item-" + (i + 1)).map(Number);
+      const value = chosen[i];
       return (item.choices || form.choices)[value] === ACT_FORMS.NOT_ASSESSED ? null : value;
     });
     const result = form.score(values);
@@ -97,14 +117,14 @@
       score: result.score, score_max: result.max,
       seconds: Math.round((Date.now() - startedDate) / 1000),
       rater: rater,
-      item_answers: values.map((value, i) => (i + 1) + "=" + (value ?? "not assessed")).join("; ")
+      item_answers: values.map((value, i) => (i + 1) + "=" + describe(value, form.items[i])).join("; ")
     }, result.details);
     const kept = ACT.addRecord(savedRow);
     changed = !kept;
 
     showNotice(kept ? "" : ACT.STORAGE_WARNING);
     byId("score-number").textContent = result.score;
-    byId("score-details").textContent = "Out of " + result.max + ". " + result.text;
+    byId("score-details").textContent = (result.max ? "Out of " + result.max + ". " : "") + result.text;
     byId("score-note").textContent = result.note;
     if (form.rater) {
       byId("done-lead").textContent = "The ratings have been recorded.";

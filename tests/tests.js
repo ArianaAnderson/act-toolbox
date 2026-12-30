@@ -13,11 +13,27 @@
     "word-list": "word-list/",
     "fas": "verbal-fluency/",
     "voice-sample": "voice-sample/",
+    "hearing-check": "spoken-tasks/?task=hearing-check",
+    "story-recall": "spoken-tasks/?task=story-recall",
+    "story-later": "spoken-tasks/?task=story-later",
+    "oral-trails": "spoken-tasks/?task=oral-trails",
+    "stroop": "spoken-tasks/?task=stroop",
+    "action-fluency": "spoken-tasks/?task=action-fluency",
+    "reading": "spoken-tasks/?task=reading",
+    "go-no-go": "attention/?task=go-no-go",
+    "n-back": "attention/?task=n-back",
+    "phq-9": "questionnaires/?form=phq-9",
+    "gad-7": "questionnaires/?form=gad-7",
+    "lec-5": "questionnaires/?form=lec-5",
     "pcl-5": "questionnaires/?form=pcl-5",
     "ham-a": "questionnaires/?form=ham-a",
     "ham-d": "questionnaires/?form=ham-d",
     "caps-5": "questionnaires/?form=caps-5"
   };
+
+  // The test named in the web address, if any.
+  const next = new URLSearchParams(location.search).get("next");
+  const nextPage = next && Object.hasOwn(TEST_PAGES, next) ? TEST_PAGES[next] : "";
 
   const byId = (id) => document.getElementById(id);
   const notice = byId("notice");
@@ -66,9 +82,8 @@
     showNotice("");
 
     // Go straight to a test if the visitor came from one.
-    const next = new URLSearchParams(location.search).get("next");
-    if (next && Object.hasOwn(TEST_PAGES, next)) {
-      location.href = "../" + TEST_PAGES[next];
+    if (nextPage) {
+      location.href = "../" + nextPage;
       return;
     }
     showCurrentStep();
@@ -82,6 +97,12 @@
     showCurrentStep();
     idInput.focus();
   });
+
+  // An ID was already entered in this tab, so a link to a test can open it now.
+  if (nextPage && ACT.getParticipant()) {
+    location.replace("../" + nextPage);
+    return;
+  }
 
   // Everything is connected, so the form can now be used.
   showCurrentStep();

@@ -13,8 +13,9 @@ Meaning of each column in the Google Sheet and in the CSV and JSON downloads. Sc
 | `visit` | Visit number, for follow-up |
 | `test` | Test name |
 | `started` | Start time (UTC, ISO 8601) |
-| `status` | Complete, Stopped early, Waiting for part 2, or Part 2 not done |
-| `seconds` | Length of the session. For Animal Naming, FAS and Voice Sample, recorded time |
+| `ended` | End time, for tests in `spoken-tasks/` (UTC, ISO 8601) |
+| `status` | Complete, Interrupted (the page was hidden during Go/No-Go or 2-Back, so do not use the score), Stopped early, Waiting for part 2, or Part 2 not done |
+| `seconds` | Length of the session. For Animal Naming, FAS, Voice Sample, and tests in `spoken-tasks/`, recorded time |
 | `score` | Main score, described for each test below |
 | `score_source` | Automatic, or Edited if staff changed the words or what counts |
 | `file` | Name of the recording. Several are separated by semicolons |
@@ -103,6 +104,46 @@ For tests with several recordings, each value is the average across them. Descri
 | `affect_estimate` | Percentages for each emotion, from an experimental model |
 | `affect_model` | Model used |
 
+## Spoken tasks
+
+`score_max` is the highest possible score, where there is one. A test with several recordings has no score until all of them have been turned into words.
+
+| Test | `score` |
+|---|---|
+| Hearing Check | Words repeated, out of 8 |
+| Story Recall; Story Recall, later | Ideas recalled, out of 25 |
+| Oral Trail Making | Seconds for part B. **Lower is better** |
+| Color and Word | Ink colors named correctly in 45 seconds |
+| Action Fluency | Different words in 60 seconds |
+| Reading Aloud | Percent of the passage matched |
+
+| Column | Meaning |
+|---|---|
+| `ideas_recalled` | Story ideas that earned a point |
+| `delay_minutes`, `first_record_id` | Story Recall, later: time since the first part ended, and that part's `record_id` |
+| `retention_pct` | Later recall as a percent of the first. Blank if the first score was 0 or missing |
+| `trails_a_seconds`, `trails_b_seconds` | Time until the button was pressed. Limits: 100 and 300 seconds |
+| `trails_a_correct`, `trails_b_correct` | Items said in the right order, out of 25 |
+| `trails_a_errors`, `trails_b_errors` | Items that were wrong or skipped |
+| `trails_b_minus_a` | Part B seconds minus part A seconds |
+| `stroop_words`, `stroop_colors`, `stroop_ink` | Correct answers in each 45-second part |
+| `stroop_words_errors`, `stroop_colors_errors`, `stroop_ink_errors` | Wrong or skipped items. A mistake the person corrects also counts here |
+| `stroop_ink_minus_colors` | Ink minus colors. Further below 0 means more trouble ignoring the word |
+| `repeats`, `words_counted` | Action Fluency: repeated words, and words that earned a point |
+| `reading_seconds`, `words_per_minute` | Reading Aloud: time until the button was pressed, and matched words per minute |
+
+## Go/No-Go and 2-Back
+
+| Column | Meaning |
+|---|---|
+| `score` | Percent of letters answered correctly |
+| `hits`, `misses` | Letters that needed a press: pressed, or not |
+| `false_alarms`, `correct_rejections` | Letters that needed no press: pressed, or not |
+| `d_prime` | How well the two kinds of letters were told apart. 0 is chance. Half a letter is added to each count so perfect scores can be calculated |
+| `response_ms`, `response_sd_ms` | Average and spread of correct response times, in milliseconds |
+| `too_fast` | Presses under 100 milliseconds. Left out of the response times |
+| `trials` | Every letter, `+` if it needed a press or `-` if not, then the response time if pressed |
+
 ## Questionnaires and ratings
 
 | Column | Meaning |
@@ -112,6 +153,10 @@ For tests with several recordings, each value is the average across them. Descri
 | `item_answers` | Every item and its value |
 | `cluster_b` to `cluster_e` | PCL-5 and CAPS-5: intrusion, avoidance, mood and thinking, arousal |
 | `symptom_pattern_met` | PCL-5 and CAPS-5: enough items rated 2 or more in every group. Not a diagnosis |
+| `severity_range` | PHQ-9 and GAD-7: published range for the total. Not a diagnosis |
+| `self_harm_item` | PHQ-9 item 9, 0 to 3. Any value above 0 needs the study's safety plan |
+| `difficulty_item` | PHQ-9 item 10, 0 to 3. Not in the score. Blank if skipped |
+| `events_happened`, `events_witnessed`, `events_learned`, `events_job`, `events_not_sure` | LEC-5: kinds of events with each answer, out of 17. LEC-5 has no `score` |
 | `at_or_above_31` | PCL-5: total of 31 or more |
 | `psychic_anxiety`, `somatic_anxiety` | HAM-A subtotals |
 | `suicide_item` | HAM-D item 3. Any value above 0 needs the study's safety plan |

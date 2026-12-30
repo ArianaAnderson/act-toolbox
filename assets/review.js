@@ -2,7 +2,7 @@
    ACT recording review, shared by the spoken tests
    ==========================================================================
    Builds the "study staff" part of the last screen in verbal-fluency/,
-   word-list/, and voice-sample/. For each recording it:
+   word-list/, voice-sample/, and spoken-tasks/. For each recording it:
      1. shows a player and a Save recording link
      2. turns the speech into words, in this browser
      3. shows the words in a box so staff can correct them
