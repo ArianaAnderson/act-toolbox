@@ -120,7 +120,7 @@ def main():
     (HERE / "paper_results.json").write_text(json.dumps(results, indent=1) + "\n")
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 160})
-    # Figure 1: accuracy of each system on each set
+    # Figure 2: accuracy of each system on each set
     fig, ax = plt.subplots(figsize=(8, 4.2))
     for i, s in enumerate(SYSTEMS):
         got = [results[n]["systems"][s] for n in SETS.values()]
@@ -136,7 +136,7 @@ def main():
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(figures / "affect-accuracy.png")
 
-    # Figure 2: what each emotion was called
+    # Figure 3: what each emotion was called
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.9))
     for ax, key in zip(axes, ("esd", "crema", "meld")):
         table = np.array(results[SETS[key]]["systems"]["both"]["confusion_rows_truth"], float)
@@ -154,7 +154,7 @@ def main():
     fig.tight_layout()
     fig.savefig(figures / "affect-confusion.png")
 
-    # Figure 3: is it right as often as it is sure, and does being sure help?
+    # Figure 4: is it right as often as it is sure, and does being sure help?
     fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4))
     left.plot([0, 100], [0, 100], color="#888", ls="--", lw=1)
     for (key, name), color in zip(SETS.items(), ["#073363", "#2a9d8f", "#8a6fb0", "#c0752a", "#b00020"]):

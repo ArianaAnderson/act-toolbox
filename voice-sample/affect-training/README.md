@@ -103,6 +103,9 @@ python3 test_affect.py my_test_clips.csv
 # For the paper: every clip's answers, then the figures
 python3 predict_clips.py my_test_clips.csv test_predictions.csv path/to/old_model
 python3 paper_analyses.py test_predictions.csv
+# How long the clips were, and the picture of one sentence
+python3 clip_lengths.py path/to/AudioWAV path/to/meld_train my_test_clips.csv
+python3 paper_example.py path/to/AudioWAV
 ```
 
 `test_affect.py` explains the columns its list of clips needs. Browsers keep downloaded models, so put a retrained model in a new folder, such as `whisper-v2`, and change `affectModels` in `assets/config.js`. Do not commit recordings.

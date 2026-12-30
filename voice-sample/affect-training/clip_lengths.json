@@ -1,0 +1,227 @@
+{
+ "training": {
+  "crema": {
+   "clips": 5891,
+   "hours": 4.15,
+   "hours_used": 4.15,
+   "shortest": 1.27,
+   "longest": 5.0,
+   "average": 2.54,
+   "sd": 0.51,
+   "percentiles_5_25_50_75_95": [
+    1.8,
+    2.17,
+    2.47,
+    2.84,
+    3.47
+   ],
+   "under_2_seconds_pct": 11.9,
+   "over_8_seconds": 0,
+   "median_by_emotion": {
+    "ANG": 2.57,
+    "DIS": 2.74,
+    "FEA": 2.44,
+    "HAP": 2.3,
+    "NEU": 2.37,
+    "SAD": 2.54
+   },
+   "samples_per_second": [
+    16000
+   ],
+   "channels": [
+    1
+   ]
+  },
+  "meld": {
+   "clips": 2550,
+   "hours": 2.42,
+   "hours_used": 2.37,
+   "shortest": 1.0,
+   "longest": 11.99,
+   "average": 3.42,
+   "sd": 2.12,
+   "percentiles_5_25_50_75_95": [
+    1.17,
+    1.92,
+    2.75,
+    4.3,
+    7.96
+   ],
+   "under_2_seconds_pct": 27.5,
+   "over_8_seconds": 125,
+   "median_by_emotion": {
+    "ANG": 2.93,
+    "DIS": 2.99,
+    "FEA": 2.79,
+    "HAP": 2.65,
+    "NEU": 2.47,
+    "SAD": 3.05
+   },
+   "samples_per_second": [
+    16000
+   ],
+   "channels": [
+    1
+   ]
+  }
+ },
+ "test": {
+  "esd": {
+   "clips": 1715,
+   "hours": 1.32,
+   "hours_used": 1.32,
+   "shortest": 1.19,
+   "longest": 5.54,
+   "average": 2.78,
+   "sd": 0.67,
+   "percentiles_5_25_50_75_95": [
+    1.89,
+    2.31,
+    2.66,
+    3.13,
+    4.02
+   ],
+   "under_2_seconds_pct": 9.2,
+   "over_8_seconds": 0,
+   "median_by_emotion": {
+    "ANG": 2.66,
+    "HAP": 2.58,
+    "NEU": 2.54,
+    "SAD": 2.96
+   },
+   "samples_per_second": [
+    16000
+   ],
+   "channels": [
+    1
+   ]
+  },
+  "crema": {
+   "clips": 1551,
+   "hours": 1.1,
+   "hours_used": 1.1,
+   "shortest": 1.37,
+   "longest": 4.87,
+   "average": 2.56,
+   "sd": 0.5,
+   "percentiles_5_25_50_75_95": [
+    1.84,
+    2.2,
+    2.5,
+    2.87,
+    3.47
+   ],
+   "under_2_seconds_pct": 11.2,
+   "over_8_seconds": 0,
+   "median_by_emotion": {
+    "ANG": 2.54,
+    "DIS": 2.8,
+    "FEA": 2.54,
+    "HAP": 2.34,
+    "NEU": 2.47,
+    "SAD": 2.5
+   },
+   "samples_per_second": [
+    16000
+   ],
+   "channels": [
+    1
+   ]
+  },
+  "jl": {
+   "clips": 960,
+   "hours": 0.56,
+   "hours_used": 0.56,
+   "shortest": 1.45,
+   "longest": 3.75,
+   "average": 2.1,
+   "sd": 0.3,
+   "percentiles_5_25_50_75_95": [
+    1.7,
+    1.9,
+    2.05,
+    2.3,
+    2.6
+   ],
+   "under_2_seconds_pct": 35.8,
+   "over_8_seconds": 0,
+   "median_by_emotion": {
+    "ANG": 2.0,
+    "HAP": 2.0,
+    "NEU": 2.1,
+    "SAD": 2.2
+   },
+   "samples_per_second": [
+    44100
+   ],
+   "channels": [
+    1
+   ]
+  },
+  "meld": {
+   "clips": 1076,
+   "hours": 1.06,
+   "hours_used": 0.97,
+   "shortest": 0.13,
+   "longest": 235.07,
+   "average": 3.54,
+   "sd": 7.45,
+   "percentiles_5_25_50_75_95": [
+    0.68,
+    1.73,
+    2.69,
+    4.31,
+    8.12
+   ],
+   "under_2_seconds_pct": 32.5,
+   "over_8_seconds": 55,
+   "median_by_emotion": {
+    "ANG": 2.77,
+    "DIS": 3.37,
+    "FEA": 3.61,
+    "HAP": 2.39,
+    "NEU": 2.41,
+    "SAD": 2.97
+   },
+   "samples_per_second": [
+    16000
+   ],
+   "channels": [
+    1
+   ]
+  },
+  "rav": {
+   "clips": 1056,
+   "hours": 1.09,
+   "hours_used": 1.09,
+   "shortest": 3.07,
+   "longest": 5.27,
+   "average": 3.72,
+   "sd": 0.34,
+   "percentiles_5_25_50_75_95": [
+    3.24,
+    3.5,
+    3.67,
+    3.9,
+    4.37
+   ],
+   "under_2_seconds_pct": 0.0,
+   "over_8_seconds": 0,
+   "median_by_emotion": {
+    "ANG": 3.84,
+    "DIS": 3.9,
+    "FEA": 3.55,
+    "HAP": 3.62,
+    "NEU": 3.5,
+    "SAD": 3.67
+   },
+   "samples_per_second": [
+    48000
+   ],
+   "channels": [
+    1,
+    2
+   ]
+  }
+ }
+}

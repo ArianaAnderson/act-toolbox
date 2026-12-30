@@ -97,7 +97,7 @@
 <td>Training, emotion model</td>
 <td>2,550</td>
 <td>153 named characters</td>
-<td></td>
+<td>2.8 s</td>
 </tr>
 <tr>
 <td></td>
@@ -173,12 +173,327 @@
 </table></div>
 <p>This is about 6.6 hours of speech: 4.2 from CREMA-D and 2.4 from MELD. CREMA-D gives clear examples from many voices, and MELD gives natural pacing and background sound.</p>
 <p><strong>Keeping speakers apart.</strong> The 19 CREMA-D test actors were never used in training. Two overlaps remain. CREMA-D training and test clips share the same 12 sentences, and MELD training and test clips share the same television actors. Results on those two sets may therefore be high.</p>
+<h3 id="31-how-long-the-clips-were">3.1 How long the clips were</h3>
+<p>Each clip is one spoken sentence or one turn of dialogue, used whole. We did not cut recordings into equal snippets.</p>
+<p><strong>Why the lengths differ.</strong> The sentences have different numbers of words, people speak at different speeds, and some clips have more silence at the ends. An acted sad sentence, for example, may be slower than a happy one. In MELD, a turn can be one word or several sentences, and each was cut from the show at the start and end of the turn. We kept these lengths because cutting or stretching a sentence could change how its emotion sounds.</p>
+<p><strong>How clips of different lengths can be compared.</strong> Each clip is first described many times a second. Those descriptions are then averaged over the clip. A 2-second clip and a 6-second clip both end as the same number of features.</p>
+<p><strong>Table 3. Clip length in seconds, before any cutting</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Clips</th>
+<th>Shortest</th>
+<th>5th percentile</th>
+<th>Median</th>
+<th>Average</th>
+<th>95th percentile</th>
+<th>Longest</th>
+<th>Under 2 s</th>
+<th>Clips over 8 s</th>
+<th>Total hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CREMA-D, training</td>
+<td>1.3</td>
+<td>1.8</td>
+<td><strong>2.5</strong></td>
+<td>2.5</td>
+<td>3.5</td>
+<td>5.0</td>
+<td>12%</td>
+<td>0</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>MELD, training</td>
+<td>1.0</td>
+<td>1.2</td>
+<td><strong>2.8</strong></td>
+<td>3.4</td>
+<td>8.0</td>
+<td>12.0</td>
+<td>28%</td>
+<td>125</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>CREMA-D, test</td>
+<td>1.4</td>
+<td>1.8</td>
+<td><strong>2.5</strong></td>
+<td>2.6</td>
+<td>3.5</td>
+<td>4.9</td>
+<td>11%</td>
+<td>0</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>MELD, test</td>
+<td>0.1</td>
+<td>0.7</td>
+<td><strong>2.7</strong></td>
+<td>3.5</td>
+<td>8.1</td>
+<td>235.1</td>
+<td>33%</td>
+<td>55</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>ESD, test</td>
+<td>1.2</td>
+<td>1.9</td>
+<td><strong>2.7</strong></td>
+<td>2.8</td>
+<td>4.0</td>
+<td>5.5</td>
+<td>9%</td>
+<td>0</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>JL Corpus, test</td>
+<td>1.5</td>
+<td>1.7</td>
+<td><strong>2.1</strong></td>
+<td>2.1</td>
+<td>2.6</td>
+<td>3.8</td>
+<td>36%</td>
+<td>0</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>RAVDESS, test</td>
+<td>3.1</td>
+<td>3.2</td>
+<td><strong>3.7</strong></td>
+<td>3.7</td>
+<td>4.4</td>
+<td>5.3</td>
+<td>0%</td>
+<td>0</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Typical length.</strong> The median was 2.5 seconds in CREMA-D and 2.8 seconds in MELD training. CREMA-D clips were all 5 seconds or less. MELD varied more.</li>
+<li><strong>Long clips.</strong> Only MELD had clips over 8 seconds. Part 1 of the emotion model learned from the first 8 seconds of each, which affected 125 training clips. Part 2 used up to 15 seconds, so it heard every training clip in full.</li>
+<li><strong>Testing.</strong> Every emotion test used at most the first 8 seconds, which cut 55 MELD clips. One MELD test file runs 235 seconds, far longer than one line of dialogue, and is probably a fault in the source. It was kept, and only its first 8 seconds were used.</li>
+<li><strong>Emotion and length.</strong> Lengths differed a little by emotion. In CREMA-D training, the median ran from 2.3 seconds for happiness to 2.7 for disgust.</li>
+</ul>
+<p>The arousal model learned from the same CREMA-D training clips, without disgust and without 4 clips that had too little voice to measure.</p>
+<h3 id="32-preparing-the-sound">3.2 Preparing the sound</h3>
+<p>The same steps were used for every clip in the emotion work:</p>
+<ol type="1">
+<li><strong>One channel.</strong> Stereo files were averaged to one channel.</li>
+<li><strong>One rate.</strong> Sound was converted to 16,000 samples a second. CREMA-D, MELD, and ESD files already had this rate. JL Corpus files had 44,100 and RAVDESS files 48,000, and were converted with a polyphase filter.</li>
+<li><strong>Cut</strong> at 8 seconds, or 15 for training Part 2.</li>
+</ol>
+<p>Silence was not trimmed, noise was not removed, and loudness was not evened out. A 2.5-second clip is therefore 40,000 numbers, each giving the air pressure at one instant. Loudness differences between recordings remain, which may help or mislead the models.</p>
+<p>ESD is large, so we used a random sample of about 12% of its English clips.</p>
 <h2 id="4-methods">4. Methods</h2>
+<p><strong>Table 4. The models at a glance</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Emotion model, Part 1</th>
+<th>Emotion model, Part 2</th>
+<th>Arousal model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts from</td>
+<td>Whisper small.en, layers 1 to 8</td>
+<td>WavLM Large tuned on podcasts, layers 1 to 10</td>
+<td>Nothing pretrained</td>
+</tr>
+<tr>
+<td>Features (inputs)</td>
+<td>5 sets of 768 numbers from inside Whisper</td>
+<td>2 sets of 1,024 numbers from inside WavLM</td>
+<td>7 named voice measures</td>
+</tr>
+<tr>
+<td>Outcome (what it learns to predict)</td>
+<td>The clip's emotion label, one of six</td>
+<td>The same</td>
+<td>High arousal (anger, fear, happiness) or low (neutral, sadness)</td>
+</tr>
+<tr>
+<td>Predicts with</td>
+<td>5 linear classifiers, averaged</td>
+<td>2 logistic regressions, averaged</td>
+<td>1 logistic regression</td>
+</tr>
+<tr>
+<td>Trained by us</td>
+<td>Layers 5 to 8 and the classifiers</td>
+<td>The classifiers only</td>
+<td>All of it</td>
+</tr>
+<tr>
+<td>Trained on</td>
+<td>CREMA-D and MELD, 8,441 clips</td>
+<td>The same</td>
+<td>CREMA-D, 4,881 clips</td>
+</tr>
+<tr>
+<td>Gives</td>
+<td>Six shares that add to 1</td>
+<td>Six shares that add to 1</td>
+<td>One score, 0 to 100</td>
+</tr>
+<tr>
+<td>Used on</td>
+<td>Computers and phones</td>
+<td>Computers only</td>
+<td>Computers and phones</td>
+</tr>
+</tbody>
+</table></div>
+<p>On computers, the emotion result is the average of Parts 1 and 2. On phones it is Part 1 alone. The arousal score is always from its own single model.</p>
+<p><strong>The unit of analysis is one clip:</strong> one row of features and one label. <strong>The outcome is the label that came with the public recording.</strong> In CREMA-D it is the emotion the actor was asked to show, and in MELD the emotion that raters chose. It is not a PTSD diagnosis, a symptom score, or what the person felt.</p>
 <h3 id="41-emotion-model">4.1 Emotion model</h3>
-<p>The model has two parts, whose answers are combined.</p>
-<p><strong>Part 1: Whisper, fine-tuned.</strong> We kept the first 8 of the 12 encoder layers of <a href="https://huggingface.co/openai/whisper-small.en">Whisper small.en</a>. Layers 1 to 4 were left as they were. Layers 5 to 8 were trained further on emotion. The output after each of layers 4 to 8 was averaged over time and given to its own linear classifier, and the five classifiers were averaged. The classifiers started from a logistic regression fitted to unchanged Whisper.</p>
-<p><strong>Part 2: WavLM, unchanged.</strong> We used the first 10 of 24 layers of a <a href="https://huggingface.co/3loi/SER-Odyssey-Baseline-WavLM-Categorical">WavLM Large model</a> that others had already tuned to emotion in podcast speech (MSP-Podcast). We added one logistic regression after layer 7 and one after layer 10. Only these were trained.</p>
-<p><strong>Table 3. Training settings</strong></p>
+<p>The model has two parts. Each turns the sound into numbers in its own way and gives its own six shares. <strong>The two sets of shares are then averaged.</strong> Neither part uses hand-picked measures such as pitch. Each starts from a network that had already learned from many hours of speech, and we use the numbers inside that network as the description of the voice.</p>
+<h4 id="part-1-whisper-fine-tuned">Part 1: Whisper, fine-tuned</h4>
+<p>Whisper does not take the sound wave directly. It takes a <strong>spectrogram</strong>, a picture of how much energy the sound has at each pitch and each moment (Figure 1). Whisper was built on <a href="https://arxiv.org/abs/2212.04356">80 bands, 25-millisecond windows, and 10-millisecond steps</a> (Radford et al., 2022), and we kept those settings.</p>
+<p><img src="../docs/figures/affect-features.png" alt="Sound waves and spectrograms of one actor saying the same sentence in anger and in sadness. The angry version is louder, with bright, widely spaced bands. The sad version is quiet and dark." /></p>
+<p><strong>Figure 1.</strong> One CREMA-D test actor saying "It's eleven o'clock" in anger and in sadness. Top: the sound wave. Bottom: the 80-band spectrogram given to Whisper. Chosen as an illustration, not as evidence of accuracy.</p>
+<p><strong>Table 5. Part 1, from sound to features, for a 2.5-second clip</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What is done</th>
+<th>Size of the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Sound</td>
+<td>One channel, 16,000 samples a second</td>
+<td>40,000 numbers</td>
+</tr>
+<tr>
+<td>2. Slices</td>
+<td>Overlapping 25 ms slices (400 samples), one every 10 ms (160 samples), each faded at its edges with a Hann window</td>
+<td>250 slices</td>
+</tr>
+<tr>
+<td>3. Frequencies</td>
+<td>A 400-point Fourier transform gives the energy at each frequency</td>
+<td>250 x 201</td>
+</tr>
+<tr>
+<td>4. Mel bands</td>
+<td>Frequencies are grouped into 80 bands, narrow at low pitch and wide at high pitch, much as hearing works</td>
+<td>250 x 80</td>
+</tr>
+<tr>
+<td>5. Scaling</td>
+<td>Logarithm (base 10). Values more than 8 below the clip's highest are raised to that limit. Then add 4 and divide by 4</td>
+<td>250 x 80</td>
+</tr>
+<tr>
+<td>6. Two convolutions</td>
+<td>Each looks at 3 neighboring steps. The second moves 2 steps at a time. Whisper's position values are added</td>
+<td>125 x 768</td>
+</tr>
+<tr>
+<td>7. Layers 1 to 4</td>
+<td>Whisper's own layers, unchanged. Each moment is compared with every other moment in the clip</td>
+<td>125 x 768</td>
+</tr>
+<tr>
+<td>8. Layers 5 to 8</td>
+<td>The same kind of layer, trained further on emotion</td>
+<td>125 x 768 after each</td>
+</tr>
+<tr>
+<td>9. Average over time</td>
+<td>Taken separately after layers 4, 5, 6, 7, and 8</td>
+<td><strong>5 sets of 768 features</strong></td>
+</tr>
+<tr>
+<td>10. Classifiers</td>
+<td>One for each set, giving six scores</td>
+<td>5 x 6</td>
+</tr>
+<tr>
+<td>11. Average</td>
+<td>The five sets of log shares are averaged</td>
+<td><strong>6 scores</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>After step 6, one row of 768 numbers stands for about 20 milliseconds of sound. A longer clip has more rows, but step 9 always gives 768 numbers, so clips of any length can be compared. The average loses the order of events at that point, though layers 1 to 8 have already used it. Whisper normally pads sound to 30 seconds with silence. We removed this padding, so the average covers only the clip.</p>
+<p>The 768 numbers have no individual names. They are patterns Whisper found useful for understanding speech, and we cannot say that one is pitch and another is loudness.</p>
+<p>Each classifier is linear. Every feature has its training average subtracted and is divided by its training standard deviation. Each emotion's score is then a weighted sum of the 768 features plus a constant, and a softmax turns the six scores into shares that add to 1.</p>
+<p><strong>What was trained.</strong> Layers 5 to 8 hold 28.3 million adjustable numbers, and the five classifiers hold 23,070. The classifiers started from a logistic regression fitted to unchanged Whisper. Layers 1 to 4 and the convolutions were not changed.</p>
+<h4 id="part-2-wavlm-unchanged">Part 2: WavLM, unchanged</h4>
+<p>WavLM takes the sound wave itself, with no spectrogram. We used the first 10 of 24 layers of a <a href="https://huggingface.co/3loi/SER-Odyssey-Baseline-WavLM-Categorical">WavLM Large model</a> that others had already tuned to emotion in podcast speech (MSP-Podcast).</p>
+<p><strong>Table 6. Part 2, from sound to features, for a 2.5-second clip</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What is done</th>
+<th>Size of the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Sound</td>
+<td>One channel, 16,000 samples a second</td>
+<td>40,000 numbers</td>
+</tr>
+<tr>
+<td>2. Fixed scaling</td>
+<td>Subtract -0.0000828 and divide by 0.0849, the values supplied with the podcast model. The same for every clip, so louder clips stay louder</td>
+<td>40,000 numbers</td>
+</tr>
+<tr>
+<td>3. Seven convolutions</td>
+<td>Learned filters replace the spectrogram. Together, each output covers 25 ms of sound and moves 20 ms at a time</td>
+<td>124 x 512</td>
+</tr>
+<tr>
+<td>4. Widening</td>
+<td>A linear step gives each moment more numbers</td>
+<td>124 x 1,024</td>
+</tr>
+<tr>
+<td>5. Layers 1 to 10</td>
+<td>WavLM's own layers, unchanged</td>
+<td>124 x 1,024 after each</td>
+</tr>
+<tr>
+<td>6. Average over time</td>
+<td>Taken separately after layers 7 and 10</td>
+<td><strong>2 sets of 1,024 features</strong></td>
+</tr>
+<tr>
+<td>7. Classifiers</td>
+<td>One logistic regression for each set, after scaling each feature by its training average and standard deviation</td>
+<td>2 x 6</td>
+</tr>
+<tr>
+<td>8. Average</td>
+<td>The two sets of log shares are averaged</td>
+<td><strong>6 scores</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the two classifiers were trained, which is 12,300 adjustable numbers.</p>
+<h4 id="training">Training</h4>
+<p><strong>Table 7. Training settings</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -211,7 +526,7 @@
 <tr>
 <td>Amount</td>
 <td>3 passes, 16 clips a step, 1,584 steps</td>
-<td>Fitted to completion</td>
+<td>Up to 250 rounds of fitting</td>
 </tr>
 <tr>
 <td>Loss</td>
@@ -231,17 +546,164 @@
 </tbody>
 </table></div>
 <p>Each emotion within each data set had equal total weight, so common emotions and the larger data set did not dominate. In Part 1, no clip counted more than 4 times the average.</p>
-<p><strong>Combining.</strong> For each clip, the shares from the two parts are combined by geometric mean and scaled to add to 1, so an emotion needs support from both. Longer recordings are cut into 8-second pieces, and the pieces are averaged.</p>
-<p><strong>In the browser.</strong> The models were stored with 8-bit numbers, giving downloads of 65 MB for Part 1 and 141 MB for Part 2. Computers use both parts. Phones and tablets use Part 1 only, to save memory. On 50 clips, the packaged and original models chose the same emotion 98% of the time. <strong>Every test result here comes from the packaged files.</strong></p>
+<p>Other details of Part 1:</p>
+<ul>
+<li><strong>Loss.</strong> Each of the five classifiers was scored separately, and the five losses were averaged. With label smoothing of 0.1, the target for the right emotion is about 0.92 and for each other emotion about 0.02, which discourages overconfidence.</li>
+<li><strong>Blanking.</strong> In each pass, one random stretch of up to 15% of each clip was set to zero after layer 4, so no single moment could decide the answer.</li>
+<li><strong>Batches.</strong> Clips of similar length were grouped, and padding was ignored in the layers and in the averages.</li>
+<li><strong>Steps.</strong> The learning rate rose over 100 steps, then fell in a straight line to 2% of its peak. Gradients were limited to a length of 1.</li>
+<li><strong>Stopping.</strong> Training always ran for 3 passes. The last version was used, and the random seed was 0.</li>
+<li><strong>No added noise.</strong> Clips were not mixed with noise or changed in speed or pitch.</li>
+</ul>
+<h4 id="combining-the-two-parts">Combining the two parts</h4>
+<p>The shares from the two parts are combined by geometric mean and scaled to add to 1:</p>
+<ul>
+<li>For each emotion: joint value = square root of (share from Part 1 x share from Part 2)</li>
+<li>Final share = joint value / sum of the six joint values</li>
+</ul>
+<p>An emotion therefore needs support from both. For example, shares of 0.8 and 0.2 give a joint value of 0.4, not the 0.5 of an ordinary average.</p>
+<h4 id="scoring-a-new-recording">Scoring a new recording</h4>
+<p>Nothing is trained when a new person is recorded. The models are fixed, and the new sound goes through the same steps as the training clips.</p>
+<ol type="1">
+<li>The browser records with echo cancellation, noise suppression, and automatic volume turned off, then converts the sound to one channel at 16,000 samples a second.</li>
+<li>The recording is cut into 8-second pieces <strong>that do not overlap</strong>. Sixty seconds gives seven full pieces and one of 4 seconds.</li>
+<li>Pieces under 2 seconds are skipped. So are silent ones, in which no 0.3-second stretch has a root mean square level above 0.003 (full scale is 1).</li>
+<li>Each piece is turned into features and given six shares by Part 1 and, on computers, Part 2. The two are combined.</li>
+<li>The shares are averaged over the pieces, each counting equally. This is the result shown and stored.</li>
+</ol>
+<p>There are two sizes of window, and only the small ones overlap.</p>
+<p><strong>Table 8. Windows used for a new recording</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Length</th>
+<th>Starts every</th>
+<th>Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emotion: pieces of the recording</td>
+<td>8 s</td>
+<td>8 s</td>
+<td><strong>None</strong></td>
+</tr>
+<tr>
+<td>Inside a piece, Part 1 (spectrogram slices)</td>
+<td>25 ms</td>
+<td>10 ms</td>
+<td>15 ms</td>
+</tr>
+<tr>
+<td>Inside a piece, Part 2 (learned filters)</td>
+<td>25 ms</td>
+<td>20 ms</td>
+<td>5 ms</td>
+</tr>
+<tr>
+<td>Arousal: pieces of the recording</td>
+<td>2.5 s</td>
+<td>2.5 s</td>
+<td><strong>None</strong></td>
+</tr>
+<tr>
+<td>Inside a piece, arousal (frames)</td>
+<td>40 ms</td>
+<td>10 ms</td>
+<td>30 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The small windows overlap so that a sound falling on the edge of one is caught by the next. The large pieces do not, so every moment counts once. The cost is that a word can be split between two pieces.</p>
+<p>The 8-second pieces are about three times as long as a typical training clip. We tested joined clips of up to a minute (Section 5.5), but not natural speech cut this way. For the tests in this paper, each public clip was scored as one piece, using its first 8 seconds. Only the joined clips were cut into several.</p>
+<h4 id="files-for-the-browser">Files for the browser</h4>
+<p>Everything from the sound wave to the six scores is inside the model files (ONNX format), including the spectrogram. The models were stored with 8-bit numbers, giving downloads of 65 MB for Part 1 and 141 MB for Part 2. Computers use both parts. Phones and tablets use Part 1 only, to save memory. On 50 clips, the packaged and original models chose the same emotion 98% of the time. <strong>Every test result here comes from the packaged files.</strong></p>
 <h3 id="42-arousal-model">4.2 Arousal model</h3>
-<p>The arousal model is a logistic regression on seven measures: typical pitch, how much pitch varies, how fast it changes, how much loudness varies, how fast it changes, harmonics-to-noise ratio, and brightness (energy at 1 to 5 kHz compared with lower frequencies). Pitch, loudness, and brightness have been used to rate vocal arousal <a href="http://ieeexplore.ieee.org/document/6823638/">without training data</a> (Bone et al., 2014). Pitch was found <a href="https://www.fon.hum.uva.nl/paul/papers/Proceedings_1993.pdf">from the autocorrelation of 40 ms frames</a> (Boersma, 1993).</p>
-<p>It was trained on CREMA-D alone to separate high arousal (anger, fear, happiness) from low (neutral, sadness). Disgust was left out because it fits neither group. The penalty was chosen by five-fold cross-validation that kept each actor in one fold.</p>
+<p><strong>This is one model, not an average of two.</strong> It is separate from the emotion model and uses neither Whisper nor WavLM. It is a logistic regression on seven named measures of the voice. Pitch, loudness, and brightness have been used to rate vocal arousal <a href="http://ieeexplore.ieee.org/document/6823638/">without training data</a> (Bone et al., 2014).</p>
+<p><strong>From sound to measures</strong></p>
+<ol type="1">
+<li><strong>Frames.</strong> Sound at 16,000 samples a second is cut into overlapping 40 ms frames (640 samples), one every 10 ms. A 2.5-second clip has 247 frames.</li>
+<li><strong>Loudness</strong> of each frame is its average energy, in decibels below the loudest possible.</li>
+<li><strong>Finding speech.</strong> The background is the 10th percentile of frame loudness, and the top is the 95th. A frame counts as speech if it is louder than the background plus 10 dB, with the cutoff kept between 25 and 10 dB below the top. If the top is under -55 dB, the clip is treated as silent.</li>
+<li><strong>Finding pitch.</strong> Pitch comes from <a href="https://www.fon.hum.uva.nl/paul/papers/Proceedings_1993.pdf">the autocorrelation of each speech frame</a> (Boersma, 1993), which finds how often the wave repeats, between 75 and 400 Hz. The result is corrected for the shape of the window and refined between samples. A frame is voiced if it matches its own repeat with a strength above 0.5.</li>
+<li><strong>Removing errors.</strong> Frames an octave or more from the clip's median pitch are dropped. At least 20 voiced frames are needed.</li>
+<li><strong>Brightness</strong> uses a 1,024-point Fourier transform of each voiced frame.</li>
+<li><strong>Summary.</strong> The frames are reduced to <strong>seven numbers for each clip</strong> (Table 9).</li>
+</ol>
+<p><strong>Table 9. The seven measures and their part in the score</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>How it is worked out</th>
+<th>Training average</th>
+<th>Training SD</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical pitch</td>
+<td>Median pitch of the voiced frames, in semitones above 100 Hz</td>
+<td>9.85</td>
+<td>6.01</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>Pitch variation</td>
+<td>Standard deviation of pitch over voiced frames, in semitones</td>
+<td>3.29</td>
+<td>1.21</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>Pitch change</td>
+<td>Average change in pitch between neighboring voiced frames, in percent</td>
+<td>5.54</td>
+<td>4.77</td>
+<td>-0.09</td>
+</tr>
+<tr>
+<td>Loudness variation</td>
+<td>Standard deviation of loudness over speech frames, in decibels</td>
+<td>4.46</td>
+<td>1.38</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>Loudness change</td>
+<td>Average change in loudness between neighboring voiced frames, in decibels</td>
+<td>1.01</td>
+<td>0.27</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>Harmonics-to-noise ratio</td>
+<td>10 x log10(r / (1 - r)), where r is how closely the frame repeats, averaged over voiced frames. Low in breathy or hoarse voices</td>
+<td>6.60</td>
+<td>2.03</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>Brightness</td>
+<td>Energy at 1 to 5 kHz compared with 50 Hz to 1 kHz, in decibels, averaged over voiced frames</td>
+<td>-15.27</td>
+<td>4.57</td>
+<td>0.30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From measures to score.</strong> Each measure has its training average subtracted and is divided by its training SD. The results are multiplied by the weights and added to 0.32, giving z. The score is 100 / (1 + e^(-z)), from 0 to 100. A positive weight means that more of that measure raises the score. Overlap between the measures means the weights should not be read one at a time.</p>
+<p>Average loudness was left out because it depends on the microphone and distance. Pauses were left out because the clips are so short.</p>
+<p><strong>Training.</strong> The model was trained on CREMA-D alone to separate high arousal (anger, fear, happiness) from low (neutral, sadness). Disgust was left out because it fits neither group. The two groups had equal total weight. One of 10 strengths of L2 penalty was chosen, by AUC, in five-fold cross-validation that kept each actor in one fold. The 19 test actors were set aside first.</p>
+<p><strong>On the website.</strong> The recording is cut into 2.5-second pieces, to match the training clips. A shorter last piece is dropped, and so are pieces with too little voice. The score is the average over the pieces: up to 24 in one minute. In training and testing, each clip was scored whole. The website and the training use the same measuring code.</p>
 <h3 id="43-how-the-design-was-chosen">4.3 How the design was chosen</h3>
 <p>These comparisons used development models, which are not the final ones. They show direction only.</p>
 <p><strong>Which layer.</strong> Middle layers carried emotion best. With classifiers trained on unchanged Whisper, average accuracy over a CREMA-D development fold, MELD, and RAVDESS was 0.48 at layer 4 and 0.55 to 0.56 at layers 7 to 9.</p>
 <p><strong>Fine-tuning.</strong> Training layers 5 to 8 raised the same average from 0.54 to 0.57. Almost all of the gain came by the second pass.</p>
-<p><strong>Two parts.</strong> Table 4 is why Part 2 was added: it helped on RAVDESS and the JL Corpus without a clear loss elsewhere. Adding WavLM layer 13 gave no consistent gain, so it was left out to keep the download small.</p>
-<p><strong>Table 4. Development models, balanced accuracy</strong></p>
+<p><strong>Two parts.</strong> Table 10 is why Part 2 was added: it helped on RAVDESS and the JL Corpus without a clear loss elsewhere. Adding WavLM layer 13 gave no consistent gain, so it was left out to keep the download small.</p>
+<p><strong>Table 10. Development models, balanced accuracy</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -294,8 +756,8 @@
 <h2 id="5-results">5. Results</h2>
 <h3 id="51-accuracy">5.1 Accuracy</h3>
 <p><img src="../docs/figures/affect-accuracy.png" alt="Bar chart of balanced accuracy for four systems on five test sets. The new computer version is highest on every set. All systems are far lower on MELD." /></p>
-<p><strong>Figure 1.</strong> Balanced accuracy on each test set. Lines on the bars are 95% intervals. Dashed lines show guessing.</p>
-<p><strong>Table 5. Balanced accuracy (95% interval)</strong></p>
+<p><strong>Figure 2.</strong> Balanced accuracy on each test set. Lines on the bars are 95% intervals. Dashed lines show guessing.</p>
+<p><strong>Table 11. Balanced accuracy (95% interval)</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -353,7 +815,7 @@
 <p>* Flattering, because the old model learned from many of these clips.</p>
 <p>All systems beat guessing on every set. Accuracy on television dialogue was about half that on acted speech.</p>
 <h3 id="52-new-model-against-old">5.2 New model against old</h3>
-<p><strong>Table 6. Differences on the same clips, in percentage points (95% interval)</strong></p>
+<p><strong>Table 12. Differences on the same clips, in percentage points (95% interval)</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -405,8 +867,8 @@
 <p>The computer version was better than the old model on all five sets. On ESD, the fairest test, the gain was small, and its interval nearly reached zero. <strong>The phone version was no better than the old model on ESD.</strong> Compared with the phone version, the computer version gained 4 to 6 points on ESD, the JL Corpus, and RAVDESS, and showed no clear gain on the two sets that supplied the training speech.</p>
 <h3 id="53-which-emotions-were-confused">5.3 Which emotions were confused</h3>
 <p><img src="../docs/figures/affect-confusion.png" alt="Three grids showing what the model called each emotion in ESD, CREMA-D, and MELD. In ESD, 30% of happy clips were called angry." /></p>
-<p><strong>Figure 2.</strong> What the computer version called each emotion, as a percentage of clips with that label.</p>
-<p><strong>Table 7. Share of each emotion found, computer version (old model in brackets)</strong></p>
+<p><strong>Figure 3.</strong> What the computer version called each emotion, as a percentage of clips with that label.</p>
+<p><strong>Table 13. Share of each emotion found, computer version (old model in brackets)</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -477,8 +939,8 @@
 </ul>
 <h3 id="54-can-its-confidence-be-trusted">5.4 Can its confidence be trusted?</h3>
 <p><img src="../docs/figures/affect-confidence.png" alt="Two line charts. Left: accuracy is higher than confidence for the four acted sets and close to it for MELD. Right: accuracy falls as less certain clips are included." /></p>
-<p><strong>Figure 3.</strong> Left: how often the computer version was right at each level of confidence. Points on the dashed line would mean perfect calibration. Groups with fewer than 20 clips are not shown. Right: accuracy when only its surest answers are kept.</p>
-<p><strong>Table 8. Confidence and accuracy, computer version</strong></p>
+<p><strong>Figure 4.</strong> Left: how often the computer version was right at each level of confidence. Points on the dashed line would mean perfect calibration. Groups with fewer than 20 clips are not shown. Right: accuracy when only its surest answers are kept.</p>
+<p><strong>Table 14. Confidence and accuracy, computer version</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -538,9 +1000,53 @@
 <h3 id="55-speakers-sex-and-length-of-speech">5.5 Speakers, sex, and length of speech</h3>
 <p><strong>Speakers differed a great deal.</strong> Balanced accuracy ranged from 54% to 86% across ESD speakers, 62% to 94% in CREMA-D, and 42% to 92% in RAVDESS, though each speaker has few clips.</p>
 <p><strong>Women's speech was named correctly somewhat more often,</strong> by 4 points in ESD (95% interval -6 to 15), 4 in CREMA-D (-4 to 10), and 7 in RAVDESS (-1 to 16). None of these is clear on its own. The gap was 5 points in the JL Corpus, but with two women and two men this says little about women and men in general.</p>
-<p><strong>Clip length, within these short clips, had no consistent effect.</strong> Joining each speaker's clips for one emotion, up to a minute, did help: 82% on ESD, 88% on the JL Corpus, 96% on CREMA-D, and 77% on RAVDESS. This is an easier task than real speech, because the emotion never changes.</p>
+<p><strong>Clip length, within these short clips, had no consistent effect</strong> (Table 15).</p>
+<p><strong>Table 15. Balanced accuracy by clip length, computer version (median length in brackets)</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test set</th>
+<th>Shortest third</th>
+<th>Middle third</th>
+<th>Longest third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESD</td>
+<td>70% (2.2 s)</td>
+<td>69% (2.7 s)</td>
+<td>74% (3.4 s)</td>
+</tr>
+<tr>
+<td>JL Corpus</td>
+<td>79% (1.8 s)</td>
+<td>76% (2.1 s)</td>
+<td>79% (2.4 s)</td>
+</tr>
+<tr>
+<td>CREMA-D</td>
+<td>78% (2.1 s)</td>
+<td>78% (2.5 s)</td>
+<td>76% (3.0 s)</td>
+</tr>
+<tr>
+<td>RAVDESS</td>
+<td>61% (3.4 s)</td>
+<td>73% (3.7 s)</td>
+<td>69% (4.0 s)</td>
+</tr>
+<tr>
+<td>MELD</td>
+<td>35% (1.4 s)</td>
+<td>35% (2.7 s)</td>
+<td>32% (5.4 s)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Joining each speaker's clips for one emotion, up to a minute, did help: 82% on ESD, 88% on the JL Corpus, 96% on CREMA-D, and 77% on RAVDESS. This is an easier task than real speech, because the emotion never changes.</p>
 <h3 id="56-arousal-model">5.6 Arousal model</h3>
-<p><strong>Table 9. Arousal model on new speakers and new recordings</strong></p>
+<p><strong>Table 16. Arousal model on new speakers and new recordings</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -605,6 +1111,7 @@
 <ul>
 <li>No one with PTSD, or any other patient, was tested.</li>
 <li>No test used phone microphones, home recordings, or a language other than English.</li>
+<li>Training clips were short, usually 2 to 4 seconds. The website scores 8-second pieces of natural speech, which was not tested.</li>
 <li>Labels are what a speaker was asked to show or what raters heard, not what anyone felt.</li>
 <li>Four of the five emotion test sets were seen during development.</li>
 <li>MELD does not name its test speakers, and it shares actors with training.</li>
@@ -633,6 +1140,7 @@
 <li>Training clips by name: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/training_clips.csv"><code>training_clips.csv</code></a></li>
 <li>Every model's answer for all 6,358 test clips: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/test_predictions.csv"><code>test_predictions.csv</code></a></li>
 <li>Training, testing, and analysis code: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/README.md"><code>affect-training/</code></a> and <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/README.md"><code>arousal-model/</code></a></li>
+<li>Clip lengths: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/clip_lengths.json"><code>clip_lengths.json</code></a>, made by <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/clip_lengths.py"><code>clip_lengths.py</code></a></li>
 <li>Results: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/paper_results.json"><code>paper_results.json</code></a>, <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/results.json"><code>results.json</code></a>, and <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/other_speech.json"><code>other_speech.json</code></a></li>
 </ul>
 <p><strong>Funding.</strong> ACT is supported by the Brain &amp; Behavior Research Foundation, Grant #34030. <strong>Competing interests.</strong> To be completed by the authors.</p>

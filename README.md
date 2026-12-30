@@ -333,6 +333,9 @@ The website does not use these files.
 | `test_predictions.csv` | What step 1 saved: clip names and numbers for 6,358 public clips. No audio. |
 | `paper_analyses.py` | Paper, step 2. Works out every new figure and draws the charts. |
 | `paper_results.json` | Figures written by step 2. |
+| `clip_lengths.py` | Paper, step 3. Measures how long every training and test clip was. |
+| `clip_lengths.json` | Lengths written by step 3. |
+| `paper_example.py` | Paper, step 4. Draws one sentence as a sound wave and as the spectrogram the model is given. |
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |
 | `DATASETS.md` | Other emotion recordings that could improve the models: what each offers, its terms, and how to get it. |
 
@@ -463,7 +466,7 @@ These take every test in a real browser and compare the scores with the right an
 | `ARCHITECTURE.md` | Full report: how ACT is built, where each part lives, and how the voice models were trained and tested, with datasets and results. |
 | `AFFECT_PAPER.md` | Research paper on the emotion and voice arousal models: data, training, results, and limits. Draft. |
 | `build_paper.py` | Makes the web page `affect-paper/index.html` from that text. |
-| `figures/` | The paper's three charts, drawn by `paper_analyses.py`. |
+| `figures/` | The paper's figures. Three charts are drawn by `paper_analyses.py`, and `affect-features.png` by `paper_example.py`. |
 | `USER_GUIDE.md` | How to give tests and check scores, with a staff training checklist. |
 | `WORKSHOP.md` | Draft webinar, hands-on workshop, and conference abstract. Nothing is scheduled. |
 | `STORAGE_SETUP.md` | Steps to connect the private Google Sheet. |
