@@ -337,4 +337,7 @@
   window.addEventListener("beforeunload", (event) => {
     if (unsaved || (recorder && recorder.state === "recording")) event.preventDefault();
   });
+
+  // Everything is connected, so the first button can now be used.
+  document.getElementById("btn-mic").disabled = false;
 })();

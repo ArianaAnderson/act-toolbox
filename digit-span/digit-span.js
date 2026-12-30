@@ -230,4 +230,7 @@
 
   // Ask before leaving in the middle of the test.
   window.addEventListener("beforeunload", (event) => { if (running) event.preventDefault(); });
+
+  // Everything is connected, so the first button can now be used.
+  document.getElementById("btn-sound").disabled = false;
 })();
