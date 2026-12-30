@@ -104,8 +104,8 @@ For tests with several recordings, each value is the average across them. Descri
 | Column | Meaning |
 |---|---|
 | `words_per_minute` | Speaking rate |
-| `affect_estimate` | Percentages for each emotion, from an experimental model |
-| `affect_model` | Model used |
+| `affect_estimate` | Percentages for each emotion. Exploratory; **not a measure of PTSD or mood**. Method and accuracy: [`affect-training/README.md`](../voice-sample/affect-training/README.md) |
+| `affect_model` | Models used. Computers average two, and phones use one, so compare only rows with the same value. Rows from before December 30, 2026 name an older, less accurate model |
 
 ## Spoken tasks
 

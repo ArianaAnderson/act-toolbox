@@ -1,0 +1,103 @@
+# Emotion estimate: how it was made and checked
+
+The Voice Sample test can estimate how much a voice sounds angry, disgusted, afraid, happy, neutral, or sad. Study staff turn it on with a button.
+
+**It is exploratory. It learned from actors and TV scenes, not patients. It is not a measure of PTSD, mood, or stress, and should not guide decisions about a person.**
+
+## How it works
+
+Two speech models each give their opinion, and the opinions are averaged.
+
+1. **Whisper.** The first 8 layers of OpenAI's [Whisper small.en](https://huggingface.co/openai/whisper-small.en). Layers 5 to 8 were retrained for emotion.
+2. **WavLM.** The first 10 layers of a large [model tuned on podcast speech](https://huggingface.co/3loi/SER-Odyssey-Baseline-WavLM-Categorical) by the 3loi team. The model was not changed. Two small classifiers learned from it.
+
+Speech is cut into 8-second pieces, and the results are averaged. Everything runs in the browser. Phones and tablets use only the first model, to save memory, so compare a person's visits only on the same kind of device.
+
+## Training data
+
+8,441 public clips, listed in `training_clips.csv`. No ACT participant data was used, and no recordings are stored here.
+
+- [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D): 5,891 clips from 72 actors saying set sentences
+- [MELD](https://huggingface.co/datasets/ajyy/MELD_audio): 2,550 clips from the TV show Friends. These taught the model what ordinary conversational speech sounds like
+
+Each emotion in each set had equal weight.
+
+## Results
+
+The figures are balanced accuracy: the share of clips named correctly, averaged over emotions. The numbers in brackets are 95% intervals, allowing for clips from the same speaker being alike.
+
+| Test recordings | Guessing | Old model | New, computers | New, phones |
+|---|---|---|---|---|
+| **ESD**, 10 speakers, 4 emotions | 25% | 66% (61 to 72) | 72% (66 to 77) | 66% (61 to 71) |
+| JL Corpus, 4 speakers, 4 emotions | 25% | 63% (52 to 74) | 78% (75 to 81) | 73% (70 to 78) |
+| CREMA-D, 19 new speakers, 6 emotions | 17% | 62% (59 to 65)* | 78% (74 to 82) | 77% (74 to 81) |
+| RAVDESS, 24 speakers, 6 emotions | 17% | 56%* | 71% (66 to 75) | 67% (63 to 71) |
+| MELD, TV conversation, 6 emotions | 17% | 23% | 35% | 34% |
+
+\* The old model had been trained on many of these same clips, so these figures flatter it.
+
+**ESD is the fairest test.** It was not used until every choice had been made. The other sets were checked during development, so their figures may be slightly high. MELD's training and test clips also share the same TV actors.
+
+On ESD, the gain over the old model was about 5 points (95% interval 0.3 to 10.9), and 7 of 10 speakers did better. **This is a modest gain, and it is not even across emotions.** The new models found more anger (97%, was 49%) and neutral speech (80%, was 73%), but less happiness (49%, was 63%) and sadness (62%, was 81%). **The phone version did no better than the old model on ESD.**
+
+Share of each emotion found by the new models on computers:
+
+| Emotion | ESD | CREMA-D | TV conversation |
+|---|---|---|---|
+| Anger | 97% | 88% | 44% |
+| Disgust | - | 79% | 28% |
+| **Fear** | - | 60% | 22% |
+| Happiness | 49% | 78% | 39% |
+| Neutral | 80% | 94% | 39% |
+| Sadness | 62% | 69% | 37% |
+
+ESD has no clips of fear or disgust. For women and men the averages were: ESD 74% and 70%, CREMA-D held-out speakers 80% and 76%.
+
+Longer speech, made by joining each speaker's clips for one emotion, up to a minute:
+
+| Recordings | Short clips | Joined clips |
+|---|---|---|
+| ESD | 72% | 82% |
+| JL Corpus | 78% | 88% |
+| CREMA-D held-out speakers | 78% | 96% |
+| RAVDESS | 71% | 77% |
+
+For comparison, people who only heard the CREMA-D clips [named the intended emotion 40.9% of the time](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313618/). Emotion in short acted clips is hard to hear, and these labels are what the actor intended, not what anyone felt.
+
+## Limits
+
+- **It is weak on natural conversation.** On TV scenes it named about 1 in 3 correctly. A person describing their day is closer to this than to acting.
+- **It misses much fear**, which matters in a PTSD study: about 4 in 10 CREMA-D clips, and most in TV scenes.
+- It has not been tested in people with PTSD, on phone microphones, or in languages other than English.
+- It always gives an answer, even when unsure. Close percentages mean it is unsure.
+- Emotions such as surprise or calm are not included.
+- This is a new model. It is not the lab's own model.
+
+Data that could improve this model is listed in [`DATASETS.md`](DATASETS.md).
+
+## Licenses
+
+Check these before any use beyond this research, especially commercial use.
+
+| Source | License | Used for |
+|---|---|---|
+| CREMA-D | Open Database License | Training and testing |
+| MELD | GPL-3.0, as listed on its page. The clips come from a copyrighted TV show | Training and testing |
+| Whisper small.en | Apache 2.0 | Starting model |
+| 3loi WavLM | MIT | Starting model |
+| [ESD](https://huggingface.co/datasets/AbstractTTS/ESD_english) | Not given on this page; [another copy](https://huggingface.co/datasets/jspaulsen/esd) lists CC BY-NC 4.0 | Testing only |
+| [RAVDESS](https://zenodo.org/records/1188976) | CC BY-NC-SA 4.0 | Testing only |
+| [JL Corpus](https://www.kaggle.com/datasets/tli725/jl-corpus) | CC0 | Testing only |
+
+## Repeat it
+
+Needs Python with torch, transformers, onnx, onnxruntime, scikit-learn, scipy, and soundfile. No graphics card is needed. Download CREMA-D and the MELD training clips first, and choose a work folder outside this repository.
+
+```bash
+python3 train_affect.py path/to/AudioWAV path/to/meld_train work
+python3 train_second.py path/to/AudioWAV path/to/meld_train work
+python3 export_affect.py work
+python3 test_affect.py my_test_clips.csv
+```
+
+`test_affect.py` explains the columns its list of clips needs. Browsers keep downloaded models, so put a retrained model in a new folder, such as `whisper-v2`, and change `affectModels` in `assets/config.js`. Do not commit recordings.

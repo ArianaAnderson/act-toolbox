@@ -9,7 +9,7 @@ This describes what the software does. It is not a HIPAA certification. UCLA mus
 | Voice recording | Stays in the browser until saved. Sent to the study's Google Drive only if `uploadRecordings` is on |
 | Words, scores, answers | This browser, and the study's private Google Sheet, in Dr. Anderson's personal Gmail account for now |
 | Speech, emotion, and scoring models | Downloaded to the browser. Audio is not sent to them |
-| Fonts, speech software, models | Come from Google Fonts, jsDelivr, and Hugging Face, which see the visitor's internet address |
+| Fonts, speech software, models | Come from Google Fonts, jsDelivr, and Hugging Face, which see the visitor's internet address. The emotion models come from this website |
 
 The spoken instructions use the browser's own voice. Some browsers create that voice on their own servers. Only the test wording is sent, never answers.
 

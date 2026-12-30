@@ -1,0 +1,440 @@
+{
+  "about": "Made by test_affect.py. balanced_accuracy is the average of found_by_emotion, from 0 to 1. ESD is the only set that played no part in any choice.",
+  "new_models_computers": {
+    "ESD": {
+      "clips": 1715,
+      "balanced_accuracy": 0.72,
+      "macro_f1": 0.708,
+      "found_by_emotion": {
+        "ANG": 0.97,
+        "HAP": 0.491,
+        "NEU": 0.798,
+        "SAD": 0.619
+      },
+      "speakers": 10,
+      "balanced_accuracy_95ci": [
+        0.664,
+        0.771
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.738,
+        "Male": 0.699
+      },
+      "longer_speech": {
+        "clips": 40,
+        "balanced_accuracy": 0.825,
+        "macro_f1": 0.814,
+        "found_by_emotion": {
+          "ANG": 1.0,
+          "HAP": 0.5,
+          "NEU": 0.9,
+          "SAD": 0.9
+        },
+        "mean_seconds": 60
+      }
+    },
+    "CREMA-D held-out speakers": {
+      "clips": 1551,
+      "balanced_accuracy": 0.781,
+      "macro_f1": 0.777,
+      "found_by_emotion": {
+        "ANG": 0.883,
+        "DIS": 0.792,
+        "FEA": 0.604,
+        "HAP": 0.781,
+        "NEU": 0.938,
+        "SAD": 0.691
+      },
+      "speakers": 19,
+      "balanced_accuracy_95ci": [
+        0.744,
+        0.819
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.798,
+        "Male": 0.763
+      },
+      "longer_speech": {
+        "clips": 114,
+        "balanced_accuracy": 0.956,
+        "macro_f1": 0.956,
+        "found_by_emotion": {
+          "ANG": 1.0,
+          "DIS": 1.0,
+          "FEA": 0.842,
+          "HAP": 1.0,
+          "NEU": 0.947,
+          "SAD": 0.947
+        },
+        "mean_seconds": 35
+      }
+    },
+    "JL Corpus": {
+      "clips": 960,
+      "balanced_accuracy": 0.775,
+      "macro_f1": 0.779,
+      "found_by_emotion": {
+        "ANG": 0.929,
+        "HAP": 0.817,
+        "NEU": 0.688,
+        "SAD": 0.667
+      },
+      "speakers": 4,
+      "balanced_accuracy_95ci": [
+        0.748,
+        0.809
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.802,
+        "Male": 0.748
+      },
+      "longer_speech": {
+        "clips": 16,
+        "balanced_accuracy": 0.875,
+        "macro_f1": 0.867,
+        "found_by_emotion": {
+          "ANG": 1.0,
+          "HAP": 1.0,
+          "NEU": 0.5,
+          "SAD": 1.0
+        },
+        "mean_seconds": 60
+      }
+    },
+    "MELD test": {
+      "clips": 1076,
+      "balanced_accuracy": 0.348,
+      "macro_f1": 0.34,
+      "found_by_emotion": {
+        "ANG": 0.44,
+        "DIS": 0.279,
+        "FEA": 0.22,
+        "HAP": 0.388,
+        "NEU": 0.392,
+        "SAD": 0.37
+      },
+      "speakers": null
+    },
+    "RAVDESS": {
+      "clips": 1056,
+      "balanced_accuracy": 0.706,
+      "macro_f1": 0.691,
+      "found_by_emotion": {
+        "ANG": 0.844,
+        "DIS": 0.734,
+        "FEA": 0.891,
+        "HAP": 0.365,
+        "NEU": 0.729,
+        "SAD": 0.672
+      },
+      "speakers": 24,
+      "balanced_accuracy_95ci": [
+        0.656,
+        0.75
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.741,
+        "Male": 0.67
+      },
+      "longer_speech": {
+        "clips": 144,
+        "balanced_accuracy": 0.771,
+        "macro_f1": 0.758,
+        "found_by_emotion": {
+          "ANG": 0.958,
+          "DIS": 0.917,
+          "FEA": 1.0,
+          "HAP": 0.333,
+          "NEU": 0.625,
+          "SAD": 0.792
+        },
+        "mean_seconds": 27
+      }
+    }
+  },
+  "new_model_phones": {
+    "ESD": {
+      "clips": 1715,
+      "balanced_accuracy": 0.66,
+      "macro_f1": 0.651,
+      "found_by_emotion": {
+        "ANG": 0.958,
+        "HAP": 0.466,
+        "NEU": 0.637,
+        "SAD": 0.58
+      },
+      "speakers": 10,
+      "balanced_accuracy_95ci": [
+        0.607,
+        0.711
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.693,
+        "Male": 0.626
+      },
+      "longer_speech": {
+        "clips": 40,
+        "balanced_accuracy": 0.8,
+        "macro_f1": 0.8,
+        "found_by_emotion": {
+          "ANG": 1.0,
+          "HAP": 0.6,
+          "NEU": 0.7,
+          "SAD": 0.9
+        },
+        "mean_seconds": 60
+      }
+    },
+    "CREMA-D held-out speakers": {
+      "clips": 1551,
+      "balanced_accuracy": 0.774,
+      "macro_f1": 0.77,
+      "found_by_emotion": {
+        "ANG": 0.857,
+        "DIS": 0.789,
+        "FEA": 0.634,
+        "HAP": 0.755,
+        "NEU": 0.942,
+        "SAD": 0.668
+      },
+      "speakers": 19,
+      "balanced_accuracy_95ci": [
+        0.743,
+        0.808
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.785,
+        "Male": 0.762
+      },
+      "longer_speech": {
+        "clips": 114,
+        "balanced_accuracy": 0.93,
+        "macro_f1": 0.93,
+        "found_by_emotion": {
+          "ANG": 0.895,
+          "DIS": 1.0,
+          "FEA": 0.789,
+          "HAP": 1.0,
+          "NEU": 0.947,
+          "SAD": 0.947
+        },
+        "mean_seconds": 35
+      }
+    },
+    "JL Corpus": {
+      "clips": 960,
+      "balanced_accuracy": 0.731,
+      "macro_f1": 0.731,
+      "found_by_emotion": {
+        "ANG": 0.938,
+        "HAP": 0.75,
+        "NEU": 0.654,
+        "SAD": 0.583
+      },
+      "speakers": 4,
+      "balanced_accuracy_95ci": [
+        0.702,
+        0.782
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.754,
+        "Male": 0.708
+      },
+      "longer_speech": {
+        "clips": 16,
+        "balanced_accuracy": 0.812,
+        "macro_f1": 0.772,
+        "found_by_emotion": {
+          "ANG": 1.0,
+          "HAP": 1.0,
+          "NEU": 0.25,
+          "SAD": 1.0
+        },
+        "mean_seconds": 60
+      }
+    },
+    "MELD test": {
+      "clips": 1076,
+      "balanced_accuracy": 0.341,
+      "macro_f1": 0.333,
+      "found_by_emotion": {
+        "ANG": 0.464,
+        "DIS": 0.265,
+        "FEA": 0.22,
+        "HAP": 0.356,
+        "NEU": 0.392,
+        "SAD": 0.351
+      },
+      "speakers": null
+    },
+    "RAVDESS": {
+      "clips": 1056,
+      "balanced_accuracy": 0.667,
+      "macro_f1": 0.636,
+      "found_by_emotion": {
+        "ANG": 0.885,
+        "DIS": 0.698,
+        "FEA": 0.87,
+        "HAP": 0.203,
+        "NEU": 0.75,
+        "SAD": 0.594
+      },
+      "speakers": 24,
+      "balanced_accuracy_95ci": [
+        0.628,
+        0.707
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.698,
+        "Male": 0.635
+      },
+      "longer_speech": {
+        "clips": 144,
+        "balanced_accuracy": 0.729,
+        "macro_f1": 0.703,
+        "found_by_emotion": {
+          "ANG": 1.0,
+          "DIS": 0.833,
+          "FEA": 0.958,
+          "HAP": 0.208,
+          "NEU": 0.667,
+          "SAD": 0.708
+        },
+        "mean_seconds": 27
+      }
+    }
+  },
+  "esd_new_minus_old": {
+    "about": "Same 1,715 clips, computers version. Interval made by resampling speakers.",
+    "balanced_accuracy_difference": 0.055,
+    "95ci": [
+      0.003,
+      0.109
+    ],
+    "speakers_better": "7 of 10"
+  },
+  "replaced_model": {
+    "name": "onnx-community/Speech-Emotion-Classification-ONNX",
+    "note": "This model was trained on many of the CREMA-D and RAVDESS clips tested here, so its figures for those two are flattering.",
+    "ESD": {
+      "clips": 1715,
+      "balanced_accuracy": 0.665,
+      "macro_f1": 0.664,
+      "found_by_emotion": {
+        "ANG": 0.491,
+        "HAP": 0.633,
+        "NEU": 0.73,
+        "SAD": 0.805
+      },
+      "speakers": 10,
+      "balanced_accuracy_95ci": [
+        0.611,
+        0.721
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.682,
+        "Male": 0.647
+      },
+      "longer_speech": {
+        "clips": 40,
+        "balanced_accuracy": 0.65,
+        "macro_f1": 0.639,
+        "found_by_emotion": {
+          "ANG": 0.3,
+          "HAP": 0.7,
+          "NEU": 0.6,
+          "SAD": 1.0
+        },
+        "mean_seconds": 60
+      }
+    },
+    "CREMA-D held-out speakers": {
+      "clips": 1551,
+      "balanced_accuracy": 0.62,
+      "macro_f1": 0.625,
+      "found_by_emotion": {
+        "ANG": 0.494,
+        "DIS": 0.875,
+        "FEA": 0.434,
+        "HAP": 0.6,
+        "NEU": 0.58,
+        "SAD": 0.736
+      },
+      "speakers": 19,
+      "balanced_accuracy_95ci": [
+        0.588,
+        0.65
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.601,
+        "Male": 0.641
+      },
+      "longer_speech": {
+        "clips": 114,
+        "balanced_accuracy": 0.623,
+        "macro_f1": 0.611,
+        "found_by_emotion": {
+          "ANG": 0.263,
+          "DIS": 0.947,
+          "FEA": 0.421,
+          "HAP": 0.632,
+          "NEU": 0.474,
+          "SAD": 1.0
+        },
+        "mean_seconds": 35
+      }
+    },
+    "JL Corpus": {
+      "clips": 960,
+      "balanced_accuracy": 0.628,
+      "macro_f1": 0.626,
+      "found_by_emotion": {
+        "ANG": 0.475,
+        "HAP": 0.629,
+        "NEU": 0.533,
+        "SAD": 0.875
+      },
+      "speakers": 4,
+      "balanced_accuracy_95ci": [
+        0.518,
+        0.742
+      ],
+      "balanced_accuracy_by_sex": {
+        "Female": 0.625,
+        "Male": 0.631
+      },
+      "longer_speech": {
+        "clips": 16,
+        "balanced_accuracy": 0.438,
+        "macro_f1": 0.398,
+        "found_by_emotion": {
+          "ANG": 0.25,
+          "HAP": 0.25,
+          "NEU": 0.25,
+          "SAD": 1.0
+        },
+        "mean_seconds": 60
+      }
+    },
+    "MELD test": {
+      "clips": 1076,
+      "balanced_accuracy": 0.228,
+      "macro_f1": 0.162,
+      "found_by_emotion": {
+        "ANG": 0.068,
+        "DIS": 0.368,
+        "FEA": 0.26,
+        "HAP": 0.212,
+        "NEU": 0.02,
+        "SAD": 0.438
+      },
+      "speakers": null
+    },
+    "RAVDESS": {
+      "clips": 1056,
+      "speakers": 24,
+      "balanced_accuracy": 0.565,
+      "note": "from an earlier run of the same model and clips; other figures were not kept"
+    }
+  }
+}

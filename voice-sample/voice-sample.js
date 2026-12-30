@@ -32,8 +32,8 @@
     words_per_minute: "Words per minute",
     voice_arousal: "Voice arousal, exploratory (0 to 100)"
   };
-  // Labels used by the emotion model
-  const EMOTIONS = { ANG: "Anger", CAL: "Calm", DIS: "Disgust", FEA: "Fear", HAP: "Happiness", NEU: "Neutral", SAD: "Sadness", SUR: "Surprise" };
+  // Labels used by the emotion models
+  const EMOTIONS = { ANG: "Anger", DIS: "Disgust", FEA: "Fear", HAP: "Happiness", NEU: "Neutral", SAD: "Sadness" };
 
   // Shortcut to find an element on the page by its id
   const byId = (id) => document.getElementById(id);
@@ -100,7 +100,7 @@
       if (!sorted.length) throw new Error("No speech");
       const text = sorted.map(([label, share]) => (EMOTIONS[label] || label) + " " + Math.round(share * 100) + "%").join(", ");
       status.textContent = text;
-      ACT.updateRecord(recordId, { affect_estimate: text, affect_model: ACT_CONFIG.affectModel });
+      ACT.updateRecord(recordId, { affect_estimate: text, affect_model: ACTVoice.affectModels.join(" + ") });
       byId("btn-affect").hidden = true;
     } catch (error) {
       status.textContent = "The emotion estimate did not work. Check the internet connection and that the recording has speech, then try again.";

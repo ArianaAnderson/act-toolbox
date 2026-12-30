@@ -27,6 +27,7 @@ const ACTVoice = (function () {
   // their memory and close the page. iPads report themselves as Macs.
   const isHandheld = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ||
     (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) || navigator.deviceMemory < 4;
+  const affectModels = isHandheld ? ACT_CONFIG.affectModels.slice(0, 1) : ACT_CONFIG.affectModels;
   const defaultModel = isHandheld ? ACT_CONFIG.smallSpeechModel : ACT_CONFIG.largeSpeechModel;
 
   let stream = null;        // live microphone audio
@@ -252,7 +253,7 @@ const ACTVoice = (function () {
 
   // Promise of { affect }, for example { affect: { NEU: 0.7, SAD: 0.3 } }.
   function estimateAffect(audio, onProgress) {
-    return runJob({ type: "affect", model: ACT_CONFIG.affectModel, audio: audio }, onProgress);
+    return runJob({ type: "affect", models: affectModels, audio: audio }, onProgress);
   }
 
   /* ---- Speaking ----------------------------------------------------------- */
@@ -271,7 +272,7 @@ const ACTVoice = (function () {
   }
 
   return {
-    defaultModel, isHandheld,
+    defaultModel, affectModels, isHandheld,
     openMicrophone, closeMicrophone, record,
     loadSpeechModel, transcribe, estimateAffect, speak
   };

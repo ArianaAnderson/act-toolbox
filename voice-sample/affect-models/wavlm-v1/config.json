@@ -1,0 +1,7 @@
+{
+  "architectures": ["Wav2Vec2ForSequenceClassification"],
+  "model_type": "wav2vec2",
+  "id2label": { "0": "ANG", "1": "DIS", "2": "FEA", "3": "HAP", "4": "NEU", "5": "SAD" },
+  "label2id": { "ANG": 0, "DIS": 1, "FEA": 2, "HAP": 3, "NEU": 4, "SAD": 5 },
+  "transformers.js_config": { "use_external_data_format": { "model_quantized.onnx": 2 } }
+}

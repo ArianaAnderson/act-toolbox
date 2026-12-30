@@ -11,7 +11,7 @@
    What is downloaded, once per browser (it is then kept in the cache):
      - Transformers.js, the library that runs the model, from jsDelivr
      - Whisper, OpenAI's open speech model, from Hugging Face
-     - For the Voice Sample only, a model that estimates emotion
+     - For the Voice Sample only, ACT's own emotion model, from this website
    Model names are set in config.js.
 
    Messages from the page (voice.js, or recorder.js in animal-naming):
@@ -20,7 +20,8 @@
                                               audio is 16,000 samples a second.
                                               connected is true for ordinary
                                               speech, and adds voice arousal
-     { type: "affect", id, model, audio }     estimate emotion from the voice
+     { type: "affect", id, models, audio }    estimate emotion from the voice.
+                                              models is a list; they are averaged
    Messages back to the page:
      { type: "progress", percent }            download progress
      { type: "ready" }                        model is ready
@@ -37,7 +38,9 @@ import { findArousal } from "./arousal.js";
 // The version is fixed so an update to the library cannot change the results.
 import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0";
 
-env.allowLocalModels = false;  // the model is on Hugging Face, not in this repo
+// The emotion model is stored on this website. Its folder in config.js is
+// counted from voice-sample/.
+env.localModelPath = new URL("../voice-sample/", import.meta.url).pathname;
 
 /* ---- Settings ------------------------------------------------------------ */
 const SAMPLE_RATE = 16000;      // samples per second that Whisper requires
@@ -46,7 +49,8 @@ const MIN_PART_SECONDS = 15;    // earliest place to look for a pause to cut at
 const WINDOW_SECONDS = 0.3;     // length of the pause to look for
 const SILENCE_LEVEL = 0.003;    // a part with nothing louder than this is skipped
 
-const AFFECT_SECONDS = 8;       // length of each piece checked for emotion
+const AFFECT_SECONDS = 8;       // length of each piece checked for emotion. If this
+                                // changes, change test_affect.py and test again.
 
 const models = new Map();       // model name -> the loaded model, or a promise of it
 let queue = Promise.resolve();  // work is done one job at a time, in order
@@ -58,9 +62,14 @@ let queue = Promise.resolve();  // work is done one job at a time, in order
 function load(model, task) {
   if (models.has(model)) return models.get(model);
   const files = {};  // bytes downloaded so far, for each file of the model
+  // Speech models come from Hugging Face, and the emotion model from this site.
+  // Jobs run one at a time, so this cannot change in the middle of a download.
+  const onThisSite = task === "audio-classification";
+  env.allowLocalModels = onThisSite;
   const loading = pipeline(task, model, {
     device: "wasm",  // runs in every current browser, with or without a graphics card
     dtype: "q8",     // compressed model: a smaller download with similar accuracy
+    local_files_only: onThisSite,  // never look elsewhere for the emotion model
     progress_callback: (event) => {
       if (event.status !== "progress" || !event.total) return;
       // Files arrive side by side, so add them up for one percentage.
@@ -140,10 +149,25 @@ async function transcribe(id, model, audio, connected) {
 
 /* ---- Estimate emotion ---------------------------------------------------- */
 
+// Combines the opinions of several models about one piece of speech. Their
+// shares are multiplied, so an emotion needs support from every model, then
+// scaled to add to 1. This is how the models were tested together.
+function combine(opinions) {
+  const joined = {};
+  opinions.flat().forEach(({ label, score }) => {
+    joined[label] = (joined[label] || 0) + Math.log(Math.max(score, 1e-9)) / opinions.length;
+  });
+  Object.keys(joined).forEach((label) => { joined[label] = Math.exp(joined[label]); });
+  const total = Object.values(joined).reduce((sum, share) => sum + share, 0);
+  Object.keys(joined).forEach((label) => { joined[label] /= total; });
+  return joined;
+}
+
 // Checks the recording in short pieces and averages them. Returns, for example,
-// { NEU: 0.7, SAD: 0.2, ... }. The labels come from the model.
-async function estimateAffect(id, model, audio) {
-  const classify = await load(model, "audio-classification");
+// { NEU: 0.7, SAD: 0.2, ... }. The labels come from the models.
+async function estimateAffect(id, models, audio) {
+  const classifiers = [];
+  for (const model of models) classifiers.push(await load(model, "audio-classification"));
   const size = AFFECT_SECONDS * SAMPLE_RATE;
   const parts = [];
   for (let start = 0; start < audio.length; start += size) parts.push(audio.subarray(start, start + size));
@@ -152,8 +176,9 @@ async function estimateAffect(id, model, audio) {
   const affect = {};
   for (let i = 0; i < useful.length; i += 1) {
     postMessage({ type: "part", id: id, done: i, total: useful.length });
-    const scores = await classify(useful[i], { top_k: null });
-    scores.forEach(({ label, score }) => { affect[label] = (affect[label] || 0) + score / useful.length; });
+    const opinions = [];
+    for (const classify of classifiers) opinions.push(await classify(useful[i], { top_k: null }));
+    Object.entries(combine(opinions)).forEach(([label, share]) => { affect[label] = (affect[label] || 0) + share / useful.length; });
   }
   postMessage({ type: "result", id: id, affect: affect });
 }
@@ -161,13 +186,13 @@ async function estimateAffect(id, model, audio) {
 /* ---- Messages from the page ---------------------------------------------- */
 
 self.addEventListener("message", (event) => {
-  const { type, id, model, audio, connected } = event.data;
+  const { type, id, model, models, audio, connected } = event.data;
   // Each job waits for the one before it.
   queue = queue.then(async () => {
     try {
       if (type === "load") { await loadSpeech(model); postMessage({ type: "ready" }); }
       if (type === "transcribe") await transcribe(id, model, audio, connected);
-      if (type === "affect") await estimateAffect(id, model, audio);
+      if (type === "affect") await estimateAffect(id, models, audio);
     } catch (error) {
       postMessage({ type: "error", id: id, message: String(error && error.message || error) });
     }

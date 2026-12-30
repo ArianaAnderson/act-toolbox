@@ -24,9 +24,12 @@ const ACT_CONFIG = {
   largeSpeechModel: "onnx-community/whisper-small.en",  // about 250 MB, for computers
   smallSpeechModel: "onnx-community/whisper-base.en",   // about 80 MB, for phones and Digit Span
 
-  // Model that estimates emotion from the voice. About 95 MB. Trained on acted
-  // speech and not validated for PTSD, so its results are exploratory.
-  affectModel: "onnx-community/Speech-Emotion-Classification-ONNX",
+  // ACT's own models that estimate emotion from the voice, in voice-sample/.
+  // Computers average both, about 200 MB. Phones and tablets use only the first,
+  // about 70 MB, to save memory. Trained on acted and TV speech and not
+  // validated for PTSD, so results are exploratory. If a model is retrained,
+  // give it a new folder, so browsers do not keep using the old one.
+  affectModels: ["affect-models/whisper-v1", "affect-models/wavlm-v1"],
 
   // Minutes between the Word List test and its delayed recall.
   wordListDelayMinutes: 20,

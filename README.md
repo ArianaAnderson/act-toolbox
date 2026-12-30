@@ -50,6 +50,7 @@ Shared files in assets/:
    voice tests         voice.js --> transcriber.js --> vocal.js
    Voice Sample and
    Reading Aloud       transcriber.js --> arousal.js --> arousal-model.js
+   Voice Sample        transcriber.js --> voice-sample/affect-models/  (emotion estimate)
    FAS, Word List,
    Voice Sample, and
    spoken-tasks/       review.js
@@ -61,6 +62,9 @@ Where scores go:
 
 How the voice arousal model was made, run by hand on a computer:
    CREMA-D recordings --> voice-sample/arousal-model/ --> assets/arousal-model.js
+
+How the emotion models were made, run by hand on a computer:
+   CREMA-D and MELD recordings --> voice-sample/affect-training/ --> voice-sample/affect-models/
 
 Original method, separate from the website, run by hand on a computer:
    WAV recording --> animal-naming/scoring/Animals_11_28_22.py --> score text file
@@ -148,7 +152,7 @@ Digit Span uses the standard stopping rule: a direction ends when both tries at 
 
 Version 1 uses the original Rey lists. Version 2 uses the [Geffen alternate lists](https://pmc.ncbi.nlm.nih.gov/articles/PMC5488610/). Odd visits get version 1 and even visits get version 2, unless staff choose. Part 2 always uses the version from part 1.
 
-The 15 new words in each version's in the yes or no part were chosen for this site. They are not the published recognition form, so published norms for that part do not apply.
+The 15 new words in each version's yes or no part were chosen for this site. They are not the published recognition form, so published norms for that part do not apply.
 
 ### `verbal-fluency/`: FAS
 
@@ -177,6 +181,34 @@ The website does not use these files.
 | `check_long_speech.mjs` | Step 3. Checks longer speech. |
 | `read_wav.mjs` | Opens WAV files for steps 1 and 3. |
 | `results.json` | Accuracy figures written by steps 2 and 3. |
+
+### `voice-sample/affect-models/`: the emotion models
+
+Computers average both parts. Phones and tablets use only the first. These files cannot hold comments, so they are described here.
+
+| File | Purpose |
+|---|---|
+| `whisper-v1/onnx/model_quantized.onnx` | First part, 65 MB: fine-tuned from OpenAI's Whisper. |
+| `wavlm-v1/onnx/model_quantized.onnx` | Second part, from the 3loi team's WavLM model. The steps only. |
+| `wavlm-v1/onnx/model_quantized.onnx_data`, `..._data_1` | The second part's numbers, 140 MB, in two files because GitHub allows 100 MB each. |
+| `config.json` in each folder | Names of the six emotions, in order, and how many data files to load. |
+| `preprocessor_config.json` in each folder | Sound settings: 16,000 samples a second, no volume change. |
+
+### `voice-sample/affect-training/`: how the emotion models were made and checked
+
+The website does not use these files.
+
+| File | Purpose |
+|---|---|
+| `README.md` | Data, method, results, limits, licenses, and steps to repeat it. |
+| `training_clips.csv` | Names and emotions of the public clips used for training. No audio. |
+| `affect_data.py` | Shared pieces: reading audio and working out accuracy. |
+| `train_affect.py` | Step 1. Fine-tunes Whisper. |
+| `train_second.py` | Step 2. Trains the second part. |
+| `export_affect.py` | Step 3. Packages both parts for the website. |
+| `test_affect.py` | Step 4. Tests the packaged models on new recordings. |
+| `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |
+| `DATASETS.md` | Other emotion recordings that could improve the models: what each offers, its terms, and how to get it. |
 
 ### `spoken-tasks/`: seven spoken tests on one page
 
