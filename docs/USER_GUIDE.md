@@ -2,7 +2,7 @@
 
 ## Before a session
 
-1. Use a current version of Chrome, Edge, Safari, or Firefox. Chrome has been tested most.
+1. Use a current version of Chrome on a computer. Safari, Firefox, and real phones have [not been tested yet](../README.md#not-yet-tested-safari-and-real-phones).
 2. Work in a quiet room. Turn up the volume.
 3. Give the participant a study code. Never use a name, initials, or date of birth.
 4. The first voice test downloads a speech model: about 250 MB on a computer, 80 MB on a phone. On slow internet, open one test early.

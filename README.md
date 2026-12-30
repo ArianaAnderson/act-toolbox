@@ -68,6 +68,21 @@ The same map as a picture: [`docs/workflow-map.png`](docs/workflow-map.png).
 - The website does not run over the telephone. For paper or phone answers, staff must enter them.
 - CAPS-5, HAM-A, and HAM-D start with a trained interviewer, not with the participant.
 
+## Not yet tested: Safari and real phones
+
+So far the website has been checked only in Chromium, the browser that Chrome is built on, on a computer. Phone layouts were checked at a phone screen size, not on a phone. **Safari, Firefox, iPhones, and Android phones have not been tested.** Until they are, use Chrome on a computer for study visits.
+
+To test a phone or Safari, use the ID `TEST01` and check that:
+
+1. The [Tests page](https://arianaanderson.github.io/act-toolbox/tests/) opens, and text and buttons fit the screen.
+2. The browser asks to use the microphone, and Hearing Check plays its sounds.
+3. Animal Naming records for the full minute, then shows a transcript and score. The first use downloads the speech model, so use Wi-Fi.
+4. Voice Sample finishes without the page closing or reloading. It uses the most memory.
+5. One questionnaire, such as PSS-10, can be finished and saved.
+6. Each result appears once in the private Google Sheet.
+
+Test at least Safari on an iPhone, Safari on a Mac, and Chrome on an Android phone. Write down the device, browser version, date, and any problem, then update this note.
+
 ## How the files fit together
 
 For diagrams, model training, datasets, and results, see the full [architecture report](docs/ARCHITECTURE.md).
