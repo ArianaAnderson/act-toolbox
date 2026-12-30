@@ -16,8 +16,9 @@ These started as copies of the original files. Explanatory comments were added, 
 ## Changes to the word lists
 
 - December 29, 2026: added "bird" and "birds" to `animals_Sorted.csv`, at Dr. Anderson's request. Scores from before this change did not count either word.
-
 - December 29, 2026: added "poodle" to `Doglist.csv`.
+- December 29, 2026: removed eight entries from `Doglist.csv` that are not domestic dogs: amazon river dolphin pink dolphin, spiny dogfish shark, dogfish shark, spiny dogfish, dog salmon, raccoon dog, bush dog, and african wild dog. All eight remain in `animals_Sorted.csv`, so they still count as animals. Saying "dog" plus one of them now scores 2.
+- December 29, 2026: added dogfish, dogfish shark, spiny dogfish, spiny dogfish shark, and dog salmon to `FishList.csv`, and "pink dolphin" to `animals_Sorted.csv`.
 
 ## Change to the scoring script
 
