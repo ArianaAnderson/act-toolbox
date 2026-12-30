@@ -85,7 +85,7 @@ Checked on December 30, 2026. Use Chrome or Edge on a computer for study visits.
 
 | Browser | What was checked |
 |---|---|
-| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check. On December 30, 2026, every test then on the public website was also taken in Chrome on a Mac, and storage accepted every score. The tests added later that day passed the automated check |
+| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check. On December 30, 2026, every test then on the public website was also taken in Chrome on a Mac, and storage accepted every score. The 8 tests added later that day were then taken on the public website in Chromium on Linux, and storage accepted them too |
 | Firefox | Every test, from start to score, by an automated check |
 | Safari 18.6 on a Mac | The 36 test pages that existed that morning open, and 14 sampled form scores were right. The 8 added later were checked only in Safari's engine. **Recording has not been tested**, because Safari needs a person to allow the microphone |
 | iPhones and Android phones | **Not tested.** Only the layout was checked, at a phone's screen size |

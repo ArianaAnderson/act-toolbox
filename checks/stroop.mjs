@@ -120,7 +120,8 @@ async function takeTest([width, how, voice]) {
   check(label + "test screen fits", await fits(tab));
   await tab.waitForSelector("#step-between:not([hidden])", { timeout: 60000 });
   check(label + "practice is not stored", await tab.evaluate(() => ACT.getRecords().length) === 0);
-  await tab.evaluate(() => { window.answers = []; });
+  // Forget the last practice word, in case the first test word is the same
+  await tab.evaluate(() => { window.answers = []; delete document.getElementById("word").dataset.seen; });
   await tab.click("#btn-test");
   await tab.waitForSelector("#step-done:not([hidden])", { timeout: 260000 });
   const began = Date.now();
@@ -129,6 +130,7 @@ async function takeTest([width, how, voice]) {
   console.log("      " + label + "scored after " + Math.round((Date.now() - began) / 1000) + " seconds");
   const record = await lastRecord(tab);
   const given = await tab.evaluate(() => window.answers);
+  check(label + "the pretend person saw every word", given.length === 64, given.length);
   const items = record.trials.split("; ").map((text) => text.match(/^(\w+)\/(\w+)=(\w+) ?(.*)$/).slice(1));
   const heardRight = items.filter((item, i) => item[2] === (given[i].say || "none")).length;
   const late = items.map((item, i) => Number(item[3]) - given[i].delay * 1000).filter((value, i) => given[i].say && items[i][3]);

@@ -70,6 +70,9 @@ export async function serveSite({ edits = [], storageUrl = "", files = {} } = {}
 function imitateMicrophone(voiceUrl) {
   let begin = () => {};  // starts the voice file
   if (!navigator.mediaDevices) Object.defineProperty(navigator, "mediaDevices", { value: {} });
+  // Hold on to it. Otherwise WebKit may discard the object, and this change with
+  // it, and then the real microphone is asked for and refused.
+  window.pretendDevices = navigator.mediaDevices;
   navigator.mediaDevices.getUserMedia = async () => {
     const audio = new (window.AudioContext || window.webkitAudioContext)();
     const output = audio.createMediaStreamDestination();
