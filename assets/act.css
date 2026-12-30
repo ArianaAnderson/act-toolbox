@@ -1,0 +1,183 @@
+/* ==========================================================================
+   ACT test pages: shared styles
+   Used by tests/, animal-naming/, and digit-span/.
+   Colors and fonts match the ACT home page (../index.html).
+   ========================================================================== */
+
+/* ---- Shared colors ---- */
+:root {
+  --navy: #073363;   /* headings and main buttons */
+  --ink: #102842;    /* body text */
+  --blue: #0c5b9b;   /* links and timer progress */
+  --aqua: #6dd9cf;   /* accent */
+  --teal: #177d75;   /* microphone level */
+  --sky: #eef5fb;    /* pale panels */
+  --muted: #526372;  /* secondary text */
+  --line: #d8e5ec;   /* borders */
+  --red: #b3261e;    /* recording indicator */
+}
+
+/* ---- Page basics ---- */
+* { box-sizing: border-box; }
+/* Keep hidden screens hidden even where a display value is set below */
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.6;
+}
+.wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+
+/* ---- Header, matching the home page ---- */
+.topline { height: 6px; background: linear-gradient(90deg, var(--navy), var(--blue) 60%, var(--aqua)); }
+header { border-bottom: 1px solid var(--line); }
+nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.brand b { display: block; }
+.brand small { display: block; color: var(--muted); font-size: .75rem; }
+.mark { width: 44px; height: 44px; border-radius: 13px; background: var(--navy); display: grid; place-items: center; flex: none; }
+.mark svg { width: 28px; }
+.back { color: var(--blue); font-weight: 600; }
+
+/* ---- Main column ---- */
+main { flex: 1; padding: 56px 0 72px; }
+.step, .notice { max-width: 680px; margin-inline: auto; }
+.center { text-align: center; }
+h1 {
+  margin: 0 0 14px;
+  font-family: "Newsreader", serif;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--navy);
+}
+/* Headings receive focus from the script so screen readers announce each screen */
+h1:focus { outline: none; }
+.lead { margin: 0 0 26px; font-size: 1.2rem; color: var(--muted); }
+.hint { margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
+
+/* ---- Test instructions ---- */
+.instructions { margin: 0 0 26px; padding: 24px 28px; border-radius: 16px; background: var(--sky); font-size: 1.15rem; }
+.instructions p { margin: 0; }
+.tips { margin: 0 0 30px; padding-left: 22px; }
+.tips li { margin-bottom: 6px; }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;                 /* comfortable touch target */
+  padding: 12px 26px;
+  border: 1px solid var(--navy);
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary { background: var(--navy); color: #fff; }
+.btn.primary:hover { background: var(--blue); }
+.btn.secondary { background: #fff; color: var(--navy); }
+.btn.secondary:hover { background: var(--sky); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+/* Clear outline for keyboard users */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* ---- Microphone level bar: --level (0 to 1) is set by recorder.js ---- */
+.level { height: 14px; margin: 0 0 14px; border-radius: 7px; background: var(--line); overflow: hidden; }
+.level-fill { display: block; height: 100%; background: var(--teal); transform: scaleX(var(--level, 0)); transform-origin: left; }
+
+/* ---- Countdown and timer ---- */
+.big-number {
+  margin: 18px 0;
+  font-size: clamp(5rem, 20vw, 8rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;  /* digits do not jump as they change */
+}
+.recording-label { margin: 0 0 12px; color: var(--red); font-weight: 700; }
+.dot { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; background: var(--red); animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.progress { height: 8px; margin-bottom: 26px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+#btn-stop { margin-top: 16px; }
+
+/* ---- Review screen ---- */
+audio { width: 100%; }
+
+/* ---- Errors and warnings ---- */
+.notice { margin-bottom: 28px; padding: 16px 20px; border: 1px solid #e0b252; border-radius: 12px; background: #fff8e8; }
+
+/* ---- Footer ---- */
+footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+/* ---- Phones ---- */
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px); }
+  nav { min-height: 70px; }
+  .brand small { display: none; }
+  .back { font-size: .9rem; text-align: right; }
+  main { padding: 34px 0 48px; }
+  .instructions { padding: 20px; }
+  .btn { width: 100%; }
+}
+
+/* ---- Respect the "reduce motion" system setting ---- */
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+
+/* ---- Participant bar at the top of each test ---- */
+.participant { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: .95rem; }
+.participant a { color: var(--blue); }
+/* Space between a status message and the button after it */
+.hint + .btn { margin-top: 20px; }
+
+/* ---- Participant ID form ---- */
+.field { margin-bottom: 20px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 700; }
+.field input {
+  width: 100%;
+  max-width: 340px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid #7d93a5;
+  border-radius: 9px;
+  font: inherit;
+}
+.field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.field .hint { margin-top: 6px; }
+
+/* ---- List of tests ---- */
+.test-list { margin: 0 0 32px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.test-list li { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.test-list h2 { margin: 0 0 4px; font-size: 1.2rem; color: var(--navy); }
+.test-list p { margin: 0; color: var(--muted); }
+.test-list .btn { flex: none; }
+.planned { flex: none; color: var(--muted); }
+
+/* ---- Digit Span keypad ---- */
+.answer { min-height: 72px; margin: 0 auto 18px; padding: 10px; border-radius: 12px; background: var(--sky); font-size: 2.2rem; font-weight: 600; letter-spacing: .2em; overflow-wrap: anywhere; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 0 auto 18px; }
+.keypad .btn { width: 100%; min-height: 62px; padding: 8px; font-size: 1.4rem; }
+.center .actions { justify-content: center; }
+
+/* ---- Session records table (scrolls sideways on phones) ---- */
+.wide { max-width: 1000px; }
+.table-scroll { overflow-x: auto; margin-bottom: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .test-list li { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+
+/* Text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

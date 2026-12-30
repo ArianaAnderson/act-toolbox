@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Tests: participant ID and test selection
+  ========================================
+  1. The participant enters the ID given to them by the study team.
+  2. The list of tests appears.
+  Logic is in tests.js. ID handling is shared by all tests: ../assets/session.js
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests | Auditory Core Test</title>
+  <meta name="description" content="Enter a participant ID and choose an Auditory Core Test assessment.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<body>
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, and so does the link -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="../">ACT home</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <noscript><div class="notice">These tests need JavaScript. Please turn it on and reload the page.</div></noscript>
+    <div class="notice" id="notice" role="alert" hidden></div>
+
+    <!-- SCREEN 1: participant ID -->
+    <section class="step" id="step-id" aria-labelledby="id-title">
+      <h1 id="id-title" tabindex="-1">Before you begin</h1>
+      <p class="lead">Enter the participant ID your study team gave you.</p>
+      <form id="id-form" novalidate>
+        <div class="field">
+          <label for="participant-id">Participant ID</label>
+          <input id="participant-id" name="participant-id" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="id-help" required>
+          <p class="hint" id="id-help">Use letters, numbers, and underscores only. Do not enter your name, email, or date of birth.</p>
+        </div>
+        <div class="field">
+          <label for="visit">Visit number</label>
+          <input id="visit" name="visit" type="number" inputmode="numeric" min="1" max="99" value="1" aria-describedby="visit-help" required>
+          <p class="hint" id="visit-help">Leave this as 1 if this is your first time.</p>
+        </div>
+        <button class="btn primary" type="submit">Continue</button>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: choose a test. To add a test, copy one <li> and change its link. -->
+    <section class="step" id="step-tests" aria-labelledby="tests-title" hidden>
+      <h1 id="tests-title" tabindex="-1">Choose a test</h1>
+      <p class="lead">Participant <strong id="show-id"></strong>, visit <span id="show-visit"></span>. <button class="btn secondary" id="btn-change" type="button">Change participant</button></p>
+      <ul class="test-list">
+        <li>
+          <div><h2>Animal Naming</h2><p>Name as many animals as you can in one minute. Uses your microphone.</p></div>
+          <a class="btn primary" href="../animal-naming/">Start<span class="sr-only"> Animal Naming</span></a>
+        </li>
+        <li>
+          <div><h2>Digit Span</h2><p>Listen to numbers and repeat them, forward and in reverse. Needs sound.</p></div>
+          <a class="btn primary" href="../digit-span/">Start<span class="sr-only"> Digit Span</span></a>
+        </li>
+        <li>
+          <div><h2>Word list learning</h2><p>Hear a list of words and recall them.</p></div>
+          <span class="planned">Planned</span>
+        </li>
+      </ul>
+      <p class="hint"><a href="records.html">Session records for the study team</a></p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
+
+  <script src="../assets/session.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>

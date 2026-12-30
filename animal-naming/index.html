@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+  Animal Naming Test: splash page and 60-second recorder
+  ======================================================
+  Part of the Auditory Core Test (ACT) toolbox.
+
+  This file holds the page content only.
+    - recorder.js          : microphone, timer, and saving the recording
+    - ../assets/session.js : participant ID and session records
+    - ../assets/act.css    : appearance, shared by all tests
+
+  The page is one screen at a time. Each <section class="step"> is a screen,
+  and recorder.js shows one and hides the rest:
+    1. step-welcome    instructions and microphone permission
+    2. step-ready      live microphone check
+    3. step-countdown  3, 2, 1
+    4. step-recording  the 60-second test
+    5. step-done       listen, save, or record again
+
+  PRIVACY: nothing on this page uploads audio. The recording stays in the
+  browser until the participant saves it to their own device.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Naming Test | Auditory Core Test</title>
+  <meta name="description" content="A one-minute spoken Animal Naming Test from the Auditory Core Test research platform.">
+  <!-- Same fonts as the ACT home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- Same icon as the ACT home page -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23073363'/%3E%3Cpath d='M18 39c5-2 7-14 14-14s9 12 14 14M22 33c4-2 5-12 10-12s6 10 10 12M27 39h10' fill='none' stroke='%236dd9cf' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/act.css">
+</head>
+<body>
+  <div class="topline"></div>
+
+  <!-- Site header: the logo returns to the ACT home page, the link to the list of tests -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="ACT home">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 21c4-1.4 5.4-10 11-10s7 8.6 11 10M8.5 16.5C11 15 12 8 16 8s5 7 7.5 8.5M12 21h8" stroke="#6dd9cf" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><b>Auditory Core Test</b><small>ACT Research Platform</small></span>
+      </a>
+      <a class="back" href="../tests/">All tests</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Participant ID and visit, filled in by session.js -->
+    <p class="participant" id="participant-bar"></p>
+
+    <!-- Errors and warnings, such as a blocked microphone, appear here -->
+    <div class="notice" id="notice" role="alert" hidden></div>
+
+    <!-- Shown only when JavaScript is turned off -->
+    <noscript><div class="notice">This test needs JavaScript to record your voice. Please turn it on and reload the page.</div></noscript>
+
+    <!-- SCREEN 1: splash page -->
+    <section class="step" id="step-welcome" aria-labelledby="welcome-title">
+      <h1 id="welcome-title" tabindex="-1">Animal Naming Test</h1>
+      <p class="lead">Name as many animals as you can in one minute, out loud.</p>
+
+      <!-- Wording is taken from the original scoring script, Animals_11_28_22.py -->
+      <blockquote class="instructions">
+        <p>I want you to bring to mind as many animals as you can think of in about a minute. They can be any kind of animal at all, from the zoo to the jungle or ocean. No mythical animals. Just tell me as many as you can, as rapidly as you can.</p>
+      </blockquote>
+
+      <ul class="tips">
+        <li>Find a quiet place and sit close to your microphone.</li>
+        <li>Recording stops by itself after 60 seconds.</li>
+        <li>Your recording stays on this device. This page does not upload it.</li>
+      </ul>
+
+      <button class="btn primary" id="btn-mic" type="button">Set up microphone</button>
+      <p class="hint">Your browser will ask for permission to use the microphone.</p>
+    </section>
+
+    <!-- SCREEN 2: microphone check -->
+    <section class="step" id="step-ready" aria-labelledby="ready-title" hidden>
+      <h1 id="ready-title" tabindex="-1">Check your microphone</h1>
+      <p class="lead">Say hello. The bar should move when you speak.</p>
+      <div class="level" aria-hidden="true"><span class="level-fill"></span></div>
+      <p class="hint" id="mic-status" role="status">Listening for your voice.</p>
+      <button class="btn primary" id="btn-start" type="button">Start the test</button>
+      <p class="hint">You will see a 3-second countdown before recording begins.</p>
+    </section>
+
+    <!-- SCREEN 3: countdown -->
+    <section class="step center" id="step-countdown" aria-labelledby="countdown-title" hidden>
+      <h1 id="countdown-title" tabindex="-1">Get ready</h1>
+      <div class="big-number" id="countdown" role="status">3</div>
+    </section>
+
+    <!-- SCREEN 4: the 60-second test -->
+    <section class="step center" id="step-recording" aria-labelledby="recording-title" hidden>
+      <p class="recording-label"><span class="dot" aria-hidden="true"></span> Recording</p>
+      <h1 id="recording-title" tabindex="-1">Name as many animals as you can</h1>
+      <!-- role="timer" is not read aloud each second, so it cannot interrupt the participant -->
+      <div class="big-number" id="timer" role="timer" aria-label="Time remaining">1:00</div>
+      <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      <div class="level" aria-hidden="true"><span class="level-fill"></span></div>
+      <button class="btn secondary" id="btn-stop" type="button">Stop early</button>
+    </section>
+
+    <!-- SCREEN 5: review and save -->
+    <section class="step" id="step-done" aria-labelledby="done-title" hidden>
+      <h1 id="done-title" tabindex="-1">Your recording is ready</h1>
+      <p class="lead" id="done-summary" role="status"></p>
+      <audio id="playback" controls aria-label="Play back your recording"></audio>
+      <div class="actions">
+        <!-- recorder.js fills in the href and file name -->
+        <a class="btn primary" id="btn-save" href="#">Save recording</a>
+        <button class="btn secondary" id="btn-again" type="button">Record again</button>
+        <a class="btn secondary" href="../tests/">Back to all tests</a>
+      </div>
+      <p class="hint">Save the file before you close this page. The audio is not stored anywhere else.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a score or a diagnosis.</div></footer>
+
+  <script src="../assets/session.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>

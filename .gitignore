@@ -1,0 +1,14 @@
+# Never commit voice recordings or generated transcripts and scores
+*.wav
+# Exception: silence.wav holds only silence and is needed for scoring
+!animal-naming/scoring/silence.wav
+*.m4a
+*.mp3
+*.webm
+*.ogg
+*_text.txt
+*_Animals_Score.txt
+
+# System and Python files
+.DS_Store
+__pycache__/
