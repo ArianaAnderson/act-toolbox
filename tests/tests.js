@@ -73,5 +73,7 @@
     idInput.focus();
   });
 
+  // Everything is connected, so the form can now be used.
   showCurrentStep();
+  byId("btn-continue").disabled = false;
 })();

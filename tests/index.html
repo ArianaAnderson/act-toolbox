@@ -53,7 +53,8 @@
           <input id="visit" name="visit" type="number" inputmode="numeric" min="1" max="99" value="1" aria-describedby="visit-help" required>
           <p class="hint" id="visit-help">Leave this as 1 if this is your first time.</p>
         </div>
-        <button class="btn primary" type="submit">Continue</button>
+        <!-- Off until tests.js is ready. Otherwise an early click would reload the page and put the ID in the web address. -->
+        <button class="btn primary" id="btn-continue" type="submit" disabled>Continue</button>
       </form>
     </section>
 
