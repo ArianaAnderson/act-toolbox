@@ -24,10 +24,12 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 | Word List (Rey Auditory Verbal Learning Test), two versions | `word-list/` |
 | FAS (letter fluency) | `verbal-fluency/` |
 | Voice Sample (voice measures, exploratory voice arousal and emotion estimates) | `voice-sample/` |
-| Hearing Check, Story Recall (two parts), Oral Trail Making, Action Fluency, Reading Aloud | `spoken-tasks/` |
+| Hearing Check, Story Recall (two parts), Oral Trail Making, Action Fluency, Reading Aloud, Talk About Art | `spoken-tasks/` |
 | Stroop | `stroop/` |
 | Go/No-Go, 2-Back | `attention/` |
 | PCL-5, PSS-10 (stress), PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
+| Alcohol, drugs, and gambling: AUDIT-C, TAPS, CUDIT-R (cannabis), BBGS (gambling), BAM (progress in addiction treatment) | `questionnaires/` |
+| PEG (pain), UCLA-3 (loneliness) | `questionnaires/` |
 | Military and veterans: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI | `questionnaires/` |
 | Creative Forces and arts programs: Session ratings before and after, PROMIS-29, PANAS (past week and right now), SWLS, Creative Forces survey | `questionnaires/` |
 | HAM-A, HAM-D, for trained raters | `questionnaires/` |
@@ -35,7 +37,9 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 
 **What each test measures, who made it, and why it is used** is shown at the start of every test and listed on the [About the tests page](https://arianaanderson.github.io/act-toolbox/tests/about.html). The words are in `assets/about.js`.
 
-**Scores are shown on the last page of every test**, to whoever took it, including depression and PTSD scores. To hide them from participants, change `showScores` to `false` in `assets/config.js`. LEC-5 has no total score by design.
+**[Veterans and PTSD](https://arianaanderson.github.io/act-toolbox/veterans/)** explains PTSD symptoms, related problems such as addiction, which test covers each problem, and where to get help.
+
+**Scores are shown on the last page of every test**, to whoever took it, including depression and PTSD scores. To hide them from participants, change `showScores` to `false` in `assets/config.js`. LEC-5, TAPS, BAM, PROMIS-29, PANAS, session ratings, and the Creative Forces survey have no single total, by design. Their separate scores are shown and stored.
 
 **Spoken tests need the page to stay open** until the score appears, because the words are found on the person's own device. The page says about how long. Other tests score at once.
 
@@ -81,9 +85,9 @@ Checked on December 30, 2026. Use Chrome or Edge on a computer for study visits.
 
 | Browser | What was checked |
 |---|---|
-| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check |
+| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check. On December 30, 2026, every test then on the public website was also taken in Chrome on a Mac, and storage accepted every score. The tests added later that day passed the automated check |
 | Firefox | Every test, from start to score, by an automated check |
-| Safari 18.6 on a Mac | All 36 test pages open and form scores are right. **Recording has not been tested**, because Safari needs a person to allow the microphone |
+| Safari 18.6 on a Mac | The 36 test pages that existed that morning open, and 14 sampled form scores were right. The 8 added later were checked only in Safari's engine. **Recording has not been tested**, because Safari needs a person to allow the microphone |
 | iPhones and Android phones | **Not tested.** Only the layout was checked, at a phone's screen size |
 | A Windows computer | **Not tested**, but Chrome and Edge there use the same engine |
 
@@ -114,8 +118,9 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- spoken-tasks/    index.html --> spoken-task.js   --> tasks.js --> scoring.js
    |-- stroop/          index.html --> stroop.js       --> scoring.js
    |-- attention/       index.html --> attention.js
-   |-- questionnaires/  index.html --> questionnaire.js --> forms.js + military-forms.js
+   |-- questionnaires/  index.html --> questionnaire.js --> forms.js + military-forms.js + addiction-forms.js
    |-- caps-5/          index.html --> caps-5.js        --> scoring.js
+   |-- veterans/        index.html  (information page, links to tests)
    |-- tests/records.html --> records.js   (compare visits, download, delete)
 
 Shared files in assets/:
@@ -318,7 +323,7 @@ One word every 3 seconds. The person says each ink color aloud while one recordi
 | `index.html` | Instructions, practice, letters, and result screens. |
 | `attention.js` | Rules, letter timing, response times, and scoring for both tests. |
 
-### `questionnaires/`: 21 forms on one page
+### `questionnaires/`: 28 forms on one page
 
 The web address picks the form, for example `questionnaires/?form=pcl-m`.
 
@@ -328,6 +333,13 @@ The web address picks the form, for example `questionnaires/?form=pcl-m`.
 | `questionnaire.js` | Builds the form, hides questions that do not apply, checks for missing answers, and saves the score. |
 | `forms.js` | Questions, answers, scoring rules, and sources for PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5, HAM-A, and HAM-D. Also explains how a form is written. |
 | `military-forms.js` | The same for the military and Creative Forces forms. |
+| `addiction-forms.js` | The same for AUDIT-C, TAPS, CUDIT-R, BBGS, BAM, PEG, and UCLA-3. |
+
+### `veterans/`: information about PTSD
+
+| File | Purpose |
+|---|---|
+| `index.html` | Veterans and PTSD in plain words: symptoms, addiction and other related problems, arts therapy, a list of tests by problem, and where to get help. |
 
 ### `caps-5/`: CAPS-5 interview ratings
 
@@ -397,7 +409,7 @@ The original Animal Naming Python script sends audio to Google and combines seve
 
 ## Adding a test
 
-1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A simple spoken test only needs a new entry in `spoken-tasks/tasks.js`. A questionnaire only needs a new entry in `questionnaires/forms.js` or `military-forms.js`.
+1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A simple spoken test only needs a new entry in `spoken-tasks/tasks.js`. A questionnaire only needs a new entry in `questionnaires/forms.js`, `military-forms.js`, or `addiction-forms.js`.
 2. Call `ACT.requireParticipant("your-key")` at the start and `ACT.addRecord(...)` at the end.
 3. Add the test to `TEST_PAGES` in `tests/tests.js`, a list item in `tests/index.html`, and a link in "All tests" in the main `index.html`.
 4. Add an introduction to `assets/about.js`: what the test measures, who made it, and what it is for.

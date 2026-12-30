@@ -188,7 +188,8 @@
 
   const review = ACTReview.create({
     box: byId("review"), saveAll: byId("btn-save"), status: byId("score-status"), progress: byId("score-progress"),
-    participant: participant, testName: "Stroop", listen: listen, score: scoreAnswers, onChange: saveScores
+    participant: participant, testName: "Stroop", listen: listen, score: scoreAnswers, onChange: saveScores,
+    longest: 2.7  // unclear answers are heard again one by one. Measured: 87 seconds became 235.
   });
 
   // Store the score and show it. Runs again after staff correct an answer.

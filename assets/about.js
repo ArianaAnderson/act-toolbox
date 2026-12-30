@@ -164,6 +164,59 @@ const ABOUT_TESTS = {
     sources: [["National Center for PTSD", "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp"]]
   },
 
+  "peg": {
+    title: "PEG (pain scale)",
+    measures: "How strong your pain is, and how much it gets in the way of enjoying life and daily activity.",
+    made: "Erin Krebs and colleagues made it in 2009. They tested it with clinic patients and veterans.",
+    purpose: "It is a quick way to follow pain over time.",
+    sources: [["VA pain scale", "https://www.ccdor.research.va.gov/CCDORRESEARCH/Resources/PEG_3itempainscale.pdf"], ["Original study", "https://doi.org/10.1007/s11606-009-0981-1"]]
+  },
+  "ucla-3": {
+    title: "UCLA-3 (Three-Item Loneliness Scale)",
+    measures: "How often you feel alone, left out, or cut off from other people.",
+    made: "Mary Elizabeth Hughes and colleagues shortened the longer UCLA Loneliness Scale in 2004. It was made to be asked by telephone. On ACT you read it yourself.",
+    purpose: "It is used in large health surveys and research.",
+    sources: [["Original study", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2394670/"], ["UCLA Loneliness Scale", "https://peplau.psych.ucla.edu/loneliness/"]]
+  },
+
+  /* ---- Alcohol, drugs, and gambling ----------------------------------------- */
+
+  "audit-c": {
+    title: "AUDIT-C (alcohol)",
+    measures: "How often and how much you drank in the past year.",
+    made: "It is a short form of the World Health Organization's 10-question alcohol test, made for clinics by Kristen Bush and colleagues in 1998.",
+    purpose: "Clinics, including the VA, use it to find drinking that may affect health.",
+    sources: [["VA", "https://www.hepatitis.va.gov/alcohol/treatment/audit-c.asp"], ["Original study", "https://pubmed.ncbi.nlm.nih.gov/9738608/"]]
+  },
+  "taps": {
+    title: "TAPS (Tobacco, Alcohol, Prescription medication, and other Substance use)",
+    measures: "Which substances you have used, and whether that use may be causing problems.",
+    made: "Jennifer McNeely and colleagues made it for the National Institute on Drug Abuse. They reported it in 2016.",
+    purpose: "It checks many substances at once and shows which ones to talk about with a health care provider.",
+    sources: [["National Institute on Drug Abuse", "https://nida.nih.gov/taps2"], ["Original study", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291717/"]]
+  },
+  "cudit-r": {
+    title: "CUDIT-R (Cannabis Use Disorders Identification Test, Revised)",
+    measures: "Whether cannabis (marijuana) use may be risky or causing problems.",
+    made: "Simon Adamson and colleagues made this version in 2010.",
+    purpose: "It is a screen, and can also show how serious the problem is.",
+    sources: [["PhenX Toolkit", "https://www.phenxtoolkit.org/protocols/view/510310"]]
+  },
+  "bbgs": {
+    title: "BBGS (Brief Biosocial Gambling Screen)",
+    measures: "Three signs of a gambling problem in the past year.",
+    made: "Researchers at the Division on Addiction, Cambridge Health Alliance, made it in 2010.",
+    purpose: "It helps people decide whether to get a fuller assessment.",
+    sources: [["Division on Addiction", "https://www.divisiononaddiction.org/outreach-resources/gdsd/toolkit/bbgs/"]]
+  },
+  "bam": {
+    title: "BAM (Brief Addiction Monitor)",
+    measures: "Alcohol and drug use, things that raise the risk of using, and things that support recovery, over the past 30 days.",
+    made: "The Department of Veterans Affairs made it for its addiction treatment programs.",
+    purpose: "It tracks progress during treatment. It is not meant to find out who has a problem.",
+    sources: [["VA guide", "https://www.mentalhealth.va.gov/healthcare-providers/docs/VA_OMH_The_Brief_Addiction-Monitor_Instuctions_508.pdf"]]
+  },
+
   /* ---- Military and veterans ----------------------------------------------- */
 
   "pc-ptsd-5": {
@@ -252,6 +305,13 @@ const ABOUT_TESTS = {
     made: "David Watson, Lee Anna Clark, and Auke Tellegen published it in 1988.",
     purpose: "It is used in research to see how mood changes, for example before and after an activity.",
     sources: [["Original 1988 study", "https://pubmed.ncbi.nlm.nih.gov/3397865/"]]
+  },
+  "art-talk": {
+    title: "Talk About Art",
+    measures: "How your voice sounds, and how much you say, when you talk about art that matters to you.",
+    made: "It was written for ACT. The idea comes from Creative Forces, an arts therapy program for the military. One of its case studies looked at the words a person used during treatment.",
+    purpose: "It lets an arts program compare a person with themselves over time. It is exploratory, and there are no right answers.",
+    sources: [["Creative Forces case study", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7496439/"]]
   },
   "swls": {
     title: "SWLS (Satisfaction With Life Scale)",

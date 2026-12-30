@@ -2,7 +2,7 @@
 
 ## Before a session
 
-1. Use a current version of Chrome on a computer. Safari, Firefox, and real phones have [not been tested yet](../README.md#not-yet-tested-safari-and-real-phones).
+1. Use a current version of Chrome or Edge on a computer. Firefox passes the automated checks. Recording in Safari, and real phones, have [not been tested yet](../README.md#not-yet-tested-safari-and-real-phones).
 2. Work in a quiet room. Turn up the volume.
 3. Give the participant a study code. Never use a name, initials, or date of birth.
 4. The first voice test downloads a speech model: about 250 MB on a computer, 80 MB on a phone. On slow internet, open one test early.
@@ -54,6 +54,14 @@ Keep tests that use many words, such as FAS, out of both waits, because their wo
 | CES | Combat exposure | 3 minutes |
 | DRRI-2 Warfare Exposure | Exposure in the most recent deployment | 2 minutes |
 | NSI | Symptoms that can follow a head injury | 5 minutes |
+| AUDIT-C | Alcohol use | 1 minute |
+| TAPS | Tobacco, alcohol, and drugs | 3 minutes |
+| CUDIT-R | Cannabis use | 2 minutes |
+| BBGS | Gambling | 1 minute |
+| BAM | Progress in addiction treatment. Not a screen | 5 minutes |
+| PEG | Pain | 1 minute |
+| UCLA-3 | Loneliness | 1 minute |
+| Talk About Art | Voice and words when talking about art | 3 minutes |
 | SWLS | Satisfaction with life | 1 minute |
 | Session ratings | Ten symptoms before and after one therapy session | 1 minute each |
 | Creative Forces survey | Arts, purpose, resilience, support | 10 minutes |
@@ -85,6 +93,7 @@ Go/No-Go and 2-Back: do not use a score marked "Interrupted". Response times dep
 - PHQ-9 question 9 asks about thoughts of death or self-harm. If the answer is above 0, the participant sees a message, after pressing Finish, to tell the study team, with 988 and 911. **Nobody is alerted automatically.** Decide who checks every PHQ-9, how soon, and what they do, before giving it to anyone at home.
 - **Mississippi Scale items 8, 10, and 15** ask about wishing to be dead, feeling like killing yourself, and feeling unable to go on. Any answer above the lowest shows the participant a message with 988 (press 1 for veterans) and 911. **Nobody is alerted automatically.** Do not send it to anyone at home until someone is assigned to check these answers.
 - The combat, deployment, and moral injury forms can bring up painful memories. Tell participants they can stop, and say who to call. The MIDS has no suicide question.
+- **Alcohol and drug forms:** nobody is alerted to a high score. The last page gives a helpline and warns heavy drinkers not to stop suddenly. TAPS is meant to be gone over with a health care provider. Decide who reviews scores. Read [the privacy notes](PRIVACY_SECURITY.md#alcohol-and-drug-answers) first.
 - LEC-5 asks about assault, combat, and death. Tell participants they can stop.
 - HAM-D shows an alert when the suicide item is above 0. Follow the study's safety plan before the participant leaves.
 - The PCL-5 has no suicide question, and nobody is alerted to a high score. Decide who reviews scores, and how soon.
@@ -101,6 +110,16 @@ If the page closes early, open it again in the same tab to continue. Closing the
 ## Military and Creative Forces forms
 
 [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) explains which to choose. In short: use the PCL-5 for new PTSD work, and add the PCL-M only to compare with older military data. Give session ratings right before and right after the same session, with the same ID and visit number.
+
+## Alcohol, drug, and gambling forms
+
+- **Short check:** AUDIT-C for alcohol, plus TAPS for everything else.
+- **More about one problem:** CUDIT-R for cannabis, BBGS for gambling.
+- **People already in treatment:** BAM, at the start and then at regular visits. Compare a person only with themselves.
+
+TAPS asks each person to choose the 5-drink question (men) or the 4-drink question (women). For anyone unsure, decide in advance and tell them which to choose.
+
+The [Veterans and PTSD page](https://arianaanderson.github.io/act-toolbox/veterans/) can be sent to participants and families.
 
 ## Reviewing data
 

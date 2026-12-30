@@ -25,6 +25,7 @@ const TESTS = [
   ["Oral Trail Making", "spoken-tasks/?task=oral-trails", [10, 30]],
   ["Action Fluency", "spoken-tasks/?task=action-fluency", [60]],
   ["Reading Aloud", "spoken-tasks/?task=reading", [45]],
+  ["Talk About Art", "spoken-tasks/?task=art-talk", [40]],
   ["Hearing Check", "spoken-tasks/?task=hearing-check", [4, 4, 4, 4]],
   ["Voice Sample", "voice-sample/", [60]]
 ];

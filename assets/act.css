@@ -271,3 +271,11 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 /* ---- While a recording is scored: do not say "saved" before the score is ---- */
 body[data-scoring] [data-save-status] { display: none; }
 #score-status { font-weight: 700; }
+
+/* ---- Veterans and PTSD page: reading text and a table that wraps ---- */
+.article > h2 { margin: 40px 0 10px; }
+.article > h3 { margin: 26px 0 6px; }
+.article > p, .article > ul { max-width: 760px; }
+.article li { margin-bottom: 8px; }
+.article a:not(.btn) { color: var(--blue); }
+.wraps th, .wraps td { white-space: normal; vertical-align: top; }

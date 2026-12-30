@@ -2,9 +2,9 @@
 
 ## Added beyond the proposal
 
-PHQ-9, GAD-7, LEC-5, PSS-10, Hearing Check, Oral Trail Making, Stroop, Story Recall, Action Fluency, Go/No-Go, 2-Back, and Reading Aloud. Sources are listed at the top of `questionnaires/forms.js` and `spoken-tasks/tasks.js`.
+PHQ-9, GAD-7, LEC-5, PSS-10, Hearing Check, Oral Trail Making, Stroop, Story Recall, Action Fluency, Go/No-Go, 2-Back, Reading Aloud, Talk About Art, AUDIT-C, TAPS, CUDIT-R, BBGS, BAM, PEG, and UCLA-3. Sources are listed at the top of `questionnaires/forms.js`, `questionnaires/addiction-forms.js`, and `spoken-tasks/tasks.js`.
 
-The military and Creative Forces forms, and those left out, are in [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md).
+The military, Creative Forces, and addiction forms, ideas from Creative Forces research, and forms left out are in [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md).
 
 ## Left out, and why
 

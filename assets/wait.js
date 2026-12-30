@@ -6,7 +6,9 @@
    how fast this device is and remembers that for the next test.
 
      const waiting = ACTWait.create(status, bar)
-     waiting.start(audioSeconds)    show the message for this much recording
+     waiting.start(audioSeconds, most)  show the message for this much recording.
+                                    most is optional: how many times longer it
+                                    may take if parts must be heard again
      waiting.downloading(fraction)  the speech model is still arriving
      waiting.stop(message)          finished, or failed
      ACTWait.learn(work, audio)     seconds of work that some audio needed
@@ -52,10 +54,10 @@ const ACTWait = (function () {
     const say = (text) => { if (status.textContent !== text) status.textContent = text; };
 
     // Show the time expected, and move the bar with the clock
-    function start(audioSeconds) {
+    function start(audioSeconds, most = 1) {
       const expected = audioSeconds * speed() + 3;
       const began = Date.now();
-      const message = "Please wait while we analyze and score your data. This takes " + inWords(expected) + "." + KEEP_OPEN;
+      const message = "Please wait while we analyze and score your data. This takes " + inWords(expected) + (most > 1 ? ", or up to " + Math.ceil(expected * most / 60) + " minutes if some answers are hard to hear" : "") + "." + KEEP_OPEN;
       clearInterval(ticker);
       document.body.dataset.scoring = "yes";  // act.css hides "saved" until the score is ready
       bar.hidden = false;
@@ -64,7 +66,7 @@ const ACTWait = (function () {
       ticker = setInterval(() => {
         const part = (Date.now() - began) / 1000 / expected;
         fill(Math.min(0.95, part));
-        if (part > 1.3) say("Please wait while we analyze and score your data. This is taking longer than usual, but it is still working." + KEEP_OPEN);
+        if (part > 1.3 * most) say("Please wait while we analyze and score your data. This is taking longer than usual, but it is still working." + KEEP_OPEN);
       }, 500);
     }
 

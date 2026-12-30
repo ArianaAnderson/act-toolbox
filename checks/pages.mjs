@@ -40,5 +40,9 @@ for (const width of [1200, 375]) {
   check(width + ": home page fits", await fits(page));
   await page.goto(site.url + "tests/records.html");
   check(width + ": session records page fits", await fits(page));
+  // Every test named on the veterans page must exist
+  await page.goto(site.url + "veterans/");
+  const named = await page.locator("a[href*='next=']").evaluateAll((links) => links.map((link) => link.getAttribute("href").split("next=")[1]));
+  check(width + ": veterans page fits, and its tests exist", await fits(page) && named.length > 15 && named.every((key) => keys.includes(key)), named);
 }
 await browser.finish();

@@ -36,13 +36,22 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 - **A voice can identify a person**, even with a coded file name. Free speech may also contain names.
 - The page loads outside software. A problem at those providers could affect it.
 
+## Alcohol and drug answers
+
+TAPS, CUDIT-R, and BAM ask about illegal drugs. If these answers were linked to a person, they could harm that person's job, benefits, or legal standing. **Use only test answers while scores go to a personal Gmail account.**
+
+A [Certificate of Confidentiality](https://grants.nih.gov/policy-and-compliance/policy-topics/human-subjects/coc/for-research-not-funded-by-nih) from NIH helps protect research answers like these. Studies not funded by NIH can apply, and NIH decides. Ask the UCLA IRB whether this study needs one.
+
+In Talk About Art and Voice Sample, people may say names or describe events. The words are stored with the score.
+
 ## Before collecting participant data
 
 - [ ] UCLA IT confirms the Google account and services are allowed for this data
 - [ ] Protocol and consent cover the storage used, voice recordings, and emotion estimates
 - [ ] Approved ID list is filled in, with IDs that are hard to guess
 - [ ] Google Sheet and Drive folder are shared only with study staff, with two-step sign-in
-- [ ] Safety plan names who reviews PHQ-9, Mississippi Scale, PCL-5, and HAM-D answers, and how soon
+- [ ] Safety plan names who reviews PHQ-9, Mississippi Scale, PCL-5, HAM-D, and alcohol and drug answers, and how soon
+- [ ] UCLA IRB has decided whether a Certificate of Confidentiality is needed before drug questions are used
 - [ ] UCLA security review is done
 
 ## Tests done so far

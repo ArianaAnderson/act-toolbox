@@ -51,6 +51,30 @@ Added December 30, 2026. Dr. Anderson states that she has permission for both. K
 
 The published toolkit does not say which PROMIS form it used, so PROMIS-29 was chosen for its breadth. Two PANAS time frames are offered: past week for change over time, right now for change within a session.
 
+**Related problems.** Added December 30, 2026, because these often come with PTSD. All are free to use. The [Veterans and PTSD page](https://arianaanderson.github.io/act-toolbox/veterans/) explains each problem. Questions, sources, and scoring are in `questionnaires/addiction-forms.js`.
+
+| Form | Measures | Why this one |
+|---|---|---|
+| [AUDIT-C](https://www.hepatitis.va.gov/alcohol/treatment/audit-c.asp) | Alcohol | The VA's own screen |
+| [TAPS](https://nida.nih.gov/taps2) | Tobacco, alcohol, drugs | One form for every substance, from NIDA |
+| [CUDIT-R](https://www.phenxtoolkit.org/protocols/view/510310) | Cannabis | More detail. No permission needed |
+| [BBGS](https://www.divisiononaddiction.org/outreach-resources/gdsd/toolkit/bbgs/) | Gambling | 3 questions, free |
+| [BAM](https://www.mentalhealth.va.gov/healthcare-providers/docs/VA_OMH_The_Brief_Addiction-Monitor_Instuctions_508.pdf) | Progress in addiction treatment | Made by the VA. Not a screen |
+| [PEG](https://www.ccdor.research.va.gov/CCDORRESEARCH/Resources/PEG_3itempainscale.pdf) | Pain | Pain is a Creative Forces research priority. Tested with veterans |
+| [UCLA-3](https://pmc.ncbi.nlm.nih.gov/articles/PMC2394670/) | Loneliness | [Used in arts research with the military](https://pmc.ncbi.nlm.nih.gov/articles/PMC13062902/) |
+
+## Ideas from Creative Forces research
+
+Its [2023 research report](https://www.arts.gov/sites/default/files/State%20of%20the%20Science%20Report-final.pdf) names cognition, emotion regulation, daily function, substance use, pain, suicide, and trauma as priorities. It also asks for performance tests beside self-reports, which is what ACT provides.
+
+| Study | Idea for ACT | Status |
+|---|---|---|
+| [Music therapy for pain, by video](https://www.arts.gov/spotlight/listening-relief-how-music-therapy-research-supporting-veterans-living-chronic-pain) | Track pain at home | PEG added |
+| [Case study of a person's words during therapy](https://pmc.ncbi.nlm.nih.gov/articles/PMC7496439/) | Record people talking about their art at the first and last session, then compare voice and words | Talk About Art added. Written for ACT, no norms |
+| [Masks from the start and end of therapy](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10966021), 5 people | Rate artwork from the start and end, without raters knowing which is which | Not built. Needs photo storage and consent |
+| [Themes in 370 masks](https://bmjopen.bmj.com/content/8/6/e021448) | Tag artwork themes and compare with symptom scores | Not built. Same needs |
+| [Emotion regulation in arts activities](https://pmc.ncbi.nlm.nih.gov/articles/PMC12302759/) (ERS-ACA) | Ask how an arts session helped with emotions | Not added. Permission not checked |
+
 ## Which to choose
 
 - **PTSD, new study: PCL-5.** It follows the current diagnosis. [It has no military version](https://link.springer.com/article/10.1007/s12207-014-9191-1).
@@ -71,6 +95,9 @@ Mississippi Scale items 8, 10, and 15 ask about death, suicide, and not being ab
 | Measure | Why | What is needed |
 |---|---|---|
 | Epworth Sleepiness Scale | [Needs a license](https://eprovide.mapi-trust.org/instruments/epworth-sleepiness-scale), and [electronic versions need an agreement](https://epworthsleepinessscale.com/licenses/) | License |
+| Problem Gambling Severity Index | [Its distribution must be controlled](https://magnetctn.com/assessment/problem-gambling-severity-index-of-the-canadian-problem-gambling-index/). BBGS is used instead | Permission |
+| DAST-10, for drugs | [Requires contacting its author](https://nida.nih.gov/nidamed-medical-health-professionals/screening-tools-resources/chart-screening-tools). TAPS is used instead | Permission |
+| DAR-5, for anger | [Short, and tested in veterans](https://pubmed.ncbi.nlm.nih.gov/25445072/), but no clear statement that it is free to use on a website was found | Ask its authors |
 | HIT-6 | [Generally needs a license, with prior approval for electronic use](https://doi.org/10.1177/03331024261506173) | License from QualityMetric |
 
-Questions and scoring are in `questionnaires/military-forms.js`.
+Questions and scoring for the other military forms are in `questionnaires/military-forms.js`.

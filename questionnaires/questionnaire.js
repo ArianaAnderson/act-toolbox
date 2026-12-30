@@ -1,8 +1,8 @@
 /* ==========================================================================
    Questionnaires: build the form, check it, score it, and save it
    ==========================================================================
-   The form comes from the web address (?form=pcl-5), and from forms.js or
-   military-forms.js. Every item must be answered before finishing. The last page shows
+   The form comes from the web address (?form=pcl-5), and from forms.js,
+   military-forms.js, or addiction-forms.js. Every item must be answered before finishing. The last page shows
    the score, unless showScores in config.js is false.
    ========================================================================== */
 
@@ -39,7 +39,9 @@
   form.instructions.split("\n\n").forEach((text) => byId("form-instructions").append(make("p", { textContent: text })));
   // What the answer in one position is worth. Answers usually count up from
   // `first`. With `descending`, the last answer on the list is worth `first`.
+  // With `worth`, each answer has its own value.
   const valueAt = (item, position) => {
+    if (item.worth) return item.worth[position];
     const lowest = item.first ?? form.first ?? 0;
     return lowest + (item.descending ? (item.choices || form.choices).length - 1 - position : position);
   };
@@ -111,6 +113,9 @@
     form.items.forEach((item, i) => { if (item.show) byId("block-" + (i + 1)).hidden = !item.show(values); });
   }
   updateShown();
+  // Also while a number is typed. "change" waits until the person leaves the box,
+  // so questions would appear in the middle of the next click and it would be lost.
+  byId("form").addEventListener("input", updateShown);
 
   // Runs each time an answer is chosen
   byId("form").addEventListener("change", (event) => {

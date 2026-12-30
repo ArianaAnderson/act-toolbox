@@ -144,11 +144,12 @@ r = await lastRecord(page);
 await checkLastPage("Voice Sample");
 check("Voice Sample saves voice measures", r.voice_pitch_hz === 120, r);
 
-/* ---- The six spoken tasks ---------------------------------------------- */
+/* ---- The spoken tasks --------------------------------------------- */
 for (const [task, right] of [
   ["hearing-check", (x) => x.score > 0], ["story-recall", (x) => x.score > 0], ["story-later", (x) => x.score > 0],
   ["oral-trails", (x) => x.status === "Complete" || x.status === "Stopped early"],
-  ["action-fluency", (x) => x.score === 4], ["reading", (x) => x.test.length > 0]
+  ["action-fluency", (x) => x.score === 4], ["reading", (x) => x.test.length > 0],
+  ["art-talk", (x) => x.score > 0]
 ]) {
   await page.goto(site.url + "spoken-tasks/?task=" + task);
   const before = await page.evaluate(() => ACT.getRecords().length);

@@ -166,10 +166,13 @@ sequenceDiagram
 | Stroop | Percent of ink colors said correctly, out of 64 | Also the extra time when word and color differ | `stroop/scoring.js` |
 | Action Fluency | Different words in 60 seconds | Repeats do not count | `spoken-tasks/scoring.js` |
 | Reading Aloud | Percent of passage matched | Same sequence method | `spoken-tasks/scoring.js` |
+| Talk About Art | Words said; voice measures | Free speech. Not a graded test | `spoken-tasks/tasks.js` |
 | Go/No-Go, 2-Back | Percent correct | Also d-prime and response times | `attention/attention.js` |
 | PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5 | Published totals; LEC-5 has counts only | Self-report | `questionnaires/forms.js` |
 | PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, PROMIS-29, PANAS | Published scoring | Self-report. See [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) | `questionnaires/military-forms.js` |
 | Session ratings, Creative Forces survey | No total; each rating or part is stored | Self-report | `questionnaires/military-forms.js` |
+| AUDIT-C, CUDIT-R, BBGS, PEG, UCLA-3 | Published scoring | Self-report | `questionnaires/addiction-forms.js` |
+| TAPS, BAM | No total; a score for each substance or group | Self-report | `questionnaires/addiction-forms.js` |
 | HAM-A, HAM-D | Published totals | Entered by a trained rater | `questionnaires/forms.js` |
 | CAPS-5 interview ratings | Severity 0 to 80, and each diagnostic rule | Entered by a trained interviewer. The interview questions are not included | `caps-5/scoring.js` |
 
@@ -442,7 +445,8 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 |---|---|
 | Speech model, delays, upload, access codes, storage address | `assets/config.js` |
 | Animal names | CSV files in `animal-naming/scoring/`. Rules need Dr. Anderson's approval |
-| A questionnaire | `questionnaires/forms.js` or `military-forms.js` |
+| A questionnaire | `questionnaires/forms.js`, `military-forms.js`, or `addiction-forms.js` |
+| The veterans page | `veterans/index.html` |
 | A spoken test | `spoken-tasks/tasks.js` |
 | Voice measures | `assets/vocal.js`, then retrain Model A, which depends on them |
 | Emotion models | Retrain, save in a new folder such as `whisper-v2`, and update `affectModels` in `assets/config.js` |

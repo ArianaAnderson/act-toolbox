@@ -3,7 +3,7 @@
    Run: node live.mjs voice.wav chromium
         ACT_ONLY=spoken node live.mjs voice.wav chromium    spoken tests only
 
-   WARNING: unlike the other checks, this SAVES about 35 rows in the study's
+   WARNING: unlike the other checks, this SAVES about 45 rows in the study's
    Google Sheet, as participant TEST01. Use it after an update, to confirm that
    scores really arrive. Leave TEST01 out of every analysis.
 
@@ -113,6 +113,7 @@ for (const [name, address, parts] of [
   ["Story Recall", "spoken-tasks/?task=story-recall", [30]], ["Story Recall, later", "spoken-tasks/?task=story-later", [30]],
   ["Oral Trail Making", "spoken-tasks/?task=oral-trails", [10, 30]], ["Action Fluency", "spoken-tasks/?task=action-fluency", [60]],
   ["Reading Aloud", "spoken-tasks/?task=reading", [45]], ["Hearing Check", "spoken-tasks/?task=hearing-check", [4, 4, 4, 4]],
+  ["Talk About Art", "spoken-tasks/?task=art-talk", [40]],
   ["Voice Sample", "voice-sample/", [60]]
 ]) {
   await take(name, address, async () => {

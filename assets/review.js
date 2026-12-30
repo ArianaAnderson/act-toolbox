@@ -25,6 +25,7 @@
                           buttons. Pressing one counts or uncounts that word.
      onChange  function (items) that runs after every new score
      connected optional. true for ordinary speech, which adds voice arousal
+     longest   optional. how many times longer scoring may take than usual
      listen    optional function (recording, onProgress) that returns a promise
                  of { text, voice, heard }, for a test that finds its words in
                  its own way, as Stroop does. heard is exactly what the speech
@@ -59,7 +60,7 @@ const ACTReview = (function () {
     // added or finished, and when listening begins after a download.
     function showStatus() {
       if (busy()) {
-        wait.start(waiting().reduce((sum, item) => sum + item.recording.seconds, 0));
+        wait.start(waiting().reduce((sum, item) => sum + item.recording.seconds, 0), options.longest);
       } else if (failed().length) {
         wait.stop("Some recordings could not be turned into words. The recordings are not affected. Study staff can try again or type the words below.");
       } else {
@@ -105,7 +106,8 @@ const ACTReview = (function () {
           if (stage === "download" && !began) { downloaded = true; wait.downloading(fraction); }
           if (stage === "listen" && !began) { began = Date.now(); if (downloaded) showStatus(); }
         });
-        if (began) ACTWait.learn((Date.now() - began) / 1000, item.recording.seconds);
+        // A test that hears parts twice does not show this device's usual speed
+        if (began && !options.longest) ACTWait.learn((Date.now() - began) / 1000, item.recording.seconds);
         item.state = "done";
         item.automatic = answer.text;
         item.heard = answer.heard || answer.text;

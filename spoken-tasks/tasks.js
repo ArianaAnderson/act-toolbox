@@ -27,6 +27,11 @@
      Action Fluency     Name things people do, for one minute.
      Reading Aloud      Aesop, "The North Wind & the Sun", Library of Congress:
                         https://read.gov/aesop/143.html
+     Talk About Art     Original prompt. It lets an arts program compare how a
+                        person talks about their work over time. The idea of
+                        studying the words people use in arts therapy comes from
+                        a Creative Forces case study:
+                        https://pmc.ncbi.nlm.nih.gov/articles/PMC7496439/
      Hearing Check      Original words. A check of sound and microphone, not a
                         medical hearing test.
    ========================================================================== */
@@ -180,6 +185,29 @@ const SPOKEN_TASKS = (function () {
     })
   };
 
+  /* ---- Talk About Art ---------------------------------------------------------- */
+
+  const artTalk = {
+    name: "Talk About Art",
+    connected: true,
+    lead: "Talk for up to two minutes about a piece of art, music, dance, or writing.",
+    text: "Choose something you made, or something that matters to you. Say what it is, what it means to you, and how it makes you feel. There are no right answers.",
+    tip: "Your words are saved with your study ID. Do not say names of people, units, or places, and share only what you are comfortable sharing.",
+    parts: [{
+      key: "art", title: "Talk about the art", text: "The recording begins after a 3-second countdown. Press \u201cI am finished\u201d when you are done.", prompt: "What is it? What does it mean to you? How does it make you feel?", seconds: 120,
+      score: (item) => {
+        const count = S.words(item.transcript).length;
+        return { count: count, summary: count + (count === 1 ? " word" : " words") };
+      }
+    }],
+    // Not a test with right answers, so the "score" is only how much was said
+    finish: ({ art }) => ({
+      score: art.count, text: "Words said in " + art.seconds + " seconds. This is not a grade.",
+      note: "The main use is comparing a person's voice and words across visits. It was written for this website, has no norms, and says nothing about whether someone has PTSD.",
+      details: { speaking_seconds: art.seconds, words_per_minute: art.seconds ? Math.round(art.count * 60 / art.seconds) : "" }
+    })
+  };
+
   /* ---- Hearing Check ------------------------------------------------------------ */
 
   const PAIRS = [["garden", "seven"], ["paper", "window"], ["yellow", "chicken"], ["table", "music"]];
@@ -207,6 +235,6 @@ const SPOKEN_TASKS = (function () {
 
   return {
     "hearing-check": hearing, "story-recall": storyRecall, "story-later": storyLater,
-    "oral-trails": oralTrails, "action-fluency": actionFluency, "reading": reading
+    "oral-trails": oralTrails, "action-fluency": actionFluency, "reading": reading, "art-talk": artTalk
   };
 })();

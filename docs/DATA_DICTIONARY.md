@@ -135,6 +135,7 @@ Subscales. None of them change the Animals Score. The `overlap_` columns and the
 | Color and Word (before December 30, 2026) | Ink colors named correctly in 45 seconds. Replaced by Stroop, below |
 | Action Fluency | Different words in 60 seconds |
 | Reading Aloud | Percent of the passage matched |
+| Talk About Art | Words said. A description, not a grade; no norms |
 
 | Column | Meaning |
 |---|---|
@@ -150,6 +151,7 @@ Subscales. None of them change the Animals Score. The `overlap_` columns and the
 | `stroop_ink_minus_colors` | Ink minus colors. Further below 0 means more trouble ignoring the word |
 | `repeats`, `words_counted` | Action Fluency: repeated words, and words that earned a point |
 | `reading_seconds`, `words_per_minute` | Reading Aloud: time until the button was pressed, and matched words per minute |
+| `speaking_seconds`, `words_per_minute` | Talk About Art: recording length, and words per minute |
 
 ## Stroop
 
@@ -227,6 +229,25 @@ Sources and cut points are in [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md).
 | `sense_of_purpose`, `engaged_citizenship` | Creative Forces survey: Enriched Life Scale parts, 0 to 100 |
 | `resilience_mean` | Creative Forces survey: Brief Resilience Scale, 1 to 5 |
 | `social_support` | Creative Forces survey: 6 support items, 6 to 24 |
+
+### Alcohol, drug, gambling, pain, and loneliness forms
+
+Sources are at the top of `questionnaires/addiction-forms.js`. These are screens or progress measures, not diagnoses.
+
+| Column | Meaning |
+|---|---|
+| `score` | AUDIT-C 0 to 12. CUDIT-R 0 to 32, with item 8 worth 0, 2, or 4. BBGS 0 to 3. PEG 0 to 10, the average of three answers. UCLA-3 3 to 9. Blank for TAPS and BAM, which have no total |
+| `at_or_above_3`, `at_or_above_4`, `at_or_above_5` | AUDIT-C: [3 is the usual cut point for women, and 4 for men](https://www.health.mil/Reference-Center/Publications/2021/05/24/Management-of-Substance-Use-Disorders-Screening-and-Treatment-Pocket-Card). [The VA acts at 5](https://www.hepatitis.va.gov/alcohol/treatment/audit-c.asp). If every point came from item 1, drinking may be low risk. `at_or_above_4` is also used by the PC-PTSD-5 |
+| `taps_tobacco`, `taps_marijuana`, `taps_stimulants`, `taps_heroin`, `taps_opioids`, `taps_sedatives`, `taps_adhd_medicine` | TAPS part 2, past 3 months, 0 to 3 each. 0 also means not asked because part 1 was "Never". [1 suggests problem use, 2 or more higher risk](https://nida.nih.gov/taps2) |
+| `taps_alcohol`, `taps_other_drug` | The same, 0 to 4 and 0 to 1 |
+| `cannabis_used` | CUDIT-R: any use in the past 6 months. If "no", nothing else is asked and the score is 0 |
+| `at_or_above_8`, `at_or_above_12` | CUDIT-R: [possible risky use, possible disorder](https://www.phenxtoolkit.org/protocols/view/510310) |
+| `gambling_screen_positive` | BBGS: any Yes |
+| `bam_risk`, `bam_protective`, `bam_use` | BAM groups, out of 180, 180, and 90. Lower is better for risk and use, higher for protective. No cut points. [Answers in words are worth 0, 8, 15, 22, or 30](https://www.mentalhealth.va.gov/healthcare-providers/docs/VA_OMH_The_Brief_Addiction-Monitor_Instuctions_508.pdf) |
+| `pain_average`, `pain_enjoyment`, `pain_activity` | PEG answers, 0 to 10 |
+| `at_or_above_6` | UCLA-3: some researchers call 6 to 9 lonely |
+
+In `item_answers`, TAPS items use the printed numbers, such as `2-1a`, and "Alcohol question" is 0 for the 5-drink wording and 1 for the 4-drink wording.
 
 ### CAPS-5 interview ratings
 

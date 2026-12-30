@@ -23,6 +23,7 @@
                      show      function (values), true when it should be asked
                      number    asks for a whole number from 0 to this limit
                      descending  true when the first answer is worth the most
+                     worth     what each answer is worth, when they do not count up by 1
      score(values) returns { score, max, details, text, note, safety }
                      details  extra columns for the session record
                      safety   message for the finished screen, if needed
@@ -46,6 +47,7 @@
             https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html
             Scoring: https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/stress-measures/perceived-stress.html
      Military and Creative Forces forms are in military-forms.js.
+     Alcohol, drug, gambling, pain, and loneliness forms are in addiction-forms.js.
      The CAPS-5 has its own folder: ../caps-5/
    ========================================================================== */
 

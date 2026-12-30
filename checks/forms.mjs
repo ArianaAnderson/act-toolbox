@@ -110,6 +110,51 @@ r = await run("lec-5", () => 0); check("LEC-5 17 events", r.events_happened === 
 r = await run("ham-a", () => 4); check("HAM-A highest 56", r.score === 56, r);
 r = await run("ham-d", (i) => (i === 16 ? 3 : 0)); check("HAM-D lowest 0, one item not assessed", r.score === 0 && /16=not assessed/.test(r.item_answers), r);
 
+/* ---- Alcohol, drugs, and gambling ---------------------------------------- */
+r = await run("audit-c", () => 0); check("AUDIT-C never drinks 0, rest not asked", r.score === 0 && r.item_answers === "1=0; 2=not asked; 3=not asked", r);
+r = await run("audit-c", () => 4); check("AUDIT-C highest 12", r.score === 12 && r.at_or_above_5 === "yes", r);
+r = await run("audit-c", (i) => (i === 1 ? 3 : 0)); check("AUDIT-C 3 from the first question", r.score === 3 && r.at_or_above_3 === "yes" && r.at_or_above_4 === "no" && /how often you drink/.test(await page.textContent("#score-note")), r);
+
+// TAPS, as numbered on the page: 1 tobacco, 2 which drink question, 3 five
+// drinks, 4 four drinks, 5 drugs, 6 medicine, then part 2. Answer 4 is Never.
+const TAPS = ["tobacco", "alcohol", "marijuana", "stimulants", "heroin", "opioids", "sedatives", "adhd_medicine", "other_drug"];
+const points = (record) => TAPS.map((name) => record["taps_" + name]).join(" ");
+r = await run("taps", (i) => (i === 2 ? 0 : 4)); check("TAPS no use, part 2 not asked", points(r) === "0 0 0 0 0 0 0 0 0" && r.score === "" && /2-1=not asked/.test(r.item_answers), r);
+for (const version of [0, 1]) {
+  r = await run("taps", (i) => (i === 2 ? version : i <= 6 ? 0 : 1));
+  check("TAPS every Yes, drink question " + version, points(r) === "3 4 3 3 3 3 3 3 1" && (version ? /1-2=not asked.*2-2b=not asked/ : /1-3=not asked.*2-2a=not asked/).test(r.item_answers), r);
+}
+r = await run("taps", (i) => (i === 1 ? 3 : i === 2 ? 1 : i <= 6 ? 4 : 1)); check("TAPS tobacco only", points(r) === "3 0 0 0 0 0 0 0 0", r);
+r = await run("taps", (i) => (i === 2 ? 0 : i <= 6 ? 0 : 0)); check("TAPS all No in part 2", points(r) === "0 0 0 0 0 0 0 0 0" && /2-1=0; 2-1a=not asked/.test(r.item_answers), r);
+
+r = await run("cudit-r", () => 0); check("CUDIT-R no use 0", r.score === 0 && r.cannabis_used === "no", r);
+r = await run("cudit-r", (i) => (i === 1 ? 1 : i === 9 ? 2 : 4)); check("CUDIT-R highest 32", r.score === 32 && r.at_or_above_12 === "yes", r);
+r = await run("cudit-r", (i) => (i === 1 || i === 9 ? 1 : i < 8 ? 1 : 0)); check("CUDIT-R 8, last question worth 2", r.score === 8 && r.at_or_above_8 === "yes" && r.at_or_above_12 === "no", r);
+
+r = await run("bbgs", () => 0); check("BBGS 0", r.score === 0 && r.gambling_screen_positive === "no", r);
+r = await run("bbgs", (i) => (i === 3 ? 1 : 0)); check("BBGS one Yes", r.score === 1 && r.gambling_screen_positive === "yes", r);
+
+// BAM as numbered on the page: 7 to 13 are 7A to 7G, 14 to 23 are items 8 to 17
+const BAM = (record) => [record.bam_risk, record.bam_protective, record.bam_use].join(" ");
+r = await run("bam", () => 0); check("BAM all lowest, 5 and 7 not asked", BAM(r) === "0 0 0" && /5=not asked/.test(r.item_answers) && /7G=not asked/.test(r.item_answers), r);
+const BAM_WORDS = [1, 14, 15, 18, 21, 23];  // answered in words, not days
+r = await run("bam", (i) => (BAM_WORDS.includes(i) ? 4 : i === 20 ? 1 : 30)); check("BAM all highest", BAM(r) === "180 180 90" && r.score === "", r);
+r = await run("bam", (i) => (BAM_WORDS.includes(i) ? 2 : i === 20 ? 0 : 1)); check("BAM middle answers", BAM(r) === "48 33 3", r);
+r = await run("bam", (i) => (BAM_WORDS.includes(i) || i === 20 ? 0 : i === 2 ? 31 : 1)); check("BAM refuses 31 days", /: 2\./.test(r.notice), r);
+
+// Follow-up questions must appear while typing, or the next click is lost
+await page.goto(site.url + "questionnaires/?form=bam");
+await page.locator("[name=item-6]").pressSequentially("12");
+check("BAM drug questions appear while typing", await page.isVisible("#question-7"));
+await page.locator("[name=item-14]").nth(4).click();
+check("BAM the next click is kept", await page.locator("[name=item-14]").nth(4).isChecked());
+
+/* ---- Pain and loneliness ------------------------------------------------- */
+r = await run("peg", (i) => [7, 5, 4][i - 1]); check("PEG average 5.3", r.score === 5.3 && r.pain_average === 7, r);
+r = await run("peg", () => 10); check("PEG highest 10", r.score === 10, r);
+r = await run("ucla-3", () => 0); check("UCLA-3 lowest 3", r.score === 3 && r.at_or_above_6 === "no", r);
+r = await run("ucla-3", () => 1); check("UCLA-3 6", r.score === 6 && r.at_or_above_6 === "yes", r);
+
 /* ---- Layout: every form at three screen sizes ---------------------------- */
 await page.goto(site.url + "questionnaires/?form=pss-10");
 const keys = await page.evaluate(() => Object.keys(ACT_FORMS.forms));
