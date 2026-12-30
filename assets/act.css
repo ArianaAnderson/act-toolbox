@@ -248,11 +248,14 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 .ink-red { color: #d01919; }
 .ink-blue { color: #1450d2; }
 .ink-green { color: #10802c; }
+.ink-purple { color: #9b1fb0; }
 .stroop-example { font-size: 1.3rem; }
-/* The three answers, side by side at every screen size */
-.color-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.color-keys .btn { min-height: 90px; padding: 8px 4px; font-size: 1.2rem; touch-action: manipulation; }
-.color-keys b { margin-right: 6px; }
+/* Row labels wrap, so the table of times fits on a phone */
+.stroop-times { margin: 16px 0; }
+.stroop-times th, .stroop-times td { white-space: normal; }
+
+/* Same height for words and crosses. Long words must fit on a phone. */
+.stroop-word { min-height: 1.2em; font-size: clamp(3.5rem, 17vw, 8rem); }
 
 /* ---- Attention tests ---- */
 .letter-box { min-height: 1em; }  /* keeps its height between letters */

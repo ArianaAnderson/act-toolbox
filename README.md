@@ -77,7 +77,15 @@ The same map as a picture: [`docs/workflow-map.png`](docs/workflow-map.png).
 
 ## Not yet tested: Safari and real phones
 
-So far the website has been checked only in Chromium, the browser that Chrome is built on, on a computer. Phone layouts were checked at a phone screen size, not on a phone. **Safari, Firefox, iPhones, and Android phones have not been tested.** Until they are, use Chrome on a computer for study visits.
+Checked on December 30, 2026. Use Chrome or Edge on a computer for study visits. Participants install nothing: no Python and no programs. The first spoken test downloads the speech model, so it needs the internet.
+
+| Browser | What was checked |
+|---|---|
+| Chrome's engine, also used by Edge | Every test, from start to score, by an automated check |
+| Firefox | Every test, from start to score, by an automated check |
+| Safari 18.6 on a Mac | All 36 test pages open and form scores are right. **Recording has not been tested**, because Safari needs a person to allow the microphone |
+| iPhones and Android phones | **Not tested.** Only the layout was checked, at a phone's screen size |
+| A Windows computer | **Not tested**, but Chrome and Edge there use the same engine |
 
 To test a phone or Safari, use the ID `TEST01` and check that:
 
@@ -104,6 +112,7 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- verbal-fluency/  index.html --> fas.js           --> scorer.js
    |-- voice-sample/    index.html --> voice-sample.js
    |-- spoken-tasks/    index.html --> spoken-task.js   --> tasks.js --> scoring.js
+   |-- stroop/          index.html --> stroop.js       --> scoring.js
    |-- attention/       index.html --> attention.js
    |-- questionnaires/  index.html --> questionnaire.js --> forms.js + military-forms.js
    |-- caps-5/          index.html --> caps-5.js        --> scoring.js
@@ -116,7 +125,8 @@ Shared files in assets/:
    Reading Aloud       transcriber.js --> arousal.js --> arousal-model.js
    Voice Sample        transcriber.js --> voice-sample/affect-models/  (emotion estimate)
    FAS, Word List,
-   Voice Sample, and
+   Voice Sample,
+   Stroop, and
    spoken-tasks/       review.js
    (Animal Naming has its own recording and review code, and shares transcriber.js.)
 
@@ -272,6 +282,7 @@ The website does not use these files.
 | `affect_data.py` | Shared pieces: reading audio and working out accuracy. |
 | `train_affect.py` | Step 1. Fine-tunes Whisper. |
 | `train_second.py` | Step 2. Trains the second part. |
+| `experiments/` | 33 working scripts that show how the models were chosen. Not needed to use the models. Its own [README](voice-sample/affect-training/experiments/README.md) names each one. |
 | `export_affect.py` | Step 3. Packages both parts for the website. |
 | `test_affect.py` | Step 4. Tests the packaged models on new recordings. |
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |
@@ -292,12 +303,13 @@ The story was written for this site. Published norms do not apply to it.
 
 ### `stroop/`: Stroop
 
-One word at a time. The person presses a key or button for the ink color. It replaced the spoken "Color and Word" test on December 30, 2026; the two scores cannot be compared.
+One word every 3 seconds. The person says each ink color aloud while one recording runs. The timing and three kinds of word follow [Holmlund and others, 2023](https://doi.org/10.3390/brainsci13030442). It replaced "Color and Word" on December 30, 2026; the two scores cannot be compared.
 
 | File | Purpose |
 |---|---|
 | `index.html` | Instructions, practice, test, and result screens. |
-| `stroop.js` | Word order, timing, response times, and scoring. |
+| `stroop.js` | Word order, timing, recording, and showing the score. |
+| `scoring.js` | Finds when each answer began and which color it was, then scores them. |
 
 ### `attention/`: Go/No-Go and 2-Back
 
@@ -335,7 +347,7 @@ For trained interviewers, after giving the official interview. The interview que
 
 ### `checks/`: automated checks
 
-These take every test in a real browser and compare the scores with the right answers. They cannot reach the study's Google Sheet. The website does not use them, except `index.html`.
+These take every test in a real browser and compare the scores with the right answers. Except for `live.mjs`, they cannot reach the study's Google Sheet. The website does not use them, except `index.html`.
 
 | File | Purpose |
 |---|---|
@@ -349,7 +361,8 @@ These take every test in a real browser and compare the scores with the right an
 | `stroop.mjs`, `caps-5.mjs`, `spoken.mjs` | The other tests, from start to score. |
 | `storage.mjs`, `fake-google.mjs` | Sending scores, using an imitation of Google. |
 | `speech.mjs` | The real speech model on one recording. |
-| `timing.mjs` | How long each spoken test takes to score. |
+| `timing.mjs` | How long each spoken test takes to score. Stroop is timed by `stroop.mjs`. |
+| `live.mjs` | Takes every test on the public website as TEST01, to confirm that scores reach the Google Sheet. **Saves rows.** |
 | `index.html`, `self-check.js` | A page that checks the browser it is opened in, for phones and Safari. |
 | `serve-local.py` | Runs that page on one computer with storage off, for real Safari. |
 | `package.json` | Names the one tool the checks need, Playwright. |
@@ -366,6 +379,7 @@ These take every test in a real browser and compare the scores with the right an
 | `PROPOSAL_CHECKLIST.md` | Each part of the proposal, and whether it is done. |
 | `MILITARY_MEASURES.md` | Which assessments Creative Forces programs use, what was added, how each is scored, and what was left out. |
 | `workflow-map.png` | Picture of the workflow map at the top of this file. |
+| `workflow-map.mjs` | Draws that picture from the map in this file. |
 | `TEST_IDEAS.md` | Tests to consider adding. |
 | `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
 | `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
@@ -386,7 +400,8 @@ The original Animal Naming Python script sends audio to Google and combines seve
 1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A simple spoken test only needs a new entry in `spoken-tasks/tasks.js`. A questionnaire only needs a new entry in `questionnaires/forms.js` or `military-forms.js`.
 2. Call `ACT.requireParticipant("your-key")` at the start and `ACT.addRecord(...)` at the end.
 3. Add the test to `TEST_PAGES` in `tests/tests.js`, a list item in `tests/index.html`, and a link in "All tests" in the main `index.html`.
-4. Add the new files to the tables above, and new columns to `docs/DATA_DICTIONARY.md`.
+4. Add an introduction to `assets/about.js`: what the test measures, who made it, and what it is for.
+5. Add the new files to the tables above, and new columns to `docs/DATA_DICTIONARY.md`.
 
 To try it locally, run `python3 -m http.server` in this folder and open `http://localhost:8000/tests/`.
 

@@ -61,6 +61,8 @@ for (const [name, address, parts] of TESTS) {
     // One second early, because some parts end by themselves
     await page.waitForTimeout((seconds - 1) * 1000);
     await page.locator("#btn-stop").click({ timeout: 2000 }).catch(() => {});
+    // The recording screen stays up for a moment while the sound is prepared
+    await page.waitForSelector("#step-recording", { state: "hidden" });
   }
   await page.waitForSelector("#step-done:not([hidden])");
   began = Date.now();

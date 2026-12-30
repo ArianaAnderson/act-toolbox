@@ -1,8 +1,8 @@
 /* ==========================================================================
    ACT voice tools, shared by the spoken tests
    ==========================================================================
-   Used by verbal-fluency/, word-list/, voice-sample/, spoken-tasks/, and
-   digit-span/.
+   Used by verbal-fluency/, word-list/, voice-sample/, spoken-tasks/, stroop/,
+   and digit-span/.
    Animal Naming came first and has its own copy of these steps in recorder.js.
 
      ACTVoice.openMicrophone()            ask permission and start the level bar
@@ -95,8 +95,10 @@ const ACTVoice = (function () {
 
   /* ---- Recording ---------------------------------------------------------- */
 
-  // Records for up to `seconds`. Returns { stop, finished }:
+  // Records for up to `seconds`. Returns { stop, started, finished }:
   //   stop()     ends early
+  //   started    promise of the time recording began, on the clock of
+  //              performance.now(). Stroop needs it to time answers.
   //   finished   promise of { file, extension, seconds, startedDate, heard,
   //              speechAudio }. speechAudio is null if it could not be prepared.
   // options.onTick(secondsLeft, fractionDone) runs several times a second.
@@ -111,6 +113,8 @@ const ACTVoice = (function () {
     heardVoice = false;  // now tracks this recording only
 
     // Safe to call twice, for example by the timer and the button
+    let tellStarted;
+    const started = new Promise((resolve) => { tellStarted = resolve; });
     const stop = () => { if (recorder.state !== "inactive") recorder.stop(); };
     onLost = stop;  // keep what was said if the microphone is unplugged
 
@@ -121,6 +125,7 @@ const ACTVoice = (function () {
       recorder.addEventListener("start", () => {
         startedAt = performance.now();
         startedDate = new Date();
+        tellStarted(startedAt);
         timer = setTimeout(stop, seconds * 1000);
         ticker = setInterval(() => {
           const elapsed = Math.min(seconds, (performance.now() - startedAt) / 1000);
@@ -154,7 +159,7 @@ const ACTVoice = (function () {
       });
     });
     recorder.start();
-    return { stop: stop, finished: finished };
+    return { stop: stop, started: started, finished: finished };
   }
 
   // Convert to one channel at the rate the speech model needs.

@@ -83,9 +83,9 @@ const ABOUT_TESTS = {
   "stroop": {
     title: "Stroop",
     measures: "How well you can focus on one thing and ignore something that gets in the way.",
-    made: "It is named for John Ridley Stroop, an American psychologist who published it in 1935. His version was read aloud from cards. In ACT, words appear one at a time and you answer with a key or button, so the published norms for the paper test do not apply.",
+    made: "It is named for John Ridley Stroop, an American psychologist who published it in 1935. His version was read aloud from cards. In ACT, you also answer aloud, but words appear one at a time, so the published norms for the paper test do not apply. The timing follows a spoken version scored by computer, by Terje Holmlund and others in 2023.",
     purpose: "It is used to study attention and self-control of thinking.",
-    sources: [["American Psychological Association", "https://www.apa.org/research-practice/conduct-research/stroop-effect"]]
+    sources: [["American Psychological Association", "https://www.apa.org/research-practice/conduct-research/stroop-effect"], ["Holmlund and others, 2023", "https://doi.org/10.3390/brainsci13030442"]]
   },
   "action-fluency": {
     title: "Action Fluency",

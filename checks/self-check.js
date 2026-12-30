@@ -172,27 +172,32 @@
     return column + " " + found;
   }
 
-  // Take the whole Stroop test with correct answers, at its true speed
+  // Practice Stroop at its true speed, to check that every word is drawn on
+  // time. Its scoring is checked by stroop.mjs, which can speak.
   async function checkStroop() {
     const page = await openPage("../stroop/");
-    const find = (id) => page.document.getElementById(id);
-    let last = "";
-    // Look for a new word often, and press the key for its ink color
-    const player = setInterval(() => {
-      const place = find("run-title").textContent + find("count").textContent;
-      if (!find("word").textContent || place === last) return;
-      last = place;
-      const ink = find("word").className.match(/ink-(\w+)/)[1];
-      setTimeout(() => page.document.dispatchEvent(new page.KeyboardEvent("keydown", { key: String(["red", "green", "blue"].indexOf(ink) + 1), bubbles: true })), 260);
-    }, 10);
-    find("btn-practice").click();
-    while (find("step-between").hidden) await wait(100);
-    find("btn-test").click();
-    while (find("step-done").hidden) await wait(100);
-    clearInterval(player);
-    const record = ACT.getRecords().at(-1);
-    expect(record.test === "Stroop" && record.score === 100 && record.stroop_match_ms > 200, JSON.stringify(record));
-    return "100%, " + record.stroop_match_ms + " and " + record.stroop_differ_ms + " milliseconds, " + record.status;
+    // Safari draws nothing in a frame that is out of view, so bring it into view
+    const box = byId("frame-box");
+    box.style.cssText = "position: static; width: 100%; height: 600px;";
+    box.scrollIntoView();
+    const word = page.document.getElementById("word");
+    const times = [];
+    const watcher = new page.MutationObserver(() => {
+      if (/ink-/.test(word.className) && word.textContent && word.dataset.last !== word.textContent + word.className) {
+        word.dataset.last = word.textContent + word.className;
+        times.push(performance.now());
+      }
+    });
+    watcher.observe(word, { childList: true, attributes: true, attributeFilter: ["class"] });
+    page.document.getElementById("btn-practice").click();
+    while (page.document.getElementById("step-between").hidden) await wait(100);
+    watcher.disconnect();
+    box.style.cssText = "";
+    expect(times.length === 8, times.length + " words shown, not 8");
+    const gaps = times.slice(1).map((time, i) => time - times[i]);
+    const worst = Math.round(Math.max(...gaps.map((gap) => Math.abs(gap - 3000))));
+    expect(worst <= 100, "A word was " + worst + " milliseconds off time");
+    return "8 words, at most " + worst + " milliseconds off time";
   }
 
   // Everything that can run without a person. serve-local.py receives it.
@@ -200,8 +205,8 @@
     await checkPages();
     await asTestPerson(async () => {
       for (const form of FORM_SCORES) await attempt(form[0] + " score", 20, () => checkForm(form));
-      say("Taking the Stroop test.");
-      await attempt("Stroop, whole test", 200, checkStroop);
+      say("Showing the Stroop practice.");
+      await attempt("Stroop, word timing", 60, checkStroop);
     });
     ACT.clearRecords();
     // A tone in place of a person. Safari may refuse sound until someone clicks.

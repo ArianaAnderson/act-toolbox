@@ -7,7 +7,7 @@ Run from the repository folder, then open the address it prints:
 
 It serves the website to this computer only, with score storage turned off, so
 nothing can reach the study's Google Sheet. checks/self-check.js opens every
-page, answers forms, takes the Stroop test, and sends its results here. They
+page, answers forms, shows the Stroop practice, and sends its results here. They
 are printed, saved in results.json in the computer's temporary folder, and the
 program ends.
 

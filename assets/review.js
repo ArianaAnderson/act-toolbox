@@ -25,6 +25,10 @@
                           buttons. Pressing one counts or uncounts that word.
      onChange  function (items) that runs after every new score
      connected optional. true for ordinary speech, which adds voice arousal
+     listen    optional function (recording, onProgress) that returns a promise
+                 of { text, voice, heard }, for a test that finds its words in
+                 its own way, as Stroop does. heard is exactly what the speech
+                 model wrote, if text is tidied
    ========================================================================== */
 
 const ACTReview = (function () {
@@ -96,13 +100,15 @@ const ACTReview = (function () {
       try {
         let began = 0;           // when listening to this recording began
         let downloaded = false;  // true if it had to wait for the speech model
-        const answer = await ACTVoice.transcribe(item.recording.speechAudio, (message, fraction, stage) => {
+        const listen = options.listen || ((recording, onProgress) => ACTVoice.transcribe(recording.speechAudio, onProgress, undefined, options.connected));
+        const answer = await listen(item.recording, (message, fraction, stage) => {
           if (stage === "download" && !began) { downloaded = true; wait.downloading(fraction); }
           if (stage === "listen" && !began) { began = Date.now(); if (downloaded) showStatus(); }
-        }, undefined, options.connected);
+        });
         if (began) ACTWait.learn((Date.now() - began) / 1000, item.recording.seconds);
         item.state = "done";
         item.automatic = answer.text;
+        item.heard = answer.heard || answer.text;
         item.voice = answer.voice;
         // Keep anything staff typed while waiting.
         if (!item.typed) { item.transcript = answer.text; item.view.text.value = answer.text; }
@@ -177,7 +183,7 @@ const ACTReview = (function () {
       const notes = {
         score_source: scored.some((item) => item.edited) ? "Edited" : "Automatic",
         transcript: scored.map((item) => item.key + ": " + item.transcript).join(" | "),
-        automatic_transcript: scored.map((item) => item.key + ": " + (item.automatic || "")).join(" | "),
+        automatic_transcript: scored.map((item) => item.key + ": " + (item.heard || "")).join(" | "),
         speech_model: ACTVoice.defaultModel,
         file: items.map((item) => item.fileName).join("; ")
       };

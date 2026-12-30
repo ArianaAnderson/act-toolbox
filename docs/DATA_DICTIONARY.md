@@ -153,16 +153,24 @@ Subscales. None of them change the Animals Score. The `overlap_` columns and the
 
 ## Stroop
 
-`score` is the percent of 60 test words answered with the right ink color. Not comparable with the older Color and Word test, or with paper norms.
+`score` is the percent of 64 test words whose ink color was said correctly. Not comparable with the older Color and Word test, or with paper norms.
+
+Times run from the word appearing to the start of the voice. They include small delays from the screen and microphone, which differ by device. Differences between kinds of word are more trustworthy than the times themselves. In checks with a known delay, times were off by up to about 0.1 seconds, and by a different amount in each browser and session. The difference was right to within 0.01 seconds. Any sound counts as the start of an answer, so "um" before a color makes that answer look faster.
 
 | Column | Meaning |
 |---|---|
-| `stroop_match_correct`, `stroop_differ_correct` | Right answers when word and ink matched, and when they differed. 30 of each |
-| `stroop_match_ms`, `stroop_differ_ms` | Typical response time for right answers, in milliseconds |
-| `stroop_effect_ms` | The difference. Higher means more trouble ignoring the word |
-| `stroop_read_word` | Times they chose the word instead of its ink |
-| `no_answer`, `too_fast` | Words with no answer, and answers too quick to be real |
+| `stroop_answer` | `spoken`. Blank in rows from the morning of December 30, 2026, when answers were given with keys: 60 words, 3 colors, no animal words. Do not combine the two |
+| `stroop_match_correct`, `stroop_neutral_correct`, `stroop_differ_correct` | Right answers when the word matched the ink (24 words), was an animal (16), or named another color (24) |
+| `stroop_match_ms`, `stroop_neutral_ms`, `stroop_differ_ms` | Median time to answer, right answers only, in milliseconds |
+| `stroop_effect_ms` | `differ` minus `match`. Higher means more trouble ignoring the word |
+| `stroop_interference_ms` | `differ` minus `neutral`. The slowing caused by a clashing word |
+| `stroop_facilitation_ms` | `neutral` minus `match`. The help from a matching word |
+| `stroop_read_word` | Times the person read a clashing word instead of naming its ink |
+| `no_answer`, `too_fast` | Words with no answer, and answers under 200 milliseconds, which are left out of the times |
 | `trials` | Every word, its ink, the answer, and the time |
+| `automatic_transcript` | Exactly what the speech model wrote. A number in brackets is a word that was heard again on its own |
+
+Only the pitch, loudness, and harmonics voice measures are stored, because the pace of the words decides the pauses.
 
 ## Go/No-Go and 2-Back
 

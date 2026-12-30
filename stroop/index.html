@@ -1,17 +1,18 @@
 <!doctype html>
 <!--
-  Stroop test: name the ink color, one word at a time
-  ===================================================
-  Page content only. stroop.js holds the rules, timing, and scoring.
-  One screen shows at a time: step-welcome, step-run (practice, then the test),
-  step-between, step-done.
+  Stroop test: say the ink color aloud, one word at a time
+  =======================================================
+  Page content only. stroop.js shows the words and records. scoring.js finds the
+  answers in the recording.
+  One screen shows at a time: step-welcome, step-ready, step-between,
+  step-countdown, step-run (practice, then the test), step-done.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stroop | Auditory Core Test</title>
-  <meta name="description" content="Choose the ink color of each word, as quickly as you can.">
+  <meta name="description" content="Say the ink color of each word aloud, as quickly as you can.">
   <!-- Same fonts as the ACT home page -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,68 +46,94 @@
     <!-- Instructions -->
     <section class="step" id="step-welcome" aria-labelledby="welcome-title">
       <h1 id="welcome-title" tabindex="-1">Stroop</h1>
-      <p class="lead">Choose the color of the ink, not what the word says. This takes about 3 minutes.</p>
+      <p class="lead">Say the color of the ink, not what the word says. This takes about 5 minutes.</p>
       <div class="instructions">
-        <p>One word appears at a time. Press the number for the color it is printed in.</p>
-        <p class="stroop-example">For <b class="ink-blue">RED</b> press <b>3</b>, because the ink is blue.</p>
-        <p><b>1</b> = red, <b>2</b> = green, <b>3</b> = blue</p>
+        <p>Words appear one at a time, at a steady pace. Say the color each word is printed in, out loud, as quickly as you can.</p>
+        <p class="stroop-example">For <b class="ink-blue">RED</b> say <b>"blue"</b>. For <b class="ink-green">DOG</b> say <b>"green"</b>.</p>
+        <p>The colors are <b class="ink-red">red</b>, <b class="ink-green">green</b>, <b class="ink-blue">blue</b>, and <b class="ink-purple">purple</b>.</p>
       </div>
       <ul class="tips">
-        <li>Use the number keys, or tap the buttons. Go as quickly as you can without mistakes.</li>
-        <li>You will practice first.</li>
-        <li>This test needs color vision. Tell the study team if you have trouble telling red, green, and blue apart.</li>
+        <li>Say only the color. If you make a mistake or miss one, go on to the next word.</li>
+        <li>Find a quiet place and sit close to your microphone.</li>
+        <li>This test needs color vision. Tell the study team if you have trouble telling these colors apart.</li>
         <li>Turn off notifications and stay on this page until the end.</li>
-        <li data-storage-note="answers"></li>
+        <li data-storage-note="recording"></li>
       </ul>
       <!-- Off until the script is ready, so an early click is not lost. -->
-      <button class="btn primary" id="btn-practice" type="button" disabled>Start practice</button>
+      <button class="btn primary" id="btn-mic" type="button" disabled>Set up microphone</button>
+      <p class="hint">Your browser will ask for permission to use the microphone.</p>
     </section>
 
-    <!-- One word at a time, in practice and in the test. The buttons are not
-         colored, so the answer cannot be found by matching colors. -->
-    <section class="step center" id="step-run" aria-labelledby="run-title" hidden>
-      <h1 class="small-title" id="run-title" tabindex="-1">Practice</h1>
-      <p class="hint" id="count"></p>
-      <div class="big-number letter-box" id="word"></div>
-      <p class="feedback" id="feedback" role="status"></p>
-      <div class="color-keys">
-        <button class="btn secondary" type="button" data-color="red"><b>1</b> Red</button>
-        <button class="btn secondary" type="button" data-color="green"><b>2</b> Green</button>
-        <button class="btn secondary" type="button" data-color="blue"><b>3</b> Blue</button>
-      </div>
+    <!-- Microphone check -->
+    <section class="step" id="step-ready" aria-labelledby="ready-title" hidden>
+      <h1 id="ready-title" tabindex="-1">Check your microphone</h1>
+      <p class="lead">Say hello. The bar should move when you speak.</p>
+      <div class="level" aria-hidden="true"><span class="level-fill"></span></div>
+      <p class="hint" id="mic-status" role="status">Listening for your voice.</p>
+      <p>Next is a short practice with 8 words. After each word, you will see the right answer.</p>
+      <button class="btn primary" id="btn-practice" type="button">Start practice</button>
     </section>
 
     <!-- After practice -->
     <section class="step" id="step-between" aria-labelledby="between-title" hidden>
       <h1 id="between-title" tabindex="-1">Practice finished</h1>
-      <p class="lead">Now the test: 60 words. Choose the color of the ink, not the word. You will not be told if you are right.</p>
+      <p class="lead">Now the test: 64 words, in a little over 3 minutes. Say the ink color of each word, as quickly as you can. You will not see the right answers.</p>
       <div class="actions">
         <button class="btn primary" id="btn-test" type="button">Start the test</button>
         <button class="btn secondary" id="btn-again" type="button">Practice again</button>
       </div>
     </section>
 
+    <!-- Countdown -->
+    <section class="step center" id="step-countdown" aria-labelledby="countdown-title" hidden>
+      <h1 id="countdown-title" tabindex="-1">Get ready</h1>
+      <div class="big-number" id="countdown" role="status">3</div>
+    </section>
+
+    <!-- One word at a time, in practice and in the test. Nothing else moves, so
+         nothing draws the eye away from the word. -->
+    <section class="step center" id="step-run" aria-labelledby="run-title" hidden>
+      <h1 class="small-title" id="run-title" tabindex="-1">Practice</h1>
+      <div class="big-number stroop-word" id="word"></div>
+    </section>
+
     <!-- Finished -->
     <section class="step" id="step-done" aria-labelledby="done-title" hidden>
       <h1 id="done-title" tabindex="-1">Test finished</h1>
-      <p class="lead">Thank you. Your answers have been recorded.</p>
+      <p class="lead">Thank you. Your score will appear here.</p>
+      <p id="score-status" role="status"></p>
+      <div class="progress" id="score-progress" aria-hidden="true" hidden><span></span></div>
       <p class="hint" data-save-status role="status"></p>
       <div data-score>
         <div class="score-number" id="score-number"></div>
         <p id="score-text"></p>
-        <p class="hint">The score is the percent of words answered correctly. A bigger slowdown means more trouble ignoring the word. Response times depend on the device, so compare a participant only with their own visits on the same device. Published norms for the paper Stroop do not apply.</p>
+        <table class="stroop-times" id="score-table" hidden>
+          <thead><tr><th scope="col">Kind of word</th><th scope="col">Correct</th><th scope="col">Time to answer</th></tr></thead>
+          <tbody id="score-rows"></tbody>
+        </table>
+        <p class="hint">The score is the percent of words answered correctly. A bigger slowdown means more trouble ignoring the word. Times depend on the device, so compare a participant only with their own visits on the same device. Published norms for the paper Stroop do not apply.</p>
       </div>
       <div class="actions">
-        <a class="btn primary" href="../tests/">Back to all tests</a>
-        <button class="btn secondary" id="btn-save" type="button">Save a copy</button>
+        <button class="btn primary" id="btn-save" type="button">Save recording</button>
+        <a class="btn secondary" href="../tests/">Back to all tests</a>
       </div>
+      <details class="staff">
+        <summary>For study staff: recording and corrections</summary>
+        <p class="hint">Automatic answers can contain mistakes. Listen, then correct the list and choose Update score. Keep one answer for each word, in order. Write "none" where nothing was said, and "other" for anything that is not a color.</p>
+        <div id="review"></div>
+      </details>
     </section>
   </main>
 
   <footer><div class="wrap">UCLA · National Neuropsychology Network · Research prototype. This page does not provide a diagnosis.</div></footer>
 
+  <!-- Load order matters: settings and shared helpers, then this test -->
   <script src="../assets/config.js"></script>
   <script src="../assets/session.js"></script>
+  <script src="../assets/voice.js"></script>
+  <script src="../assets/wait.js"></script>
+  <script src="../assets/review.js"></script>
+  <script src="scoring.js"></script>
   <script src="stroop.js"></script>
   <!-- The introduction: what the test measures, who made it, what it is for -->
   <script src="../assets/about.js"></script>

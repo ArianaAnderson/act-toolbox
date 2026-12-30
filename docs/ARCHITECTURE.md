@@ -163,7 +163,7 @@ sequenceDiagram
 | Hearing Check | Words repeated, out of 8 | Equipment check, not a medical test | `spoken-tasks/` |
 | Story Recall, now and later | Ideas recalled, out of 25 | Matches key words for each idea | `spoken-tasks/scoring.js` |
 | Oral Trail Making | Seconds for part B | Order checked by longest matching sequence | `spoken-tasks/scoring.js` |
-| Stroop | Percent of ink colors chosen correctly, out of 60 | Also the extra time when word and color differ | `stroop/stroop.js` |
+| Stroop | Percent of ink colors said correctly, out of 64 | Also the extra time when word and color differ | `stroop/scoring.js` |
 | Action Fluency | Different words in 60 seconds | Repeats do not count | `spoken-tasks/scoring.js` |
 | Reading Aloud | Percent of passage matched | Same sequence method | `spoken-tasks/scoring.js` |
 | Go/No-Go, 2-Back | Percent correct | Also d-prime and response times | `attention/attention.js` |
