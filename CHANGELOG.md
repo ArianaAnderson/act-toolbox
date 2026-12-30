@@ -5,6 +5,7 @@ Changes that affect what participants see or how scores compare. For every chang
 ## December 30, 2026
 
 **Added**
+- Short summary of the limits on the Voice Sample results page
 - Research paper on the emotion and voice arousal models
 - Emotion in the words, for the Voice Sample. It runs by itself after transcription
 - Interim terms of use: commercial and grant-funded use need an agreement

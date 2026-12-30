@@ -148,7 +148,7 @@ check("Voice Sample saves voice measures", r.voice_pitch_hz === 120, r);
 check("Voice Sample stores emotion in the words", r.words_happiness_pct === 10 && r.words_neutral_pct === 65 && r.words_emotion_model.includes("go_emotions"), r);
 check("Voice Sample shows emotion in the words", (await page.locator("#word-emotions tr").count()) === 7 && (await page.textContent("#word-emotions tr")).startsWith("Neutral"));
 // A corrected transcript is read again, and too few words clears the old values
-await page.click("details.staff summary");
+await page.click("details.staff:not(#limits) summary");
 const correct = async (text) => { await page.fill("#review textarea", text); await page.click("#review button:text(\"Update score\")"); await page.waitForTimeout(150); return lastRecord(page); };
 r = await correct("I was so happy to see my sister");
 check("a corrected transcript changes the emotion in the words", r.words_happiness_pct === 70 && (await page.textContent("#word-emotions tr")).startsWith("Happiness"), r);
