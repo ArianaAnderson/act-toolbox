@@ -42,6 +42,29 @@ import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transfo
 // counted from voice-sample/.
 env.localModelPath = new URL("../voice-sample/", import.meta.url).pathname;
 
+// The library opens each file on this website twice: once to see how large it
+// is, and once to read it. It leaves the first copy unread, and browsers then
+// make the second wait, which can stop a large file from ever arriving. So
+// close the first copy when the second is asked for.
+const opened = new Map();  // web address -> the copy opened first
+const openFile = env.fetch;
+env.fetch = async (address, options) => {
+  const url = String(address && address.url || address);
+  if (!url.includes("/affect-models/")) return openFile(address, options);
+  const earlier = opened.get(url);
+  opened.delete(url);
+  // A copy that is being read cannot be closed, and does not need to be.
+  if (earlier && !earlier.body.locked) await earlier.body.cancel().catch(() => {});
+  // "no-store": the library keeps its own saved copy, so the browser need not.
+  const response = await openFile(address, { ...options, cache: "no-store" });
+  if (!response.ok || !response.body) return response;
+  if (!earlier) { opened.set(url, response); return response; }
+  // The website sends files compressed, so the size it states is too small, and
+  // the library would keep moving the file to make room. State the true size.
+  const file = await response.blob();
+  return new Response(file, { headers: { "content-length": String(file.size) } });
+};
+
 /* ---- Settings ------------------------------------------------------------ */
 const SAMPLE_RATE = 16000;      // samples per second that Whisper requires
 const MAX_PART_SECONDS = 28;    // Whisper listens to at most 30 seconds at once
