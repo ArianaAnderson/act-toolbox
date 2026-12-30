@@ -87,7 +87,8 @@ const ACTScorer = (function () {
   // already in the list; this covers the rest, such as "octopi".
   function forms(name) {
     const all = [name];
-    if (!name.endsWith("s")) all.push(name + "s");
+    // "Does" is nearly always the everyday word, not more than one doe.
+    if (!name.endsWith("s") && name !== "doe") all.push(name + "s");
     if (/(s|x|z|ch|sh|o)$/.test(name)) all.push(name + "es");
     if (name.endsWith("y")) all.push(name.slice(0, -1) + "ies");
     if (name.endsWith("f")) all.push(name.slice(0, -1) + "ves");

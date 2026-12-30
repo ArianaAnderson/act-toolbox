@@ -161,7 +161,8 @@ def readWordList(list_file):
 # already in the list; this covers the rest, such as "octopi".
 def nameForms(name):
     forms=[name]
-    if not name.endswith("s"):
+    # "Does" is nearly always the everyday word, not more than one doe.
+    if not name.endswith("s") and name!="doe":
         forms.append(name+"s")
     if name.endswith(("s","x","z","ch","sh","o")):
         forms.append(name+"es")

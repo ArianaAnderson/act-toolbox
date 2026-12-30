@@ -21,6 +21,13 @@ These started as copies of the original files. Explanatory comments were added, 
 - December 29, 2026: added dogfish, dogfish shark, spiny dogfish, spiny dogfish shark, and dog salmon to `FishList.csv`, and "pink dolphin" to `animals_Sorted.csv`.
 - December 29, 2026: removed "mountain" and "mountains" from `animals_Sorted.csv`, and "mountain" from `BirdList2.csv`. "Mountain lion" and similar names still count.
 - December 29, 2026: added 18 names to `FishList.csv`: salmon, atlantic salmon, sockeye salmon, coho salmon, king salmon, pink salmon, anchovy, barracuda, eel, haddock, koi, perch, pike, piranha, pufferfish, seahorse, sole, and stingray. Saying "fish" plus one of them now scores 1.
+- December 29, 2026, at Dr. Anderson's request: everyday words no longer count as animals. 70 entries were removed from `animals_Sorted.csv`, singular and plural:
+  - Common words: list, does, human, female, infant, queen, yellow, spot, paint, permit, beta, miniature, banker, emerald, indigo.
+  - Names and places: tom, billy, tiffany, madre, bombay, caspian, danube, groningen, hokkaido, karabakh, northeastern, suffolk.
+  - Nationalities: albanian, belgian, breton, canadian, egyptian, icelandic, kazakh, latvian, mongolian.
+  - Full names still count, such as "billy goat", "paint horse", and "belgian horse". So does "doe", but not "does".
+  - Kept because they are often said as animals: jaguar, mustang, ray, sole, swift, drill, pointer, lab, oscar, morgan, persian, siamese, and newfoundland.
+- December 29, 2026: Dr. Anderson confirmed that starfish and jellyfish are not fish. "Fish, jellyfish" scores 2.
 
 ## Changes to the scoring script
 
@@ -52,8 +59,7 @@ The category rule covers dog, bird, horse, snake, and fish, using their word lis
 
 ## Known gaps
 
-- Some everyday words are on the animal list and count when said, such as "list", "does", "human", "yellow", "spot", "paint", "queen", and "miniature". They were left for Dr. Anderson to decide.
-- Starfish and jellyfish are not on the fish list, so "fish, jellyfish" scores 2.
+- Real animals that are also everyday words or names, such as "bug", "drill", "pointer", and "robin", count whenever they are said.
 - Names with accented letters, such as "löwchen", do not match.
 - `Animals_11_28_22.py` uses `DataFrame.append`, which was removed in pandas 2.0, so it needs an older pandas version.
 - `Animals_11_28_22.py` also uses `pandas.value_counts`, which is not available in pandas 3.

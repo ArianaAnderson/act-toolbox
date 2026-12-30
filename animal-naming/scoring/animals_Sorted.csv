@@ -9733,7 +9733,6 @@ carolina dogs
 tamaskan dogs
 araappaloosas
 gelderlanders
-northeasterns
 polish koniks
 standardbreds
 thoroughbreds
@@ -10050,7 +10049,6 @@ basotho pony
 eriskay pony
 faeroes pony
 gelderlander
-northeastern
 polish konik
 quarter pony
 spanish-barb
@@ -11363,12 +11361,8 @@ appaloosas
 campolinas
 falabellas
 finnhorses
-groningens
 haflingers
-icelandics
 knabstrups
-miniatures
-mongolians
 oldenburgs
 paso finos
 percherons
@@ -11607,12 +11601,8 @@ campolina
 falabella
 fell pony
 finnhorse
-groningen
 haflinger
-icelandic
 knabstrup
-miniature
-mongolian
 oldenburg
 paso fino
 percheron
@@ -11840,17 +11830,12 @@ euphonias
 saltators
 ainu dogs
 bush dogs
-albanians
 asturians
 balearics
 buckskins
 camargues
-canadians
-egyptians
 friesians
-hokkaidos
 karabairs
-karabakhs
 kustanais
 lipizzans
 lusitanos
@@ -11986,7 +11971,6 @@ quokkases
 red foxes
 sawfishes
 sunfishes
-tiffanies
 tigresses
 wallabies
 cuckooses
@@ -12045,20 +12029,15 @@ nightjar
 saltator
 ainu dog
 bush dog
-albanian
 ardennes
 asturian
 balearic
 buckskin
 budyonny
 camargue
-canadian
-egyptian
 friesian
 galiceño
-hokkaido
 karabair
-karabakh
 kladruby
 kustanai
 lipizzan
@@ -12269,7 +12248,6 @@ harriers
 peacocks
 peafowls
 skylarks
-emeralds
 flickers
 grackles
 pointers
@@ -12277,8 +12255,6 @@ bulldogs
 arabians
 baluchis
 bashkirs
-belgians
-caspians
 crioulos
 dongolas
 gotlands
@@ -12286,7 +12262,6 @@ guangxis
 jinzhous
 jutlands
 kabardas
-latvians
 marwaris
 messaras
 murgeses
@@ -12294,7 +12269,6 @@ mustangs
 piquiras
 qatganis
 sorraias
-suffolks
 taishuhs
 tawleeds
 buffalos
@@ -12468,7 +12442,6 @@ peafowl
 pelican
 skylark
 wagtail
-emerald
 flicker
 grackle
 pointer
@@ -12476,8 +12449,6 @@ bulldog
 arabian
 baluchi
 bashkir
-belgian
-caspian
 crioulo
 deliboz
 dongola
@@ -12487,7 +12458,6 @@ hackney
 jinzhou
 jutland
 kabarda
-latvian
 m'bayar
 marwari
 messara
@@ -12496,7 +12466,6 @@ mustang
 piquira
 qatgani
 sorraia
-suffolk
 taishuh
 tawleed
 buffalo
@@ -12594,7 +12563,6 @@ tadpole
 tamarin
 tarsier
 termite
-tiffany
 tigress
 tuatara
 vaquita
@@ -12676,21 +12644,15 @@ akekees
 parrots
 orioles
 condors
-yellows
 hermits
-indigos
 petrels
 plovers
 rossses
 aztecas
-bankers
-bretons
 cayuses
-danubes
 djermas
 fleuves
 gidrans
-kazakhs
 kushums
 losinos
 misakis
@@ -12731,7 +12693,6 @@ dunkers
 earwigs
 ermines
 falcons
-females
 ferrets
 fishers
 gannets
@@ -12742,7 +12703,6 @@ grouses
 hornets
 iguanas
 impalas
-infants
 jackals
 jaegers
 jaguars
@@ -12762,7 +12722,6 @@ numbats
 nutrias
 ocelots
 oysters
-permits
 poodles
 possums
 puffins
@@ -12828,7 +12787,6 @@ perches
 slugses
 tenches
 xeruses
-billies
 loonses
 huskies
 ban eis
@@ -12861,23 +12819,17 @@ condor
 toucan
 weaver
 xenops
-yellow
 hermit
-indigo
 petrel
 plover
 ross's
 herons
 azteca
 ban-ei
-banker
-breton
 cayuse
-danube
 djerma
 fleuve
 gidran
-kazakh
 kushum
 losino
 misaki
@@ -12903,7 +12855,6 @@ beetle
 bichir
 birman
 bobcat
-bombay
 bonito
 bonobo
 bowfin
@@ -12926,7 +12877,6 @@ dunker
 earwig
 ermine
 falcon
-female
 ferret
 fisher
 fishes
@@ -12940,7 +12890,6 @@ hornet
 horses
 iguana
 impala
-infant
 insect
 jackal
 jaeger
@@ -12965,7 +12914,6 @@ numbat
 nutria
 ocelot
 oyster
-permit
 poodle
 possum
 puffin
@@ -13050,7 +12998,6 @@ chicks
 eagles
 caribs
 macaws
-madres
 pewees
 hounds
 altais
@@ -13062,7 +13009,6 @@ lokais
 morabs
 moyles
 norics
-paints
 pinias
 pintos
 sanhes
@@ -13070,7 +13016,6 @@ shires
 tersks
 yakuts
 yanqis
-queens
 geeses
 akitas
 anoles
@@ -13099,7 +13044,6 @@ fossas
 gayals
 geckos
 genets
-humans
 hyenas
 indris
 koalas
@@ -13196,7 +13140,6 @@ eagle
 carib
 goose
 macaw
-madre
 pewee
 vireo
 snake
@@ -13212,7 +13155,6 @@ lokai
 morab
 moyle
 noric
-paint
 pinia
 pinto
 sanhe
@@ -13221,7 +13163,6 @@ tersk
 yakut
 yanqi
 bunny
-queen
 geese
 puppy
 akita
@@ -13261,7 +13202,6 @@ gecko
 genet
 guppy
 horse
-human
 hyena
 hyrax
 indri
@@ -13324,7 +13264,6 @@ whale
 xerus
 zebra
 zorse
-billy
 boxer
 pulin
 tesem
@@ -13387,7 +13326,6 @@ kudus
 lamas
 lambs
 lices
-lists
 maras
 minks
 mites
@@ -13427,8 +13365,6 @@ habus
 loras
 wutus
 mices
-spots
-betas
 jaies
 flies
 raies
@@ -13509,7 +13445,6 @@ lama
 lamb
 lice
 lion
-list
 loon
 lynx
 mara
@@ -13556,8 +13491,6 @@ lora
 wutu
 mice
 rats
-spot
-beta
 cobs
 dles
 hens
@@ -13569,7 +13502,6 @@ bees
 boas
 bugs
 cods
-does
 eels
 elks
 ewes
@@ -13584,7 +13516,6 @@ pugs
 rams
 roes
 sows
-toms
 turs
 yaks
 elos
@@ -13629,7 +13560,6 @@ rat
 ray
 roe
 sow
-tom
 tur
 yak
 elo
