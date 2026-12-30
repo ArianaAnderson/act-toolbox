@@ -9,6 +9,7 @@ abstract: "Research prototype for remote, voice-based assessment of cognition, p
 authors:
   - family-names: Anderson
     given-names: Ariana
+    email: "ariana.anderson.ucla@gmail.com"
     affiliation: "University of California, Los Angeles"
 license-url: "https://github.com/ArianaAnderson/act-toolbox/blob/main/LICENSE.md"
 repository-code: "https://github.com/ArianaAnderson/act-toolbox"

@@ -50,4 +50,4 @@ ACT is a research prototype, provided "as is", with no warranty of any kind. It 
 
 ## Contact
 
-Dr. Ariana Anderson, arianaanderson@mednet.ucla.edu. Include who you are, what you want to do, how it is funded, and when it would start.
+Dr. Ariana Anderson, ariana.anderson.ucla@gmail.com. Include who you are, what you want to do, how it is funded, and when it would start.
