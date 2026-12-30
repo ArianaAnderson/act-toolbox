@@ -433,7 +433,7 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 |---|---|
 | Lab's own affect model | Not included. New models were trained on public data instead |
 | Validated stress measure | PSS-10 questionnaire added. No validated measure of stress from voice; voice arousal is an exploratory stand-in |
-| CAPS-5 interview | All ratings and scoring are built. The interview questions must be requested from the VA |
+| CAPS-5 interview | All ratings and scoring are built and match the official form. The questions are read from that form, not from this website |
 | HIPAA-level storage | Needs UCLA approval and account |
 | Security testing | Developer checks only |
 | Open-source release | Code is public but has no license yet |

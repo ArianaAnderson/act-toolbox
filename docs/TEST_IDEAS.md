@@ -10,7 +10,7 @@ The military, Creative Forces, and addiction forms, ideas from Creative Forces r
 
 | Test | Why | What is needed |
 |---|---|---|
-| CAPS-5 interview questions | Must be requested. The rating and scoring page is included | [Request it from the National Center for PTSD](https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp) |
+| CAPS-5 interview questions | Received, and free for this use. Not shown on the website. The rating and scoring page is included | [Request it from the National Center for PTSD](https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp) |
 | Hopkins (HVLT-R) and CVLT | Licensed. The Rey list is the main choice | See `requests/WORD_LIST_LICENSE_REQUESTS.md` |
 | DASS-21 for stress | Its authors [do not allow it on websites open to the public](https://dass.psy.unsw.edu.au/DASSFAQ.htm). The PSS-10 is used instead | A login that limits who can open it |
 | Columbia suicide screen (C-SSRS) | Needs staff ready to respond at once | A decision by Dr. Anderson and a safety plan |

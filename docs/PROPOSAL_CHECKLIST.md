@@ -19,7 +19,7 @@ What the proposal and abstract describe, and where it stands.
 | Executive function and attention | Done. Oral Trail Making, Stroop, Action Fluency, Go/No-Go, and 2-Back, added to go with FAS and Digit Span | `spoken-tasks/`, `stroop/`, `attention/` |
 | Episodic memory for a story | Done. Added to go with the Word List | `spoken-tasks/` |
 | Hearing and equipment check | Done. Added; not a medical hearing test | `spoken-tasks/` |
-| CAPS-5 | Partial. All 30 ratings, the total, and the diagnostic rules are built. The interview questions must be requested from the National Center for PTSD | `caps-5/` |
+| CAPS-5 | Done for ratings and scoring, which match the official form. The interview is free for this use and has been received. It is given from the official form, not on this website. Interviewers still need training | `caps-5/` |
 | Stress | Done with the PSS-10. The authors ask each study to send a free permission request | `questionnaires/` |
 | Military and Creative Forces measures | Done. Added: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, PROMIS-29, PANAS, session ratings, and the Creative Forces survey | `questionnaires/`, `docs/MILITARY_MEASURES.md` |
 | Addiction, pain, and loneliness | Done. Added: AUDIT-C, TAPS, CUDIT-R, BBGS, BAM, PEG, and UCLA-3, because these problems often come with PTSD | `questionnaires/addiction-forms.js` |
@@ -56,6 +56,6 @@ What the proposal and abstract describe, and where it stands.
 
 Nothing here has been sent.
 
-- `requests/CAPS5_REQUEST.md`: asks the VA for the CAPS-5 interview
+- `requests/CAPS5_REQUEST.md`: the CAPS-5 request and the VA's answer
 - `requests/WORD_LIST_LICENSE_REQUESTS.md`: Rey rights check, and optional Hopkins and CVLT requests
 - `VALIDATION_PLAN.md`: study design to test accuracy, with `validation_sample_size.py` for the sample size

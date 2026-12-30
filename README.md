@@ -395,7 +395,7 @@ These take every test in a real browser and compare the scores with the right an
 | `TEST_IDEAS.md` | Tests to consider adding. |
 | `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
 | `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
-| `requests/CAPS5_REQUEST.md` | Draft email asking the VA for the CAPS-5 interview. Not sent. |
+| `requests/CAPS5_REQUEST.md` | The CAPS-5 request, and the VA's answer: free for non-commercial use by qualified professionals. |
 | `requests/WORD_LIST_LICENSE_REQUESTS.md` | Draft rights check for the Rey list, and optional Hopkins and CVLT requests. Not sent. |
 
 ## How automatic scoring works

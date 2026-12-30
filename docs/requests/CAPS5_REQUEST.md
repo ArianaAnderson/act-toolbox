@@ -1,6 +1,20 @@
 # CAPS-5 request
 
-**Status:** draft, not sent.
+**Status:** answered December 30, 2026. No permission is needed for this study.
+
+**What the National Center for PTSD's standard reply says:**
+
+- The CAPS was written by U.S. government employees, so it is in the public domain in the United States.
+- It is free for non-commercial use, in or outside the United States, by qualified health professionals. It does not license commercial use of the foreign copyright.
+- It is meant for people with advanced graduate training in diagnostic assessment.
+
+**What it does not say:** it does not answer our two questions about the rating page and an online interview. Ask ncptsd@va.gov if a specific answer is needed.
+
+**Checked the same day:** the scoring in `caps-5/scoring.js` agrees with the official past month form, version 13 April 2018.
+
+Keep the reply and the form in private UCLA storage. The form's download links and the course codes were sent to us by request, so they are not listed here.
+
+The request is kept below as a record.
 **Send to:** ncptsd.assessment@va.gov
 **Why:** the National Center for PTSD gives the interview only to qualified people who [ask by email](https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp).
 
@@ -42,6 +56,6 @@ Research Professor, UCLA
 
 ## After they reply
 
-1. Save the reply and the interview in private UCLA storage, never in this repository.
+1. Save the reply and the interview in private UCLA storage, not in this repository.
 2. Have interviewers complete the training on the [VA page](https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp).
 3. If they object to the rating page, remove or change it.
