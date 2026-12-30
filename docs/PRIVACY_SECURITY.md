@@ -42,7 +42,7 @@ The spoken instructions use the browser's own voice. Some browsers create that v
 - [ ] Protocol and consent cover the storage used, voice recordings, and emotion estimates
 - [ ] Approved ID list is filled in, with IDs that are hard to guess
 - [ ] Google Sheet and Drive folder are shared only with study staff, with two-step sign-in
-- [ ] Safety plan names who reviews PHQ-9, PCL-5, and HAM-D answers, and how soon
+- [ ] Safety plan names who reviews PHQ-9, Mississippi Scale, PCL-5, and HAM-D answers, and how soon
 - [ ] UCLA security review is done
 
 ## Tests done so far

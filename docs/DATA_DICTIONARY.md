@@ -152,17 +152,64 @@ For tests with several recordings, each value is the average across them. Descri
 | Column | Meaning |
 |---|---|
 | `score`, `score_max` | Total, and the highest possible total |
-| `rater` | Rater ID (HAM-A, HAM-D, CAPS-5) |
-| `item_answers` | Every item and its value |
+| `rater` | Rater or interviewer ID (HAM-A, HAM-D, CAPS-5) |
+| `item_answers` | Every item and its value, numbered as on the printed form. "not asked" means an earlier answer made it unnecessary |
 | `cluster_b` to `cluster_e` | PCL-5 and CAPS-5: intrusion, avoidance, mood and thinking, arousal |
-| `symptom_pattern_met` | PCL-5 and CAPS-5: enough items rated 2 or more in every group. Not a diagnosis |
+| `symptom_pattern_met` | PCL-5 (DSM-5) and PCL-M (DSM-IV): enough items rated Moderately or higher in every group. Not a diagnosis |
 | `severity_range` | PHQ-9 and GAD-7: published range for the total. Not a diagnosis |
 | `self_harm_item` | PHQ-9 item 9, 0 to 3. Any value above 0 needs the study's safety plan |
 | `difficulty_item` | PHQ-9 item 10, 0 to 3. Not in the score. Blank if skipped |
 | `events_happened`, `events_witnessed`, `events_learned`, `events_job`, `events_not_sure` | LEC-5: kinds of events with each answer, out of 17. LEC-5 has no `score` |
 | `at_or_above_31` | PCL-5: total of 31 or more |
 | `psychic_anxiety`, `somatic_anxiety` | HAM-A subtotals |
-| `suicide_item` | HAM-D item 3. Any value above 0 needs the study's safety plan |
+| `suicide_item` | HAM-D item 3, where any value above 0 needs the study's safety plan. Mississippi Scale item 10, where any value above 1 does |
+
+The PSS-10 adds no columns of its own. Its `score` runs from 0 to 40, with items 4, 5, 7, and 8 reversed. `item_answers` holds the answers as chosen, before reversing.
+
+### Military and Creative Forces forms
+
+Sources and cut points are in [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md).
+
+| Column | Meaning |
+|---|---|
+| `score` | PCL-M 17 to 85. Mississippi Scale 35 to 175. PC-PTSD-5 0 to 5. CES 0 to 41, weighted. DRRI-2 Warfare Exposure 9 to 54. MIDS 0 to 72, part 2 only. NSI 0 to 88. SWLS 5 to 35. Blank for session ratings and the Creative Forces survey |
+| `reliving`, `avoidance_numbing`, `arousal` | PCL-M groups |
+| `wish_dead_item`, `cannot_go_on_item` | Mississippi Scale items 8 and 15. Any value above 1 needs the study's safety plan |
+| `trauma_reported`, `at_or_above_4` | PC-PTSD-5: a traumatic event was reported; score of 4 or more |
+| `exposure_range` | CES: light to heavy |
+| `acted`, `failed_to_act`, `witnessed` | MIDS part 1: exposure plus how bothered, 0 to 8 each |
+| `moral_event_reported`, `at_or_above_27` | MIDS: any part 1 answer above 0; part 2 score of 27 or more |
+| `event_frequency`, `years_since_event`, `months_since_event` | MIDS: about the worst event. Blank if none |
+| `somatic_sensory`, `affective`, `cognitive` | NSI groups, out of 44, 28, and 16 |
+| `satisfaction_range` | SWLS published range |
+| `pain`, `stress`, `anxiety`, `fatigue`, `worries`, `physical_tension`, `sadness`, `anger` | Session ratings, 0 to 10. Lower is better |
+| `ability_to_focus`, `well_being` | Session ratings, 0 to 10. Higher is better |
+| `quality_of_life`, `health_satisfaction` | Creative Forces survey, 1 to 5 each |
+| `activity_hours`, `took_part` | Creative Forces survey: answers about the last 30 days, in words |
+| `arts_benefit_mean` | Creative Forces survey: average of the 13 arts items, 1 to 5. The survey's authors have not published scoring for this part |
+| `sense_of_purpose`, `engaged_citizenship` | Creative Forces survey: Enriched Life Scale parts, 0 to 100 |
+| `resilience_mean` | Creative Forces survey: Brief Resilience Scale, 1 to 5 |
+| `social_support` | Creative Forces survey: 6 support items, 6 to 24 |
+
+### CAPS-5 interview ratings
+
+The page follows the past-month version.
+
+| Column | Meaning |
+|---|---|
+| `status` | "Complete", or "No qualifying event". Without a qualifying event there is no score |
+| `rater`, `interview_date`, `caps_version` | Interviewer ID, date, and "Past month" |
+| `criterion_a` | Was there a qualifying event |
+| `score` | Total severity, 0 to 80, from items 1 to 20 |
+| `cluster_b` to `cluster_e` | Severity in each symptom group |
+| `symptoms_b` to `symptoms_e`, `symptom_count` | Symptoms present in each group, and in total. Present means rated 2 or more and not judged unlikely to be related to the trauma |
+| `symptom_pattern_met` | Enough symptoms in every group, B to E |
+| `criterion_f`, `criterion_g` | Longer than 1 month; distress or impairment |
+| `ptsd_criteria_met` | All of A to G met |
+| `dissociative_subtype`, `delayed_onset` | "yes" only when all PTSD criteria are met |
+| `dissociation_score` | Items 29 and 30, 0 to 8 |
+| `onset_months`, `duration_months` | Months from the event to first symptoms, and how long they lasted |
+| `global_validity`, `global_severity`, `global_improvement` | Interviewer's overall ratings. Validity of 4 means do not use the scores |
 
 ## Links to outside standards
 

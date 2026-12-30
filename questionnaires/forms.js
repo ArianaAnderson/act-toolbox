@@ -9,10 +9,18 @@
      choices       answers used by every item, unless the item has its own
      multiple      true if several answers may be chosen. The last answer then
                    clears the others, and each value is a list of positions
-     items         { text, note, choices, optional }. An answer is worth its
-                   position, starting at 0. NOT_ASSESSED is stored blank.
-                   optional is a function (values) that returns true when
-                   the item may be skipped
+     first         what the first answer is worth. 0 unless given. Later
+                   answers count up by 1
+     plain         true to hide the numbers beside the answers
+     stacked       true for one answer per line, false for a row of answers
+     scale         true for a 0 to 10 row of small buttons
+     items         { text, note, choices, optional, label, heading, show, number,
+                   plain, stacked }. NOT_ASSESSED is stored blank.
+                     optional  function (values), true when it may be skipped
+                     label     used in place of the item's place in the list
+                     heading   shown above the item, to begin a new part
+                     show      function (values), true when it should be asked
+                     number    asks for a whole number from 0 to this limit
      score(values) returns { score, max, details, text, note, safety }
                      details  extra columns for the session record
                      safety   message for the finished screen, if needed
@@ -34,6 +42,7 @@
             request permission, at no charge. Commercial use needs a license.
             https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html
             Scoring: https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/stress-measures/perceived-stress.html
+     Military and Creative Forces forms are in military-forms.js.
      The CAPS-5 has its own folder: ../caps-5/
    ========================================================================== */
 
@@ -305,5 +314,6 @@ const ACT_FORMS = (function () {
     })
   };
 
-  return { NOT_ASSESSED, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "pss-10": pss10 } };
+  // sum and yesNo are also used by military-forms.js
+  return { NOT_ASSESSED, sum, yesNo, forms: { "pcl-5": pcl5, "phq-9": phq9, "gad-7": gad7, "lec-5": lec5, "ham-a": hamA, "ham-d": hamD, "pss-10": pss10 } };
 })();

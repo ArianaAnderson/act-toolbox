@@ -45,9 +45,20 @@ Keep tests that use many words, such as FAS, out of both waits, because their wo
 | PCL-5 | PTSD symptoms, self-report | 5 to 10 minutes |
 | PHQ-9 | Depression symptoms, self-report | 3 minutes |
 | GAD-7 | Anxiety symptoms, self-report | 2 minutes |
+| PSS-10 | Stress over the last month, self-report | 3 minutes |
 | LEC-5 | Kinds of stressful events, self-report. No total score | 5 minutes |
+| PC-PTSD-5 | Short PTSD screen | 2 minutes |
+| PCL-M | Military PTSD symptoms, older DSM-IV form | 5 minutes |
+| Mississippi Scale | Combat-related PTSD, for veterans | 10 to 15 minutes |
+| MIDS | Moral injury | 5 to 10 minutes |
+| CES | Combat exposure | 3 minutes |
+| DRRI-2 Warfare Exposure | Exposure in the most recent deployment | 2 minutes |
+| NSI | Symptoms that can follow a head injury | 5 minutes |
+| SWLS | Satisfaction with life | 1 minute |
+| Session ratings | Ten symptoms before and after one therapy session | 1 minute each |
+| Creative Forces survey | Arts, purpose, resilience, support | 10 minutes |
 | HAM-A, HAM-D | Anxiety and depression, trained rater | After the interview |
-| CAPS-5 scores | Entry of ratings from the official interview | After the interview |
+| CAPS-5 interview ratings | Entry and scoring of the official interview | After the interview |
 
 Times are estimates. Digit Span takes longer for people who remember long sets, because each direction continues until both tries at one length are wrong.
 
@@ -72,9 +83,24 @@ Go/No-Go and 2-Back: do not use a score marked "Interrupted". Response times dep
 ## Safety
 
 - PHQ-9 question 9 asks about thoughts of death or self-harm. If the answer is above 0, the participant sees a message, after pressing Finish, to tell the study team, with 988 and 911. **Nobody is alerted automatically.** Decide who checks every PHQ-9, how soon, and what they do, before giving it to anyone at home.
+- **Mississippi Scale items 8, 10, and 15** ask about wishing to be dead, feeling like killing yourself, and feeling unable to go on. Any answer above the lowest shows the participant a message with 988 (press 1 for veterans) and 911. **Nobody is alerted automatically.** Do not send it to anyone at home until someone is assigned to check these answers.
+- The combat, deployment, and moral injury forms can bring up painful memories. Tell participants they can stop, and say who to call. The MIDS has no suicide question.
 - LEC-5 asks about assault, combat, and death. Tell participants they can stop.
 - HAM-D shows an alert when the suicide item is above 0. Follow the study's safety plan before the participant leaves.
 - The PCL-5 has no suicide question, and nobody is alerted to a high score. Decide who reviews scores, and how soon.
+
+## CAPS-5 interview ratings
+
+1. Give the official interview first. The website does not show its questions.
+2. Open **CAPS-5 interview ratings**, and enter the interviewer ID and date.
+3. Rate every symptom 0 to 4. Some rated 1 or more also ask whether the symptom is related to the trauma. "Unlikely" counts as 0.
+4. Press **Finish** for the total, each diagnostic rule, and the subtypes. The result supports the interviewer's judgment and does not replace it.
+
+If the page closes early, open it again in the same tab to continue. Closing the tab loses the draft.
+
+## Military and Creative Forces forms
+
+[`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) explains which to choose. In short: use the PCL-5 for new PTSD work, and add the PCL-M only to compare with older military data. Give session ratings right before and right after the same session, with the same ID and visit number.
 
 ## Reviewing data
 

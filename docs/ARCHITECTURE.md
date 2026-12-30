@@ -105,7 +105,7 @@ The [main README](../README.md) lists the purpose of every file. This is the map
 | Voice arousal: calculation and trained numbers | `assets/arousal.js`, `assets/arousal-model.js` | Browser, background worker |
 | Emotion models, trained files | `voice-sample/affect-models/` | Browser, background worker |
 | Staff corrections | `assets/review.js` | Browser |
-| Each test | `animal-naming/`, `digit-span/`, `verbal-fluency/`, `word-list/`, `voice-sample/`, `spoken-tasks/`, `attention/`, `questionnaires/` | Browser |
+| Each test | `animal-naming/`, `digit-span/`, `verbal-fluency/`, `word-list/`, `voice-sample/`, `spoken-tasks/`, `attention/`, `questionnaires/`, `caps-5/` | Browser |
 | Animal word lists and original Python scoring | `animal-naming/scoring/` | Lists: browser. Python: by hand |
 | Storage | `storage/Code.gs` | Google |
 | Training and testing of voice arousal | `voice-sample/arousal-model/` | By hand, on a computer |
@@ -122,6 +122,8 @@ The [main README](../README.md) lists the purpose of every file. This is the map
 | Training recordings | Their original sources (section 9.2) | Not ours to republish |
 
 ## 4. What happens during a test
+
+For the whole visit, from giving an ID to checking scores, see the [workflow map](../README.md#how-a-visit-works).
 
 ```mermaid
 sequenceDiagram
@@ -165,8 +167,11 @@ sequenceDiagram
 | Action Fluency | Different words in 60 seconds | Repeats do not count | `spoken-tasks/scoring.js` |
 | Reading Aloud | Percent of passage matched | Same sequence method | `spoken-tasks/scoring.js` |
 | Go/No-Go, 2-Back | Percent correct | Also d-prime and response times | `attention/attention.js` |
-| PCL-5, PHQ-9, GAD-7, LEC-5 | Published totals; LEC-5 has counts only | Self-report | `questionnaires/forms.js` |
-| HAM-A, HAM-D, CAPS-5 score entry | Published totals | Entered by a trained rater. The CAPS-5 interview is not included | `questionnaires/forms.js` |
+| PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5 | Published totals; LEC-5 has counts only | Self-report | `questionnaires/forms.js` |
+| PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS | Published totals | Self-report. See [`MILITARY_MEASURES.md`](MILITARY_MEASURES.md) | `questionnaires/military-forms.js` |
+| Session ratings, Creative Forces survey | No total; each rating or part is stored | Self-report | `questionnaires/military-forms.js` |
+| HAM-A, HAM-D | Published totals | Entered by a trained rater | `questionnaires/forms.js` |
+| CAPS-5 interview ratings | Severity 0 to 80, and each diagnostic rule | Entered by a trained interviewer. The interview questions are not included | `caps-5/scoring.js` |
 
 All stored columns are defined in [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md). Items written for this site have no published norms: Color and Word, Story Recall, Go/No-Go, 2-Back, and the new words in Word List recognition.
 
@@ -424,8 +429,8 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 | Item | Where it stands |
 |---|---|
 | Lab's own affect model | Not included. New models were trained on public data instead |
-| Validated stress measure | Not available. Voice arousal is an exploratory stand-in |
-| CAPS-5 interview | Score entry only. The interview must be requested |
+| Validated stress measure | PSS-10 questionnaire added. No validated measure of stress from voice; voice arousal is an exploratory stand-in |
+| CAPS-5 interview | All ratings and scoring are built. The interview questions must be requested from the VA |
 | HIPAA-level storage | Needs UCLA approval and account |
 | Security testing | Developer checks only |
 | Open-source release | Code is public but has no license yet |
@@ -437,7 +442,7 @@ Full list and approvals needed: [`PRIVACY_SECURITY.md`](PRIVACY_SECURITY.md).
 |---|---|
 | Speech model, delays, upload, access codes, storage address | `assets/config.js` |
 | Animal names | CSV files in `animal-naming/scoring/`. Rules need Dr. Anderson's approval |
-| A questionnaire | `questionnaires/forms.js` |
+| A questionnaire | `questionnaires/forms.js` or `military-forms.js` |
 | A spoken test | `spoken-tasks/tasks.js` |
 | Voice measures | `assets/vocal.js`, then retrain Model A, which depends on them |
 | Emotion models | Retrain, save in a new folder such as `whisper-v2`, and update `affectModels` in `assets/config.js` |

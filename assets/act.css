@@ -65,6 +65,7 @@ h1:focus { outline: none; }
 /* ---- Test instructions ---- */
 .instructions { margin: 0 0 26px; padding: 24px 28px; border-radius: 16px; background: var(--sky); font-size: 1.15rem; }
 .instructions p { margin: 0; }
+.instructions p + p { margin-top: 14px; }
 .tips { margin: 0 0 30px; padding-left: 22px; }
 .tips li { margin-bottom: 6px; }
 
@@ -219,13 +220,19 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-a
 /* --columns is set by questionnaire.js to suit the number of answers */
 .choices { display: grid; grid-template-columns: repeat(var(--columns, 5), 1fr); gap: 8px; padding-top: 12px; }
 .choice span { white-space: pre-line; }  /* the number sits above its words */
+.instructions p { white-space: pre-line; }     /* keeps line breaks in form instructions */
 .choices.stacked { grid-template-columns: 1fr; }
 .choice { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid #7d93a5; border-radius: 9px; cursor: pointer; line-height: 1.35; }
 .choice input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
 .choice:has(input:checked) { border-color: var(--navy); background: var(--sky); font-weight: 700; }
 .sub-question { margin: 18px 0 0; font-weight: 700; }  /* a second question inside one item */
 .question .field { margin: 18px 0 0; }
+/* Heading that begins a new part of a long form */
+.part { margin: 34px 0 6px; padding: 16px 18px; border-radius: 9px; background: var(--sky); font: 600 1.05rem/1.5 "DM Sans", sans-serif; }
 @media (max-width: 760px) { .choices { grid-template-columns: 1fr; } }
+/* 0 to 10 ratings: number under its button. Two rows on phones. */
+.choices.scale .choice { flex-direction: column; gap: 4px; padding: 8px 2px; }
+@media (max-width: 760px) { .choices.scale { grid-template-columns: repeat(6, 1fr); } }
 
 /* Text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

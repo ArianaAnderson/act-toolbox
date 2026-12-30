@@ -26,8 +26,47 @@ All tests below run in the browser at the [Tests page](https://arianaanderson.gi
 | Voice Sample (voice measures, exploratory voice arousal and emotion estimates) | `voice-sample/` |
 | Hearing Check, Story Recall (two parts), Oral Trail Making, Color and Word (Stroop method), Action Fluency, Reading Aloud | `spoken-tasks/` |
 | Go/No-Go, 2-Back | `attention/` |
-| PCL-5, PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
-| HAM-A, HAM-D, CAPS-5 score entry, for trained raters | `questionnaires/` |
+| PCL-5, PSS-10 (stress), PHQ-9, GAD-7, LEC-5 | `questionnaires/` |
+| Military and veterans: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI | `questionnaires/` |
+| Creative Forces and arts programs: Session ratings before and after, SWLS, Creative Forces survey | `questionnaires/` |
+| HAM-A, HAM-D, for trained raters | `questionnaires/` |
+| CAPS-5 interview ratings, for trained interviewers | `caps-5/` |
+
+## How a visit works
+
+```mermaid
+flowchart TD
+  A["Study team gives the person a study ID and visit number"] --> B{"How is it given?"}
+  B -->|"At home, by the participant"| C["Send a link: the Tests page, or one test"]
+  B -->|"In person or on a call"| D["Staff open the Tests page"]
+  B -->|"CAPS-5, HAM-A, HAM-D"| E["Trained interviewer talks with the person first"]
+  C --> F["Enter ID and visit on the website"]
+  D --> F
+  E --> F
+  F --> G["Spoken tests: listen and speak"]
+  F --> H["Questionnaires and key-press tests: choose answers"]
+  F --> I["Interviewer enters ratings"]
+  G --> J["Speech becomes words on that device"]
+  J --> K["Website scores the answers on that device"]
+  H --> K
+  I --> K
+  K --> L["Saved in that browser"]
+  L --> M["Sent to the private Google Sheet. Tries again later if offline"]
+  K -.-> R["Staff save the voice recording. It is not uploaded"]
+  K -.-> N["Safety message, if a suicide question is above its lowest answer. Nobody is alerted"]
+  M --> O["Staff check transcripts, scores, and safety answers"]
+  O --> P["Compare visits and analyze"]
+```
+
+The same map as a picture: [`docs/workflow-map.png`](docs/workflow-map.png).
+
+**Does someone have to start the participant off?** No. The tests exist only as web pages, so the person must open the website, but staff do not need to be there.
+
+- Send the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/) for the full menu, or a link to one test, such as `https://arianaanderson.github.io/act-toolbox/tests/?next=digit-span`. The link asks for the ID and visit, then opens that test. The last word is the test's key in `tests/tests.js`.
+- While access codes are off, any ID works, so check for typing mistakes. With codes on, list the person in the Google Sheet first.
+- Use the same browser, ID, and visit for both parts of Word List and Story Recall.
+- The website does not run over the telephone. For paper or phone answers, staff must enter them.
+- CAPS-5, HAM-A, and HAM-D start with a trained interviewer, not with the participant.
 
 ## How the files fit together
 
@@ -44,7 +83,8 @@ tests/index.html + tests.js  (participant ID, then choose a test)
    |-- voice-sample/    index.html --> voice-sample.js
    |-- spoken-tasks/    index.html --> spoken-task.js   --> tasks.js --> scoring.js
    |-- attention/       index.html --> attention.js
-   |-- questionnaires/  index.html --> questionnaire.js --> forms.js
+   |-- questionnaires/  index.html --> questionnaire.js --> forms.js + military-forms.js
+   |-- caps-5/          index.html --> caps-5.js        --> scoring.js
    |-- tests/records.html --> records.js   (compare visits, download, delete)
 
 Shared files in assets/:
@@ -232,13 +272,26 @@ The Color and Word items and the story were written for this site. Published nor
 | `index.html` | Instructions, practice, letters, and result screens. |
 | `attention.js` | Rules, letter timing, response times, and scoring for both tests. |
 
-### `questionnaires/`: PCL-5, PHQ-9, GAD-7, LEC-5, HAM-A, HAM-D, CAPS-5 scores
+### `questionnaires/`: 18 forms on one page
+
+The web address picks the form, for example `questionnaires/?form=pcl-m`.
 
 | File | Purpose |
 |---|---|
-| `index.html` | One page used by all seven forms. |
-| `questionnaire.js` | Builds the form, checks for missing answers, and saves the score. |
-| `forms.js` | Questions, answers, scoring rules, and sources. |
+| `index.html` | One page used by every form. |
+| `questionnaire.js` | Builds the form, hides questions that do not apply, checks for missing answers, and saves the score. |
+| `forms.js` | Questions, answers, scoring rules, and sources for PCL-5, PSS-10, PHQ-9, GAD-7, LEC-5, HAM-A, and HAM-D. Also explains how a form is written. |
+| `military-forms.js` | The same for the military and Creative Forces forms. |
+
+### `caps-5/`: CAPS-5 interview ratings
+
+For trained interviewers, after giving the official interview. The interview questions are not included.
+
+| File | Purpose |
+|---|---|
+| `index.html` | Interview details, all 30 ratings, and result screens. |
+| `caps-5.js` | Builds the ratings, keeps a draft until finished, checks for missing answers, and saves the result. |
+| `scoring.js` | Total, symptom groups, each diagnostic rule, and subtypes. |
 
 ### `storage/`: private score storage
 
@@ -256,6 +309,8 @@ The Color and Word items and the story were written for this site. Published nor
 | `DATA_DICTIONARY.md` | Meaning of every stored column. |
 | `PRIVACY_SECURITY.md` | Where information goes, protections, known limits, and approvals needed. |
 | `PROPOSAL_CHECKLIST.md` | Each part of the proposal, and whether it is done. |
+| `MILITARY_MEASURES.md` | Which assessments Creative Forces programs use, what was added, how each is scored, and what was left out. |
+| `workflow-map.png` | Picture of the workflow map at the top of this file. |
 | `TEST_IDEAS.md` | Tests to consider adding. |
 | `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
 | `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
@@ -273,7 +328,7 @@ The original Animal Naming Python script sends audio to Google and combines seve
 
 ## Adding a test
 
-1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A simple spoken test only needs a new entry in `spoken-tasks/tasks.js`. A questionnaire only needs a new entry in `questionnaires/forms.js`.
+1. Make a folder with an `index.html` and a script. Copy `verbal-fluency/` for a voice test or `digit-span/` for a keypad test. A simple spoken test only needs a new entry in `spoken-tasks/tasks.js`. A questionnaire only needs a new entry in `questionnaires/forms.js` or `military-forms.js`.
 2. Call `ACT.requireParticipant("your-key")` at the start and `ACT.addRecord(...)` at the end.
 3. Add the test to `TEST_PAGES` in `tests/tests.js`, a list item in `tests/index.html`, and a link in "All tests" in the main `index.html`.
 4. Add the new files to the tables above, and new columns to `docs/DATA_DICTIONARY.md`.

@@ -30,7 +30,7 @@ The study is testing the Auditory Core Test (ACT), an open-source website that m
 
 Trained interviewers would give the CAPS-5. Participants would not complete it on their own. I would also like to confirm two points:
 
-1. Our public website has a page where interviewers enter the 20 severity ratings after an interview. It shows short labels, such as "B1. Memories", and no interview questions or rating guidance. Is this acceptable?
+1. Our public website has a page where interviewers enter their ratings for all 30 items after an interview, and which calculates the total and the DSM-5 criteria. It shows short labels, such as "B1. Memories", and no interview questions or rating guidance. Is this acceptable?
 2. May we show the full interview to trained interviewers on a password-protected page? If so, what wording or credit do you require?
 
 We will keep the interview out of our public code and website unless you give written permission.
@@ -45,4 +45,4 @@ Research Professor, UCLA
 
 1. Save the reply and the interview in private UCLA storage, never in this repository.
 2. Have interviewers complete the training on the [VA page](https://www.ptsd.va.gov/professional/assessment/adult-int/caps.asp).
-3. If they object to the score page, remove or change it.
+3. If they object to the rating page, remove or change it.

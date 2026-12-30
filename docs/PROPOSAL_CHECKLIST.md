@@ -19,7 +19,9 @@ What the proposal and abstract describe, and where it stands.
 | Executive function and attention | Done. Oral Trail Making, Color and Word, Action Fluency, Go/No-Go, and 2-Back, added to go with FAS and Digit Span | `spoken-tasks/`, `attention/` |
 | Episodic memory for a story | Done. Added to go with the Word List | `spoken-tasks/` |
 | Hearing and equipment check | Done. Added; not a medical hearing test | `spoken-tasks/` |
-| CAPS-5 | Partial. Score entry only; the interview must be requested from the National Center for PTSD | `questionnaires/` |
+| CAPS-5 | Partial. All 30 ratings, the total, and the diagnostic rules are built. The interview questions must be requested from the National Center for PTSD | `caps-5/` |
+| Stress | Done with the PSS-10. The authors ask each study to send a free permission request | `questionnaires/` |
+| Military and Creative Forces measures | Done. Added: PC-PTSD-5, PCL-M, Mississippi Scale, MIDS, CES, DRRI-2 Warfare Exposure, NSI, SWLS, session ratings, and the Creative Forces survey | `questionnaires/`, `docs/MILITARY_MEASURES.md` |
 | Vocal pitch, tone, tension, stress | Partial. Pitch, loudness, brightness, pauses, and voice quality are measured. Voice arousal is an exploratory stand-in for tension. It is not a validated stress measure, and misses much acted fear | `assets/vocal.js`, `assets/arousal.js` |
 | Affect recognition trained on public data | Partial. The voice arousal model was trained for this project on CREMA-D, a public set of acted speech, and checked on new speakers. The emotion estimate was trained for this project on CREMA-D and MELD, starting from open speech models, and tested on speakers it had never heard. It is weak on natural conversation. Neither is tested in PTSD. The lab's own model is not retrained or included | `voice-sample/arousal-model/`, `voice-sample/affect-training/` |
 
