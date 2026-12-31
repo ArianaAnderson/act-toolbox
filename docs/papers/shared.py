@@ -214,7 +214,7 @@ def locations(which):
 
 STAGE = {"whisper": "data first voice check", "wavlm": "data first voice check", "arousal": "data arousal check", "words": "data words check"}
 TESTED = {
-    "whisper": "Packaging the saved weights again gave **files identical to the website's**. Full retraining has not been repeated from start to finish.",
+    "whisper": "Packaging the saved weights again gave **files identical to the website's**. Starting the training again gave the same five development scores before any training, and the same loss after the first 100 of 3,000 steps (1.556). The remaining steps were not repeated, so the full training has not been reproduced from start to finish.",
     "wavlm": "Fitting the classifiers again on the saved WavLM averages gave a **file identical to the original**, and packaging it gave the website's files exactly. Measuring all clips again from the sound was not repeated. The averages of the 8,441 older clips were first computed by an earlier script ([`ext13.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/experiments/ext13.py)) and saved in 16-bit precision. The present code keeps 32 bits, so a start from the sound can differ slightly.",
     "arousal": "Measuring was not needed again: training on the saved measures gave a **file identical to the one on the website**.",
     "words": "The first 200 of 1,500 steps were repeated, and the training loss was the same as the original at both points checked (2.369 and 1.475). The full training has not been repeated."}

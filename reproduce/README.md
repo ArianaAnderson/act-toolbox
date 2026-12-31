@@ -61,7 +61,7 @@ Results go to the work folder. The published models are never changed.
 | WavLM classifiers, from the saved averages | Identical file |
 | Packaging both voice parts for the website | Identical files |
 | Words training | The first 200 of 1,500 steps were repeated, and the training loss was the same as the original at both points checked (2.369 and 1.475). The rest was not repeated |
-| Whisper training | Not repeated in full |
+| Whisper training | Same development scores before training, and same loss after the first 100 of 3,000 steps (1.556). Remaining steps not repeated |
 | Downloading everything to an empty computer, then running every stage | **Not done** |
 
 The WavLM averages of the 8,441 older clips were first computed by an [earlier script](../voice-sample/affect-training/experiments/ext13.py) and saved in 16-bit precision. `retrain.sh` uses the present code, which keeps 32 bits.

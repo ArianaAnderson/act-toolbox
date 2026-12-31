@@ -561,7 +561,7 @@ sh retrain.sh ../../act-work data first voice check
 
 The [`reproduce/`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/README.md) folder is separate from the website and explains every stage. Results are written to a new folder, so the published models are not changed.
 
-**What we checked.** Packaging the saved weights again gave **files identical to the website's**. Full retraining has not been repeated from start to finish. Retraining on another processor or another version of PyTorch may give a slightly different model, because the order of rounding changes. The commands above that download the data have not been run from start to finish on an empty computer.
+**What we checked.** Packaging the saved weights again gave **files identical to the website's**. Starting the training again gave the same five development scores before any training, and the same loss after the first 100 of 3,000 steps (1.556). The remaining steps were not repeated, so the full training has not been reproduced from start to finish. Retraining on another processor or another version of PyTorch may give a slightly different model, because the order of rounding changes. The commands above that download the data have not been run from start to finish on an empty computer.
 
 Access needs the lab's permission for use beyond reading: see [the terms](https://github.com/ArianaAnderson/act-toolbox/blob/main/LICENSE.md).
 
