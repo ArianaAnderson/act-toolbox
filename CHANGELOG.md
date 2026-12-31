@@ -7,11 +7,10 @@ Changes that affect what participants see or how scores compare. For every chang
 **Changed**
 - Emotion in the words uses a new model, trained by ACT. Its average gain on three new sets of text was 13.6 points. On transcripts of natural speech the gain was small, and it names an emotion more often when there is none. **Do not compare percentages from before and after.** The `words_emotion_model` column shows which model was used
 
+- Emotion in the voice uses retrained models, on computers and phones. On natural speech (CMU-MOSEI) they were right 33% of the time on computers, up from 23%, and 31% on phones, up from 21%. They are worse on acted speech. **They did not pass the rule published in advance, and the lab chose to use them anyway** ([why](docs/AFFECT_PAPER.md)). **Do not compare percentages from before and after.** The `affect_model` column shows which was used: names ending in `v2` are the retrained ones
+
 **Fixed**
 - In Firefox, a network that blocks the speech software no longer leaves the page waiting. It says so and offers another try
-
-**Tested, not adopted**
-- Voice emotion models retrained with natural speech. They were better on natural speech (23% to 33% on computers) but lost too much elsewhere under a rule published in advance. The Voice Sample still uses the present voice models, so voice scores did not change
 
 ## December 30, 2026
 

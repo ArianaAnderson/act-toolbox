@@ -1,6 +1,6 @@
 # Data that could improve the emotion estimate
 
-Checked December 30, 2026. Updated December 31, 2026: CMU-MOSEI and EARS were used to retrain the voice models, and Emo-Emilia and VocalAffectBench to test them (see [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md)). The website does not use the retrained models. Because these test sets have now been scored, **the next attempt needs a new, untouched one**. CREMA-D and MELD are already used for training; ESD, RAVDESS, and the JL Corpus for testing.
+Checked December 30, 2026. Updated December 31, 2026: CMU-MOSEI and EARS were used to retrain the voice models, and Emo-Emilia and VocalAffectBench to test them (see [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md)). The website uses the retrained models, although they did not pass the rule set for them. Because these test sets have now been scored, **the next attempt needs a new, untouched one**. CREMA-D and MELD are already used for training; ESD, RAVDESS, and the JL Corpus for testing.
 
 The model's main weaknesses are natural conversation, fear, and never having been tested in people with PTSD. More short acted clips would do little for these, so the list favors natural speech and people talking freely.
 

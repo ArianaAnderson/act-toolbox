@@ -34,11 +34,11 @@ How the Auditory Core Test (ACT) is built, where each part lives, and how its em
 |---|---|---|---|
 | Whisper | Speech to text | OpenAI; used unchanged | OpenAI's own |
 | Voice arousal (Model A) | How activated a voice sounds, 0 to 100 | This project | CREMA-D |
-| Emotion estimate (Model B) | Shares for six emotions | This project, starting from two public models | CREMA-D and MELD |
+| Emotion estimate (Model B) | Shares for six emotions | This project, starting from two public models | CREMA-D, MELD, CMU-MOSEI, and EARS |
 | Emotion in the words | Shares for seven emotions | This project, starting from a public model | [Five public text sets](../voice-sample/word-emotion/README.md#the-model) |
 
 - **No ACT participant data was used to train any model.**
-- Models A and B are exploratory. They learned from actors and TV scenes and have not been tested in people with PTSD.
+- Models A and B are exploratory. They learned from actors, and Model B also from TV scenes and natural speech. They have not been tested in people with PTSD.
 
 ## 2. System overview
 
@@ -244,6 +244,8 @@ This model listens to the voice. A separate model, also trained by ACT, estimate
 
 Shares for anger, disgust, fear, happiness, neutral, and sadness, which add to 100%. Staff start it with a button on the Voice Sample page. Full details: [`affect-training/README.md`](../voice-sample/affect-training/README.md).
 
+**Updated December 31, 2026.** The website uses a retrained version (`whisper-v2`, `wavlm-v2`) with the same design. It added 5,800 clips from CMU-MOSEI and 1,230 from EARS. It did better on natural speech (33% on computers, up from 23%) and worse on acted speech, and **did not pass the rule set for it in advance. The lab chose to use it anyway.** Sections 9.2 to 9.7 describe the first version. The retraining and the decision are in section 5.8 of the [paper](AFFECT_PAPER.md).
+
 ### 9.1 Design
 
 ```mermaid
@@ -379,7 +381,7 @@ For context, people who only heard CREMA-D clips [named the intended emotion 40.
 
 ### 9.8 Limits
 
-- **Weak on natural speech:** about 1 in 3 correct on TV scenes and 1 in 4 on YouTube speech (CMU-MOSEI), by balanced accuracy. The 8-second pieces are not the cause: they did no worse than 2.5-second ones. The Voice Sample is closer to conversation than to acting.
+- **Weak on natural speech:** about 1 in 3 correct on TV scenes and on YouTube speech (CMU-MOSEI), by balanced accuracy. The 8-second pieces are not the cause: they did no worse than 2.5-second ones. The Voice Sample is closer to conversation than to acting.
 - **Misses much fear**, which matters for PTSD.
 - Labels are what an actor intended or what raters perceived, not what anyone felt.
 - Not tested in people with PTSD, on phone microphones, or in other languages.
@@ -390,7 +392,7 @@ For context, people who only heard CREMA-D clips [named the intended emotion 40.
 
 ### 9.9 Improving it
 
-[`DATASETS.md`](../voice-sample/affect-training/DATASETS.md) compares other data. Suggested first steps: keep Emo-Emilia as a new untouched test, add EARS to training, and request MSP-Podcast and Extended DAIC, which has PTSD symptom scores.
+[`DATASETS.md`](../voice-sample/affect-training/DATASETS.md) compares other data. Emo-Emilia, EARS, and CMU-MOSEI have now been used. Suggested next step: request MSP-Podcast and Extended DAIC, which has PTSD symptom scores.
 
 ## 10. Data storage
 
@@ -488,9 +490,9 @@ Edit as needed, and check against the final version used.
 
 > ACT is a browser-based assessment platform. Speech was transcribed on the participant's device with OpenAI's Whisper (English models) and scored with rule-based algorithms specific to each test. Acoustic measures of pitch, loudness, voice quality, and timing were calculated from 40 ms frames at 10 ms steps.
 >
-> Vocal affect was estimated with an ensemble of two models trained on 8,441 public clips: 5,891 acted clips from 72 speakers in CREMA-D and 2,550 clips of television dialogue from MELD. The first model fine-tuned layers 5 to 8 of the Whisper small.en encoder. The second fitted logistic regression classifiers to layers 7 and 10 of a frozen WavLM Large model previously tuned on podcast speech. Classes were weighted equally within each dataset. The ensemble was used on computers and the first model alone on mobile devices.
+> Vocal affect was estimated with an ensemble of two models trained on 8,441 public clips: 5,891 acted clips from 72 speakers in CREMA-D and 2,550 clips of television dialogue from MELD. The first model fine-tuned layers 5 to 8 of the Whisper small.en encoder. The second fitted logistic regression classifiers to layers 7 and 10 of a frozen WavLM Large model previously tuned on podcast speech. Classes were weighted equally within each dataset. Both models were then retrained with 5,800 clips of natural speech from CMU-MOSEI and 1,230 clips of improvised speech from EARS. The ensemble was used on computers and the first model alone on mobile devices.
 >
-> On an independent set not used in development (ESD; 10 speakers, 1,715 clips, four emotions), balanced accuracy was 72.0% (95% CI 66.4 to 77.1; chance 25%). On 19 held-out CREMA-D speakers it was 78.1% (95% CI 74.4 to 81.9; six emotions, chance 17%), and on television dialogue it was 34.8% (six emotions, chance 17%). On 765 clips of natural speech from online videos (CMU-MOSEI) it was 25.8% (95% CI 21.6 to 30.3; six emotions, chance 17%). The models have not been validated in people with PTSD, and affect estimates are exploratory.
+> The retrained models were compared with the earlier ones under a rule published in advance. On computers, balanced accuracy on natural speech from online videos (CMU-MOSEI; 1,043 clips, six emotions, chance 17%) was 33.2%, against 22.6% before. On acted speech it was 64.4% on ESD (10 speakers, four emotions, chance 25%), against 72.0%, and 77.2% on 19 held-out CREMA-D speakers (six emotions, chance 17%), against 78.1%. The mean loss on four acted sets, 3.9 points, exceeded the prespecified limit of 3, and the mobile version also missed one criterion. The retrained models were used despite this, a decision made after the results were known, because participants speak freely in this task. The models have not been validated in people with PTSD, and affect estimates are exploratory.
 
 ## 16. Sources
 

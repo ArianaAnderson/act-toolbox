@@ -1,6 +1,6 @@
 # Recognizing emotion from the voice in a web browser: training two small models on public speech and testing them on other recordings
 
-**Draft for Dr. Anderson's review. Not peer reviewed.** Laboratory of Computational Neuropsychology, UCLA. Contact: ariana.anderson.ucla@gmail.com. December 30, 2026. Written with AI assistance (Perplexity). Authorship and author contributions are to be decided.
+**Draft for Dr. Anderson's review. Not peer reviewed.** Laboratory of Computational Neuropsychology, UCLA. Contact: ariana.anderson.ucla@gmail.com. December 31, 2026. Written with AI assistance (Perplexity). Authorship and author contributions are to be decided.
 
 ## Abstract
 
@@ -8,9 +8,9 @@
 
 **Methods.** The emotion model estimates shares of anger, disgust, fear, happiness, neutral, and sadness. It joins a fine-tuned part of Whisper with classifiers on an unchanged part of WavLM, and was trained on 8,441 public clips (CREMA-D and MELD). The arousal model is a logistic regression on seven voice measures, trained on 4,881 CREMA-D clips. We tested the emotion model on 6,358 clips from five public data sets, against the public model ACT used before. We then ran a test, planned in advance, on 1,693 clips of natural speech from YouTube videos (CMU-MOSEI). Intervals allow for clips from one speaker being alike.
 
-**Results.** On ESD, the only one of the five sets not scored during development, balanced accuracy was 72% (95% interval 66 to 77; guessing 25%), 5.5 points above the old model (0.3 to 10.9). The smaller phone version reached 66%, no better than the old model. Accuracy was 71% to 78% on three other acted sets, but 35% on television dialogue (guessing 17%). On natural speech it was 26% (22 to 30; guessing 17%). There, cutting speech into 8-second pieces, as the website does, was no worse than 2.5-second pieces (3.2 points better, 0.3 to 6.3). Retraining with 7,030 clips of natural and improvised speech raised accuracy on new natural speech from 23% to 33%, but lowered it on acted speech by 3.9 points, more than a limit set in advance, so the present models were kept. Confidence ranked answers usefully, but its size did not carry over between sets. The arousal model still ranked clips on three new sets (AUC 0.69 to 0.91), but called nearly all of them high, including 84% to 100% of neutral clips.
+**Results.** On ESD, the only one of the five sets not scored during development, balanced accuracy was 72% (95% interval 66 to 77; guessing 25%), 5.5 points above the old model (0.3 to 10.9). The smaller phone version reached 66%, no better than the old model. Accuracy was 71% to 78% on three other acted sets, but 35% on television dialogue (guessing 17%). On natural speech it was 26% (22 to 30; guessing 17%). There, cutting speech into 8-second pieces, as the website does, was no worse than 2.5-second pieces (3.2 points better, 0.3 to 6.3). Retraining with 7,030 clips of natural and improvised speech raised accuracy on new natural speech from 23% to 33%, but lowered it on acted speech by 3.9 points, more than a limit set in advance. By that rule the retrained models should not have been adopted. The lab overrode it after seeing the results, and the website now uses them. Confidence ranked answers usefully, but its size did not carry over between sets. The arousal model still ranked clips on three new sets (AUC 0.69 to 0.91), but called nearly all of them high, including 84% to 100% of neutral clips.
 
-**Conclusions.** The emotion model is useful for acted speech and weak on natural speech. The arousal score depends on the recording and should be compared only within a person, in the same setting. Neither has been tested in people with PTSD, and neither should guide decisions about a person.
+**Conclusions.** The emotion model is useful for acted speech and weak on natural speech, even after retraining. The arousal score depends on the recording and should be compared only within a person, in the same setting. Neither has been tested in people with PTSD, and neither should guide decisions about a person.
 
 ## 1. Introduction
 
@@ -113,6 +113,8 @@ Silence was not trimmed, noise was not removed, and loudness was not evened out.
 ESD is large, so we used a random sample of about 12% of its English clips.
 
 ## 4. Methods
+
+**Two versions.** Sections 4.1 to 5.7 describe the first version of the emotion model, which the website used on December 30 and early December 31, 2026. The website now uses a retrained version with the same design. Its training, tests, and the decision to use it are in Section 5.8.
 
 **Table 4. The models at a glance**
 
@@ -469,17 +471,17 @@ Over half of happy and sad clips were called neutral, and 20% of happy clips wer
 
 ### 5.8 Retraining with natural speech
 
-We then tried to fix this weakness. The [plan](../voice-sample/affect-training/IMPROVEMENT_PLAN.md), the final tests, and the rule for changing the website were published before training.
+We then tried to fix this weakness. "First version" below means the models described so far. The [plan](../voice-sample/affect-training/IMPROVEMENT_PLAN.md), the final tests, and the rule for changing the website were published before training.
 
 **New training data.** We added 5,800 clips from CMU-MOSEI's own training split and 1,230 pieces of improvised speech from 92 of the 107 speakers in [EARS](https://github.com/facebookresearch/ears_dataset) (Richter et al., 2024). All 817 videos used in Section 5.7 were left out. CREMA-D and MELD stayed in.
 
-**Training.** Part 1 started from the present model. Clips were drawn at random by data set (CREMA-D 25%, MELD 25%, CMU-MOSEI 35%, EARS 15%), then evenly by emotion, for 3,000 steps of 16 clips. Up to 5 seconds of each clip was used, at a random loudness. For CMU-MOSEI, half of the answer was the top emotion, and half was shared among all emotions in proportion to the ratings. Other settings were as in Section 4.1. In Part 2, only the classifiers were fitted again. Choices were made on five development sets: other CMU-MOSEI videos, 15 other EARS speakers, RAVDESS, the JL Corpus, and MELD test clips.
+**Training.** Part 1 started from the first version. Clips were drawn at random by data set (CREMA-D 25%, MELD 25%, CMU-MOSEI 35%, EARS 15%), then evenly by emotion, for 3,000 steps of 16 clips. Up to 5 seconds of each clip was used, at a random loudness. For CMU-MOSEI, half of the answer was the top emotion, and half was shared among all emotions in proportion to the ratings. Other settings were as in Section 4.1. In Part 2, only the classifiers were fitted again. Choices were made on five development sets: other CMU-MOSEI videos, 15 other EARS speakers, RAVDESS, the JL Corpus, and MELD test clips.
 
 **Final tests.** Three sets had never been scored: CMU-MOSEI's own test split without the 817 videos (1,043 clips from 325 videos); English clips from [Emo-Emilia](https://huggingface.co/datasets/ASLP-lab/Emo-Emilia), real-world recordings whose labels were suggested by machine and [checked by at least two experts](https://huggingface.co/datasets/ASLP-lab/Emo-Emilia) (Zhao et al., 2025); and [VocalAffectBench](https://huggingface.co/datasets/besimple-ai/vocal-affect-bench), longer performed clips. Clips labeled surprise were left out. Each was scored once.
 
-**Table 19. Present and retrained models, computer version, balanced accuracy (95% interval)**
+**Table 19. First and retrained models, computer version, balanced accuracy (95% interval)**
 
-| Test | Guessing | Present | Retrained | Change in points (95% interval) |
+| Test | Guessing | First version | Retrained | Change in points (95% interval) |
 |---|---|---|---|---|
 | CMU-MOSEI, natural, 1,043 clips | 17% | 23% (20 to 26) | 33% (29 to 37) | +10.6 (6.6 to 14.3) |
 | Emo-Emilia, real-world, 600 clips | 17% | 47% (43 to 51) | 52% (48 to 55) | +4.8 (1.1 to 8.6) |
@@ -489,9 +491,9 @@ We then tried to fix this weakness. The [plan](../voice-sample/affect-training/I
 | CREMA-D held-out speakers, acted | 17% | 78% (75 to 82) | 77% (74 to 81) | -0.9 (-2.4 to 0.6) |
 | RAVDESS, acted | 17% | 71% (66 to 75) | 69% (64 to 74) | -1.7 (-5.1 to 1.8) |
 
-**Table 20. Present and retrained models, phone version**
+**Table 20. First and retrained models, phone version**
 
-| Test | Guessing | Present | Retrained | Change in points (95% interval) |
+| Test | Guessing | First version | Retrained | Change in points (95% interval) |
 |---|---|---|---|---|
 | CMU-MOSEI, natural, 1,043 clips | 17% | 21% (18 to 24) | 31% (27 to 35) | +9.9 (6.2 to 13.6) |
 | Emo-Emilia, real-world, 600 clips | 17% | 52% (48 to 55) | 50% (46 to 53) | -2.3 (-5.9 to 1.4) |
@@ -511,7 +513,7 @@ Intervals resample whole videos, recordings, or speakers. VocalAffectBench does 
 | 2. Neither of those falls by more than 2 points | **Met** | **Not met:** Emo-Emilia fell 2.3 |
 | 3. The four acted sets fall by 3 points or less on average | **Not met:** they fell 3.9 | **Met:** they fell 2.0 |
 
-**Table 21. Share of each emotion found, present to retrained, computer version**
+**Table 21. Share of each emotion found, first version to retrained, computer version**
 
 | Emotion | CMU-MOSEI | Emo-Emilia | VocalAffectBench | ESD |
 |---|---|---|---|---|
@@ -522,17 +524,26 @@ Intervals resample whole videos, recordings, or speakers. VocalAffectBench does 
 | Neutral | 58% to 37% | 48% to 48% | 50% to 55% | 80% to 77% |
 | Sadness | 27% to 39% | 52% to 62% | 78% to 90% | 62% to 43% |
 
-Natural speech improved because far fewer happy and fearful clips were called neutral. Anger was found less often there, and acted sadness was missed more often. The website keeps the present models. CMU-MOSEI was in both training and testing. It does not name its speakers, so some people may appear in both, and its gain may be somewhat high. Emo-Emilia, which was not used in training, gained less (4.8 points on computers).
+Natural speech improved because far fewer happy and fearful clips were called neutral. Anger was found less often there, and acted sadness was missed more often. CMU-MOSEI was in both training and testing. It does not name its speakers, so some people may appear in both, and its gain may be somewhat high. Emo-Emilia, which was not used in training, gained less (4.8 points on computers).
+
+**The rule was overridden.** Under the published rule, the website should have kept the first version. After seeing these results, the lab chose to use the retrained models anyway, on computers and phones, from December 31, 2026. The Voice Sample asks people to talk freely, and the retrained models did better on natural speech (CMU-MOSEI). This was a judgment made after the results were known, not a finding that they passed. It has costs:
+
+- On acted speech they are less accurate than the first version. On ESD they reached 64% on computers and 62% on phones, no better than the public model ACT used first (66%, Table 11).
+- On phones, the gain on natural speech was seen in CMU-MOSEI but not in Emo-Emilia.
+- They recognized only 37% of neutral clips in CMU-MOSEI, down from 58%, so they more often name an emotion that raters did not.
+- The checks in Sections 5.3 to 5.5 and 5.7 (confidence, speakers and sex, length of speech, and 8-second pieces) were made on the first version and have not been repeated.
 
 ## 6. Discussion
 
-**The emotion model works on acted speech from strangers.** It named about 7 in 10 clips correctly on four acted sets, three of which it did not learn from, and was better than the model it replaced. The fairest test suggests a modest gain rather than the larger ones seen on sets we had looked at during development.
+**The emotion model works on acted speech from strangers.** The first version named about 7 in 10 clips correctly on four acted sets, three of which it did not learn from, and was better than the model it replaced. The fairest test suggests a modest gain rather than the larger ones seen on sets we had looked at during development.
 
-**It is weak on natural speech.** By balanced accuracy it was right about 1 time in 3 on television dialogue and 1 time in 4 on YouTube speech, where guessing gives 1 in 6. Asking someone to describe their day is closest to the YouTube speech, so that is the better guide to what the Voice Sample will deliver. A "neutral" result there is weak evidence that the voice was neutral, because over half of happy and sad clips got the same answer.
+**It is weak on natural speech.** By balanced accuracy the first version was right about 1 time in 3 on television dialogue and 1 time in 4 on YouTube speech, where guessing gives 1 in 6. Asking someone to describe their day is closest to the YouTube speech, so that is the better guide to what the Voice Sample will deliver. The retrained version was right about 1 time in 3 there. It says "neutral" less often, but it also names emotions in speech that raters called neutral.
 
 **The 8-second limit is not the problem.** Shorter pieces did not help. The likelier causes are training on acted and scripted speech, and natural emotion being milder and harder to label from sound alone. Section 5.8 supports the first: training on natural speech raised accuracy on it by about 10 points. It also shows a trade. The same small model lost some skill on acted speech, and at 33% it is still wrong about two times in three.
 
-**The two versions should not be mixed.** Phones lose about 4 to 6 points on new recordings. A change between a visit on a phone and one on a computer could come from the device. ACT stores which version was used.
+**We did not follow our own rule.** The limit on losses was set in advance to guard against choosing by hope. Using the retrained models despite it favors the kind of speech ACT collects, at a known cost on acted speech. Readers should give the decision less weight than a passed test. A new test on untouched data is needed to settle it.
+
+**Computer and phone results should not be mixed.** In the first version, phones lost about 4 to 6 points on new recordings. A change between a visit on a phone and one on a computer could come from the device. ACT stores which version was used.
 
 **Percentages need care.** A high share means the model is surer, but not by a known amount. The best use is to compare a person with themselves, under the same conditions.
 
@@ -542,12 +553,13 @@ Natural speech improved because far fewer happy and fearful clips were called ne
 
 ### 6.1 Limits
 
+- The website uses retrained models that did not pass the rule published for them (Section 5.8).
 - No one with PTSD, or any other patient, was tested.
 - No test was set up to cover phone microphones or home recordings, or used a language other than English. The equipment behind the YouTube videos is unknown.
 - Training clips were short, usually 2 to 4 seconds. The natural-speech test of 8-second pieces used clips with a middle length of 11 seconds, usually one or two pieces, not one-minute recordings.
 - The natural-speech test used part of CMU-MOSEI, had few disgust and fear clips, and had labels shaped by faces and words as well as voice.
 - Labels are what a speaker was asked to show or what raters heard, not what anyone felt.
-- Four of the six emotion test sets were seen during development.
+- In the first tests, four of the six emotion test sets were seen during development.
 - MELD does not name its test speakers, and it shares actors with training.
 - The JL Corpus has 4 speakers and ESD has 10.
 - Race, ethnicity, age, and accent were not examined.

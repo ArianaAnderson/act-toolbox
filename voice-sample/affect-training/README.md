@@ -2,9 +2,11 @@
 
 The Voice Sample test can estimate how much a voice sounds angry, disgusted, afraid, happy, neutral, or sad. Study staff turn it on with a button.
 
-**It is exploratory. It learned from actors and TV scenes, not patients. It is not a measure of PTSD, mood, or stress, and should not guide decisions about a person.**
+**It is exploratory. It learned from actors, TV scenes, and online videos, not patients. It is not a measure of PTSD, mood, or stress, and should not guide decisions about a person.**
 
 **Full research paper:** [text](../../docs/AFFECT_PAPER.md) and [web page](https://arianaanderson.github.io/act-toolbox/affect-paper/).
+
+**Updated December 31, 2026.** The website now uses a retrained version. It did not pass the rule set for it in advance, and the lab chose to use it anyway. See [Retraining](#retraining-with-natural-speech). The training data and results before that section are for the first version.
 
 ## How it works
 
@@ -15,7 +17,7 @@ Two speech models each give their opinion, and the opinions are averaged.
 
 Speech is cut into 8-second pieces, and the results are averaged. Everything runs in the browser. Phones and tablets use only the first model, to save memory, so compare a person's visits only on the same kind of device.
 
-## Training data
+## Training data, first version
 
 8,441 public clips, listed in `training_clips.csv`. No ACT participant data was used, and no recordings are stored here.
 
@@ -24,7 +26,7 @@ Speech is cut into 8-second pieces, and the results are averaged. Everything run
 
 Each emotion in each set had equal weight.
 
-## Results
+## Results, first version
 
 The figures are balanced accuracy: the share of clips named correctly, averaged over emotions. The numbers in brackets are 95% intervals, allowing for clips from the same speaker being alike.
 
@@ -80,9 +82,9 @@ Guessing gives 17%. Eight seconds was no worse than 2.5 (3.2 points better, 95% 
 
 ## Retraining with natural speech
 
-On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of people talking in YouTube videos (CMU-MOSEI) and 1,230 of improvised speech (EARS). The plan and a pass-or-fail rule were published before training. **The retrained models did not pass, so the website still uses the ones described above.**
+On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of people talking in YouTube videos (CMU-MOSEI) and 1,230 of improvised speech (EARS). The plan and a pass-or-fail rule were published before training. **The retrained models did not pass. The lab chose to use them on the website anyway**, on computers and phones, because the Voice Sample asks people to talk freely and they did better on natural speech.
 
-| Test | Guessing | Present | Retrained | Change in points (95% interval) |
+| Test | Guessing | First version | Retrained | Change in points (95% interval) |
 |---|---|---|---|---|
 | CMU-MOSEI, natural, 1,043 clips | 17% | 23% (20 to 26) | 33% (29 to 37) | +10.6 (6.6 to 14.3) |
 | Emo-Emilia, real-world, 600 clips | 17% | 47% (43 to 51) | 52% (48 to 55) | +4.8 (1.1 to 8.6) |
@@ -92,11 +94,11 @@ On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of peo
 | CREMA-D held-out speakers, acted | 17% | 78% (75 to 82) | 77% (74 to 81) | -0.9 (-2.4 to 0.6) |
 | RAVDESS, acted | 17% | 71% (66 to 75) | 69% (64 to 74) | -1.7 (-5.1 to 1.8) |
 
-This table is for computers. Natural speech improved clearly, from 23% to 33%, but the four acted sets fell by 3.9 points on average, and the limit was 3. On phones natural speech also improved (21% to 31%), but Emo-Emilia fell by 2.3 points, and the limit was 2. Every figure and choice is in [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) and [`final_voice.json`](final_voice.json).
+This table is for computers. Natural speech improved clearly, from 23% to 33%, but the four acted sets fell by 3.9 points on average, and the limit was 3. On phones natural speech also improved (21% to 31%), but Emo-Emilia fell by 2.3 points, and the limit was 2. On ESD the retrained models (64% and 62%) are no better than the public model ACT used first (66%). They also call less neutral speech neutral: 37% in CMU-MOSEI, down from 58%. Tests of confidence, sex, and length of speech have not been repeated. Every figure and choice is in [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) and [`final_voice.json`](final_voice.json).
 
 ## Limits
 
-- **It is weak on natural speech.** By balanced accuracy it named about 1 in 3 correctly on TV scenes and 1 in 4 on YouTube speech. A person describing their day is closer to these than to acting.
+- **It is weak on natural speech.** By balanced accuracy it named about 1 in 3 correctly on TV scenes and on YouTube speech. A person describing their day is closer to these than to acting.
 - **It misses much fear**, which matters in a PTSD study: about 4 in 10 CREMA-D clips, and most in TV scenes.
 - It has not been tested in people with PTSD, on phone microphones, or in languages other than English.
 - It always gives an answer, even when unsure. Close percentages mean it is unsure.
@@ -118,8 +120,8 @@ Check these before any use beyond this research, especially commercial use.
 | [ESD](https://huggingface.co/datasets/AbstractTTS/ESD_english) | Not given on this page; [another copy](https://huggingface.co/datasets/jspaulsen/esd) lists CC BY-NC 4.0 | Testing only |
 | [RAVDESS](https://zenodo.org/records/1188976) | CC BY-NC-SA 4.0 | Testing only |
 | [JL Corpus](https://www.kaggle.com/datasets/tli725/jl-corpus) | CC0 | Testing only |
-| [CMU-MOSEI](https://huggingface.co/datasets/cairocode/cmu_mosei_wav) | [Listed as CC BY-NC 4.0](https://audeering.github.io/datasets/datasets/cmu-mosei.html) | Testing. Training of the retrained models only |
-| [EARS](https://github.com/facebookresearch/ears_dataset) | CC BY-NC 4.0 | Training of the retrained models only |
+| [CMU-MOSEI](https://huggingface.co/datasets/cairocode/cmu_mosei_wav) | [Listed as CC BY-NC 4.0](https://audeering.github.io/datasets/datasets/cmu-mosei.html) | Testing. Training of the retrained version, which the website uses |
+| [EARS](https://github.com/facebookresearch/ears_dataset) | CC BY-NC 4.0 | Training of the retrained version, which the website uses |
 | [Emo-Emilia](https://huggingface.co/datasets/ASLP-lab/Emo-Emilia) | CC BY-NC 4.0 | Testing only |
 | [VocalAffectBench](https://huggingface.co/datasets/besimple-ai/vocal-affect-bench) | Its own license, which forbids voice cloning | Testing only |
 

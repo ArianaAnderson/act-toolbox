@@ -26,10 +26,13 @@ const ACT_CONFIG = {
 
   // ACT's own models that estimate emotion from the voice, in voice-sample/.
   // Computers average both, about 200 MB. Phones and tablets use only the first,
-  // about 70 MB, to save memory. Trained on acted and TV speech and not
-  // validated for PTSD, so results are exploratory. If a model is retrained,
-  // give it a new folder, so browsers do not keep using the old one.
-  affectModels: ["affect-models/whisper-v1", "affect-models/wavlm-v1"],
+  // about 70 MB, to save memory. Trained on acted, TV, and natural speech and not
+  // validated for PTSD, so results are exploratory. The v2 models did not pass
+  // the rule published for them; the lab chose to use them anyway, because they
+  // did better on natural speech. See docs/AFFECT_PAPER.md, section 5.8. To go
+  // back, change v2 to v1. If a model is retrained, give it a new folder, so
+  // browsers do not keep using the old one.
+  affectModels: ["affect-models/whisper-v2", "affect-models/wavlm-v2"],
 
   // ACT's own language model that finds emotion in the words of the Voice Sample,
   // in voice-sample/, about 125 MB. If it is retrained, give it a new folder.

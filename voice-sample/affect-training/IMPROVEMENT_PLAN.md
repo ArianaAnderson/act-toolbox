@@ -120,7 +120,7 @@ Recorded before any final test set was scored. Numbers are balanced accuracy, an
 
 ## Results: voice
 
-Scored once, December 31, 2026. **Neither version met all three rules, so the website keeps its present voice models.**
+Scored once, December 31, 2026. **Neither version met all three rules. By the rule, the website should have kept its earlier models. The lab chose to override the rule** (see [below](#override-of-the-rule)). In the tables, "present" means the earlier models.
 
 | Rule | Computers | Phones |
 |---|---|---|
@@ -167,7 +167,11 @@ VocalAffectBench was not part of the rules. It does not name speakers, so its in
 
 The retrained model names far more happiness and fear in natural speech, where the present one said "neutral" too often. It finds less anger there, and less sadness in acted speech.
 
-The retrained models are stored in `../affect-models/whisper-v2` and `wavlm-v2` for research. The website does not load them. They should not be adjusted and scored again on these same final sets: a new attempt needs new test data.
+The retrained models are stored in `../affect-models/whisper-v2` and `wavlm-v2`. They should not be adjusted and scored again on these same final sets: a new attempt needs new test data.
+
+### Override of the rule
+
+Decided December 31, 2026, **after** the results above were known. The website uses the retrained voice models on computers and phones even though they did not pass. The Voice Sample asks people to talk freely, and these models did better on natural speech (CMU-MOSEI). The rule and results above are unchanged. The costs are listed in section 5.8 of the [paper](../../docs/AFFECT_PAPER.md).
 
 ## Results: words
 

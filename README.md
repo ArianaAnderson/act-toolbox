@@ -154,7 +154,7 @@ How the voice arousal model was made, run by hand on a computer:
    CREMA-D recordings --> voice-sample/arousal-model/ --> assets/arousal-model.js
 
 How the emotion models were made, run by hand on a computer:
-   CREMA-D and MELD recordings --> voice-sample/affect-training/ --> voice-sample/affect-models/
+   Public recordings of speech --> voice-sample/affect-training/ --> voice-sample/affect-models/
 
 Original method, separate from the website, run by hand on a computer:
    WAV recording --> animal-naming/scoring/Animals_11_28_22.py --> score text file
@@ -323,10 +323,10 @@ Computers average both parts. Phones and tablets use only the first. These files
 
 | File | Purpose |
 |---|---|
-| `whisper-v1/onnx/model_quantized.onnx` | First part, 65 MB: fine-tuned from OpenAI's Whisper. |
-| `wavlm-v1/onnx/model_quantized.onnx` | Second part, from the 3loi team's WavLM model. The steps only. |
-| `wavlm-v1/onnx/model_quantized.onnx_data`, `..._data_1` | The second part's numbers, 140 MB, in two files because GitHub allows 100 MB each. |
-| `whisper-v2/`, `wavlm-v2/` | Retrained with natural speech, December 31, 2026. **Not used by the website:** they did not pass our published rule. Kept for research. |
+| `whisper-v2/onnx/model_quantized.onnx` | **Used by the website.** First part, 65 MB: fine-tuned from OpenAI's Whisper, then retrained with natural speech. |
+| `wavlm-v2/onnx/model_quantized.onnx` | **Used by the website.** Second part, from the 3loi team's WavLM model. The steps only. |
+| `wavlm-v2/onnx/model_quantized.onnx_data`, `..._data_1` | The second part's numbers, 140 MB, in two files because GitHub allows 100 MB each. |
+| `whisper-v1/`, `wavlm-v1/` | The first version, used until December 31, 2026. Kept for comparison, and to go back to. The v2 models did not pass our published rule; the lab chose to use them anyway. See section 5.8 of `docs/AFFECT_PAPER.md`. |
 | `config.json` in each folder | Names of the six emotions, in order, and how many data files to load. |
 | `preprocessor_config.json` in each folder | Sound settings: 16,000 samples a second, no volume change. |
 
@@ -361,7 +361,7 @@ The website does not use these files.
 | `choose_second.py` | Retraining, step 6. Trains the second part and compares settings. |
 | `export_v2.py` | Retraining, step 7. Packages both parts. |
 | `final_voice.py` | Retraining, step 8. Scores the final tests once and applies the published rule. |
-| `final_voice.json` | Results of step 8. The retrained models did not pass, so the website does not use them. |
+| `final_voice.json` | Results of step 8. The retrained models did not pass. The lab chose to use them anyway. |
 | `check_natural_speech.py` | Tests the website's 8-second pieces on people speaking freely. The plan is at the top, written before scoring. One check added afterward is marked. |
 | `natural_speech.json` | Results of that test. Totals only, no video names. |
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |

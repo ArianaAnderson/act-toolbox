@@ -126,7 +126,7 @@ Subscales. None of them change the Animals Score. The `overlap_` columns and the
 | `words_happiness_pct`, `words_sadness_pct`, `words_anger_pct`, `words_fear_pct`, `words_disgust_pct`, `words_surprise_pct`, `words_neutral_pct` | Emotion in **what was said**, from the transcript. They add to 100. Blank if there were fewer than five words or it failed. Exploratory. Method and accuracy: [`word-emotion/README.md`](../voice-sample/word-emotion/README.md) |
 | `words_emotion_model` | Language model used for those columns. `word-models/words-v2` from December 31, 2026; before that, a public model whose name includes `go_emotions`. **Do not compare percentages between the two** |
 | `affect_estimate` | Emotion in **how it sounded**: percentages for each. Filled only if staff press the button. Exploratory; **not a measure of PTSD or mood**. Method and accuracy: [`affect-training/README.md`](../voice-sample/affect-training/README.md) |
-| `affect_model` | Models used. Computers average two, and phones use one, so compare only rows with the same value. Rows from before December 30, 2026 name an older, less accurate model |
+| `affect_model` | Models used. Computers average two, and phones use one, so compare only rows with the same value. Names ending in `v2` are the retrained models, used from December 31, 2026; `v1` is the version before. Rows from before December 30, 2026 name an older public model |
 
 ## Spoken tasks
 
