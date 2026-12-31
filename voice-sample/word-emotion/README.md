@@ -59,6 +59,10 @@ Share of each emotion found, old model to new:
 
 Full figures: `final_words.json`.
 
+## Tested and not used: YouTube text rated good or bad
+
+We trained the model again with YouTube comments rated good or bad, and again with spoken YouTube opinions rated good or bad. Both got better at good or bad, but neither named emotions better. The average change on the three deciding sets was -0.9 (-1.9 to 0.1) points with comments and -0.6 (-1.5 to 0.4) with spoken opinions. **The website model did not change.** Plan and full results: [`YOUTUBE_PLAN.md`](YOUTUBE_PLAN.md).
+
 ## Limits
 
 - Not tested on ACT participants, people with PTSD, or one-minute speech samples.
@@ -76,6 +80,17 @@ python3 train_words.py work w1 --frozen 6
 python3 export_words.py work/w1 work/words-w1
 python3 compare_words.py work dev work/words-w1     # as often as you like
 python3 compare_words.py work test work/words-w1 80 # once only
+```
+
+The YouTube test, after the steps above:
+
+```bash
+python3 get_youtube.py work
+python3 train_words_youtube.py work yt-comments comments
+python3 train_words_youtube.py work yt-spoken spoken
+python3 export_words.py work/yt-comments work/words-yt-comments
+python3 export_words.py work/yt-spoken work/words-yt-spoken
+python3 compare_youtube.py work                     # once only
 ```
 
 `work` must also hold the starting model; the top of each script explains. To try the model in a browser: `node checks/words.mjs`.

@@ -134,6 +134,11 @@ All training was done in a **temporary cloud workspace** on December 30 and 31, 
 | Train the alternative (not used) | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words.py /home/user/workspace/v2 w2 --frozen 6 --steps 2500 --shares envent=.25,empathetic=.15,mosei=.35,goemotions=.1,meld=.15` | `v2/w2/, v2/w2.log` |
 | Package for the website | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 export_words.py /home/user/workspace/v2/w1 /home/user/workspace/v2/words-w1` | `act/voice-sample/word-models/words-v2/ (copied there)` |
 | Score the final tests | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 compare_words.py /home/user/workspace/v2 test /home/user/workspace/v2/words-w1 80` | `act/voice-sample/word-emotion/final_words.json` |
+| Later test: collect YouTube text | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 get_youtube.py /home/user/workspace/v2` | `v2/youtube.csv` |
+| Later test: add comments | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words_youtube.py /home/user/workspace/v2 yt-comments comments` | `v2/yt-comments/` |
+| Later test: add spoken opinions | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words_youtube.py /home/user/workspace/v2 yt-spoken spoken` | `v2/yt-spoken/` |
+| Later test: package both | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 export_words.py /home/user/workspace/v2/yt-comments /home/user/workspace/v2/words-yt-comments (and the same for yt-spoken)` | `v2/words-yt-comments/, v2/words-yt-spoken/` |
+| Later test: score | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 compare_youtube.py /home/user/workspace/v2` | `act/voice-sample/word-emotion/youtube_final.json` |
 
 **Data folders**
 

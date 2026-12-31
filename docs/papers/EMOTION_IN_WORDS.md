@@ -174,6 +174,13 @@ None. All features are used.
 
 Two training plans were compared on development data (Supplementary Table 3). The shorter was chosen. Text length on the website was also chosen there.
 
+**A later test: text rated good or bad.** After the model was chosen and tested, we asked whether YouTube text rated good or bad would improve it. The [plan and rule](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/word-emotion/YOUTUBE_PLAN.md) were published before this training. Two more models were trained the same way for 1,875 steps, with 20% of texts drawn from one added source:
+
+- **Comments:** 60,000 [comments under YouTube videos](https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment), rated mostly by an AI (Gemini).
+- **Spoken:** 9,329 [CMU-MOSEI](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) transcripts, rated by three people.
+
+Good was matched to happiness; bad to anger, disgust, fear, and sadness together; neither to neutral and surprise together. To replace the present model, the one that did better on development data needed an average gain on the three deciding sets with a 95% interval above 0, and no fall over 2 points on any of the five sets. Good or bad was also tested on [CMU-MOSI](https://audeering.github.io/audbcards/audb-public/cmu-mosi.html) movie reviews, never used in training.
+
 ### 4.11 Uneven emotions
 
 Texts were drawn by source (crowd-enVENT 25%, CMU-MOSEI 25%, EmpatheticDialogues 20%, GoEmotions 15%, MELD 15%). Within a source, rare emotions were drawn more often, with a balance setting of 0.75 (0 keeps the natural numbers; 1 makes them even). No text was altered or invented.
@@ -361,6 +368,10 @@ BRIGHTER and ISEAR came from sources not used in training, and both improved cle
 | Time for a passage of 110 word pieces | 0.04 s |
 | Memory in use; time in a browser | Not measured |
 
+### 5.11 Adding text rated good or bad
+
+**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was -0.9 points (-1.9 to 0.1) with comments, the one chosen on development data, and -0.6 points (-1.5 to 0.4) with spoken opinions. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was 13.1 points (Supplementary Tables 5 and 6).
+
 ## 6. Discussion
 
 ### 6.1 Main findings
@@ -372,6 +383,8 @@ Further training raised balanced accuracy by 10 to 35 points on four of five set
 - Raters watched the video, so a face or tone may have set the label.
 - Much ordinary talk has no clear emotion in its words.
 - In crowd-enVENT and ISEAR, people were asked to describe an emotional event, so the words name or imply it.
+
+Ratings of good or bad did not help. They made the model better at good or bad, but not at telling one emotion from another. One likely reason is that a bad rating fits anger, disgust, fear, and sadness equally. We did not test this.
 
 ### 6.3 Comparison with earlier work
 
@@ -389,7 +402,7 @@ Exploratory description of what people talk about, in groups, beside the voice r
 
 ### 6.6 Strengths
 
-- Rules published first, tests scored once, and all rules met.
+- Rules published first, the main test scored once, and all its rules met.
 - Two test sources never used in training.
 - Two sets have labels from the writers themselves.
 - Runs on the participant's device.
@@ -404,7 +417,8 @@ Exploratory description of what people talk about, in groups, beside the voice r
 6. Our emotion groups are broad.
 7. No results by age, sex, race, or dialect. Bias against some groups is possible and unmeasured.
 8. English only. Sarcasm and understatement are often missed.
-9. One training run.
+9. One training run for each model.
+10. The test of good or bad ratings used the five test sets a second time, and the comment ratings came mostly from an AI.
 
 ### 6.8 Next steps
 
@@ -454,6 +468,24 @@ Not used: librosa, openSMILE, Praat, webrtcvad, noisereduce, audiomentations, im
 
 **Supplementary Table 4. Sensitivity.** See Section 5.8. Development scores of w1 by source: EmpatheticDialogues 0.766, crowd-enVENT 0.729, GoEmotions 0.639, MELD 0.414, CMU-MOSEI 0.330.
 
+**Supplementary Table 5. Naming emotions after adding text rated good or bad (balanced accuracy)**
+
+| Test text | Number | Present model | Comments added: change in points (95% interval) | Spoken added: change in points (95% interval) |
+|---|---|---|---|---|
+| crowd-enVENT, life events | 1,042 | 70.6% | -0.3 (-2.0 to 1.4) | -0.5 (-2.1 to 1.2) |
+| CMU-MOSEI, speech transcripts | 1,602 | 25.8% | -0.4 (-2.0 to 1.4) | -0.3 (-2.1 to 1.3) |
+| BRIGHTER, social media | 1,382 | 51.1% | -2.0 (-3.9 to -0.3) | -0.9 (-2.7 to 0.7) |
+| ISEAR, life events | 5,182 | 69.4% | -1.2 (-1.9 to -0.5) | -0.9 (-1.5 to -0.2) |
+| MELD, TV lines | 2,610 | 41.9% | -1.3 (-3.1 to 0.4) | +0.2 (-1.3 to 1.8) |
+
+**Supplementary Table 6. Telling good from bad, leaving out texts rated neither (guessing is 50%)**
+
+| Test text | Number | Present model | Comments added: change in points (95% interval) | Spoken added: change in points (95% interval) |
+|---|---|---|---|---|
+| YouTube comments | 1,978 | 79.0% | +1.7 (0.6 to 2.9) | +1.3 (0.3 to 2.2) |
+| CMU-MOSEI, spoken opinions | 1,108 | 72.8% | +3.0 (1.5 to 4.5) | +13.1 (10.8 to 15.1) |
+| CMU-MOSI, spoken movie reviews | 1,828 | 77.9% | +1.4 (0.4 to 2.4) | +2.6 (1.4 to 3.7) |
+
 ## Getting the exact model, and retraining it
 
 **To have exactly this model, download it.** This checks each file's SHA-256 fingerprint. We ran it on December 31, 2026, and all 28 files were exact. No password is needed.
@@ -490,6 +522,11 @@ All training was done in a **temporary cloud workspace** on December 30 and 31, 
 | Train the alternative (not used) | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words.py /home/user/workspace/v2 w2 --frozen 6 --steps 2500 --shares envent=.25,empathetic=.15,mosei=.35,goemotions=.1,meld=.15` | `v2/w2/, v2/w2.log` |
 | Package for the website | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 export_words.py /home/user/workspace/v2/w1 /home/user/workspace/v2/words-w1` | `act/voice-sample/word-models/words-v2/ (copied there)` |
 | Score the final tests | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 compare_words.py /home/user/workspace/v2 test /home/user/workspace/v2/words-w1 80` | `act/voice-sample/word-emotion/final_words.json` |
+| Later test: collect YouTube text | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 get_youtube.py /home/user/workspace/v2` | `v2/youtube.csv` |
+| Later test: add comments | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words_youtube.py /home/user/workspace/v2 yt-comments comments` | `v2/yt-comments/` |
+| Later test: add spoken opinions | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words_youtube.py /home/user/workspace/v2 yt-spoken spoken` | `v2/yt-spoken/` |
+| Later test: package both | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 export_words.py /home/user/workspace/v2/yt-comments /home/user/workspace/v2/words-yt-comments (and the same for yt-spoken)` | `v2/words-yt-comments/, v2/words-yt-spoken/` |
+| Later test: score | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 compare_youtube.py /home/user/workspace/v2` | `act/voice-sample/word-emotion/youtube_final.json` |
 
 **Data folders**
 

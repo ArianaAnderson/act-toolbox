@@ -168,7 +168,12 @@ STEPS = {   # model: (what, pwd, command, writes)
         ("Train", WE, f"python3 train_words.py {WS}/v2 w1 --frozen 6", "v2/w1/, v2/q1.log"),
         ("Train the alternative (not used)", WE, f"python3 train_words.py {WS}/v2 w2 --frozen 6 --steps 2500 --shares envent=.25,empathetic=.15,mosei=.35,goemotions=.1,meld=.15", "v2/w2/, v2/w2.log"),
         ("Package for the website", WE, f"python3 export_words.py {WS}/v2/w1 {WS}/v2/words-w1", "act/voice-sample/word-models/words-v2/ (copied there)"),
-        ("Score the final tests", WE, f"python3 compare_words.py {WS}/v2 test {WS}/v2/words-w1 80", "act/voice-sample/word-emotion/final_words.json")]}
+        ("Score the final tests", WE, f"python3 compare_words.py {WS}/v2 test {WS}/v2/words-w1 80", "act/voice-sample/word-emotion/final_words.json"),
+        ("Later test: collect YouTube text", WE, f"python3 get_youtube.py {WS}/v2", "v2/youtube.csv"),
+        ("Later test: add comments", WE, f"python3 train_words_youtube.py {WS}/v2 yt-comments comments", "v2/yt-comments/"),
+        ("Later test: add spoken opinions", WE, f"python3 train_words_youtube.py {WS}/v2 yt-spoken spoken", "v2/yt-spoken/"),
+        ("Later test: package both", WE, f"python3 export_words.py {WS}/v2/yt-comments {WS}/v2/words-yt-comments (and the same for yt-spoken)", "v2/words-yt-comments/, v2/words-yt-spoken/"),
+        ("Later test: score", WE, f"python3 compare_youtube.py {WS}/v2", "act/voice-sample/word-emotion/youtube_final.json")]}
 FOLDERS = {   # path under the workspace: (what is there, models that use it, where to get it now)
     "crema/wav": ("CREMA-D, 7,442 WAV files, 16,000 Hz", "whisper wavlm arousal", "[CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D)"),
     "crema/demo.csv": ("CREMA-D actor age, sex, race, ethnicity", "arousal whisper wavlm", "Same"),

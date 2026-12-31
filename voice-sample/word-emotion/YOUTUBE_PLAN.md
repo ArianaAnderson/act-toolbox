@@ -51,3 +51,41 @@ The extra 375 steps mean each model still sees about the same amount of emotion-
 - The five emotion sets were already scored once for the present model. This is a second use of them, so they are no longer untouched.
 - Each model is trained once. The intervals do not cover chance differences between training runs.
 - Comment ratings came mostly from an AI, so agreement with them is not proof of being right.
+
+## Results
+
+Added December 31, 2026, after one scoring. Full figures: [`youtube_final.json`](youtube_final.json).
+
+**The present model stays.** Neither new model named emotions better.
+
+- **Chosen on development texts:** `comments`, 0.573, against 0.567 for `spoken`. The present model scored 0.576.
+- **Rule 1, average gain on the three deciding sets, in points (95% interval):** not met. `comments` -0.9 (-1.9 to 0.1); `spoken` -0.6 (-1.5 to 0.4).
+- **Rule 2, no fall over 2 points:** met by both. The largest fall was 2.0 points, for `comments` on BRIGHTER.
+
+Naming the emotion, balanced accuracy, with changes in points:
+
+| Test text | Number | Present model | Comments added: change (95% interval) | Spoken added: change (95% interval) |
+|---|---|---|---|---|
+| crowd-enVENT, life events | 1,042 | 70.6% | -0.3 (-2.0 to 1.4) | -0.5 (-2.1 to 1.2) |
+| CMU-MOSEI, speech transcripts | 1,602 | 25.8% | -0.4 (-2.0 to 1.4) | -0.3 (-2.1 to 1.3) |
+| BRIGHTER, social media | 1,382 | 51.1% | -2.0 (-3.9 to -0.3) | -0.9 (-2.7 to 0.7) |
+| ISEAR, life events | 5,182 | 69.4% | -1.2 (-1.9 to -0.5) | -0.9 (-1.5 to -0.2) |
+| MELD, TV lines | 2,610 | 41.9% | -1.3 (-3.1 to 0.4) | +0.2 (-1.3 to 1.8) |
+
+Good or bad only, leaving out texts rated neither (guessing is 50%):
+
+| Test text | Number | Present model | Comments added: change (95% interval) | Spoken added: change (95% interval) |
+|---|---|---|---|---|
+| YouTube comments | 1,978 | 79.0% | +1.7 (0.6 to 2.9) | +1.3 (0.3 to 2.2) |
+| CMU-MOSEI, spoken opinions | 1,108 | 72.8% | +3.0 (1.5 to 4.5) | +13.1 (10.8 to 15.1) |
+| CMU-MOSI, spoken movie reviews | 1,828 | 77.9% | +1.4 (0.4 to 2.4) | +2.6 (1.4 to 3.7) |
+
+Good, bad, or neither (guessing is 33%):
+
+| Test text | Number | Present model | Comments added: change (95% interval) | Spoken added: change (95% interval) |
+|---|---|---|---|---|
+| YouTube comments | 3,000 | 60.4% | +3.0 (1.9 to 4.1) | +0.3 (-0.6 to 1.2) |
+| CMU-MOSEI, spoken opinions | 1,506 | 52.6% | +2.9 (1.1 to 4.8) | +14.1 (11.8 to 16.4) |
+| CMU-MOSI, spoken movie reviews | 1,924 | 59.6% | +1.8 (-0.8 to 4.2) | +3.8 (0.9 to 6.7) |
+
+**What this means.** Learning from ratings made the model better at telling good from bad, most of all for `spoken` on text from its own source. It did not help it tell one emotion from another. A likely reason is that "bad" covers anger, disgust, fear, and sadness alike, so a rating does not say which. This was not tested.

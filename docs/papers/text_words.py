@@ -12,6 +12,13 @@ def build():
     order = [f"{k} train" for k in ("envent", "empathetic", "mosei", "goemotions", "meld")] + ["envent test", "mosei test", "brighter test", "isear check", "meld check"]
     who = {"envent": "writers", "empathetic": "writers", "mosei": "videos", "meld": "conversations"}
     part = lambda k: "Training" if k.endswith("train") else "Test"
+    # The later test of adding YouTube text rated good or bad
+    y = json.loads((ROOT / "voice-sample/word-emotion/youtube_final.json").read_text())
+    change = lambda r, m: f"{r[m]['gain'] * 100:+.1f} ({span(r[m]['gain_95'])})"
+    mean = lambda m: f"{y['rule'][m]['mean_gain'] * 100:+.1f} points ({span(y['rule'][m]['mean_gain_95'])})"
+    rated = {"comments": "YouTube comments", "spoken": "CMU-MOSEI, spoken opinions", "reviews": "CMU-MOSI, spoken movie reviews"}
+    rows = lambda part, names: [[names[k], f"{r['texts']:,}", pc(r["present"]["balanced_accuracy"]), change(r, "comments"), change(r, "spoken")] for k, r in part.items()]
+    heads = ["Test text", "Number", "Present model", "Comments added: change in points (95% interval)", "Spoken added: change in points (95% interval)"]
     write("EMOTION_IN_WORDS.md", "Naming Emotion in What Was Said with a Retrained RoBERTa Model: Development and Testing", [
 f"""## 2. Abstract
 
@@ -121,6 +128,13 @@ None. All features are used.
 
 Two training plans were compared on development data (Supplementary Table 3). The shorter was chosen. Text length on the website was also chosen there.
 
+**A later test: text rated good or bad.** After the model was chosen and tested, we asked whether YouTube text rated good or bad would improve it. The [plan and rule](""" + REPO + """voice-sample/word-emotion/YOUTUBE_PLAN.md) were published before this training. Two more models were trained the same way for 1,875 steps, with 20% of texts drawn from one added source:
+
+- **Comments:** 60,000 [comments under YouTube videos](https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment), rated mostly by an AI (Gemini).
+- **Spoken:** 9,329 [CMU-MOSEI](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) transcripts, rated by three people.
+
+Good was matched to happiness; bad to anger, disgust, fear, and sadness together; neither to neutral and surprise together. To replace the present model, the one that did better on development data needed an average gain on the three deciding sets with a 95% interval above 0, and no fall over 2 points on any of the five sets. Good or bad was also tested on [CMU-MOSI](https://audeering.github.io/audbcards/audb-public/cmu-mosi.html) movie reviews, never used in training.
+
 ### 4.11 Uneven emotions
 
 Texts were drawn by source (crowd-enVENT 25%, CMU-MOSEI 25%, EmpatheticDialogues 20%, GoEmotions 15%, MELD 15%). Within a source, rare emotions were drawn more often, with a balance setting of 0.75 (0 keeps the natural numbers; 1 makes them even). No text was altered or invented.
@@ -216,7 +230,11 @@ BRIGHTER and ISEAR came from sources not used in training, and both improved cle
 | Size of the 8-bit version | {s['megabytes']} MB |
 | Time to load, on the training computer | {s['load_seconds']} s |
 | Time for a passage of 110 word pieces | {s['seconds_for_one_piece_median']} s |
-| Memory in use; time in a browser | Not measured |""",
+| Memory in use; time in a browser | Not measured |
+
+### 5.11 Adding text rated good or bad
+
+**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was {mean('comments')} with comments, the one chosen on development data, and {mean('spoken')} with spoken opinions. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was {y['good_or_bad']['spoken']['spoken']['gain'] * 100:.1f} points (Supplementary Tables 5 and 6).""",
 f"""## 6. Discussion
 
 ### 6.1 Main findings
@@ -228,6 +246,8 @@ Further training raised balanced accuracy by 10 to 35 points on four of five set
 - Raters watched the video, so a face or tone may have set the label.
 - Much ordinary talk has no clear emotion in its words.
 - In crowd-enVENT and ISEAR, people were asked to describe an emotional event, so the words name or imply it.
+
+Ratings of good or bad did not help. They made the model better at good or bad, but not at telling one emotion from another. One likely reason is that a bad rating fits anger, disgust, fear, and sadness equally. We did not test this.
 
 ### 6.3 Comparison with earlier work
 
@@ -245,7 +265,7 @@ Exploratory description of what people talk about, in groups, beside the voice r
 
 ### 6.6 Strengths
 
-- Rules published first, tests scored once, and all rules met.
+- Rules published first, the main test scored once, and all its rules met.
 - Two test sources never used in training.
 - Two sets have labels from the writers themselves.
 - Runs on the participant's device.
@@ -260,7 +280,8 @@ Exploratory description of what people talk about, in groups, beside the voice r
 6. Our emotion groups are broad.
 7. No results by age, sex, race, or dialect. Bias against some groups is possible and unmeasured.
 8. English only. Sarcasm and understatement are often missed.
-9. One training run.
+9. One training run for each model.
+10. The test of good or bad ratings used the five test sets a second time, and the comment ratings came mostly from an AI.
 
 ### 6.8 Next steps
 
@@ -273,5 +294,5 @@ Exploratory description of what people talk about, in groups, beside the voice r
 
 A small retrained language model names emotion well in descriptions of emotional events and poorly in transcripts of ordinary speech. In a Voice Sample its answer is a rough description of the words, not a measure of mood.""",
 "## Supplementary tables\n\n" + PACKAGES + "\n\n**Supplementary Table 2. Full feature list.** 768 unnamed values from the first position of the last layer.\n\n" + table("Supplementary Table 3. Settings tried", ["Plan", "Steps", "Shares: crowd-enVENT / EmpatheticDialogues / CMU-MOSEI / GoEmotions / MELD", "Average development score"], [
-    ["**w1, chosen**", "1,500", "25 / 20 / 25 / 15 / 15", "0.576"], ["w2", "2,500", "25 / 15 / 35 / 10 / 15", "0.575"]]) + "\n\n**Supplementary Table 4. Sensitivity.** See Section 5.8. Development scores of w1 by source: EmpatheticDialogues 0.766, crowd-enVENT 0.729, GoEmotions 0.639, MELD 0.414, CMU-MOSEI 0.330.",
+    ["**w1, chosen**", "1,500", "25 / 20 / 25 / 15 / 15", "0.576"], ["w2", "2,500", "25 / 15 / 35 / 10 / 15", "0.575"]]) + "\n\n**Supplementary Table 4. Sensitivity.** See Section 5.8. Development scores of w1 by source: EmpatheticDialogues 0.766, crowd-enVENT 0.729, GoEmotions 0.639, MELD 0.414, CMU-MOSEI 0.330.\n\n" + table("Supplementary Table 5. Naming emotions after adding text rated good or bad (balanced accuracy)", heads, rows(y["emotions"], TEXTS)) + "\n\n" + table("Supplementary Table 6. Telling good from bad, leaving out texts rated neither (guessing is 50%)", heads, rows(y["good_or_bad"], rated)),
 closing("words", "barrett brighter collins demszky envent poria rashkin zadeh antoniou wu".split())])

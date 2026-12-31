@@ -300,6 +300,7 @@ The website does not use these files. It uses the model in `word-models/` and th
 | `get_youtube.py` | YouTube test, step 1. Collects rated comments, spoken passages, and movie reviews. |
 | `train_words_youtube.py` | YouTube test, step 2. Trains the model again with one of them added. |
 | `compare_youtube.py` | YouTube test, step 3. Compares the new models with the present one and applies the rule. |
+| `youtube_final.json` | Results of the YouTube test. Neither new model is used. |
 
 ### `voice-sample/word-models/words-v2/`: the words model
 
