@@ -5,6 +5,7 @@ Changes that affect what participants see or how scores compare. For every chang
 ## December 31, 2026
 
 **Added**
+- Five pictures of where files come from, each step to a score, and where data goes, in `docs/DIAGRAMS.md`.
 - A full paper for each of the four speech models, in `docs/papers/`. All are drafts.
 - `reproduce/`, a separate codebase to download the exact models or retrain them, with every working folder and data location in `PATHS.md`.
 - A release, `model-checkpoints-v2`, with the full-precision models.

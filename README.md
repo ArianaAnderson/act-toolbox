@@ -76,6 +76,12 @@ flowchart TD
 
 The same map as a picture: [`docs/workflow-map.png`](docs/workflow-map.png).
 
+**Where files come from and where data goes:** five pictures in [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md). Two are here.
+
+![Where every website file comes from](docs/diagrams/1-where-files-come-from.png)
+
+![Where participant data goes](docs/diagrams/4-where-data-goes.png)
+
 **Does someone have to start the participant off?** No. The tests exist only as web pages, so the person must open the website, but staff do not need to be there.
 
 - Send the [Tests page](https://arianaanderson.github.io/act-toolbox/tests/) for the full menu, or a link to one test, such as `https://arianaanderson.github.io/act-toolbox/tests/?next=digit-span`. The link asks for the ID and visit, then opens that test. The last word is the test's key in `tests/tests.js`.
@@ -510,6 +516,13 @@ These take every test in a real browser and compare the scores with the right an
 | `MILITARY_MEASURES.md` | Which assessments Creative Forces programs use, what was added, how each is scored, and what was left out. |
 | `workflow-map.png` | Picture of the workflow map at the top of this file. |
 | `workflow-map.mjs` | Draws that picture from the map in this file. |
+| `DIAGRAMS.md` | Page showing the five pictures below, with the code each was read from. |
+| `diagrams.mjs` | Draws those five pictures. |
+| `diagrams/1-where-files-come-from.png` | Every file the website loads, and who supplies it. |
+| `diagrams/2-start-to-final-score.png` | Each step and file from opening the website to the score. |
+| `diagrams/3-voice-sample-detail.png` | Which model does what in the Voice Sample. |
+| `diagrams/4-where-data-goes.png` | Where answers, scores, transcripts, and recordings are kept or sent. |
+| `diagrams/5-how-your-models-got-here.png` | From public data, through training, to the website. |
 | `TEST_IDEAS.md` | Tests to consider adding. |
 | `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
 | `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
