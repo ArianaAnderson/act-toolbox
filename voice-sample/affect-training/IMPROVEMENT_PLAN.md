@@ -110,6 +110,14 @@ Recorded before any final test set was scored. Numbers are balanced accuracy, an
 | New, passages up to 40 words | 76% | 72% | 67% | 42% | 32% | 58% |
 | **New, passages up to 80 words (chosen)** | 77% | 73% | 67% | 41% | 33% | 58% |
 
+**Words, which version** (`train_words.py`). A second version trained longer (2,500 steps instead of 1,500), with other shares of each source. Both were packaged and read in passages up to 80 words. The first was kept, before any final words test was scored:
+
+| Version | Empathetic | crowd-enVENT | GoEmotions | MELD | CMU-MOSEI | Average |
+|---|---|---|---|---|---|---|
+| Present | 39% | 46% | 57% | 26% | 23% | 38.2% |
+| **First version (chosen)** | 77% | 73% | 67% | 41% | 33% | 58.1% |
+| Second version | 77% | 73% | 64% | 42% | 32% | 57.5% |
+
 ## Results: voice
 
 Scored once, December 31, 2026. **Neither version met all three rules, so the website keeps its present voice models.**
