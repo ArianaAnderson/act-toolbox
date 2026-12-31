@@ -336,6 +336,7 @@ The website does not use these files.
 | `clip_lengths.py` | Paper, step 3. Measures how long every training and test clip was. |
 | `clip_lengths.json` | Lengths written by step 3. |
 | `paper_example.py` | Paper, step 4. Draws one sentence as a sound wave and as the spectrogram the model is given. |
+| `IMPROVEMENT_PLAN.md` | Plan for retraining the voice and word emotion models, written before any training. |
 | `check_natural_speech.py` | Tests the website's 8-second pieces on people speaking freely. The plan is at the top, written before scoring. One check added afterward is marked. |
 | `natural_speech.json` | Results of that test. Totals only, no video names. |
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |
