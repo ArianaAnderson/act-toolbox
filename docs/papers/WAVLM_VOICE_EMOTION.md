@@ -449,7 +449,7 @@ Research on how a voice sample sounds, beside other measures, once checked in th
 
 1. Labels are portrayed or perceived emotion, not felt emotion.
 2. Alone or joined, it is wrong about two times in three on natural speech.
-3. The model did not meet the published rule. **The lab chose to use it after seeing the results.** The reason given is that the Voice Sample is free speech, and the retrained models did better on natural speech.
+3. The model did not meet the published rule. **The lab chose to use it after seeing the results.** The lab prefers models that do better on natural speech, and the retrained models did.
 4. Four of the seven test sets were seen during development or used to make choices. Only CMU-MOSEI, Emo-Emilia, and VocalAffectBench were fully new. ESD had been scored for the first version.
 5. CMU-MOSEI is in both training and testing, by different videos but perhaps some of the same people.
 6. Several sets have few speakers. The JL Corpus has 4, so its group differences say little.
@@ -601,7 +601,7 @@ This paper follows the headings of the outline supplied by Dr. Anderson, and dra
 
 ## Funding, authorship, and interests
 
-ACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Authors, contributions, and competing interests: to be completed.** Written with AI assistance (Perplexity). Draft, not peer reviewed.
+ACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Authors: to be determined.** Contributions and competing interests: to be completed. Written with AI assistance (Perplexity). Draft, not peer reviewed.
 
 ## References
 

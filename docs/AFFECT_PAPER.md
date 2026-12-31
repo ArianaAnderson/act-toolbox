@@ -1,6 +1,6 @@
 # Recognizing emotion from the voice in a web browser: training two small models on public speech and testing them on other recordings
 
-**Draft for Dr. Anderson's review. Not peer reviewed.** Laboratory of Computational Neuropsychology, UCLA. Contact: ariana.anderson.ucla@gmail.com. December 31, 2026. Written with AI assistance (Perplexity). Authorship and author contributions are to be decided.
+**Draft for Dr. Anderson's review. Not peer reviewed.** Laboratory of Computational Neuropsychology, UCLA. Contact: ariana.anderson.ucla@gmail.com. December 31, 2026. Written with AI assistance (Perplexity). Authors: to be determined.
 
 ## Abstract
 
@@ -526,7 +526,7 @@ Intervals resample whole videos, recordings, or speakers. VocalAffectBench does 
 
 Natural speech improved because far fewer happy and fearful clips were called neutral. Anger was found less often there, and acted sadness was missed more often. CMU-MOSEI was in both training and testing. It does not name its speakers, so some people may appear in both, and its gain may be somewhat high. Emo-Emilia, which was not used in training, gained less (4.8 points on computers).
 
-**The rule was overridden.** Under the published rule, the website should have kept the first version. After seeing these results, the lab chose to use the retrained models anyway, on computers and phones, from December 31, 2026. The Voice Sample asks people to talk freely, and the retrained models did better on natural speech (CMU-MOSEI). This was a judgment made after the results were known, not a finding that they passed. It has costs:
+**The rule was overridden.** Under the published rule, the website should have kept the first version. After seeing these results, the lab chose to use the retrained models anyway, on computers and phones, from December 31, 2026. The lab prefers models that do better on natural speech, and the retrained models did (CMU-MOSEI). This was a judgment made after the results were known, not a finding that they passed. It has costs:
 
 - On acted speech they are less accurate than the first version. On ESD they reached 64% on computers and 62% on phones, no better than the public model ACT used first (66%, Table 11).
 - On phones, the gain on natural speech was seen in CMU-MOSEI but not in Emo-Emilia.

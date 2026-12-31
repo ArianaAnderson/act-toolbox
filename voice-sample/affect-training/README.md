@@ -82,7 +82,7 @@ Guessing gives 17%. Eight seconds was no worse than 2.5 (3.2 points better, 95% 
 
 ## Retraining with natural speech
 
-On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of people talking in YouTube videos (CMU-MOSEI) and 1,230 of improvised speech (EARS). The plan and a pass-or-fail rule were published before training. **The retrained models did not pass. The lab chose to use them on the website anyway**, on computers and phones, because the Voice Sample asks people to talk freely and they did better on natural speech.
+On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of people talking in YouTube videos (CMU-MOSEI) and 1,230 of improvised speech (EARS). The plan and a pass-or-fail rule were published before training. **The retrained models did not pass. The lab chose to use them on the website anyway**, on computers and phones, because it prefers models that do better on natural speech, and these did.
 
 | Test | Guessing | First version | Retrained | Change in points (95% interval) |
 |---|---|---|---|---|

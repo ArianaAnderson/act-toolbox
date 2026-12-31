@@ -171,7 +171,7 @@ The retrained models are stored in `../affect-models/whisper-v2` and `wavlm-v2`.
 
 ### Override of the rule
 
-Decided December 31, 2026, **after** the results above were known. The website uses the retrained voice models on computers and phones even though they did not pass. The Voice Sample asks people to talk freely, and these models did better on natural speech (CMU-MOSEI). The rule and results above are unchanged. The costs are listed in section 5.8 of the [paper](../../docs/AFFECT_PAPER.md).
+Decided December 31, 2026, **after** the results above were known. The website uses the retrained voice models on computers and phones even though they did not pass. The lab prefers models that do better on natural speech, and these did (CMU-MOSEI). The rule and results above are unchanged. The costs are listed in section 5.8 of the [paper](../../docs/AFFECT_PAPER.md).
 
 ## Results: words
 

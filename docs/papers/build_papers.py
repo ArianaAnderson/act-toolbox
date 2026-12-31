@@ -192,7 +192,7 @@ def layers_table(model):
 def closing(which, files):
     """Sections that end every paper."""
     return "\n\n".join([reproduce(which), locations(which), "## Reporting guidelines\n\n" + GUIDELINES,
-                        "## Funding, authorship, and interests\n\nACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Authors, contributions, and competing interests: to be completed.** Written with AI assistance (Perplexity). Draft, not peer reviewed.",
+                        "## Funding, authorship, and interests\n\nACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Authors: to be determined.** Contributions and competing interests: to be completed. Written with AI assistance (Perplexity). Draft, not peer reviewed.",
                         "## References\n\n" + "\n".join(f"{i}. {REFERENCES[k]}" for i, k in enumerate(sorted(files, key=lambda k: REFERENCES[k]), 1))])
 
 

@@ -34,7 +34,7 @@
 
   <main class="wrap article paper">
 <h1 id="recognizing-emotion-from-the-voice-in-a-web-browser-training-two-small-models-on-public-speech-and-testing-them-on-other-recordings">Recognizing emotion from the voice in a web browser: training two small models on public speech and testing them on other recordings</h1>
-<p><strong>Draft for Dr. Anderson's review. Not peer reviewed.</strong> Laboratory of Computational Neuropsychology, UCLA. Contact: <a href="mailto:ariana.anderson.ucla@gmail.com">ariana.anderson.ucla@gmail.com</a>. December 31, 2026. Written with AI assistance (Perplexity). Authorship and author contributions are to be decided.</p>
+<p><strong>Draft for Dr. Anderson's review. Not peer reviewed.</strong> Laboratory of Computational Neuropsychology, UCLA. Contact: <a href="mailto:ariana.anderson.ucla@gmail.com">ariana.anderson.ucla@gmail.com</a>. December 31, 2026. Written with AI assistance (Perplexity). Authors: to be determined.</p>
 <h2 id="abstract">Abstract</h2>
 <p><strong>Background.</strong> The Auditory Core Test (ACT) records a short sample of speech in a web browser. We built two small models that describe how the voice sounds without the recording leaving the device.</p>
 <p><strong>Methods.</strong> The emotion model estimates shares of anger, disgust, fear, happiness, neutral, and sadness. It joins a fine-tuned part of Whisper with classifiers on an unchanged part of WavLM, and was trained on 8,441 public clips (CREMA-D and MELD). The arousal model is a logistic regression on seven voice measures, trained on 4,881 CREMA-D clips. We tested the emotion model on 6,358 clips from five public data sets, against the public model ACT used before. We then ran a test, planned in advance, on 1,693 clips of natural speech from YouTube videos (CMU-MOSEI). Intervals allow for clips from one speaker being alike.</p>
@@ -1420,7 +1420,7 @@
 </tbody>
 </table></div>
 <p>Natural speech improved because far fewer happy and fearful clips were called neutral. Anger was found less often there, and acted sadness was missed more often. CMU-MOSEI was in both training and testing. It does not name its speakers, so some people may appear in both, and its gain may be somewhat high. Emo-Emilia, which was not used in training, gained less (4.8 points on computers).</p>
-<p><strong>The rule was overridden.</strong> Under the published rule, the website should have kept the first version. After seeing these results, the lab chose to use the retrained models anyway, on computers and phones, from December 31, 2026. The Voice Sample asks people to talk freely, and the retrained models did better on natural speech (CMU-MOSEI). This was a judgment made after the results were known, not a finding that they passed. It has costs:</p>
+<p><strong>The rule was overridden.</strong> Under the published rule, the website should have kept the first version. After seeing these results, the lab chose to use the retrained models anyway, on computers and phones, from December 31, 2026. The lab prefers models that do better on natural speech, and the retrained models did (CMU-MOSEI). This was a judgment made after the results were known, not a finding that they passed. It has costs:</p>
 <ul>
 <li>On acted speech they are less accurate than the first version. On ESD they reached 64% on computers and 62% on phones, no better than the public model ACT used first (66%, Table 11).</li>
 <li>On phones, the gain on natural speech was seen in CMU-MOSEI but not in Emo-Emilia.</li>

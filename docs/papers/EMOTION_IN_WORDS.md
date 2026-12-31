@@ -514,7 +514,7 @@ This paper follows the headings of the outline supplied by Dr. Anderson, and dra
 
 ## Funding, authorship, and interests
 
-ACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Authors, contributions, and competing interests: to be completed.** Written with AI assistance (Perplexity). Draft, not peer reviewed.
+ACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Authors: to be determined.** Contributions and competing interests: to be completed. Written with AI assistance (Perplexity). Draft, not peer reviewed.
 
 ## References
 
