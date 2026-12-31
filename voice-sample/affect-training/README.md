@@ -78,6 +78,22 @@ The website cuts speech into 8-second pieces. We checked this on 765 clips of pe
 
 Guessing gives 17%. Eight seconds was no worse than 2.5 (3.2 points better, 95% interval 0.3 to 6.3), so the setting stays. Accuracy was low at every length. Details are in Section 5.7 of the [paper](../../docs/AFFECT_PAPER.md). Totals are in [`natural_speech.json`](natural_speech.json), made by [`check_natural_speech.py`](check_natural_speech.py).
 
+## Retraining with natural speech
+
+On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of people talking in YouTube videos (CMU-MOSEI) and 1,230 of improvised speech (EARS). The plan and a pass-or-fail rule were published before training. **The retrained models did not pass, so the website still uses the ones described above.**
+
+| Test | Guessing | Present | Retrained | Change in points (95% interval) |
+|---|---|---|---|---|
+| CMU-MOSEI, natural, 1,043 clips | 17% | 23% (20 to 26) | 33% (29 to 37) | +10.6 (6.6 to 14.3) |
+| Emo-Emilia, real-world, 600 clips | 17% | 47% (43 to 51) | 52% (48 to 55) | +4.8 (1.1 to 8.6) |
+| VocalAffectBench, performed, 240 clips | 17% | 53% (47 to 58) | 63% (57 to 69) | +10.4 (5.1 to 16.1) |
+| ESD, acted | 25% | 72% (66 to 77) | 64% (58 to 70) | -7.5 (-12.0 to -3.3) |
+| JL Corpus, acted | 25% | 78% (75 to 81) | 72% (64 to 84) | -5.3 (-11.1 to 3.5) |
+| CREMA-D held-out speakers, acted | 17% | 78% (75 to 82) | 77% (74 to 81) | -0.9 (-2.4 to 0.6) |
+| RAVDESS, acted | 17% | 71% (66 to 75) | 69% (64 to 74) | -1.7 (-5.1 to 1.8) |
+
+This table is for computers. Natural speech improved clearly, from 23% to 33%, but the four acted sets fell by 3.9 points on average, and the limit was 3. On phones natural speech also improved (21% to 31%), but Emo-Emilia fell by 2.3 points, and the limit was 2. Every figure and choice is in [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) and [`final_voice.json`](final_voice.json).
+
 ## Limits
 
 - **It is weak on natural speech.** By balanced accuracy it named about 1 in 3 correctly on TV scenes and 1 in 4 on YouTube speech. A person describing their day is closer to these than to acting.
@@ -102,7 +118,10 @@ Check these before any use beyond this research, especially commercial use.
 | [ESD](https://huggingface.co/datasets/AbstractTTS/ESD_english) | Not given on this page; [another copy](https://huggingface.co/datasets/jspaulsen/esd) lists CC BY-NC 4.0 | Testing only |
 | [RAVDESS](https://zenodo.org/records/1188976) | CC BY-NC-SA 4.0 | Testing only |
 | [JL Corpus](https://www.kaggle.com/datasets/tli725/jl-corpus) | CC0 | Testing only |
-| [CMU-MOSEI](https://huggingface.co/datasets/cairocode/cmu_mosei_wav) | [Listed as CC BY-NC 4.0](https://audeering.github.io/datasets/datasets/cmu-mosei.html) | Testing only |
+| [CMU-MOSEI](https://huggingface.co/datasets/cairocode/cmu_mosei_wav) | [Listed as CC BY-NC 4.0](https://audeering.github.io/datasets/datasets/cmu-mosei.html) | Testing. Training of the retrained models only |
+| [EARS](https://github.com/facebookresearch/ears_dataset) | CC BY-NC 4.0 | Training of the retrained models only |
+| [Emo-Emilia](https://huggingface.co/datasets/ASLP-lab/Emo-Emilia) | CC BY-NC 4.0 | Testing only |
+| [VocalAffectBench](https://huggingface.co/datasets/besimple-ai/vocal-affect-bench) | Its own license, which forbids voice cloning | Testing only |
 
 ## Repeat it
 
@@ -119,6 +138,23 @@ python3 paper_analyses.py test_predictions.csv
 # How long the clips were, and the picture of one sentence
 python3 clip_lengths.py path/to/AudioWAV path/to/meld_train my_test_clips.csv
 python3 paper_example.py path/to/AudioWAV
+```
+
+To repeat the retraining:
+
+```bash
+python3 get_natural_speech.py work tested_videos.txt      # collect the new speech
+python3 get_final_tests.py work                           # collect the final tests
+python3 retrain_affect.py path/to/AudioWAV path/to/meld_train work dev_clips.csv old/affect.pt v1
+python3 blend_affect.py path/to/AudioWAV path/to/meld_train work dev_clips.csv old/affect.pt work/v1.pt 0 0.5 0.75 1
+python3 list_clips.py path/to/AudioWAV path/to/meld_train work dev_clips.csv
+python3 second_features.py work/second_list.csv work/second_new
+python3 choose_second.py work old 1
+python3 export_v2.py work/v1.pt work/second_b.pt work
+python3 second_features.py work/final_tests.csv work/final_second
+# checks.csv lists the ESD, JL Corpus, CREMA-D, and RAVDESS test clips
+python3 second_features.py work/checks.csv work/check_second
+python3 final_voice.py work work/checks.csv               # once only
 ```
 
 `test_affect.py` explains the columns its list of clips needs. Browsers keep downloaded models, so put a retrained model in a new folder, such as `whisper-v2`, and change `affectModels` in `assets/config.js`. Do not commit recordings.

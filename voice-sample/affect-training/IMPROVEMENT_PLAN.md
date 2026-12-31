@@ -109,3 +109,54 @@ Recorded before any final test set was scored. Numbers are balanced accuracy, an
 | New, one sentence at a time | 73% | 72% | 57% | 38% | 32% | 54% |
 | New, passages up to 40 words | 76% | 72% | 67% | 42% | 32% | 58% |
 | **New, passages up to 80 words (chosen)** | 77% | 73% | 67% | 41% | 33% | 58% |
+
+## Results: voice
+
+Scored once, December 31, 2026. **Neither version met all three rules, so the website keeps its present voice models.**
+
+| Rule | Computers | Phones |
+|---|---|---|
+| 1. Average gain on CMU-MOSEI and Emo-Emilia is above 0 | **Met:** +7.7 points (4.9 to 10.3) | **Met:** +3.8 points (1.2 to 6.4) |
+| 2. Neither of those falls by more than 2 points | **Met** | **Not met:** Emo-Emilia fell 2.3 |
+| 3. The four acted sets fall by 3 points or less on average | **Not met:** they fell 3.9 | **Met:** they fell 2.0 |
+
+**Computers, both parts together**
+
+| Test | Guessing | Present | Retrained | Change in points (95% interval) |
+|---|---|---|---|---|
+| CMU-MOSEI, natural, 1,043 clips | 17% | 23% (20 to 26) | 33% (29 to 37) | +10.6 (6.6 to 14.3) |
+| Emo-Emilia, real-world, 600 clips | 17% | 47% (43 to 51) | 52% (48 to 55) | +4.8 (1.1 to 8.6) |
+| VocalAffectBench, performed, 240 clips | 17% | 53% (47 to 58) | 63% (57 to 69) | +10.4 (5.1 to 16.1) |
+| ESD, acted | 25% | 72% (66 to 77) | 64% (58 to 70) | -7.5 (-12.0 to -3.3) |
+| JL Corpus, acted | 25% | 78% (75 to 81) | 72% (64 to 84) | -5.3 (-11.1 to 3.5) |
+| CREMA-D held-out speakers, acted | 17% | 78% (75 to 82) | 77% (74 to 81) | -0.9 (-2.4 to 0.6) |
+| RAVDESS, acted | 17% | 71% (66 to 75) | 69% (64 to 74) | -1.7 (-5.1 to 1.8) |
+
+**Phones, first part alone**
+
+| Test | Guessing | Present | Retrained | Change in points (95% interval) |
+|---|---|---|---|---|
+| CMU-MOSEI, natural, 1,043 clips | 17% | 21% (18 to 24) | 31% (27 to 35) | +9.9 (6.2 to 13.6) |
+| Emo-Emilia, real-world, 600 clips | 17% | 52% (48 to 55) | 50% (46 to 53) | -2.3 (-5.9 to 1.4) |
+| VocalAffectBench, performed, 240 clips | 17% | 48% (43 to 54) | 61% (56 to 66) | +12.5 (6.4 to 18.3) |
+| ESD, acted | 25% | 66% (61 to 71) | 62% (57 to 67) | -3.7 (-7.3 to -0.5) |
+| JL Corpus, acted | 25% | 73% (70 to 78) | 67% (56 to 81) | -6.3 (-14.6 to 3.0) |
+| CREMA-D held-out speakers, acted | 17% | 77% (74 to 81) | 76% (73 to 80) | -1.1 (-3.1 to 1.0) |
+| RAVDESS, acted | 17% | 67% (63 to 71) | 70% (65 to 74) | +3.1 (-0.1 to 6.1) |
+
+VocalAffectBench was not part of the rules. It does not name speakers, so its intervals treat every clip as a different person and may be too narrow.
+
+**What changed.** The share of each emotion found, present model to retrained, on computers:
+
+| Emotion | CMU-MOSEI | Emo-Emilia | VocalAffectBench | ESD |
+|---|---|---|---|---|
+| Anger | 18% to 11% | 93% to 84% | 85% to 78% | 97% to 99% |
+| Disgust | 23% to 29% | 21% to 9% | 35% to 25% | - |
+| Fear | 2% to 34% | 22% to 20% | 33% to 38% | - |
+| Happiness | 7% to 49% | 46% to 88% | 35% to 93% | 49% to 39% |
+| Neutral | 58% to 37% | 48% to 48% | 50% to 55% | 80% to 77% |
+| Sadness | 27% to 39% | 52% to 62% | 78% to 90% | 62% to 43% |
+
+The retrained model names far more happiness and fear in natural speech, where the present one said "neutral" too often. It finds less anger and disgust there, and less sadness in acted speech.
+
+The retrained models are stored in `../affect-models/whisper-v2` and `wavlm-v2` for research. The website does not load them. They should not be adjusted and scored again on these same final sets: a new attempt needs new test data.

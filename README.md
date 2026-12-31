@@ -312,6 +312,7 @@ Computers average both parts. Phones and tablets use only the first. These files
 | `whisper-v1/onnx/model_quantized.onnx` | First part, 65 MB: fine-tuned from OpenAI's Whisper. |
 | `wavlm-v1/onnx/model_quantized.onnx` | Second part, from the 3loi team's WavLM model. The steps only. |
 | `wavlm-v1/onnx/model_quantized.onnx_data`, `..._data_1` | The second part's numbers, 140 MB, in two files because GitHub allows 100 MB each. |
+| `whisper-v2/`, `wavlm-v2/` | Retrained with natural speech, December 31, 2026. **Not used by the website:** they did not pass our published rule. Kept for research. |
 | `config.json` in each folder | Names of the six emotions, in order, and how many data files to load. |
 | `preprocessor_config.json` in each folder | Sound settings: 16,000 samples a second, no volume change. |
 
@@ -336,7 +337,17 @@ The website does not use these files.
 | `clip_lengths.py` | Paper, step 3. Measures how long every training and test clip was. |
 | `clip_lengths.json` | Lengths written by step 3. |
 | `paper_example.py` | Paper, step 4. Draws one sentence as a sound wave and as the spectrogram the model is given. |
-| `IMPROVEMENT_PLAN.md` | Plan for retraining the voice and word emotion models, written before any training. |
+| `IMPROVEMENT_PLAN.md` | Plan for retraining both emotion models, written before training, then the choices and results. |
+| `get_natural_speech.py` | Retraining, step 1. Collects natural and improvised speech. |
+| `get_final_tests.py` | Retraining, step 2. Collects the final test recordings. |
+| `retrain_affect.py` | Retraining, step 3. Trains the first part with natural speech added. |
+| `blend_affect.py` | Retraining, step 4. Tries mixtures of the old and new first part. |
+| `list_clips.py` | Retraining, before step 5. Lists the clips that step 5 measures. |
+| `second_features.py` | Retraining, step 5. Measures clips with WavLM. |
+| `choose_second.py` | Retraining, step 6. Trains the second part and compares settings. |
+| `export_v2.py` | Retraining, step 7. Packages both parts. |
+| `final_voice.py` | Retraining, step 8. Scores the final tests once and applies the published rule. |
+| `final_voice.json` | Results of step 8. The retrained models did not pass, so the website does not use them. |
 | `check_natural_speech.py` | Tests the website's 8-second pieces on people speaking freely. The plan is at the top, written before scoring. One check added afterward is marked. |
 | `natural_speech.json` | Results of that test. Totals only, no video names. |
 | `results.json` | Accuracy figures from step 4, for the new models and the one they replaced. |

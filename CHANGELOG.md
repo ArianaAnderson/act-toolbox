@@ -2,6 +2,11 @@
 
 Changes that affect what participants see or how scores compare. For every change, see the [commit history](https://github.com/ArianaAnderson/act-toolbox/commits/main).
 
+## December 31, 2026
+
+**Tested, not adopted**
+- Voice emotion models retrained with natural speech. They were better on natural speech (23% to 33% on computers) but lost too much elsewhere under a rule published in advance. The Voice Sample still uses the present voice models, so voice scores did not change
+
 ## December 30, 2026
 
 **Added**

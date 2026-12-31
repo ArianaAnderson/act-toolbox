@@ -1,6 +1,6 @@
 # Data that could improve the emotion estimate
 
-Checked December 30, 2026. None of these has been used for training. Part of CMU-MOSEI was used once, for testing (see the [README](README.md)), so keep those clips out of training or stop using them as a test. CREMA-D and MELD are already used for training; ESD, RAVDESS, and the JL Corpus for testing.
+Checked December 30, 2026. Updated December 31, 2026: CMU-MOSEI and EARS were used to retrain the voice models, and Emo-Emilia and VocalAffectBench to test them (see [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md)). The website does not use the retrained models. Because these test sets have now been scored, **the next attempt needs a new, untouched one**. CREMA-D and MELD are already used for training; ESD, RAVDESS, and the JL Corpus for testing.
 
 The model's main weaknesses are natural conversation, fear, and never having been tested in people with PTSD. More short acted clips would do little for these, so the list favors natural speech and people talking freely.
 
@@ -26,12 +26,11 @@ The model's main weaknesses are natural conversation, fear, and never having bee
 
 - **This site publishes its models.** The [MSP-Podcast agreement](https://www.lab-msp.com/MSP/publications/Busso-FDPDTUA_V3.pdf) allows internal, non-commercial research and forbids sharing the data. It does not clearly say whether a model trained on the data can be public. Ask first, and ask the same about any other requested data.
 - **Non-commercial data may limit later commercial use** of a model trained on it.
-- Keep at least one set untouched for the final test. Emo-Emilia is the best candidate. Do not use it to make choices.
+- Keep at least one set untouched for the final test. Emo-Emilia was used this way on December 31, 2026.
 - Test on new speakers, never on clips from people in the training data.
 - Do not put recordings in this repository.
 
 ## Suggested order
 
-1. Set Emo-Emilia aside as the new final test.
-2. Add EARS to training, and keep the result only if other test sets improve.
-3. Request MSP-Podcast and Extended DAIC through UCLA.
+1. Request MSP-Podcast and Extended DAIC through UCLA. MSP-Podcast is large enough to train on and to set part aside as a new test.
+2. Retrain with it, keeping more acted speech in the mix, since that is where the December 2026 attempt lost ground.
