@@ -79,3 +79,33 @@ Written before any final test set was scored.
 - **More development data for the voice.** CMU-MOSEI's own development split has only 10 usable fear clips. About 15% of its training videos were therefore also kept out of training and used for choices. The final tests are unchanged.
 - **Shame and guilt** in crowd-enVENT train "sadness" but are not in the final test, because the site does not report them. ISEAR was treated the same way earlier. Joy, pride, and relief count as happiness. Boredom and trust are left out.
 - **BRIGHTER** has no disgust label in English. A text called neutral there might express disgust.
+- **Loudness.** Training clips for the first voice part were made louder or quieter at random. The plan did not list this.
+
+## Choices made on development data
+
+Recorded before any final test set was scored. Numbers are balanced accuracy, and "average" is over the five development sets.
+
+**Voice, first part** (`retrain_affect.py`): 3,000 steps of 16 clips, up to 5 seconds each, starting from the present model. Half of each CMU-MOSEI answer is shared among the emotions raters marked.
+
+| Version | EARS | JL | MELD | CMU-MOSEI | RAVDESS | Average |
+|---|---|---|---|---|---|---|
+| Present | 45% | 75% | 33% | 31% | 68% | 50% |
+| Half old, half new | 57% | 73% | 35% | 34% | 67% | 53% |
+| Three quarters new | 66% | 72% | 34% | 34% | 69% | 55% |
+| **All new (chosen)** | 72% | 69% | 33% | 35% | 71% | 56% |
+
+**Voice, second part** (`choose_second.py`): new classifiers on the same WavLM. Seven settings were tried. The two best were nearly equal (57.7% and 57.8% together with the first part), and setting "b" was chosen for natural speech.
+
+| Both parts together | EARS | JL | MELD | CMU-MOSEI | RAVDESS | Average |
+|---|---|---|---|---|---|---|
+| Present | 48% | 76% | 35% | 30% | 72% | 52% |
+| **New (chosen)** | 71% | 73% | 35% | 38% | 71% | 58% |
+
+**Words, how much is read at once** (`compare_words.py`), with the first retrained version:
+
+| Version | Empathetic | crowd-enVENT | GoEmotions | MELD | CMU-MOSEI | Average |
+|---|---|---|---|---|---|---|
+| Present, one sentence at a time | 39% | 46% | 57% | 26% | 23% | 38% |
+| New, one sentence at a time | 73% | 72% | 57% | 38% | 32% | 54% |
+| New, passages up to 40 words | 76% | 72% | 67% | 42% | 32% | 58% |
+| **New, passages up to 80 words (chosen)** | 77% | 73% | 67% | 41% | 33% | 58% |
