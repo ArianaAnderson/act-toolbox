@@ -1,0 +1,76 @@
+{
+ "about": "Fixed versions and fingerprints. Used by get_models.py, get_data.py, and verify.py.",
+ "site_files_sha256": {
+  "assets/arousal-model.js": "07d9ec706753b680937a20076e7fd896f3651c811c5cb246094bbf4952844e05",
+  "voice-sample/affect-models/wavlm-v1/config.json": "8ce1c6f5d4db4956fed71ea7d145bf14bd652201a71d3f3cd27369c81899875c",
+  "voice-sample/affect-models/wavlm-v1/onnx/model_quantized.onnx": "79b26a3f19137fe7d55a859d826e06e858ddbe7d67d8cbbf063cb66c93c38dd5",
+  "voice-sample/affect-models/wavlm-v1/onnx/model_quantized.onnx_data": "74381ffff0d4ba1dc26a737e7a5255ab713cf0e485d45261990c9da2e45f5c52",
+  "voice-sample/affect-models/wavlm-v1/onnx/model_quantized.onnx_data_1": "fb1dfde49b1f36736af191b2ca7164233af438f7adf3e64241e10a316d70b1ea",
+  "voice-sample/affect-models/wavlm-v1/preprocessor_config.json": "fec6850525b7ea8d72c1c0f91b9aae099e1bd760a22344e256f82ba61c78ae87",
+  "voice-sample/affect-models/wavlm-v2/config.json": "8ce1c6f5d4db4956fed71ea7d145bf14bd652201a71d3f3cd27369c81899875c",
+  "voice-sample/affect-models/wavlm-v2/onnx/model_quantized.onnx": "1e326e019ba37939ea0536662817ade9e13fd0f8c37837154920b7808d088163",
+  "voice-sample/affect-models/wavlm-v2/onnx/model_quantized.onnx_data": "74381ffff0d4ba1dc26a737e7a5255ab713cf0e485d45261990c9da2e45f5c52",
+  "voice-sample/affect-models/wavlm-v2/onnx/model_quantized.onnx_data_1": "fb1dfde49b1f36736af191b2ca7164233af438f7adf3e64241e10a316d70b1ea",
+  "voice-sample/affect-models/wavlm-v2/preprocessor_config.json": "fec6850525b7ea8d72c1c0f91b9aae099e1bd760a22344e256f82ba61c78ae87",
+  "voice-sample/affect-models/whisper-v1/config.json": "7802781f7998174b2e2cc4b5c4041b73a9a0001fbb2d67fa503deaa70d6df521",
+  "voice-sample/affect-models/whisper-v1/onnx/model_quantized.onnx": "fe69a7b180bae6f45868edb14a47e73c451f835c38e02756df7918c06b4fe5b7",
+  "voice-sample/affect-models/whisper-v1/preprocessor_config.json": "fec6850525b7ea8d72c1c0f91b9aae099e1bd760a22344e256f82ba61c78ae87",
+  "voice-sample/affect-models/whisper-v2/config.json": "7802781f7998174b2e2cc4b5c4041b73a9a0001fbb2d67fa503deaa70d6df521",
+  "voice-sample/affect-models/whisper-v2/onnx/model_quantized.onnx": "d86cc2e68cefaa5c58a36bd832b55f7e379903ce057e5f0fbc6448db6d6500eb",
+  "voice-sample/affect-models/whisper-v2/preprocessor_config.json": "fec6850525b7ea8d72c1c0f91b9aae099e1bd760a22344e256f82ba61c78ae87",
+  "voice-sample/word-models/words-v2/config.json": "e56a78cf0944b4b16209bcf90eac53ae9cf59d4d1e9e1ee2800374b1071f940f",
+  "voice-sample/word-models/words-v2/onnx/model_quantized.onnx": "4fb690a3a43783b2989c36d3d661b370ec9ba6a8906bd2e9cdd4e1453d380747",
+  "voice-sample/word-models/words-v2/onnx/model_quantized.onnx_data": "4cb051c212dc79eb910c85d2c984c4759636e96c3bc19baad675f8c55cc45c91",
+  "voice-sample/word-models/words-v2/onnx/model_quantized.onnx_data_1": "ebe750f945c951360467715ff69919bde57ce069fae9d302427d29228943cf61",
+  "voice-sample/word-models/words-v2/tokenizer.json": "ca14bc374ac4b23ba26396e94788eb92fa03e2b8a9405b792e47457baac297cd",
+  "voice-sample/word-models/words-v2/tokenizer_config.json": "c36b5dfeaaebff5ae682235595df3e65dbad0dabbed253447bfada685ca2daeb"
+ },
+ "release": "https://github.com/ArianaAnderson/act-toolbox/releases/download/model-checkpoints-v2/",
+ "release_files_sha256": {
+  "affect.pt": "90f0bd4e384d7e62669159b940b1e898138839168283a0640bcaa2d8d805b05b",
+  "second.pt": "6e498b7dba94ebe8ba407396dc4d2f417b1fa70298909a1d29cf87e6d95cff0b",
+  "voice_first_part.pt": "816472047a69c0a9771b53525170ede8fd999544a584b9529dae617d994986fd",
+  "voice_second_part.pt": "3e31a4aeecfa0bda7b31d205b4cb2f6f618fa0842fa7bdda9b2b58b242d33044",
+  "words.safetensors": "0fb74642cd8acba695022f2e9b61e81d6e19c711b439c403e2f14e576dc6a6fd"
+ },
+ "starting_models": {
+  "openai/whisper-small.en": "e8727524f962ee844a7319d92be39ac1bd25655a",
+  "3loi/SER-Odyssey-Baseline-WavLM-Categorical": "50632bbc8b89cbaa45077f1404601d9776cfe387",
+  "microsoft/wavlm-large": "c1423ed94bb01d80a3f5ce5bc39f6026a0f4828c",
+  "SamLowe/roberta-base-go_emotions": "d75048347613a25d77de8cf6412eaae9fa7b26be",
+  "SamLowe/roberta-base-go_emotions-onnx": "90ee0c1c4796d370e68968687b8ba51fc11224f4"
+ },
+ "datasets": {
+  "CREMA-D": "1658cd342dff90010aa843eaeebd53610a08b1dc",
+  "ajyy/MELD_audio": "90175e5207b0f1fb6f3742b3d9036b0fda509086",
+  "AudioLLMs/meld_emotion_test": "005648394595a101e7c4ebeddd70043e7ba4a7a7",
+  "AbstractTTS/ESD_english": "2df213d4be1b5e6264d6b69a5cc1b9864ec3f2eb",
+  "CLAPv2/JL-Corpus": "ae7df22c9658d8910860404281d915ab82f2b522",
+  "ASLP-lab/Emo-Emilia": "519da7a59f4a5a9b9bba5b5c318f1e2ee0eed97a",
+  "besimple-ai/vocal-affect-bench": "e26931dd335aa99932f1ba39bf1c00f6066b051e",
+  "google-research-datasets/go_emotions": "add492243ff905527e67aeb8b80c082af02207c3",
+  "brighter-dataset/BRIGHTER-emotion-categories": "419566ac8f46f951b51584be36c13e5363008144",
+  "gsri-18/ISEAR-dataset-complete": "0434a780fa83a47118522282ebd675f914d933e4",
+  "cmu-mosei (audb)": "1.2.4"
+ },
+ "lists_sha256": {
+  "crema/demo.csv": "e33ddc8b60bedf98541735801127cbb67098b5957271adbdd5dea8a44294eec3",
+  "crema/features.csv": "d7543763df28c4c31219de6b0c099acaef04e0263626ed963dfdadc153899295",
+  "v2/texts.csv": "470d4306a6060d1d03874fed74029477aa101465d6a0896ea2a29eb0223fe747"
+ },
+ "clip_list": {
+  "columns": [
+   "clip",
+   "source",
+   "split",
+   "group",
+   "emotion"
+  ],
+  "sha256": "d72420966f406bf1f7f23a700b6e19c20df48c77dcaa2c4f05d85c9272e00f1c",
+  "clips": 9881
+ },
+ "audio_counts": {
+  "crema/wav": 7442,
+  "affect/meldtr/train": 2550
+ }
+}

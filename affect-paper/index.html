@@ -1425,7 +1425,7 @@
 <li>On acted speech they are less accurate than the first version. On ESD they reached 64% on computers and 62% on phones, no better than the public model ACT used first (66%, Table 11).</li>
 <li>On phones, the gain on natural speech was seen in CMU-MOSEI but not in Emo-Emilia.</li>
 <li>They recognized only 37% of neutral clips in CMU-MOSEI, down from 58%, so they more often name an emotion that raters did not.</li>
-<li>The checks in Sections 5.3 to 5.5 and 5.7 (confidence, speakers and sex, length of speech, and 8-second pieces) were made on the first version and have not been repeated.</li>
+<li>The checks in Sections 5.3 to 5.5 and 5.7 (confidence, speakers and sex, length of speech, and 8-second pieces) were made on the first version. Speakers, sex, confidence, and length have since been checked on the retrained models, in the <a href="papers/WHISPER_VOICE_EMOTION.md">Whisper</a> and <a href="papers/WAVLM_VOICE_EMOTION.md">WavLM</a> papers.</li>
 </ul>
 <h2 id="6-discussion">6. Discussion</h2>
 <p><strong>The emotion model works on acted speech from strangers.</strong> The first version named about 7 in 10 clips correctly on four acted sets, three of which it did not learn from, and was better than the model it replaced. The fairest test suggests a modest gain rather than the larger ones seen on sets we had looked at during development.</p>

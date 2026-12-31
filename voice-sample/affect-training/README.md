@@ -94,7 +94,7 @@ On December 31, 2026 we retrained both parts with 7,030 more clips: 5,800 of peo
 | CREMA-D held-out speakers, acted | 17% | 78% (75 to 82) | 77% (74 to 81) | -0.9 (-2.4 to 0.6) |
 | RAVDESS, acted | 17% | 71% (66 to 75) | 69% (64 to 74) | -1.7 (-5.1 to 1.8) |
 
-This table is for computers. Natural speech improved clearly, from 23% to 33%, but the four acted sets fell by 3.9 points on average, and the limit was 3. On phones natural speech also improved (21% to 31%), but Emo-Emilia fell by 2.3 points, and the limit was 2. On ESD the retrained models (64% and 62%) are no better than the public model ACT used first (66%). They also call less neutral speech neutral: 37% in CMU-MOSEI, down from 58%. Tests of confidence, sex, and length of speech have not been repeated. Every figure and choice is in [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) and [`final_voice.json`](final_voice.json).
+This table is for computers. Natural speech improved clearly, from 23% to 33%, but the four acted sets fell by 3.9 points on average, and the limit was 3. On phones natural speech also improved (21% to 31%), but Emo-Emilia fell by 2.3 points, and the limit was 2. On ESD the retrained models (64% and 62%) are no better than the public model ACT used first (66%). They also call less neutral speech neutral: 37% in CMU-MOSEI, down from 58%. Tests of confidence, sex, and length of speech on the retrained models are in the [new papers](../../docs/papers/WHISPER_VOICE_EMOTION.md). Every figure and choice is in [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md) and [`final_voice.json`](final_voice.json).
 
 ## Limits
 

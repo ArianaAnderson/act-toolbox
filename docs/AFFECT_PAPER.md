@@ -531,7 +531,7 @@ Natural speech improved because far fewer happy and fearful clips were called ne
 - On acted speech they are less accurate than the first version. On ESD they reached 64% on computers and 62% on phones, no better than the public model ACT used first (66%, Table 11).
 - On phones, the gain on natural speech was seen in CMU-MOSEI but not in Emo-Emilia.
 - They recognized only 37% of neutral clips in CMU-MOSEI, down from 58%, so they more often name an emotion that raters did not.
-- The checks in Sections 5.3 to 5.5 and 5.7 (confidence, speakers and sex, length of speech, and 8-second pieces) were made on the first version and have not been repeated.
+- The checks in Sections 5.3 to 5.5 and 5.7 (confidence, speakers and sex, length of speech, and 8-second pieces) were made on the first version. Speakers, sex, confidence, and length have since been checked on the retrained models, in the [Whisper](papers/WHISPER_VOICE_EMOTION.md) and [WavLM](papers/WAVLM_VOICE_EMOTION.md) papers.
 
 ## 6. Discussion
 

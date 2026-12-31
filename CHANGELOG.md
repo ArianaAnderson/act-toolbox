@@ -4,6 +4,11 @@ Changes that affect what participants see or how scores compare. For every chang
 
 ## December 31, 2026
 
+**Added**
+- A full paper for each of the four speech models, in `docs/papers/`. All are drafts.
+- `reproduce/`, a separate codebase to download the exact models or retrain them, with every working folder and data location in `PATHS.md`.
+- A release, `model-checkpoints-v2`, with the full-precision models.
+
 **Changed**
 - Emotion in the words uses a new model, trained by ACT. Its average gain on three new sets of text was 13.6 points. On transcripts of natural speech the gain was small, and it names an emotion more often when there is none. **Do not compare percentages from before and after.** The `words_emotion_model` column shows which model was used
 

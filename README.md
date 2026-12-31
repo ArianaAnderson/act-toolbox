@@ -494,6 +494,7 @@ These take every test in a real browser and compare the scores with the right an
 |---|---|
 | `ARCHITECTURE.md` | Full report: how ACT is built, where each part lives, and how the voice models were trained and tested, with datasets and results. |
 | `AFFECT_PAPER.md` | Research paper on the emotion and voice arousal models: data, training, results, and limits. Draft. |
+| `papers/` | One full paper for each speech model, and the code that builds them. See the table below. |
 | `build_paper.py` | Makes the web page `affect-paper/index.html` from that text. |
 | `figures/` | The paper's figures. Three charts are drawn by `paper_analyses.py`, and `affect-features.png` by `paper_example.py`. |
 | `USER_GUIDE.md` | How to give tests and check scores, with a staff training checklist. |
@@ -511,6 +512,33 @@ These take every test in a real browser and compare the scores with the right an
 | `requests/CAPS5_REQUEST.md` | The CAPS-5 request, and the VA's answer: free for non-commercial use by qualified professionals. |
 | `requests/LICENSE_REQUEST.md` | Draft email asking UCLA to confirm who owns ACT and to approve its license. Not sent. |
 | `requests/WORD_LIST_LICENSE_REQUESTS.md` | Rights check for the Rey list, sent to WPS and waiting for an answer. Also optional Hopkins and CVLT requests, not sent. |
+
+### `docs/papers/`: one paper for each speech model
+
+| File | What it is for |
+|---|---|
+| [`WHISPER_VOICE_EMOTION.md`](docs/papers/WHISPER_VOICE_EMOTION.md) | Paper: emotion in the voice, Whisper part (all devices). Draft. |
+| [`WAVLM_VOICE_EMOTION.md`](docs/papers/WAVLM_VOICE_EMOTION.md) | Paper: emotion in the voice, WavLM part (computers only). Draft. |
+| [`VOICE_AROUSAL.md`](docs/papers/VOICE_AROUSAL.md) | Paper: arousal in the voice. Draft. |
+| [`EMOTION_IN_WORDS.md`](docs/papers/EMOTION_IN_WORDS.md) | Paper: emotion in the words. Draft. |
+| `build_papers.py` | Builds the four papers and `reproduce/PATHS.md`. Edit the text files below, not the papers. |
+| `text_voice.py`, `text_arousal.py`, `text_words.py` | The text of each paper |
+| `shared.py` | Text used in several papers: data sets, software, references, folders, and commands |
+| `paper_numbers.py`, `paper_numbers.json` | Works out the extra results from saved answers, and those results. Totals only; no clip names. |
+| `paper_figures.py`, `figures/` | Draws the figures, and the 22 pictures |
+
+### `reproduce/`: get or retrain the exact models
+
+Separate from the website. Start with [`reproduce/README.md`](reproduce/README.md).
+
+| File | What it is for |
+|---|---|
+| [`PATHS.md`](reproduce/PATHS.md) | Every working folder (`pwd`), command, data folder, and model location |
+| `get_models.py` | Downloads the exact models and checks each one |
+| `get_data.py`, `retrain.sh` | Download the data and repeat the training |
+| `verify.py` | Compares your data and models with the originals |
+| `settings.json`, `requirements.txt` | Fixed versions, counts, and fingerprints |
+| `dev_clips.csv`, `tested_videos.sha256` | Clips used for choices, and coded names of videos kept out of training |
 
 ## How automatic scoring works
 
