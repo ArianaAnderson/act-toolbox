@@ -378,11 +378,11 @@ For context, people who only heard CREMA-D clips [named the intended emotion 40.
 
 ### 9.8 Limits
 
-- **Weak on natural conversation:** about 1 in 3 correct on TV scenes. The Voice Sample is closer to conversation than to acting.
+- **Weak on natural speech:** about 1 in 3 correct on TV scenes and 1 in 4 on YouTube speech (CMU-MOSEI), by balanced accuracy. The 8-second pieces are not the cause: they did no worse than 2.5-second ones. The Voice Sample is closer to conversation than to acting.
 - **Misses much fear**, which matters for PTSD.
 - Labels are what an actor intended or what raters perceived, not what anyone felt.
 - Not tested in people with PTSD, on phone microphones, or in other languages.
-- ESD is the only set that played no part in choices. The other test figures may be slightly high, and MELD training and test clips share actors.
+- ESD and CMU-MOSEI are the only sets that played no part in choices. The other test figures may be slightly high, and MELD training and test clips share actors.
 - It always answers, even when unsure. It is not a measure of PTSD, mood, or stress.
 - Computers and phones use different versions. Compare visits only on the same kind of device; `affect_model` records which was used.
 - MELD's source is a copyrighted TV show. Ask UCLA to review the licenses before wider release or commercial use.
@@ -489,7 +489,7 @@ Edit as needed, and check against the final version used.
 >
 > Vocal affect was estimated with an ensemble of two models trained on 8,441 public clips: 5,891 acted clips from 72 speakers in CREMA-D and 2,550 clips of television dialogue from MELD. The first model fine-tuned layers 5 to 8 of the Whisper small.en encoder. The second fitted logistic regression classifiers to layers 7 and 10 of a frozen WavLM Large model previously tuned on podcast speech. Classes were weighted equally within each dataset. The ensemble was used on computers and the first model alone on mobile devices.
 >
-> On an independent set not used in development (ESD; 10 speakers, 1,715 clips, four emotions), balanced accuracy was 72.0% (95% CI 66.4 to 77.1; chance 25%). On 19 held-out CREMA-D speakers it was 78.1% (95% CI 74.4 to 81.9; six emotions, chance 17%), and on television dialogue it was 34.8% (six emotions, chance 17%). The models have not been validated in people with PTSD, and affect estimates are exploratory.
+> On an independent set not used in development (ESD; 10 speakers, 1,715 clips, four emotions), balanced accuracy was 72.0% (95% CI 66.4 to 77.1; chance 25%). On 19 held-out CREMA-D speakers it was 78.1% (95% CI 74.4 to 81.9; six emotions, chance 17%), and on television dialogue it was 34.8% (six emotions, chance 17%). On 765 clips of natural speech from online videos (CMU-MOSEI) it was 25.8% (95% CI 21.6 to 30.3; six emotions, chance 17%). The models have not been validated in people with PTSD, and affect estimates are exploratory.
 
 ## 16. Sources
 

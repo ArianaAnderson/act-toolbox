@@ -37,9 +37,9 @@
 <p><strong>Draft for Dr. Anderson's review. Not peer reviewed.</strong> Laboratory of Computational Neuropsychology, UCLA. Contact: <a href="mailto:ariana.anderson.ucla@gmail.com">ariana.anderson.ucla@gmail.com</a>. December 30, 2026. Written with AI assistance (Perplexity). Authorship and author contributions are to be decided.</p>
 <h2 id="abstract">Abstract</h2>
 <p><strong>Background.</strong> The Auditory Core Test (ACT) records a short sample of speech in a web browser. We built two small models that describe how the voice sounds without the recording leaving the device.</p>
-<p><strong>Methods.</strong> The emotion model estimates shares of anger, disgust, fear, happiness, neutral, and sadness. It joins a fine-tuned part of Whisper with classifiers on an unchanged part of WavLM, and was trained on 8,441 public clips (CREMA-D and MELD). The arousal model is a logistic regression on seven voice measures, trained on 4,881 CREMA-D clips. We tested the emotion model on 6,358 clips from five public data sets, against the public model ACT used before. Intervals allow for clips from one speaker being alike.</p>
-<p><strong>Results.</strong> On ESD, the only set not scored during development, balanced accuracy was 72% (95% interval 66 to 77; guessing 25%), 5.5 points above the old model (0.3 to 10.9). The smaller phone version reached 66%, no better than the old model. Accuracy was 71% to 78% on three other acted sets, but 35% on television dialogue (guessing 17%). Confidence ranked answers usefully, but its size did not carry over between sets. The arousal model still ranked clips on three new sets (AUC 0.69 to 0.91), but called nearly all of them high, including 84% to 100% of neutral clips.</p>
-<p><strong>Conclusions.</strong> The emotion model is useful for acted speech and weak on conversation. The arousal score depends on the recording and should be compared only within a person, in the same setting. Neither has been tested in people with PTSD, and neither should guide decisions about a person.</p>
+<p><strong>Methods.</strong> The emotion model estimates shares of anger, disgust, fear, happiness, neutral, and sadness. It joins a fine-tuned part of Whisper with classifiers on an unchanged part of WavLM, and was trained on 8,441 public clips (CREMA-D and MELD). The arousal model is a logistic regression on seven voice measures, trained on 4,881 CREMA-D clips. We tested the emotion model on 6,358 clips from five public data sets, against the public model ACT used before. We then ran a test, planned in advance, on 1,693 clips of natural speech from YouTube videos (CMU-MOSEI). Intervals allow for clips from one speaker being alike.</p>
+<p><strong>Results.</strong> On ESD, the only one of the five sets not scored during development, balanced accuracy was 72% (95% interval 66 to 77; guessing 25%), 5.5 points above the old model (0.3 to 10.9). The smaller phone version reached 66%, no better than the old model. Accuracy was 71% to 78% on three other acted sets, but 35% on television dialogue (guessing 17%). On natural speech it was 26% (22 to 30; guessing 17%). There, cutting speech into 8-second pieces, as the website does, was no worse than 2.5-second pieces (3.2 points better, 0.3 to 6.3). Confidence ranked answers usefully, but its size did not carry over between sets. The arousal model still ranked clips on three new sets (AUC 0.69 to 0.91), but called nearly all of them high, including 84% to 100% of neutral clips.</p>
+<p><strong>Conclusions.</strong> The emotion model is useful for acted speech and weak on natural speech. The arousal score depends on the recording and should be compared only within a person, in the same setting. Neither has been tested in people with PTSD, and neither should guide decisions about a person.</p>
 <h2 id="1-introduction">1. Introduction</h2>
 <p>Emotional distress can change how a person sounds. In one study of veterans, a classifier separated 52 people with PTSD from 77 without it with an area under the curve (AUC) of 0.95, and the speech of those with PTSD was <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6602854/">slower, more monotonous, and less activated</a> (Marmar et al., 2019). In another, of 141 people, choosing which speech to analyze by its emotional content <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11342926/">raised the AUC from 0.68 to 0.80</a> (Quatieri et al., 2024). A systematic review of <a href="https://onlinelibrary.wiley.com/doi/10.1002/lio2.354">automated speech assessment in psychiatry</a> covers the wider field (Low et al., 2020).</p>
 <p>The Auditory Core Test (ACT) is a set of hearing and speech tests that runs in a web browser. One of them, the Voice Sample, records about a minute of speech. We wanted a description of how the voice sounds that could be studied alongside symptoms. Two needs shaped the work:</p>
@@ -53,6 +53,7 @@
 <li>Is the emotion model better than the public model it replaced?</li>
 <li>What is lost in the smaller version used on phones?</li>
 <li>Can the model's confidence be trusted?</li>
+<li>The website cuts speech into 8-second pieces, longer than most training clips. Does this hurt on natural speech?</li>
 </ol>
 <h2 id="2-related-work">2. Related work</h2>
 <p><strong>Speech models.</strong> Large networks trained on many hours of speech can be reused for new tasks. We used two: <a href="https://www.semanticscholar.org/paper/a02fbaf22237a1aedacb1320b6007cd70c1fe6ec">Whisper</a>, trained to turn speech into text (Radford et al., 2022), and <a href="https://ieeexplore.ieee.org/document/9814838/">WavLM</a>, trained to fill in hidden stretches of sound (Chen et al., 2022). What each layer of such a network holds <a href="https://ieeexplore.ieee.org/document/10096149/">differs, and one well-chosen layer often does as well as using them all</a> (Pasad et al., 2023).</p>
@@ -131,9 +132,18 @@
 <td>24</td>
 <td>3.7 s</td>
 </tr>
+<tr>
+<td><a href="https://aclanthology.org/P18-1208.pdf">CMU-MOSEI</a></td>
+<td>People speaking freely in YouTube videos</td>
+<td>Testing only, piece length</td>
+<td>765 long; 928 short</td>
+<td>Not listed; 817 videos</td>
+<td>10.9 s; 3.6 s</td>
+</tr>
 </tbody>
 </table></div>
 <p><strong>Labels.</strong> In CREMA-D, ESD, JL Corpus, and RAVDESS, the label is the emotion the speaker was asked to show. In MELD it is what <a href="https://aclanthology.org/P19-1050.pdf">three raters chose, with fair to moderate agreement (kappa 0.43)</a>. ESD and JL Corpus supplied four of the six emotions: anger, happiness, neutral, and sadness. Other emotions, such as surprise and calm, were left out.</p>
+<p>In CMU-MOSEI, <a href="https://aclanthology.org/P18-1208.pdf">three crowd workers rated how strongly each of six emotions was present, from 0 to 3</a> (Zadeh et al., 2018). They watched the video, so faces and words also shaped the labels. We used the highest-rated emotion, or neutral if all were zero. We left out ties and clips where surprise was highest. We used a <a href="https://huggingface.co/datasets/cairocode/cmu_mosei_wav">public copy</a> that holds 5,245 of the roughly 23,500 clips, and took at most 250 clips per emotion in each length group, at random.</p>
 <p><strong>Table 2. Clips used to train the emotion model</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
@@ -616,7 +626,7 @@
 </tbody>
 </table></div>
 <p>The small windows overlap so that a sound falling on the edge of one is caught by the next. The large pieces do not, so every moment counts once. The cost is that a word can be split between two pieces.</p>
-<p>The 8-second pieces are about three times as long as a typical training clip. We tested joined clips of up to a minute (Section 5.5), but not natural speech cut this way. For the tests in this paper, each public clip was scored as one piece, using its first 8 seconds. Only the joined clips were cut into several.</p>
+<p>The 8-second pieces are about three times as long as a typical training clip. We tested this length on joined clips of up to a minute (Section 5.5) and on natural speech (Section 5.7). In the other tests, each public clip was scored as one piece, using its first 8 seconds.</p>
 <h4 id="files-for-the-browser">Files for the browser</h4>
 <p>Everything from the sound wave to the six scores is inside the model files (ONNX format), including the spectrogram. The models were stored with 8-bit numbers, giving downloads of 65 MB for Part 1 and 141 MB for Part 2. Computers use both parts. Phones and tablets use Part 1 only, to save memory. On 50 clips, the packaged and original models chose the same emotion 98% of the time. <strong>Every test result here comes from the packaged files.</strong></p>
 <h3 id="42-arousal-model">4.2 Arousal model</h3>
@@ -752,6 +762,7 @@
 <p><strong>Uncertainty.</strong> Clips from one speaker are alike, so 95% intervals came from resampling whole speakers 2,000 times. MELD test clips do not name the speaker, so clips were resampled and its intervals are probably too narrow. With 4 speakers in the JL Corpus and 10 in ESD, intervals for those sets are rough. We made no correction for the number of comparisons.</p>
 <p><strong>Confidence.</strong> The model's confidence is its highest share. We measured <a href="https://arxiv.org/abs/1706.04599">expected calibration error</a> (Guo et al., 2017), the average gap between confidence and accuracy, in 10 equal bins. We also checked whether surer answers were more often right.</p>
 <p><strong>Arousal.</strong> The measure is AUC, where 0.5 is chance and 1.0 is perfect. We also counted how often each emotion was called high (a score of at least 50). Three sets the model had never heard were tested, in addition to the 19 CREMA-D speakers.</p>
+<p><strong>Piece length on natural speech.</strong> We took the 765 CMU-MOSEI clips of at least 8 seconds and cut the same clips three ways: into 8-, 4-, and 2.5-second pieces, without overlap. Pieces that were silent or under 2 seconds were skipped, and the rest were averaged. The main result was balanced accuracy with 8-second pieces minus 2.5-second pieces, on the computer version. We <a href="https://github.com/ArianaAnderson/act-toolbox/commit/3912035">published the plan and the rule for reading it</a> before scoring any clip: 8 seconds is worse if the whole 95% interval is below 0, no worse if the whole interval is above -5 points, and otherwise the test is inconclusive. Intervals came from resampling whole videos 2,000 times. We also scored 928 clips of 2 to 5 seconds, each as one piece.</p>
 <p>Reporting was guided by <a href="https://www.bmj.com/lookup/doi/10.1136/bmj-2023-078378">TRIPOD+AI</a> (Collins et al., 2024), though this is not a clinical prediction model and a full checklist has not been completed.</p>
 <h2 id="5-results">5. Results</h2>
 <h3 id="51-accuracy">5.1 Accuracy</h3>
@@ -1100,20 +1111,114 @@
 </table></div>
 <p><strong>The ranking carried over, but the level did not.</strong> Within one set, high-arousal clips usually scored above low ones. But outside CREMA-D nearly every clip scored high, including 84% to 98% of sad ones. In CREMA-D itself, only 41% of fear was called high.</p>
 <p>Most of the shift came from one measure: how much loudness varies. It has the largest weight in the model and was much larger in the other sets. A likely reason is background noise, which fills the quiet parts of speech in noisier recordings and hides how much loudness really falls. We did not test this directly.</p>
+<h3 id="57-piece-length-on-natural-speech">5.7 Piece length on natural speech</h3>
+<p><strong>Table 17. Balanced accuracy on natural speech, CMU-MOSEI (95% interval; guessing 17%)</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Speech</th>
+<th>Clips</th>
+<th>Computers</th>
+<th>Phones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long clips, 8-second pieces</td>
+<td>765</td>
+<td><strong>26% (22 to 30)</strong></td>
+<td>24% (20 to 29)</td>
+</tr>
+<tr>
+<td>Same clips, 4-second pieces</td>
+<td>765</td>
+<td>23% (20 to 27)</td>
+<td>22% (19 to 26)</td>
+</tr>
+<tr>
+<td>Same clips, 2.5-second pieces</td>
+<td>765</td>
+<td>23% (20 to 26)</td>
+<td>22% (19 to 26)</td>
+</tr>
+<tr>
+<td>Short clips, 2 to 5 seconds, whole</td>
+<td>928</td>
+<td>25% (22 to 28)</td>
+<td>23% (20 to 26)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Eight-second pieces were no worse.</strong> On computers they were 3.2 points better than 2.5-second pieces (95% interval 0.3 to 6.3), which meets the rule set in advance. On phones the difference was 1.9 points (-0.9 to 4.8), which also meets it.</p>
+<p><strong>The gain itself is small and uncertain.</strong> Most of it came from disgust, with only 24 clips, and sadness. The plain share of clips named correctly hardly moved (26.5% against 26.0%), and neither did the average AUC (0.61 for both). Shorter pieces mainly made the model answer neutral more often: 68% of clips, against 51%.</p>
+<p><strong>Accuracy on natural speech was low, whatever the length.</strong> Always answering neutral would have been right on 25% of the long clips, about as often as the model.</p>
+<p><strong>Table 18. Long clips, 8-second pieces, computer version</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Clips</th>
+<th>Named correctly</th>
+<th>AUC against all others</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anger</td>
+<td>100</td>
+<td>45%</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>Disgust</td>
+<td>24</td>
+<td>21%</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>Fear</td>
+<td>41</td>
+<td>10%</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td>Happiness</td>
+<td>250</td>
+<td>7%</td>
+<td>0.59</td>
+</tr>
+<tr>
+<td>Neutral</td>
+<td>188</td>
+<td>56%</td>
+<td>Not calculated</td>
+</tr>
+<tr>
+<td>Sadness</td>
+<td>162</td>
+<td>16%</td>
+<td>0.69</td>
+</tr>
+</tbody>
+</table></div>
+<p>Over half of happy and sad clips were called neutral, and 20% of happy clips were called angry.</p>
+<p><strong>Weak labels explain only part of this.</strong> In a check added after we saw the results, we kept neutral clips and those whose top emotion was rated at least 1, "weakly present", on average. On these 437 clips, balanced accuracy was 33% with 8-second pieces and 28% with 2.5-second pieces.</p>
 <h2 id="6-discussion">6. Discussion</h2>
 <p><strong>The emotion model works on acted speech from strangers.</strong> It named about 7 in 10 clips correctly on four acted sets, three of which it did not learn from, and was better than the model it replaced. The fairest test suggests a modest gain rather than the larger ones seen on sets we had looked at during development.</p>
-<p><strong>It is weak on conversation.</strong> On television dialogue it was right about 1 time in 3 by balanced accuracy. Asking someone to describe their day is closer to dialogue than to acting, so this is the better guide to what the Voice Sample will deliver, and may still be optimistic, because MELD training and test clips share actors.</p>
+<p><strong>It is weak on natural speech.</strong> By balanced accuracy it was right about 1 time in 3 on television dialogue and 1 time in 4 on YouTube speech, where guessing gives 1 in 6. Asking someone to describe their day is closest to the YouTube speech, so that is the better guide to what the Voice Sample will deliver. A "neutral" result there is weak evidence that the voice was neutral, because over half of happy and sad clips got the same answer.</p>
+<p><strong>The 8-second limit is not the problem.</strong> Shorter pieces did not help. The likelier causes are training on acted and scripted speech, and natural emotion being milder and harder to label from sound alone. We did not separate these.</p>
 <p><strong>The two versions should not be mixed.</strong> Phones lose about 4 to 6 points on new recordings. A change between a visit on a phone and one on a computer could come from the device. ACT stores which version was used.</p>
 <p><strong>Percentages need care.</strong> A high share means the model is surer, but not by a known amount. The best use is to compare a person with themselves, under the same conditions.</p>
 <p><strong>The arousal score carries the room with it.</strong> Testing only on new speakers from the same collection, as we first did, hid this problem. The level means nothing outside CREMA-D, and only comparisons within a person, in the same room and on the same device, are defensible. A better model would use measures that noise affects less, or adjust for background noise, and would learn from several collections. Quatieri et al. (2024) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11342926/">put loudness on each person's own scale first</a>, which may help here too.</p>
-<p><strong>Meaning for PTSD research.</strong> These results show how the models handle labeled acted and scripted speech. They say nothing yet about PTSD. Reduced expression in PTSD could look like neutral or sad speech to a model like this, and that would not show what a person feels.</p>
+<p><strong>Meaning for PTSD research.</strong> These results show how the models handle labeled public recordings. They say nothing yet about PTSD. Reduced expression in PTSD could look like neutral or sad speech to a model like this, and that would not show what a person feels.</p>
 <h3 id="61-limits">6.1 Limits</h3>
 <ul>
 <li>No one with PTSD, or any other patient, was tested.</li>
-<li>No test used phone microphones, home recordings, or a language other than English.</li>
-<li>Training clips were short, usually 2 to 4 seconds. The website scores 8-second pieces of natural speech, which was not tested.</li>
+<li>No test was set up to cover phone microphones or home recordings, or used a language other than English. The equipment behind the YouTube videos is unknown.</li>
+<li>Training clips were short, usually 2 to 4 seconds. The natural-speech test of 8-second pieces used clips with a middle length of 11 seconds, usually one or two pieces, not one-minute recordings.</li>
+<li>The natural-speech test used part of CMU-MOSEI, had few disgust and fear clips, and had labels shaped by faces and words as well as voice.</li>
 <li>Labels are what a speaker was asked to show or what raters heard, not what anyone felt.</li>
-<li>Four of the five emotion test sets were seen during development.</li>
+<li>Four of the six emotion test sets were seen during development.</li>
 <li>MELD does not name its test speakers, and it shares actors with training.</li>
 <li>The JL Corpus has 4 speakers and ESD has 10.</li>
 <li>Race, ethnicity, age, and accent were not examined.</li>
@@ -1138,9 +1243,10 @@
 <p>Everything needed to check this paper is in the <a href="https://github.com/ArianaAnderson/act-toolbox">ACT repository</a>, except the recordings, which must be downloaded from their owners.</p>
 <ul>
 <li>Training clips by name: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/training_clips.csv"><code>training_clips.csv</code></a></li>
-<li>Every model's answer for all 6,358 test clips: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/test_predictions.csv"><code>test_predictions.csv</code></a></li>
+<li>Every model's answer for the 6,358 clips in the five main test sets: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/test_predictions.csv"><code>test_predictions.csv</code></a></li>
 <li>Training, testing, and analysis code: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/README.md"><code>affect-training/</code></a> and <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/README.md"><code>arousal-model/</code></a></li>
 <li>Clip lengths: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/clip_lengths.json"><code>clip_lengths.json</code></a>, made by <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/clip_lengths.py"><code>clip_lengths.py</code></a></li>
+<li>Natural-speech test: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/natural_speech.json"><code>natural_speech.json</code></a>, made by <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/check_natural_speech.py"><code>check_natural_speech.py</code></a>. Totals only, because the clips come from real people's videos</li>
 <li>Results: <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/paper_results.json"><code>paper_results.json</code></a>, <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/results.json"><code>results.json</code></a>, and <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/other_speech.json"><code>other_speech.json</code></a></li>
 </ul>
 <p><strong>Funding.</strong> ACT is supported by the Brain &amp; Behavior Research Foundation, Grant #34030. <strong>Competing interests.</strong> To be completed by the authors.</p>
@@ -1166,6 +1272,7 @@
 <li>Radford A, Kim JW, Xu T, Brockman G, McLeavey C, Sutskever I. Robust speech recognition via large-scale weak supervision. 2022. <a href="https://arxiv.org/abs/2212.04356">https://arxiv.org/abs/2212.04356</a></li>
 <li>Schuller B, Vlasenko B, Eyben F, and others. Cross-corpus acoustic emotion recognition: variances and strategies. IEEE Transactions on Affective Computing. 2010;1(2):119-131. <a href="https://doi.org/10.1109/T-AFFC.2010.8">https://doi.org/10.1109/T-AFFC.2010.8</a></li>
 <li>Wagner J, Triantafyllopoulos A, Wierstorf H, and others. Dawn of the transformer era in speech emotion recognition: closing the valence gap. IEEE Transactions on Pattern Analysis and Machine Intelligence. 2023;45(9):10745-10759. <a href="https://arxiv.org/abs/2203.07378">https://arxiv.org/abs/2203.07378</a></li>
+<li>Zadeh A, Liang PP, Poria S, Cambria E, Morency LP. Multimodal language analysis in the wild: CMU-MOSEI dataset and interpretable dynamic fusion graph. ACL 2018. 2018:2236-2246. <a href="https://doi.org/10.18653/v1/P18-1208">https://doi.org/10.18653/v1/P18-1208</a></li>
 <li>Zhou K, Sisman B, Liu R, Li H. Emotional voice conversion: theory, databases and ESD. Speech Communication. 2022;137:1-18. <a href="https://arxiv.org/abs/2105.14762">https://arxiv.org/abs/2105.14762</a></li>
 </ol>
   </main>

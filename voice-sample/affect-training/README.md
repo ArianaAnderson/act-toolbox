@@ -66,9 +66,21 @@ Longer speech, made by joining each speaker's clips for one emotion, up to a min
 
 For comparison, people who only heard the CREMA-D clips [named the intended emotion 40.9% of the time](https://pmc.ncbi.nlm.nih.gov/articles/PMC4313618/). Emotion in short acted clips is hard to hear, and these labels are what the actor intended, not what anyone felt.
 
+## Natural speech and the 8-second pieces
+
+The website cuts speech into 8-second pieces. We checked this on 765 clips of people talking in YouTube videos (CMU-MOSEI), each cut three ways. The plan was published before scoring.
+
+| Piece length | Computers | Phones |
+|---|---|---|
+| 8 seconds | 26% | 24% |
+| 4 seconds | 23% | 22% |
+| 2.5 seconds | 23% | 22% |
+
+Guessing gives 17%. Eight seconds was no worse than 2.5 (3.2 points better, 95% interval 0.3 to 6.3), so the setting stays. Accuracy was low at every length. Details are in Section 5.7 of the [paper](../../docs/AFFECT_PAPER.md). Totals are in [`natural_speech.json`](natural_speech.json), made by [`check_natural_speech.py`](check_natural_speech.py).
+
 ## Limits
 
-- **It is weak on natural conversation.** On TV scenes it named about 1 in 3 correctly. A person describing their day is closer to this than to acting.
+- **It is weak on natural speech.** By balanced accuracy it named about 1 in 3 correctly on TV scenes and 1 in 4 on YouTube speech. A person describing their day is closer to these than to acting.
 - **It misses much fear**, which matters in a PTSD study: about 4 in 10 CREMA-D clips, and most in TV scenes.
 - It has not been tested in people with PTSD, on phone microphones, or in languages other than English.
 - It always gives an answer, even when unsure. Close percentages mean it is unsure.
@@ -90,6 +102,7 @@ Check these before any use beyond this research, especially commercial use.
 | [ESD](https://huggingface.co/datasets/AbstractTTS/ESD_english) | Not given on this page; [another copy](https://huggingface.co/datasets/jspaulsen/esd) lists CC BY-NC 4.0 | Testing only |
 | [RAVDESS](https://zenodo.org/records/1188976) | CC BY-NC-SA 4.0 | Testing only |
 | [JL Corpus](https://www.kaggle.com/datasets/tli725/jl-corpus) | CC0 | Testing only |
+| [CMU-MOSEI](https://huggingface.co/datasets/cairocode/cmu_mosei_wav) | [Listed as CC BY-NC 4.0](https://audeering.github.io/datasets/datasets/cmu-mosei.html) | Testing only |
 
 ## Repeat it
 

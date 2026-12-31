@@ -5,6 +5,7 @@ Changes that affect what participants see or how scores compare. For every chang
 ## December 30, 2026
 
 **Added**
+- Test of the voice emotion model on natural speech. The 8-second pieces are kept. Accuracy was low, about 1 in 4, and the Voice Sample page now says so. Scoring did not change
 - More detail in the research paper: clip lengths, how sound becomes features, and every training setting
 - Short summary of the limits on the Voice Sample results page
 - Research paper on the emotion and voice arousal models

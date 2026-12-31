@@ -1,0 +1,564 @@
+{
+ "about": "Made by check_natural_speech.py, which holds the plan. Accuracies run from 0 to 1. Guessing is 0.167.",
+ "long_clips_left_out": 0,
+ "computer": {
+  "8_second_pieces": {
+   "clips": 765,
+   "videos": 386,
+   "median_seconds": 10.85,
+   "median_pieces": 2.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 188,
+    "SAD": 162,
+    "ANG": 100,
+    "FEA": 41,
+    "DIS": 24
+   },
+   "balanced_accuracy": 0.258,
+   "ci95": [
+    0.216,
+    0.303
+   ],
+   "found_by_emotion": {
+    "ANG": 0.45,
+    "DIS": 0.208,
+    "FEA": 0.098,
+    "HAP": 0.072,
+    "NEU": 0.559,
+    "SAD": 0.16
+   },
+   "called": {
+    "ANG": 0.203,
+    "DIS": 0.127,
+    "FEA": 0.044,
+    "HAP": 0.046,
+    "NEU": 0.512,
+    "SAD": 0.068
+   },
+   "auc_by_emotion": {
+    "ANG": 0.647,
+    "DIS": 0.561,
+    "FEA": 0.546,
+    "HAP": 0.594,
+    "SAD": 0.687
+   },
+   "average_auc": 0.607,
+   "average_confidence": 0.352,
+   "correct": 0.265
+  },
+  "4_second_pieces": {
+   "clips": 765,
+   "videos": 386,
+   "median_seconds": 10.85,
+   "median_pieces": 3.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 188,
+    "SAD": 162,
+    "ANG": 100,
+    "FEA": 41,
+    "DIS": 24
+   },
+   "balanced_accuracy": 0.234,
+   "ci95": [
+    0.199,
+    0.272
+   ],
+   "found_by_emotion": {
+    "ANG": 0.45,
+    "DIS": 0.083,
+    "FEA": 0.098,
+    "HAP": 0.056,
+    "NEU": 0.574,
+    "SAD": 0.142
+   },
+   "called": {
+    "ANG": 0.218,
+    "DIS": 0.073,
+    "FEA": 0.048,
+    "HAP": 0.034,
+    "NEU": 0.571,
+    "SAD": 0.055
+   },
+   "auc_by_emotion": {
+    "ANG": 0.643,
+    "DIS": 0.547,
+    "FEA": 0.539,
+    "HAP": 0.595,
+    "SAD": 0.683
+   },
+   "average_auc": 0.601,
+   "average_confidence": 0.357,
+   "correct": 0.256
+  },
+  "2.5_second_pieces": {
+   "clips": 765,
+   "videos": 386,
+   "median_seconds": 10.85,
+   "median_pieces": 4.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 188,
+    "SAD": 162,
+    "ANG": 100,
+    "FEA": 41,
+    "DIS": 24
+   },
+   "balanced_accuracy": 0.226,
+   "ci95": [
+    0.195,
+    0.263
+   ],
+   "found_by_emotion": {
+    "ANG": 0.42,
+    "DIS": 0.042,
+    "FEA": 0.098,
+    "HAP": 0.052,
+    "NEU": 0.697,
+    "SAD": 0.049
+   },
+   "called": {
+    "ANG": 0.179,
+    "DIS": 0.035,
+    "FEA": 0.043,
+    "HAP": 0.034,
+    "NEU": 0.682,
+    "SAD": 0.026
+   },
+   "auc_by_emotion": {
+    "ANG": 0.648,
+    "DIS": 0.565,
+    "FEA": 0.541,
+    "HAP": 0.59,
+    "SAD": 0.682
+   },
+   "average_auc": 0.605,
+   "average_confidence": 0.368,
+   "correct": 0.26
+  },
+  "short_clips": {
+   "clips": 928,
+   "videos": 577,
+   "median_seconds": 3.59,
+   "median_pieces": 1.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 250,
+    "SAD": 192,
+    "ANG": 142,
+    "DIS": 62,
+    "FEA": 32
+   },
+   "balanced_accuracy": 0.25,
+   "ci95": [
+    0.22,
+    0.282
+   ],
+   "found_by_emotion": {
+    "ANG": 0.373,
+    "DIS": 0.113,
+    "FEA": 0.125,
+    "HAP": 0.14,
+    "NEU": 0.64,
+    "SAD": 0.109
+   },
+   "called": {
+    "ANG": 0.195,
+    "DIS": 0.078,
+    "FEA": 0.057,
+    "HAP": 0.073,
+    "NEU": 0.548,
+    "SAD": 0.048
+   },
+   "auc_by_emotion": {
+    "ANG": 0.594,
+    "DIS": 0.58,
+    "FEA": 0.595,
+    "HAP": 0.656,
+    "SAD": 0.67
+   },
+   "average_auc": 0.619,
+   "average_confidence": 0.388,
+   "correct": 0.302
+  },
+  "8_minus_4_second_pieces": {
+   "difference": 0.024,
+   "ci95": [
+    0.002,
+    0.051
+   ],
+   "same_answer": 0.873
+  },
+  "8_minus_2.5_second_pieces": {
+   "difference": 0.032,
+   "ci95": [
+    0.003,
+    0.063
+   ],
+   "same_answer": 0.786
+  },
+  "added_later_clearer_labels": {
+   "8_second_pieces": {
+    "clips": 437,
+    "balanced_accuracy": 0.326,
+    "found_by_emotion": {
+     "ANG": 0.587,
+     "DIS": 0.2,
+     "FEA": 0.231,
+     "HAP": 0.111,
+     "NEU": 0.559,
+     "SAD": 0.267
+    },
+    "clips_by_emotion": {
+     "NEU": 188,
+     "HAP": 135,
+     "ANG": 46,
+     "SAD": 45,
+     "FEA": 13,
+     "DIS": 10
+    }
+   },
+   "4_second_pieces": {
+    "clips": 437,
+    "balanced_accuracy": 0.29,
+    "found_by_emotion": {
+     "ANG": 0.609,
+     "DIS": 0.0,
+     "FEA": 0.231,
+     "HAP": 0.081,
+     "NEU": 0.574,
+     "SAD": 0.244
+    },
+    "clips_by_emotion": {
+     "NEU": 188,
+     "HAP": 135,
+     "ANG": 46,
+     "SAD": 45,
+     "FEA": 13,
+     "DIS": 10
+    }
+   },
+   "2.5_second_pieces": {
+    "clips": 437,
+    "balanced_accuracy": 0.275,
+    "found_by_emotion": {
+     "ANG": 0.587,
+     "DIS": 0.0,
+     "FEA": 0.231,
+     "HAP": 0.089,
+     "NEU": 0.697,
+     "SAD": 0.044
+    },
+    "clips_by_emotion": {
+     "NEU": 188,
+     "HAP": 135,
+     "ANG": 46,
+     "SAD": 45,
+     "FEA": 13,
+     "DIS": 10
+    }
+   },
+   "short_clips": {
+    "clips": 507,
+    "balanced_accuracy": 0.269,
+    "found_by_emotion": {
+     "ANG": 0.394,
+     "DIS": 0.154,
+     "FEA": 0.0,
+     "HAP": 0.182,
+     "NEU": 0.64,
+     "SAD": 0.244
+    },
+    "clips_by_emotion": {
+     "NEU": 250,
+     "HAP": 121,
+     "ANG": 66,
+     "SAD": 41,
+     "DIS": 26,
+     "FEA": 3
+    }
+   }
+  }
+ },
+ "phone": {
+  "8_second_pieces": {
+   "clips": 765,
+   "videos": 386,
+   "median_seconds": 10.85,
+   "median_pieces": 2.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 188,
+    "SAD": 162,
+    "ANG": 100,
+    "FEA": 41,
+    "DIS": 24
+   },
+   "balanced_accuracy": 0.243,
+   "ci95": [
+    0.204,
+    0.287
+   ],
+   "found_by_emotion": {
+    "ANG": 0.35,
+    "DIS": 0.25,
+    "FEA": 0.098,
+    "HAP": 0.084,
+    "NEU": 0.564,
+    "SAD": 0.111
+   },
+   "called": {
+    "ANG": 0.145,
+    "DIS": 0.161,
+    "FEA": 0.038,
+    "HAP": 0.046,
+    "NEU": 0.559,
+    "SAD": 0.051
+   },
+   "auc_by_emotion": {
+    "ANG": 0.662,
+    "DIS": 0.542,
+    "FEA": 0.549,
+    "HAP": 0.573,
+    "SAD": 0.692
+   },
+   "average_auc": 0.604,
+   "average_confidence": 0.387,
+   "correct": 0.248
+  },
+  "4_second_pieces": {
+   "clips": 765,
+   "videos": 386,
+   "median_seconds": 10.85,
+   "median_pieces": 3.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 188,
+    "SAD": 162,
+    "ANG": 100,
+    "FEA": 41,
+    "DIS": 24
+   },
+   "balanced_accuracy": 0.221,
+   "ci95": [
+    0.187,
+    0.257
+   ],
+   "found_by_emotion": {
+    "ANG": 0.42,
+    "DIS": 0.125,
+    "FEA": 0.098,
+    "HAP": 0.056,
+    "NEU": 0.548,
+    "SAD": 0.08
+   },
+   "called": {
+    "ANG": 0.201,
+    "DIS": 0.098,
+    "FEA": 0.046,
+    "HAP": 0.038,
+    "NEU": 0.574,
+    "SAD": 0.043
+   },
+   "auc_by_emotion": {
+    "ANG": 0.656,
+    "DIS": 0.527,
+    "FEA": 0.543,
+    "HAP": 0.575,
+    "SAD": 0.686
+   },
+   "average_auc": 0.597,
+   "average_confidence": 0.385,
+   "correct": 0.234
+  },
+  "2.5_second_pieces": {
+   "clips": 765,
+   "videos": 386,
+   "median_seconds": 10.85,
+   "median_pieces": 4.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 188,
+    "SAD": 162,
+    "ANG": 100,
+    "FEA": 41,
+    "DIS": 24
+   },
+   "balanced_accuracy": 0.224,
+   "ci95": [
+    0.191,
+    0.262
+   ],
+   "found_by_emotion": {
+    "ANG": 0.39,
+    "DIS": 0.083,
+    "FEA": 0.098,
+    "HAP": 0.056,
+    "NEU": 0.676,
+    "SAD": 0.043
+   },
+   "called": {
+    "ANG": 0.154,
+    "DIS": 0.05,
+    "FEA": 0.043,
+    "HAP": 0.042,
+    "NEU": 0.697,
+    "SAD": 0.014
+   },
+   "auc_by_emotion": {
+    "ANG": 0.661,
+    "DIS": 0.556,
+    "FEA": 0.553,
+    "HAP": 0.569,
+    "SAD": 0.687
+   },
+   "average_auc": 0.605,
+   "average_confidence": 0.397,
+   "correct": 0.252
+  },
+  "short_clips": {
+   "clips": 928,
+   "videos": 577,
+   "median_seconds": 3.59,
+   "median_pieces": 1.0,
+   "clips_by_emotion": {
+    "HAP": 250,
+    "NEU": 250,
+    "SAD": 192,
+    "ANG": 142,
+    "DIS": 62,
+    "FEA": 32
+   },
+   "balanced_accuracy": 0.23,
+   "ci95": [
+    0.203,
+    0.259
+   ],
+   "found_by_emotion": {
+    "ANG": 0.338,
+    "DIS": 0.097,
+    "FEA": 0.094,
+    "HAP": 0.148,
+    "NEU": 0.608,
+    "SAD": 0.094
+   },
+   "called": {
+    "ANG": 0.163,
+    "DIS": 0.11,
+    "FEA": 0.054,
+    "HAP": 0.092,
+    "NEU": 0.526,
+    "SAD": 0.056
+   },
+   "auc_by_emotion": {
+    "ANG": 0.598,
+    "DIS": 0.573,
+    "FEA": 0.606,
+    "HAP": 0.645,
+    "SAD": 0.662
+   },
+   "average_auc": 0.617,
+   "average_confidence": 0.424,
+   "correct": 0.284
+  },
+  "8_minus_4_second_pieces": {
+   "difference": 0.022,
+   "ci95": [
+    -0.004,
+    0.052
+   ],
+   "same_answer": 0.861
+  },
+  "8_minus_2.5_second_pieces": {
+   "difference": 0.019,
+   "ci95": [
+    -0.009,
+    0.048
+   ],
+   "same_answer": 0.8
+  },
+  "added_later_clearer_labels": {
+   "8_second_pieces": {
+    "clips": 437,
+    "balanced_accuracy": 0.321,
+    "found_by_emotion": {
+     "ANG": 0.522,
+     "DIS": 0.3,
+     "FEA": 0.231,
+     "HAP": 0.133,
+     "NEU": 0.564,
+     "SAD": 0.178
+    },
+    "clips_by_emotion": {
+     "NEU": 188,
+     "HAP": 135,
+     "ANG": 46,
+     "SAD": 45,
+     "FEA": 13,
+     "DIS": 10
+    }
+   },
+   "4_second_pieces": {
+    "clips": 437,
+    "balanced_accuracy": 0.255,
+    "found_by_emotion": {
+     "ANG": 0.609,
+     "DIS": 0.0,
+     "FEA": 0.154,
+     "HAP": 0.089,
+     "NEU": 0.548,
+     "SAD": 0.133
+    },
+    "clips_by_emotion": {
+     "NEU": 188,
+     "HAP": 135,
+     "ANG": 46,
+     "SAD": 45,
+     "FEA": 13,
+     "DIS": 10
+    }
+   },
+   "2.5_second_pieces": {
+    "clips": 437,
+    "balanced_accuracy": 0.269,
+    "found_by_emotion": {
+     "ANG": 0.565,
+     "DIS": 0.0,
+     "FEA": 0.231,
+     "HAP": 0.096,
+     "NEU": 0.676,
+     "SAD": 0.044
+    },
+    "clips_by_emotion": {
+     "NEU": 188,
+     "HAP": 135,
+     "ANG": 46,
+     "SAD": 45,
+     "FEA": 13,
+     "DIS": 10
+    }
+   },
+   "short_clips": {
+    "clips": 507,
+    "balanced_accuracy": 0.254,
+    "found_by_emotion": {
+     "ANG": 0.409,
+     "DIS": 0.154,
+     "FEA": 0.0,
+     "HAP": 0.207,
+     "NEU": 0.608,
+     "SAD": 0.146
+    },
+    "clips_by_emotion": {
+     "NEU": 250,
+     "HAP": 121,
+     "ANG": 66,
+     "SAD": 41,
+     "DIS": 26,
+     "FEA": 3
+    }
+   }
+  }
+ }
+}

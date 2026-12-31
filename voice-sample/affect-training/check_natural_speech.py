@@ -142,7 +142,6 @@ def balanced(truth, chosen):
 def report(work):
     """Work out the results in the plan and save the totals."""
     data = pd.read_csv(work / "scores.csv", dtype={"video": str})
-    random = np.random.default_rng(0)
     number = lambda value: round(float(value), 3)
     results = {"about": "Made by check_natural_speech.py, which holds the plan. Accuracies run from 0 to 1. Guessing is 0.167."}
     # Only clips that gave at least one piece at every cut are compared
@@ -181,6 +180,14 @@ def report(work):
                 "difference": number(out["8_second_pieces"]["balanced_accuracy"] - out[other]["balanced_accuracy"]),
                 "ci95": [number(v) for v in np.percentile(gap, [2.5, 97.5])], "same_answer": number(same),
             }
+        # NOT IN THE PLAN, added after seeing the results: are weak or disputed
+        # ratings the reason for low accuracy? Keep neutral clips, and others
+        # only if the top rating averaged at least 1, "weakly present"
+        out["added_later_clearer_labels"] = {}
+        for name, table in tables.items():
+            clear = table[(table.emotion == "NEU") | (table[list(RATINGS.values())].max(axis=1) >= 1)]
+            value, found = balanced(clear.emotion.to_numpy(), np.array(EMOTIONS)[clear[columns].to_numpy().argmax(1)])
+            out["added_later_clearer_labels"][name] = {"clips": len(clear), "balanced_accuracy": number(value), "found_by_emotion": {e: number(v) for e, v in found.items()}, "clips_by_emotion": clear.emotion.value_counts().to_dict()}
         results[version] = out
     (HERE / "natural_speech.json").write_text(json.dumps(results, indent=1) + "\n")
     print(json.dumps(results, indent=1))

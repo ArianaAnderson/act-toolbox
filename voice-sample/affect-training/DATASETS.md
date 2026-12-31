@@ -1,6 +1,6 @@
 # Data that could improve the emotion estimate
 
-Checked December 30, 2026. None of these has been used yet. CREMA-D and MELD are already used for training; ESD, RAVDESS, and the JL Corpus for testing.
+Checked December 30, 2026. None of these has been used for training. Part of CMU-MOSEI was used once, for testing (see the [README](README.md)), so keep those clips out of training or stop using them as a test. CREMA-D and MELD are already used for training; ESD, RAVDESS, and the JL Corpus for testing.
 
 The model's main weaknesses are natural conversation, fear, and never having been tested in people with PTSD. More short acted clips would do little for these, so the list favors natural speech and people talking freely.
 

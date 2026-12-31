@@ -148,7 +148,7 @@ To use another version, open "For study staff: word version" before part 1. If h
 
 **Voice arousal** (Voice Sample and Reading Aloud) is a number from 0 to 100 for how activated a voice sounds. It is exploratory. **Never read one score as high or low by itself**: in tests on other recordings, nearly every voice scored high. Compare a person only with their own earlier visits, in the same room, on the same device. Do not read it as stress, anxiety, or PTSD, and do not take a low number as a sign that someone is calm: the model missed more than half of acted fear.
 
-**Emotion estimate** (Voice Sample) appears after staff press "Estimate emotion", and takes about a minute. It is exploratory. It was right about 7 or 8 times in 10 on acted speech, but only about 1 time in 3 on TV conversation, and it misses much fear. Close percentages mean the model is unsure. Do not use it to make decisions about a person. Phones use a simpler version, so compare visits only on the same kind of device. [Full results](../voice-sample/affect-training/README.md)
+**Emotion estimate** (Voice Sample) appears after staff press "Estimate emotion", and takes about a minute. It is exploratory. It was right about 7 or 8 times in 10 on acted speech, but only about 1 time in 3 on TV conversation and 1 in 4 on natural speech, and it misses much fear. Close percentages mean the model is unsure. Do not use it to make decisions about a person. Phones use a simpler version, so compare visits only on the same kind of device. [Full results](../voice-sample/affect-training/README.md)
 
 ## Practice checklist for new staff
 
