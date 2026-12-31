@@ -44,6 +44,7 @@ sh retrain.sh ../../act-work data words   # or only some stages
 | `voice` | Retrained voice parts now on the website | About 6.5 hours |
 | `words` | Emotion in words | About 1 hour |
 | `check` | Compares your models with the originals | Minutes |
+| `youtube` | The [YouTube ratings test](../docs/papers/YOUTUBE_RATINGS.md). Runs only when named; ACT does not use its models | About 2.5 hours |
 
 To skip `first`, run `get_models.py ... --checkpoints` and copy `affect.pt` into `act-work/affect/final/`. `second.pt` and `second_features.npy` are also needed there for the WavLM part, and the second is made only by `first`.
 

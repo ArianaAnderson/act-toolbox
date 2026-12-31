@@ -10,12 +10,13 @@
 #     voice     the retrained voice parts now on the website
 #     words     emotion in words
 #     check     compare the results with the originals
+#     youtube   the YouTube ratings test. Only run when named: ACT does not use its models
 #
 # The published models are never changed. The training code is copied to
 # WORK_FOLDER/code and everything is written there. Run get_models.py first if
 # you want to skip "first": see README.md.
 set -e
-[ -n "$1" ] || { sed -n '2,20p' "$0"; exit 1; }
+[ -n "$1" ] || { sed -n '2,21p' "$0"; exit 1; }
 HERE=$(cd "$(dirname "$0")" && pwd)          # this folder
 mkdir -p "$1"; WORK=$(cd "$1" && pwd); shift # full path of the work folder
 STAGES=${*:-data arousal first voice words check}
@@ -65,6 +66,16 @@ for STAGE in $STAGES; do
     export HF_HUB_OFFLINE=1; cd "$CODE/word-emotion"
     python3 train_words.py "$NEW" w1 --frozen 6
     python3 export_words.py "$NEW/w1" "$CODE/word-models/words-v2" ;;
+  youtube)
+    # About 2.5 hours. Needs "data" and "words" first, and: pip install py3langid
+    cd "$CODE/word-emotion"
+    python3 get_youtube.py "$NEW"
+    [ -d "$NEW/words-w1" ] || python3 export_words.py "$NEW/w1" "$NEW/words-w1"
+    for KIND in comments spoken; do
+      python3 train_words_youtube.py "$NEW" yt-$KIND $KIND
+      python3 export_words.py "$NEW/yt-$KIND" "$NEW/words-yt-$KIND"
+    done
+    python3 compare_youtube.py "$NEW" ;;
   check)
     python3 "$HERE/verify.py" "$WORK" models ;;
   *) echo "Unknown stage: $STAGE"; exit 1 ;;

@@ -532,7 +532,7 @@ These take every test in a real browser and compare the scores with the right an
 | `requests/LICENSE_REQUEST.md` | Draft email asking UCLA to confirm who owns ACT and to approve its license. Not sent. |
 | `requests/WORD_LIST_LICENSE_REQUESTS.md` | Rights check for the Rey list, sent to WPS and waiting for an answer. Also optional Hopkins and CVLT requests, not sent. |
 
-### `docs/papers/`: one paper for each speech model
+### `docs/papers/`: the research papers
 
 | File | What it is for |
 |---|---|
@@ -540,11 +540,13 @@ These take every test in a real browser and compare the scores with the right an
 | [`WAVLM_VOICE_EMOTION.md`](docs/papers/WAVLM_VOICE_EMOTION.md) | Paper: emotion in the voice, WavLM part (computers only). Draft. |
 | [`VOICE_AROUSAL.md`](docs/papers/VOICE_AROUSAL.md) | Paper: arousal in the voice. Draft. |
 | [`EMOTION_IN_WORDS.md`](docs/papers/EMOTION_IN_WORDS.md) | Paper: emotion in the words. Draft. |
-| `build_papers.py` | Builds the four papers and `reproduce/PATHS.md`. Edit the text files below, not the papers. |
-| `text_voice.py`, `text_arousal.py`, `text_words.py` | The text of each paper |
+| [`YOUTUBE_RATINGS.md`](docs/papers/YOUTUBE_RATINGS.md) | Companion to the words paper: training on YouTube text rated good or bad, which did not help. Draft. |
+| `build_papers.py` | Builds the five papers and `reproduce/PATHS.md`. Edit the text files below, not the papers. |
+| `text_voice.py`, `text_arousal.py`, `text_words.py`, `text_youtube.py` | The text of each paper |
 | `shared.py` | Text used in several papers: data sets, software, references, folders, and commands |
 | `paper_numbers.py`, `paper_numbers.json` | Works out the extra results from saved answers, and those results. Totals only; no clip names. |
-| `paper_figures.py`, `figures/` | Draws the figures, and the 22 pictures |
+| `youtube_numbers.py`, `youtube_numbers.json` | Counts for the YouTube paper, and those counts. Totals only. |
+| `paper_figures.py`, `figures/` | Draws the figures, and the 27 pictures |
 
 ### `reproduce/`: get or retrain the exact models
 

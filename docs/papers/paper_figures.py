@@ -1,6 +1,7 @@
-"""Draw the figures of the four model papers.
+"""Draw the figures of the papers.
 
-    python3 paper_figures.py WORKSPACE
+    python3 paper_figures.py WORKSPACE            # all
+    python3 paper_figures.py WORKSPACE youtube    # only the YouTube paper
 
 Reads paper_numbers.json, made by paper_numbers.py. Only the example figure
 opens a recording: one CREMA-D clip of an actor (Open Database License).
@@ -14,7 +15,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import soundfile as sf
 from matplotlib.patches import FancyBboxPatch
 
 HERE = Path(__file__).resolve().parent
@@ -70,6 +70,7 @@ def stacked(name, rows, emotions, xlabel):
 
 def example():
     """Figure 3: one clip as a wave, and as Whisper's 80-band spectrogram."""
+    import soundfile as sf
     from transformers import WhisperFeatureExtractor
     fig, axes = plt.subplots(2, 2, figsize=(9, 4.6), sharex="col", height_ratios=[1, 1.6])
     prepare = WhisperFeatureExtractor.from_pretrained("openai/whisper-small.en")
@@ -143,6 +144,7 @@ def links(name, model):
 
 def arousal():
     """All result figures of the arousal paper."""
+    import soundfile as sf
     a = N["arousal"]
     rename = lambda d: {k: v for k, v in d.items()}
     stacked("arousal_labels", {"Training (72 actors)": rename(a["train_emotions"]), "Test (19 other actors)": rename(a["test_emotions"])},
@@ -235,6 +237,74 @@ def words():
     save("words_by_emotion")
 
 
+def youtube():
+    """All figures of the YouTube ratings paper."""
+    final = json.loads((HERE.parents[1] / "voice-sample/word-emotion/youtube_final.json").read_text())
+    n = json.loads((HERE / "youtube_numbers.json").read_text())
+    pipeline("youtube_pipeline", [
+        ("1. Text with an emotion label", "The present model's 70,831 training texts: 80% of draws"), ("2. Text rated good, bad, or neither", "YouTube comments or spoken YouTube opinions, one kind per model: 20%"),
+        ("3. One RoBERTa model", "Layers 1 to 6 kept as they were; layers 7 to 12 trained"), ("4. Seven shares", "Anger, disgust, fear, happiness, sadness, surprise, neutral"),
+        ("5. Correction", "On the emotion if there is one; on the sum for its group if there is only a rating"), ("6. Choice", "The better new model on held-out emotion texts"),
+        ("7. Tests, scored once", "Five emotion sets decide; three rated sets show good or bad")])
+    # Ratings in each part
+    names = {"comments train": "Comments, training", "spoken train": "Spoken opinions, training", "comments test": "Comments, test", "spoken test": "Spoken opinions, test", "reviews test": "Movie reviews, test"}
+    fig, ax = plt.subplots(figsize=(7.5, 3))
+    left = np.zeros(len(names))
+    for rating, color in (("good", BLUE), ("bad", ORANGE), ("neither", GRAY)):
+        share = np.array([n["texts"][k]["ratings"].get(rating, 0) / n["texts"][k]["texts"] * 100 for k in names])
+        ax.barh(range(len(names)), share, left=left, color=color, label=rating.capitalize())
+        for i, s in enumerate(share):
+            ax.text(left[i] + s / 2, i, f"{s:.0f}%", ha="center", va="center", color="black" if rating == "neither" else "white")
+        left += share
+    ax.set_yticks(range(len(names)), names.values())
+    ax.invert_yaxis()
+    ax.set(xlabel="Share of texts (%)", xlim=(0, 100))
+    ax.legend(frameon=False, ncols=3, loc="upper center", bbox_to_anchor=(.5, 1.18))
+    save("youtube_labels")
+    # Change from the present model
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
+    panels = (("emotions", "Naming emotions", {"envent": "crowd-enVENT", "mosei": "CMU-MOSEI", "brighter": "BRIGHTER", "isear": "ISEAR", "meld": "MELD"}),
+              ("good_or_bad", "Good or bad", {"comments": "Comments", "spoken": "Spoken opinions", "reviews": "Movie reviews"}))
+    for ax, (part, title, sets) in zip(axes, panels):
+        for k, (m, text, color) in enumerate((("comments", "Comments added", ORANGE), ("spoken", "Spoken opinions added", BLUE))):
+            for i, s in enumerate(sets):
+                x, (lo, hi) = final[part][s][m]["gain"] * 100, final[part][s][m]["gain_95"]
+                ax.errorbar(x, i + (k - .5) * .3, xerr=[[max(x - lo * 100, 0)], [max(hi * 100 - x, 0)]], fmt="o", color=color, capsize=3, label=None if i else text)
+        ax.axvline(0, color="black", ls=":")
+        ax.set_yticks(range(len(sets)), sets.values())
+        ax.set_ylim(len(sets) - .5, -.5)
+        ax.set(title=title, xlabel="Change in balanced accuracy (points)")
+    handles, texts = axes[0].get_legend_handles_labels()
+    fig.legend(handles, texts, frameon=False, ncols=2, loc="lower center", bbox_to_anchor=(.5, -.07))
+    plt.tight_layout()
+    save("youtube_gains")
+    # Each emotion in speech transcripts
+    order = ["anger", "disgust", "fear", "happiness", "sadness", "surprise", "neutral"]
+    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    for k, (m, text, color, mark) in enumerate((("present", "Present model", GRAY, "s"), ("comments", "Comments added", ORANGE, "o"), ("spoken", "Spoken opinions added", BLUE, "D"))):
+        ax.scatter([final["emotions"]["mosei"][m]["found"][e] * 100 for e in order], np.arange(7) + (k - 1) * .2, color=color, marker=mark, label=text, s=36)
+    for i in range(6):
+        ax.axhline(i + .5, color="#e3e7ea", lw=.8)
+    ax.set_yticks(range(7), [e.capitalize() for e in order])
+    ax.invert_yaxis()
+    ax.set(xlabel="Share of each emotion found in CMU-MOSEI transcripts (%)", xlim=(0, 100))
+    ax.legend(frameon=False, ncols=3, loc="upper center", bbox_to_anchor=(.5, 1.14))
+    save("youtube_by_emotion")
+    # Ratings against emotion labels for the same passages
+    table = n["spoken_repeats"]["emotions_by_rating"]
+    counts = np.array([[table[r].get(e, 0) for e in order] for r in ("good", "bad", "neither")])
+    share = counts / counts.sum(1, keepdims=True) * 100
+    fig, ax = plt.subplots(figsize=(7.5, 2.9))
+    ax.imshow(share, cmap="Blues", vmin=0, vmax=100, aspect="auto")
+    for i in range(3):
+        for j in range(7):
+            ax.text(j, i, f"{share[i, j]:.0f}", ha="center", va="center", color="white" if share[i, j] > 55 else "black")
+    ax.set_xticks(range(7), [e.capitalize() for e in order])
+    ax.set_yticks(range(3), ["Good", "Bad", "Neither"])
+    ax.set(xlabel="Emotion label", ylabel="Rating")
+    save("youtube_agreement")
+
+
 def main():
     """Draw everything."""
     OUT.mkdir(exist_ok=True)
@@ -268,7 +338,8 @@ def main():
     arousal()
     if "words" in N:
         words()
+    youtube()
 
 
 if __name__ == "__main__":
-    main()
+    youtube() if sys.argv[2:] == ["youtube"] else main()

@@ -1,4 +1,4 @@
-"""Text used by more than one of the four model papers. See build_papers.py."""
+"""Text used by more than one of the model papers. See build_papers.py."""
 
 REPO = "https://github.com/ArianaAnderson/act-toolbox/blob/main/"
 FIGURES = "https://arianaanderson.github.io/act-toolbox/docs/papers/figures/"
@@ -6,7 +6,7 @@ WS = "/home/user/workspace"
 
 HEAD = """ACT Toolbox, Laboratory of Computational Neuropsychology, UCLA. Draft of December 31, 2026. **Not peer reviewed.**
 
-One of four papers, one for each model: [Whisper voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WHISPER_VOICE_EMOTION.md), [WavLM voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WAVLM_VOICE_EMOTION.md), [voice arousal](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/VOICE_AROUSAL.md), and [emotion in the words](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/EMOTION_IN_WORDS.md)."""
+One of five papers. Four describe the models ACT uses: [Whisper voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WHISPER_VOICE_EMOTION.md), [WavLM voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WAVLM_VOICE_EMOTION.md), [voice arousal](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/VOICE_AROUSAL.md), and [emotion in the words](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/EMOTION_IN_WORDS.md). The fifth tests [training on YouTube ratings](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/YOUTUBE_RATINGS.md), which was not adopted."""
 
 INTRO_VOICE = """### 3.1 Scientific background
 
@@ -125,11 +125,16 @@ REFERENCES = {
     "guo": "Guo C, Pleiss G, Sun Y, Weinberger KQ. On calibration of modern neural networks. 2017. <https://arxiv.org/abs/1706.04599>",
     "james": "James J, Tian L, Watson CI. An open source emotional speech corpus for human robot interaction applications. Interspeech 2018. 2018:2768-2772. <https://doi.org/10.21437/Interspeech.2018-1349>",
     "juslin": "Juslin PN, Laukka P. Communication of emotions in vocal expression and music performance: different channels, same code? Psychological Bulletin. 2003;129(5):770-814. <https://doi.org/10.1037/0033-2909.129.5.770>",
+    "kumar": "Emotion helps sentiment: a multi-task model for sentiment and emotion analysis. 2019. <https://arxiv.org/abs/1911.12569>",
     "livingstone": "Livingstone SR, Russo FA. The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS). PLOS ONE. 2018;13(5):e0196391. <https://doi.org/10.1371/journal.pone.0196391>",
+    "mosi": "Zadeh A, Zellers R, Pincus E, Morency LP. MOSI: multimodal corpus of sentiment intensity and subjectivity analysis in online opinion videos. 2016. <https://arxiv.org/abs/1606.06259>",
+    "poonawala": "Poonawala A. YouTube comment sentiment dataset. Hugging Face. 2025. <https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment>",
     "poria": "Poria S, Hazarika D, Majumder N, Naik G, Cambria E, Mihalcea R. MELD: a multimodal multi-party dataset for emotion recognition in conversations. ACL 2019. 2019:527-536. <https://doi.org/10.18653/v1/P19-1050>",
+    "pruksachatkun": "Pruksachatkun Y, Phang J, Liu H, and others. Intermediate-task transfer learning with pretrained language models: when and why does it work? ACL 2020. 2020:5231-5247. <https://aclanthology.org/2020.acl-main.467/>",
     "radford": "Radford A, Kim JW, Xu T, Brockman G, McLeavey C, Sutskever I. Robust speech recognition via large-scale weak supervision. 2022. <https://arxiv.org/abs/2212.04356>",
     "rashkin": "Towards empathetic open-domain conversation models: a new benchmark and dataset (EmpatheticDialogues). 2019. <https://arxiv.org/abs/1811.00207>",
     "richter": "Richter J, Wu YC, Krenn S, and others. EARS: an anechoic fullband speech dataset benchmarked for speech enhancement and dereverberation. 2024. <https://arxiv.org/abs/2406.06185>",
+    "russell": "Russell JA. A circumplex model of affect. Journal of Personality and Social Psychology. 1980;39(6):1161-1178. <https://doi.org/10.1037/h0077714>",
     "schuller": "Schuller B, Vlasenko B, Eyben F, and others. Cross-corpus acoustic emotion recognition: variances and strategies. IEEE Transactions on Affective Computing. 2010;1(2):119-131. <https://doi.org/10.1109/T-AFFC.2010.8>",
     "wu": "Wu H, Chou HC, Chang KW, and others. EMO-SUPERB: an in-depth look at speech emotion recognition. 2024. <https://arxiv.org/abs/2402.13018>",
     "zadeh": "Zadeh A, Liang PP, Poria S, Cambria E, Morency LP. Multimodal language analysis in the wild: CMU-MOSEI dataset and interpretable dynamic fusion graph. ACL 2018. 2018:2236-2246. <https://doi.org/10.18653/v1/P18-1208>",
@@ -174,6 +179,9 @@ STEPS = {   # model: (what, pwd, command, writes)
         ("Later test: add spoken opinions", WE, f"python3 train_words_youtube.py {WS}/v2 yt-spoken spoken", "v2/yt-spoken/"),
         ("Later test: package both", WE, f"python3 export_words.py {WS}/v2/yt-comments {WS}/v2/words-yt-comments (and the same for yt-spoken)", "v2/words-yt-comments/, v2/words-yt-spoken/"),
         ("Later test: score", WE, f"python3 compare_youtube.py {WS}/v2", "act/voice-sample/word-emotion/youtube_final.json")]}
+# The YouTube paper: the text and the present model first, then its own steps
+STEPS["youtube"] = STEPS["words"][:2] + STEPS["words"][3:4] + [(a.replace("Later test: ", "").capitalize(), b, c, d) for a, b, c, d in STEPS["words"][5:]] + [
+    ("Count the texts", f"{WS}/act", f"python3 docs/papers/youtube_numbers.py {WS}/v2", "act/docs/papers/youtube_numbers.json")]
 FOLDERS = {   # path under the workspace: (what is there, models that use it, where to get it now)
     "crema/wav": ("CREMA-D, 7,442 WAV files, 16,000 Hz", "whisper wavlm arousal", "[CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D)"),
     "crema/demo.csv": ("CREMA-D actor age, sex, race, ethnicity", "arousal whisper wavlm", "Same"),
@@ -185,9 +193,11 @@ FOLDERS = {   # path under the workspace: (what is there, models that use it, wh
     "v2/audio": ("CMU-MOSEI and EARS clips", "whisper wavlm", "Remade by `get_natural_speech.py`"),
     "v2/clips.csv": ("List and labels of those 9,881 clips", "whisper wavlm", "Remade by `get_natural_speech.py`; not published, because it names real people's videos"),
     "v2/final_audio": ("Emo-Emilia and VocalAffectBench", "whisper wavlm", "Remade by `get_final_tests.py`"),
-    "v2/texts.csv": ("All 91,656 texts with labels and parts", "words", "Remade by `word_data.py`"),
-    "~/audb/cmu-mosei": ("CMU-MOSEI labels and transcripts, version 1.2.4", "whisper wavlm words", "[audEERING](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html)"),
-    "~/.cache/huggingface/hub": ("Starting models", "whisper wavlm words", "Versions in [`settings.json`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/settings.json)")}
+    "v2/texts.csv": ("All 91,656 texts with labels and parts", "words youtube", "Remade by `word_data.py`"),
+    "v2/youtube.csv": ("Rated comments, spoken opinions, and movie reviews", "youtube", "Remade by `get_youtube.py`"),
+    "~/audb/cmu-mosi": ("CMU-MOSI ratings and transcripts, version 1.1.1", "youtube", "[audEERING](https://audeering.github.io/audbcards/audb-public/cmu-mosi.html)"),
+    "~/audb/cmu-mosei": ("CMU-MOSEI labels and transcripts, version 1.2.4", "whisper wavlm words youtube", "[audEERING](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html)"),
+    "~/.cache/huggingface/hub": ("Starting models", "whisper wavlm words youtube", "Versions in [`settings.json`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/settings.json)")}
 RELEASE = "https://github.com/ArianaAnderson/act-toolbox/releases/download/model-checkpoints-v2/"
 MODELS = {   # model: (what, original path, permanent address)
     "whisper": [("Retrained, full precision", "v2/v1.pt", f"[voice_first_part.pt]({RELEASE}voice_first_part.pt), 114 MB"), ("First version, the starting point", "affect/final/affect.pt", f"[affect.pt]({RELEASE}affect.pt), 114 MB"),
@@ -197,6 +207,8 @@ MODELS = {   # model: (what, original path, permanent address)
     "arousal": [("The whole model, 22 numbers", "act/assets/arousal-model.js", f"[arousal-model.js]({REPO}assets/arousal-model.js)")],
     "words": [("Retrained, full precision", "v2/w1/model.safetensors", f"[words.safetensors]({RELEASE}words.safetensors), 499 MB"),
               ("As used on the website, 8-bit", "act/voice-sample/word-models/words-v2/", f"[words-v2]({REPO.replace('/blob/', '/tree/')}voice-sample/word-models/words-v2), 126 MB")]}
+MODELS["youtube"] = [("Present model, for comparison", "v2/w1/model.safetensors", MODELS["words"][0][2]),
+    ("Comments added, full precision", "v2/yt-comments/", "None. Not used by ACT; can be retrained"), ("Spoken added, full precision", "v2/yt-spoken/", "None. Not used by ACT; can be retrained")]
 
 
 def full(path):
@@ -213,7 +225,7 @@ def locations(which):
         out.append("(*) The folder of these scripts. The `pwd` from which they were first run was not recorded. Repeating them from this folder gives the identical model.")
     out.append("**Data folders**\n\n| Folder on the training computer | Contents | Where to get it now |\n|---|---|---|\n" + "\n".join(f"| `{full(p)}` | {a} | {c} |" for p, (a, b, c) in FOLDERS.items() if which in b.split()))
     out.append("**Model files**\n\n| Model | Path on the training computer | Permanent copy |\n|---|---|---|\n" + "\n".join(f"| {a} | `{full(b)}` | {c} |" for a, b, c in MODELS[which]))
-    out.append(f"The repository was at `{WS}/act`, a copy of [ArianaAnderson/act-toolbox](https://github.com/ArianaAnderson/act-toolbox). The paths of all four models are together in [`reproduce/PATHS.md`]({REPO}reproduce/PATHS.md).")
+    out.append(f"The repository was at `{WS}/act`, a copy of [ArianaAnderson/act-toolbox](https://github.com/ArianaAnderson/act-toolbox). The paths of all models are together in [`reproduce/PATHS.md`]({REPO}reproduce/PATHS.md).")
     return "\n\n".join(out)
 
 
@@ -227,6 +239,21 @@ TESTED = {
 
 def reproduce(which):
     """How to get the exact model, and how to retrain it."""
+    if which == "youtube":   # these two models were not adopted, so they are not published
+        return f"""## Retraining the models
+
+The two new models were not adopted and are not published as files. The code and settings to train them again are public:
+
+```bash
+git clone https://github.com/ArianaAnderson/act-toolbox
+cd act-toolbox/reproduce
+pip install -r requirements.txt py3langid
+sh retrain.sh ../../act-work data words youtube
+```
+
+The last stage collects the rated text, trains both models, and scores them against a retrained copy of the present one. **We have not run these commands from start to finish on an empty computer, and the training has not been repeated.** A retrained model may differ slightly, because rounding differs between computers. The comments file has no fixed version, so it could change.
+
+Use beyond reading needs the lab's permission: see [the terms]({REPO}LICENSE.md)."""
     return f"""## Getting the exact model, and retraining it
 
 **To have exactly this model, download it.** This checks each file's SHA-256 fingerprint. We ran it on December 31, 2026, and all 28 files were exact. No password is needed.

@@ -1,0 +1,342 @@
+{
+ "texts": {
+  "comments dev": {
+   "texts": 3000,
+   "videos": 435,
+   "ratings": {
+    "good": 1064,
+    "neither": 1024,
+    "bad": 912
+   },
+   "words_mean": 18.7,
+   "words_median": 14.0,
+   "words_max": 90
+  },
+  "comments test": {
+   "texts": 3000,
+   "videos": 430,
+   "ratings": {
+    "good": 1035,
+    "neither": 1022,
+    "bad": 943
+   },
+   "words_mean": 18.8,
+   "words_median": 14.0,
+   "words_max": 90
+  },
+  "comments train": {
+   "texts": 60000,
+   "videos": 3542,
+   "ratings": {
+    "good": 21750,
+    "neither": 19250,
+    "bad": 19000
+   },
+   "words_mean": 19.2,
+   "words_median": 14.0,
+   "words_max": 90
+  },
+  "reviews test": {
+   "texts": 1924,
+   "videos": 93,
+   "ratings": {
+    "good": 944,
+    "bad": 884,
+    "neither": 96
+   },
+   "words_mean": 12.0,
+   "words_median": 10.0,
+   "words_max": 112
+  },
+  "spoken dev": {
+   "texts": 997,
+   "videos": 179,
+   "ratings": {
+    "good": 490,
+    "bad": 273,
+    "neither": 234
+   },
+   "words_mean": 20.2,
+   "words_median": 18.0,
+   "words_max": 174
+  },
+  "spoken test": {
+   "texts": 1506,
+   "videos": 367,
+   "ratings": {
+    "good": 780,
+    "neither": 398,
+    "bad": 328
+   },
+   "words_mean": 22.3,
+   "words_median": 20.0,
+   "words_max": 271
+  },
+  "spoken train": {
+   "texts": 9329,
+   "videos": 1627,
+   "ratings": {
+    "good": 3922,
+    "bad": 2897,
+    "neither": 2510
+   },
+   "words_mean": 20.1,
+   "words_median": 17.0,
+   "words_max": 241
+  }
+ },
+ "drawn": {
+  "comments": {
+   "draws": 11976,
+   "different_texts": 10873,
+   "draws_by_rating": {
+    "good": 4099,
+    "neither": 3939,
+    "bad": 3938
+   }
+  },
+  "spoken": {
+   "draws": 11976,
+   "different_texts": 6710,
+   "draws_by_rating": {
+    "good": 4209,
+    "bad": 3901,
+    "neither": 3866
+   }
+  }
+ },
+ "spoken_repeats": {
+  "passages": 9329,
+  "also_in_emotion_training": 8100,
+  "groups_agree": 0.709,
+  "groups_agree_by_rating": {
+   "good": 0.824,
+   "bad": 0.839,
+   "neither": 0.384
+  },
+  "emotions_by_rating": {
+   "good": {
+    "happiness": 3000,
+    "neutral": 256,
+    "sadness": 163,
+    "anger": 139,
+    "fear": 41,
+    "surprise": 26,
+    "disgust": 15
+   },
+   "bad": {
+    "anger": 649,
+    "disgust": 626,
+    "sadness": 598,
+    "happiness": 178,
+    "neutral": 148,
+    "surprise": 40,
+    "fear": 31
+   },
+   "neither": {
+    "neutral": 799,
+    "happiness": 559,
+    "sadness": 393,
+    "anger": 286,
+    "fear": 68,
+    "surprise": 43,
+    "disgust": 42
+   }
+  }
+ },
+ "other_measures": {
+  "emotions": {
+   "envent": {
+    "present": {
+     "accuracy": 0.745,
+     "macro_f1": 0.702,
+     "always_commonest": 0.356
+    },
+    "comments": {
+     "accuracy": 0.736,
+     "macro_f1": 0.695,
+     "always_commonest": 0.356
+    },
+    "spoken": {
+     "accuracy": 0.731,
+     "macro_f1": 0.692,
+     "always_commonest": 0.356
+    }
+   },
+   "mosei": {
+    "present": {
+     "accuracy": 0.433,
+     "macro_f1": 0.234,
+     "always_commonest": 0.571
+    },
+    "comments": {
+     "accuracy": 0.418,
+     "macro_f1": 0.226,
+     "always_commonest": 0.571
+    },
+    "spoken": {
+     "accuracy": 0.461,
+     "macro_f1": 0.229,
+     "always_commonest": 0.571
+    }
+   },
+   "brighter": {
+    "present": {
+     "accuracy": 0.548,
+     "macro_f1": 0.518,
+     "always_commonest": 0.32
+    },
+    "comments": {
+     "accuracy": 0.522,
+     "macro_f1": 0.498,
+     "always_commonest": 0.32
+    },
+    "spoken": {
+     "accuracy": 0.541,
+     "macro_f1": 0.51,
+     "always_commonest": 0.32
+    }
+   },
+   "isear": {
+    "present": {
+     "accuracy": 0.694,
+     "macro_f1": 0.727,
+     "always_commonest": 0.203
+    },
+    "comments": {
+     "accuracy": 0.682,
+     "macro_f1": 0.717,
+     "always_commonest": 0.203
+    },
+    "spoken": {
+     "accuracy": 0.685,
+     "macro_f1": 0.718,
+     "always_commonest": 0.203
+    }
+   },
+   "meld": {
+    "present": {
+     "accuracy": 0.48,
+     "macro_f1": 0.366,
+     "always_commonest": 0.481
+    },
+    "comments": {
+     "accuracy": 0.502,
+     "macro_f1": 0.366,
+     "always_commonest": 0.481
+    },
+    "spoken": {
+     "accuracy": 0.497,
+     "macro_f1": 0.371,
+     "always_commonest": 0.481
+    }
+   }
+  },
+  "good_or_bad": {
+   "comments": {
+    "present": {
+     "accuracy": 0.786,
+     "macro_f1": 0.785,
+     "always_commonest": 0.523
+    },
+    "comments": {
+     "accuracy": 0.805,
+     "macro_f1": 0.805,
+     "always_commonest": 0.523
+    },
+    "spoken": {
+     "accuracy": 0.799,
+     "macro_f1": 0.799,
+     "always_commonest": 0.523
+    }
+   },
+   "spoken": {
+    "present": {
+     "accuracy": 0.643,
+     "macro_f1": 0.64,
+     "always_commonest": 0.704
+    },
+    "comments": {
+     "accuracy": 0.681,
+     "macro_f1": 0.677,
+     "always_commonest": 0.704
+    },
+    "spoken": {
+     "accuracy": 0.834,
+     "macro_f1": 0.819,
+     "always_commonest": 0.704
+    }
+   },
+   "reviews": {
+    "present": {
+     "accuracy": 0.774,
+     "macro_f1": 0.77,
+     "always_commonest": 0.516
+    },
+    "comments": {
+     "accuracy": 0.789,
+     "macro_f1": 0.787,
+     "always_commonest": 0.516
+    },
+    "spoken": {
+     "accuracy": 0.802,
+     "macro_f1": 0.801,
+     "always_commonest": 0.516
+    }
+   }
+  },
+  "good_bad_or_neither": {
+   "comments": {
+    "present": {
+     "accuracy": 0.603,
+     "macro_f1": 0.604,
+     "always_commonest": 0.345
+    },
+    "comments": {
+     "accuracy": 0.635,
+     "macro_f1": 0.635,
+     "always_commonest": 0.345
+    },
+    "spoken": {
+     "accuracy": 0.608,
+     "macro_f1": 0.609,
+     "always_commonest": 0.345
+    }
+   },
+   "spoken": {
+    "present": {
+     "accuracy": 0.499,
+     "macro_f1": 0.464,
+     "always_commonest": 0.518
+    },
+    "comments": {
+     "accuracy": 0.53,
+     "macro_f1": 0.496,
+     "always_commonest": 0.518
+    },
+    "spoken": {
+     "accuracy": 0.668,
+     "macro_f1": 0.644,
+     "always_commonest": 0.518
+    }
+   },
+   "reviews": {
+    "present": {
+     "accuracy": 0.691,
+     "macro_f1": 0.56,
+     "always_commonest": 0.491
+    },
+    "comments": {
+     "accuracy": 0.699,
+     "macro_f1": 0.571,
+     "always_commonest": 0.491
+    },
+    "spoken": {
+     "accuracy": 0.712,
+     "macro_f1": 0.586,
+     "always_commonest": 0.491
+    }
+   }
+  }
+ }
+}

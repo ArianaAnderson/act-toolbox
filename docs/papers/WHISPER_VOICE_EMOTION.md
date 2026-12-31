@@ -2,7 +2,7 @@
 
 ACT Toolbox, Laboratory of Computational Neuropsychology, UCLA. Draft of December 31, 2026. **Not peer reviewed.**
 
-One of four papers, one for each model: [Whisper voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WHISPER_VOICE_EMOTION.md), [WavLM voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WAVLM_VOICE_EMOTION.md), [voice arousal](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/VOICE_AROUSAL.md), and [emotion in the words](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/EMOTION_IN_WORDS.md).
+One of five papers. Four describe the models ACT uses: [Whisper voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WHISPER_VOICE_EMOTION.md), [WavLM voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WAVLM_VOICE_EMOTION.md), [voice arousal](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/VOICE_AROUSAL.md), and [emotion in the words](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/EMOTION_IN_WORDS.md). The fifth tests [training on YouTube ratings](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/YOUTUBE_RATINGS.md), which was not adopted.
 
 ## 2. Abstract
 
@@ -605,7 +605,7 @@ All training was done in a **temporary cloud workspace** on December 30 and 31, 
 | First version, the starting point | `/home/user/workspace/affect/final/affect.pt` | [affect.pt](https://github.com/ArianaAnderson/act-toolbox/releases/download/model-checkpoints-v2/affect.pt), 114 MB |
 | As used on the website, 8-bit | `/home/user/workspace/act/voice-sample/affect-models/whisper-v2/` | [whisper-v2](https://github.com/ArianaAnderson/act-toolbox/tree/main/voice-sample/affect-models/whisper-v2), 65 MB |
 
-The repository was at `/home/user/workspace/act`, a copy of [ArianaAnderson/act-toolbox](https://github.com/ArianaAnderson/act-toolbox). The paths of all four models are together in [`reproduce/PATHS.md`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/PATHS.md).
+The repository was at `/home/user/workspace/act`, a copy of [ArianaAnderson/act-toolbox](https://github.com/ArianaAnderson/act-toolbox). The paths of all models are together in [`reproduce/PATHS.md`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/PATHS.md).
 
 ## Reporting guidelines
 

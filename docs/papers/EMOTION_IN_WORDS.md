@@ -2,7 +2,7 @@
 
 ACT Toolbox, Laboratory of Computational Neuropsychology, UCLA. Draft of December 31, 2026. **Not peer reviewed.**
 
-One of four papers, one for each model: [Whisper voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WHISPER_VOICE_EMOTION.md), [WavLM voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WAVLM_VOICE_EMOTION.md), [voice arousal](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/VOICE_AROUSAL.md), and [emotion in the words](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/EMOTION_IN_WORDS.md).
+One of five papers. Four describe the models ACT uses: [Whisper voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WHISPER_VOICE_EMOTION.md), [WavLM voice emotion](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/WAVLM_VOICE_EMOTION.md), [voice arousal](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/VOICE_AROUSAL.md), and [emotion in the words](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/EMOTION_IN_WORDS.md). The fifth tests [training on YouTube ratings](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/YOUTUBE_RATINGS.md), which was not adopted.
 
 ## 2. Abstract
 
@@ -176,8 +176,8 @@ Two training plans were compared on development data (Supplementary Table 3). Th
 
 **A later test: text rated good or bad.** After the model was chosen and tested, we asked whether YouTube text rated good or bad would improve it. The [plan and rule](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/word-emotion/YOUTUBE_PLAN.md) were published before this training. Two more models were trained the same way for 1,875 steps, with 20% of texts drawn from one added source:
 
-- **Comments:** 60,000 [comments under YouTube videos](https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment), rated mostly by an AI (Gemini).
-- **Spoken:** 9,329 [CMU-MOSEI](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) transcripts, rated by three people.
+- **Comments:** drawn from 60,000 [comments under YouTube videos](https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment), rated mostly by an AI (Gemini).
+- **Spoken:** drawn from 9,329 [CMU-MOSEI](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) transcripts, rated by three people. Most (8,100) were already in the emotion training text.
 
 Good was matched to happiness; bad to anger, disgust, fear, and sadness together; neither to neutral and surprise together. To replace the present model, the one that did better on development data needed an average gain on the three deciding sets with a 95% interval above 0, and no fall over 2 points on any of the five sets. Good or bad was also tested on [CMU-MOSI](https://audeering.github.io/audbcards/audb-public/cmu-mosi.html) movie reviews, never used in training.
 
@@ -370,7 +370,7 @@ BRIGHTER and ISEAR came from sources not used in training, and both improved cle
 
 ### 5.11 Adding text rated good or bad
 
-**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was -0.9 points (-1.9 to 0.1) with comments, the one chosen on development data, and -0.6 points (-1.5 to 0.4) with spoken opinions. Comments also just missed the second rule, falling 2.03 points on BRIGHTER. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was 13.1 points (Supplementary Tables 5 and 6).
+**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was -0.9 points (-1.9 to 0.1) with comments, the one chosen on development data, and -0.6 points (-1.5 to 0.4) with spoken opinions. Comments also just missed the second rule, falling 2.03 points on BRIGHTER. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was 13.1 points (Supplementary Tables 5 and 6). A [companion paper](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/YOUTUBE_RATINGS.md) gives the full methods and results.
 
 ## 6. Discussion
 
@@ -543,7 +543,7 @@ All training was done in a **temporary cloud workspace** on December 30 and 31, 
 | Retrained, full precision | `/home/user/workspace/v2/w1/model.safetensors` | [words.safetensors](https://github.com/ArianaAnderson/act-toolbox/releases/download/model-checkpoints-v2/words.safetensors), 499 MB |
 | As used on the website, 8-bit | `/home/user/workspace/act/voice-sample/word-models/words-v2/` | [words-v2](https://github.com/ArianaAnderson/act-toolbox/tree/main/voice-sample/word-models/words-v2), 126 MB |
 
-The repository was at `/home/user/workspace/act`, a copy of [ArianaAnderson/act-toolbox](https://github.com/ArianaAnderson/act-toolbox). The paths of all four models are together in [`reproduce/PATHS.md`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/PATHS.md).
+The repository was at `/home/user/workspace/act`, a copy of [ArianaAnderson/act-toolbox](https://github.com/ArianaAnderson/act-toolbox). The paths of all models are together in [`reproduce/PATHS.md`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/PATHS.md).
 
 ## Reporting guidelines
 

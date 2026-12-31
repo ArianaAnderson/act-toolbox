@@ -155,6 +155,44 @@ All training was done in a **temporary cloud workspace** on December 30 and 31, 
 | Retrained, full precision | `/home/user/workspace/v2/w1/model.safetensors` | [words.safetensors](https://github.com/ArianaAnderson/act-toolbox/releases/download/model-checkpoints-v2/words.safetensors), 499 MB |
 | As used on the website, 8-bit | `/home/user/workspace/act/voice-sample/word-models/words-v2/` | [words-v2](https://github.com/ArianaAnderson/act-toolbox/tree/main/voice-sample/word-models/words-v2), 126 MB |
 
+# YouTube ratings test (models not used)
+
+Paper: [YOUTUBE_RATINGS.md](../docs/papers/YOUTUBE_RATINGS.md)
+
+All training was done in a **temporary cloud workspace** on December 30 and 31, 2026, not on a UCLA server or Dr. Anderson's computer. `pwd` for the workspace was `/home/user/workspace`. **That workspace will not last,** so the last column gives the permanent place.
+
+**Working folder (`pwd`) and command of each step**
+
+| Step | `pwd` | Command | Writes (inside the workspace) |
+|---|---|---|---|
+| Collect the text | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 word_data.py /home/user/workspace/v2` | `v2/texts.csv` |
+| Train | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words.py /home/user/workspace/v2 w1 --frozen 6` | `v2/w1/, v2/q1.log` |
+| Package for the website | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 export_words.py /home/user/workspace/v2/w1 /home/user/workspace/v2/words-w1` | `act/voice-sample/word-models/words-v2/ (copied there)` |
+| Collect youtube text | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 get_youtube.py /home/user/workspace/v2` | `v2/youtube.csv` |
+| Add comments | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words_youtube.py /home/user/workspace/v2 yt-comments comments` | `v2/yt-comments/` |
+| Add spoken opinions | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 train_words_youtube.py /home/user/workspace/v2 yt-spoken spoken` | `v2/yt-spoken/` |
+| Package both | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 export_words.py /home/user/workspace/v2/yt-comments /home/user/workspace/v2/words-yt-comments (and the same for yt-spoken)` | `v2/words-yt-comments/, v2/words-yt-spoken/` |
+| Score | `/home/user/workspace/act/voice-sample/word-emotion` | `python3 compare_youtube.py /home/user/workspace/v2` | `act/voice-sample/word-emotion/youtube_final.json` |
+| Count the texts | `/home/user/workspace/act` | `python3 docs/papers/youtube_numbers.py /home/user/workspace/v2` | `act/docs/papers/youtube_numbers.json` |
+
+**Data folders**
+
+| Folder on the training computer | Contents | Where to get it now |
+|---|---|---|
+| `/home/user/workspace/v2/texts.csv` | All 91,656 texts with labels and parts | Remade by `word_data.py` |
+| `/home/user/workspace/v2/youtube.csv` | Rated comments, spoken opinions, and movie reviews | Remade by `get_youtube.py` |
+| `/home/user/audb/cmu-mosi` | CMU-MOSI ratings and transcripts, version 1.1.1 | [audEERING](https://audeering.github.io/audbcards/audb-public/cmu-mosi.html) |
+| `/home/user/audb/cmu-mosei` | CMU-MOSEI labels and transcripts, version 1.2.4 | [audEERING](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) |
+| `/home/user/.cache/huggingface/hub` | Starting models | Versions in [`settings.json`](https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/settings.json) |
+
+**Model files**
+
+| Model | Path on the training computer | Permanent copy |
+|---|---|---|
+| Present model, for comparison | `/home/user/workspace/v2/w1/model.safetensors` | [words.safetensors](https://github.com/ArianaAnderson/act-toolbox/releases/download/model-checkpoints-v2/words.safetensors), 499 MB |
+| Comments added, full precision | `/home/user/workspace/v2/yt-comments/` | None. Not used by ACT; can be retrained |
+| Spoken added, full precision | `/home/user/workspace/v2/yt-spoken/` | None. Not used by ACT; can be retrained |
+
 # When you retrain
 
 `retrain.sh WORK_FOLDER` makes the same folders inside `WORK_FOLDER`. Code is copied to `WORK_FOLDER/code`, and starting models go to `WORK_FOLDER/huggingface`.

@@ -130,8 +130,8 @@ Two training plans were compared on development data (Supplementary Table 3). Th
 
 **A later test: text rated good or bad.** After the model was chosen and tested, we asked whether YouTube text rated good or bad would improve it. The [plan and rule](""" + REPO + """voice-sample/word-emotion/YOUTUBE_PLAN.md) were published before this training. Two more models were trained the same way for 1,875 steps, with 20% of texts drawn from one added source:
 
-- **Comments:** 60,000 [comments under YouTube videos](https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment), rated mostly by an AI (Gemini).
-- **Spoken:** 9,329 [CMU-MOSEI](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) transcripts, rated by three people.
+- **Comments:** drawn from 60,000 [comments under YouTube videos](https://huggingface.co/datasets/AmaanP314/youtube-comment-sentiment), rated mostly by an AI (Gemini).
+- **Spoken:** drawn from 9,329 [CMU-MOSEI](https://audeering.github.io/audbcards/audb-public/cmu-mosei.html) transcripts, rated by three people. Most (8,100) were already in the emotion training text.
 
 Good was matched to happiness; bad to anger, disgust, fear, and sadness together; neither to neutral and surprise together. To replace the present model, the one that did better on development data needed an average gain on the three deciding sets with a 95% interval above 0, and no fall over 2 points on any of the five sets. Good or bad was also tested on [CMU-MOSI](https://audeering.github.io/audbcards/audb-public/cmu-mosi.html) movie reviews, never used in training.
 
@@ -234,7 +234,7 @@ BRIGHTER and ISEAR came from sources not used in training, and both improved cle
 
 ### 5.11 Adding text rated good or bad
 
-**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was {mean('comments')} with comments, the one chosen on development data, and {mean('spoken')} with spoken opinions. Comments also just missed the second rule, falling 2.03 points on BRIGHTER. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was {y['good_or_bad']['spoken']['spoken']['gain'] * 100:.1f} points (Supplementary Tables 5 and 6).""",
+**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was {mean('comments')} with comments, the one chosen on development data, and {mean('spoken')} with spoken opinions. Comments also just missed the second rule, falling 2.03 points on BRIGHTER. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was {y['good_or_bad']['spoken']['spoken']['gain'] * 100:.1f} points (Supplementary Tables 5 and 6). A [companion paper](""" + REPO + f"""docs/papers/YOUTUBE_RATINGS.md) gives the full methods and results.""",
 f"""## 6. Discussion
 
 ### 6.1 Main findings

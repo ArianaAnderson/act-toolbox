@@ -1,16 +1,18 @@
-"""Build the four model papers.
+"""Build the five papers: four on the models ACT uses, one on the YouTube ratings test.
 
     python3 build_papers.py
 
-Writes WHISPER_VOICE_EMOTION.md, WAVLM_VOICE_EMOTION.md, VOICE_AROUSAL.md, and
-EMOTION_IN_WORDS.md beside this file. Edit the text in
-text_voice.py, text_arousal.py, text_words.py, or shared.py, not in those files.
+Writes WHISPER_VOICE_EMOTION.md, WAVLM_VOICE_EMOTION.md, VOICE_AROUSAL.md,
+EMOTION_IN_WORDS.md, and YOUTUBE_RATINGS.md beside this file. Edit the text in
+text_voice.py, text_arousal.py, text_words.py, text_youtube.py, or shared.py, not in those files.
 Also writes ../../reproduce/PATHS.md.
 
 Tables are filled from saved results, so numbers are not typed twice:
     paper_numbers.json                          made by paper_numbers.py
     ../../voice-sample/affect-training/final_voice.json    published voice test
     ../../voice-sample/word-emotion/final_words.json       published words test
+    ../../voice-sample/word-emotion/youtube_final.json     YouTube ratings test
+    youtube_numbers.json                        made by youtube_numbers.py
     ../../voice-sample/arousal-model/*.json                published arousal test
 Text shared by several papers is in shared.py. Figures: paper_figures.py.
 """
@@ -208,9 +210,9 @@ def write(name, title, parts):
 
 
 def paths_file():
-    """Write reproduce/PATHS.md: every folder, command, and model of all four."""
-    names = {"whisper": "Emotion in the voice, Whisper part", "wavlm": "Emotion in the voice, WavLM part", "arousal": "Arousal in the voice", "words": "Emotion in the words"}
-    papers = {"whisper": "WHISPER_VOICE_EMOTION", "wavlm": "WAVLM_VOICE_EMOTION", "arousal": "VOICE_AROUSAL", "words": "EMOTION_IN_WORDS"}
+    """Write reproduce/PATHS.md: every folder, command, and model of all five."""
+    names = {"whisper": "Emotion in the voice, Whisper part", "wavlm": "Emotion in the voice, WavLM part", "arousal": "Arousal in the voice", "words": "Emotion in the words", "youtube": "YouTube ratings test (models not used)"}
+    papers = {"whisper": "WHISPER_VOICE_EMOTION", "wavlm": "WAVLM_VOICE_EMOTION", "arousal": "VOICE_AROUSAL", "words": "EMOTION_IN_WORDS", "youtube": "YOUTUBE_RATINGS"}
     text = "# Where every model, data set, and training folder is\n\nMade by `docs/papers/build_papers.py` from the lists in `docs/papers/shared.py`. Edit those, not this file. `pwd` is the folder a command was run from.\n\n"
     text += "\n\n".join(f"# {names[k]}\n\nPaper: [{papers[k]}.md](../docs/papers/{papers[k]}.md)\n\n" + locations(k).split("The repository was at")[0].replace("## Where everything is\n\n", "").strip() for k in names)
     text += "\n\n# When you retrain\n\n`retrain.sh WORK_FOLDER` makes the same folders inside `WORK_FOLDER`. Code is copied to `WORK_FOLDER/code`, and starting models go to `WORK_FOLDER/huggingface`.\n"
@@ -220,7 +222,7 @@ def paths_file():
 if __name__ == "__main__":
     # Let the text files import this one by name without running it twice.
     sys.modules["build_papers"] = sys.modules["__main__"]
-    import text_arousal, text_voice, text_words
-    for module in (text_voice, text_arousal, text_words):
+    import text_arousal, text_voice, text_words, text_youtube
+    for module in (text_voice, text_arousal, text_words, text_youtube):
         module.build()
     paths_file()

@@ -89,3 +89,5 @@ Good, bad, or neither (guessing is 33%):
 | CMU-MOSI, spoken movie reviews | 1,924 | 59.6% | +1.8 (-0.8 to 4.2) | +3.8 (0.9 to 6.7) |
 
 **What this means.** Learning from ratings made the model better at telling good from bad, most of all for `spoken` on text from its own source. It did not help it tell one emotion from another. A likely reason is that "bad" covers anger, disgust, fear, and sadness alike, so a rating does not say which. This was not tested.
+
+**Found afterward.** The comments model drew 10,873 different comments from the 60,000 available. Of the 9,329 spoken passages, 8,100 had already been used to teach emotions. See the [paper](../../docs/papers/YOUTUBE_RATINGS.md).

@@ -61,7 +61,7 @@ Full figures: `final_words.json`.
 
 ## Tested and not used: YouTube text rated good or bad
 
-We trained the model again with YouTube comments rated good or bad, and again with spoken YouTube opinions rated good or bad. Both got better at good or bad, but neither named emotions better. The average change on the three deciding sets was -0.9 (-1.9 to 0.1) points with comments and -0.6 (-1.5 to 0.4) with spoken opinions. **The website model did not change.** Plan and full results: [`YOUTUBE_PLAN.md`](YOUTUBE_PLAN.md).
+We trained the model again with YouTube comments rated good or bad (10,873 different ones, drawn from 60,000), and again with spoken YouTube opinions rated good or bad. Both got better at good or bad, but neither named emotions better. The average change on the three deciding sets was -0.9 (-1.9 to 0.1) points with comments and -0.6 (-1.5 to 0.4) with spoken opinions. **The website model did not change.** Plan and results: [`YOUTUBE_PLAN.md`](YOUTUBE_PLAN.md). Paper: [`YOUTUBE_RATINGS.md`](../../docs/papers/YOUTUBE_RATINGS.md).
 
 ## Limits
 

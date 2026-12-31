@@ -8,6 +8,7 @@ Changes that affect what participants see or how scores compare. For every chang
 - Five pictures of where files come from, each step to a score, and where data goes, in `docs/DIAGRAMS.md`.
 - A full paper for each of the four speech models, in `docs/papers/`. All are drafts.
 - `reproduce/`, a separate codebase to download the exact models or retrain them, with every working folder and data location in `PATHS.md`.
+- A companion paper on the YouTube test, `docs/papers/YOUTUBE_RATINGS.md`.
 - A test of training the words model on YouTube text rated good or bad. It did not name emotions better, so the website model did not change.
 - A release, `model-checkpoints-v2`, with the full-precision models.
 
