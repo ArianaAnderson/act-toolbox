@@ -4,6 +4,12 @@ Changes that affect what participants see or how scores compare. For every chang
 
 ## December 31, 2026
 
+**Changed**
+- Emotion in the words uses a new model, trained by ACT. Its average gain on three new sets of text was 13.6 points. On transcripts of natural speech the gain was small, and it names an emotion more often when there is none. **Do not compare percentages from before and after.** The `words_emotion_model` column shows which model was used
+
+**Fixed**
+- In Firefox, a network that blocks the speech software no longer leaves the page waiting. It says so and offers another try
+
 **Tested, not adopted**
 - Voice emotion models retrained with natural speech. They were better on natural speech (23% to 33% on computers) but lost too much elsewhere under a rule published in advance. The Voice Sample still uses the present voice models, so voice scores did not change
 

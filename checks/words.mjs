@@ -2,14 +2,14 @@
    Checks the real "emotion in the words" model in a browser
    Run: node words.mjs firefox    (or chromium, or webkit)
 
-   Needs the internet, and downloads about 125 MB. It uses made-up sentences,
+   Needs the internet for the library. It uses made-up sentences,
    never anything a participant said.
    ========================================================================== */
 
 import { check, serveSite, openBrowser } from "./tools.mjs";
 
 const site = await serveSite();
-const browser = await openBrowser(site, { allow: /fonts\.|jsdelivr\.net|huggingface\.co|hf\.co|^blob:/ });
+const browser = await openBrowser(site, { allow: /fonts\.|jsdelivr\.net|^blob:/ });
 const page = await browser.newPage();
 await browser.signIn(page);
 await page.goto(site.url + "voice-sample/");

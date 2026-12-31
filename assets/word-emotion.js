@@ -1,62 +1,56 @@
 /* ==========================================================================
    Emotion in the words: what a person talks about, not how they sound
    ==========================================================================
-   Used by transcriber.js for the Voice Sample. A public language model reads
-   the transcript one sentence at a time and gives a score from 0 to 1 for each
-   of 28 feelings. This file joins those into seven emotions and averages them.
+   Used by transcriber.js for the Voice Sample. ACT's own language model reads
+   the transcript in short passages and shares 100% among seven emotions. This
+   file cuts the transcript into passages and averages the results.
 
-     splitSentences(text)            transcript to sentences
-     addUp(scores)                   28 scores to 7 shares that add to 1
-     averageShares(sentences)        sentences to one result; longer ones count more
+     cutPassages(text)              transcript to passages of whole sentences
+     toShares(scores)               the model's answer to { emotion: share }
+     averageShares(passages)        passages to one result; longer ones count more
 
    Model, accuracy, and limits: voice-sample/word-emotion/README.md
-   If the rules here change, change word-emotion/test_word_emotion.py to match,
-   and test again.
+   If the rules here change, change cut() in word-emotion/compare_words.py to
+   match, and test again.
    ========================================================================== */
 
-// Which of the model's feelings belong to each emotion. This is the grouping
-// published with the model's training data (GoEmotions, Google Research).
-export const GROUPS = {
-  anger: ["anger", "annoyance", "disapproval"],
-  disgust: ["disgust"],
-  fear: ["fear", "nervousness"],
-  happiness: ["joy", "amusement", "approval", "excitement", "gratitude", "love", "optimism", "relief", "pride", "admiration", "desire", "caring"],
-  sadness: ["sadness", "disappointment", "embarrassment", "grief", "remorse"],
-  surprise: ["surprise", "realization", "confusion", "curiosity"],
-  neutral: ["neutral"]
-};
+const EMOTIONS = ["anger", "disgust", "fear", "happiness", "sadness", "surprise", "neutral"];
 
-const MIN_WORDS = 5;            // with fewer words in all, there is no result
-const MAX_SENTENCE_WORDS = 40;  // speech can run on without a full stop
+const MIN_WORDS = 5;      // with fewer words in all, there is no result
+const MAX_WORDS = 80;     // most words read at once. Neighboring sentences are
+                          // read together, because each helps explain the next
 
 // The words in some text
 const wordsIn = (text) => text.split(/\s+/).filter((word) => /[A-Za-z0-9]/.test(word));
 
-// Cuts a transcript after each . ? or !, and cuts very long sentences again.
-// Notes the speech model adds, such as [BLANK_AUDIO] or (coughs), are removed.
-export function splitSentences(text) {
+// Joins whole sentences until a passage would pass MAX_WORDS. A sentence longer
+// than that, which can happen in speech, is cut. Notes the speech model adds,
+// such as [BLANK_AUDIO] or (coughs), are removed.
+export function cutPassages(text) {
   const spoken = text.replace(/\[[^\]]*\]|\([^)]*\)/g, " ");
   if (wordsIn(spoken).length < MIN_WORDS) return [];
-  return spoken.split(/(?<=[.?!])\s+/).flatMap((sentence) => {
+  const passages = [];
+  spoken.trim().split(/(?<=[.?!])\s+/).forEach((sentence) => {
     const words = sentence.split(/\s+/).filter(Boolean);
-    const pieces = [];
-    for (let i = 0; i < words.length; i += MAX_SENTENCE_WORDS) pieces.push(words.slice(i, i + MAX_SENTENCE_WORDS).join(" "));
-    return pieces;
-  }).filter((sentence) => wordsIn(sentence).length);
+    for (let i = 0; i < words.length; i += MAX_WORDS) {
+      const part = words.slice(i, i + MAX_WORDS);
+      const last = passages[passages.length - 1];
+      if (last && last.length + part.length <= MAX_WORDS) last.push(...part);
+      else passages.push(part);
+    }
+  });
+  return passages.map((words) => words.join(" ")).filter((passage) => wordsIn(passage).length);
 }
 
-// scores is [{ label, score }] from the model. Adds the feelings in each
-// emotion, then scales the seven so they add to 1.
-export function addUp(scores) {
+// scores is [{ label, score }] from the model. The scores already add to 1.
+export function toShares(scores) {
   const found = Object.fromEntries(scores.map(({ label, score }) => [label, score]));
-  const sums = Object.entries(GROUPS).map(([emotion, names]) => [emotion, names.reduce((sum, name) => sum + (found[name] || 0), 0)]);
-  const total = sums.reduce((sum, [, value]) => sum + value, 0) || 1;
-  return Object.fromEntries(sums.map(([emotion, value]) => [emotion, value / total]));
+  return Object.fromEntries(EMOTIONS.map((emotion) => [emotion, found[emotion] || 0]));
 }
 
-// sentences is [{ text, shares }]. Each counts by its number of words.
-export function averageShares(sentences) {
-  const total = sentences.reduce((sum, { text }) => sum + wordsIn(text).length, 0);
-  return Object.fromEntries(Object.keys(GROUPS).map((emotion) =>
-    [emotion, sentences.reduce((sum, { text, shares }) => sum + shares[emotion] * wordsIn(text).length, 0) / total]));
+// passages is [{ text, shares }]. Each counts by its number of words.
+export function averageShares(passages) {
+  const total = passages.reduce((sum, { text }) => sum + wordsIn(text).length, 0);
+  return Object.fromEntries(EMOTIONS.map((emotion) =>
+    [emotion, passages.reduce((sum, { text, shares }) => sum + shares[emotion] * wordsIn(text).length, 0) / total]));
 }

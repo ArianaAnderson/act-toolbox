@@ -35,6 +35,7 @@ How the Auditory Core Test (ACT) is built, where each part lives, and how its em
 | Whisper | Speech to text | OpenAI; used unchanged | OpenAI's own |
 | Voice arousal (Model A) | How activated a voice sounds, 0 to 100 | This project | CREMA-D |
 | Emotion estimate (Model B) | Shares for six emotions | This project, starting from two public models | CREMA-D and MELD |
+| Emotion in the words | Shares for seven emotions | This project, starting from a public model | [Five public text sets](../voice-sample/word-emotion/README.md#the-model) |
 
 - **No ACT participant data was used to train any model.**
 - Models A and B are exploratory. They learned from actors and TV scenes and have not been tested in people with PTSD.
@@ -239,7 +240,7 @@ A number from 0 to 100 for how activated a voice sounds. It is shown for Voice S
 
 Full research paper: [`AFFECT_PAPER.md`](AFFECT_PAPER.md).
 
-This model listens to the voice. A separate public model, not trained by ACT, estimates emotion from the transcript: [`word-emotion/README.md`](../voice-sample/word-emotion/README.md).
+This model listens to the voice. A separate model, also trained by ACT, estimates emotion from the transcript: [`word-emotion/README.md`](../voice-sample/word-emotion/README.md).
 
 Shares for anger, disgust, fear, happiness, neutral, and sadness, which add to 100%. Staff start it with a button on the Voice Sample page. Full details: [`affect-training/README.md`](../voice-sample/affect-training/README.md).
 

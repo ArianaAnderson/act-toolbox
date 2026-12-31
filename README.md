@@ -280,13 +280,27 @@ The 15 new words in each version's yes or no part were chosen for this site. The
 
 ### `voice-sample/word-emotion/`: how emotion in the words was checked
 
-The website does not use these files. Its rules are in `assets/word-emotion.js`.
+The website does not use these files. It uses the model in `word-models/` and the rules in `assets/word-emotion.js`.
 
 | File | Purpose |
 |---|---|
-| `README.md` | Method, public model used, accuracy, and limits. |
-| `test_word_emotion.py` | Tests the model and rules on public text. |
-| `results.json` | Accuracy figures it writes. |
+| `README.md` | Method, training text, accuracy, and limits. |
+| `word_data.py` | Step 1. Collects public texts and sorts them into training, development, and test. |
+| `train_words.py` | Step 2. Trains the model. |
+| `export_words.py` | Step 3. Packages it for the website. |
+| `compare_words.py` | Step 4. Compares the old and new models and applies the published rule. |
+| `final_words.json` | Results of step 4. |
+
+### `voice-sample/word-models/words-v2/`: the words model
+
+These files cannot hold comments, so they are described here.
+
+| File | Purpose |
+|---|---|
+| `config.json` | The seven emotions, and settings the browser library needs. |
+| `tokenizer.json`, `tokenizer_config.json` | How words are split into pieces the model knows. |
+| `onnx/model_quantized.onnx` | The steps only. |
+| `onnx/model_quantized.onnx_data`, `..._data_1` | The model's numbers, 125 MB, in two files because GitHub allows 100 MB each. |
 
 ### `voice-sample/arousal-model/`: how voice arousal was made and checked
 
@@ -467,6 +481,7 @@ These take every test in a real browser and compare the scores with the right an
 | `storage.mjs`, `fake-google.mjs` | Sending scores, using an imitation of Google. |
 | `speech.mjs` | The real speech model on one recording. |
 | `words.mjs` | The real "emotion in the words" model on made-up sentences. |
+| `blocked.mjs` | A blocked outside download is reported instead of waiting forever. |
 | `timing.mjs` | How long each spoken test takes to score. Stroop is timed by `stroop.mjs`. |
 | `live.mjs` | Takes every test on the public website as TEST01, to confirm that scores reach the Google Sheet. **Saves rows.** |
 | `index.html`, `self-check.js` | A page that checks the browser it is opened in, for phones and Safari. |
@@ -499,7 +514,7 @@ These take every test in a real browser and compare the scores with the right an
 
 ## How automatic scoring works
 
-1. The browser downloads an open speech model, OpenAI's Whisper, from Hugging Face, and the library that runs it from jsDelivr. This is about 250 MB on computers and 80 MB on phones and tablets, normally once per browser. The Voice Sample downloads about 125 MB more to find emotion in the words.
+1. The browser downloads an open speech model, OpenAI's Whisper, from Hugging Face, and the library that runs it from jsDelivr. This is about 250 MB on computers and 80 MB on phones and tablets, normally once per browser. The Voice Sample downloads about 125 MB more from this website to find emotion in the words.
 2. `transcriber.js` cuts the recording at pauses and turns it into words. The audio does not leave the browser.
 3. The test's own scorer counts the words. Animal Naming uses the word lists in `animal-naming/scoring/`.
 4. The score, transcript, and words counted are added to the session record. Corrected transcripts are marked "Edited", and the automatic words are kept beside them.

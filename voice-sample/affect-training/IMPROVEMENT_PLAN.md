@@ -165,6 +165,40 @@ VocalAffectBench was not part of the rules. It does not name speakers, so its in
 | Neutral | 58% to 37% | 48% to 48% | 50% to 55% | 80% to 77% |
 | Sadness | 27% to 39% | 52% to 62% | 78% to 90% | 62% to 43% |
 
-The retrained model names far more happiness and fear in natural speech, where the present one said "neutral" too often. It finds less anger and disgust there, and less sadness in acted speech.
+The retrained model names far more happiness and fear in natural speech, where the present one said "neutral" too often. It finds less anger there, and less sadness in acted speech.
 
 The retrained models are stored in `../affect-models/whisper-v2` and `wavlm-v2` for research. The website does not load them. They should not be adjusted and scored again on these same final sets: a new attempt needs new test data.
+
+## Results: words
+
+Scored once, December 31, 2026. **The new model met every rule, so the website now uses it.** The first three sets below are the new ones. ISEAR and MELD are the earlier checks.
+
+| Rule | Result |
+|---|---|
+| Average gain on the three new sets is above 0 | **Met:** +13.6 points (11.7 to 15.4) |
+| None of the three falls by more than 2 points | **Met** |
+| Neither ISEAR nor MELD falls by more than 2 points | **Met** |
+
+| Text | Number | Guessing | Old model | New model | Change in points (95% interval) |
+|---|---|---|---|---|---|
+| crowd-enVENT: people describing an event in their life | 1,042 | 14% | 43% (40 to 47) | 71% (67 to 74) | +27.3 (23.8 to 30.7) |
+| CMU-MOSEI: transcripts of people talking in videos | 1,602 | 14% | 23% (20 to 26) | 26% (23 to 29) | +3.0 (-0.1 to 5.9) |
+| BRIGHTER: English social media posts | 1,382 | 17% | 41% (38 to 44) | 51% (48 to 54) | +10.4 (7.5 to 13.4) |
+| ISEAR: people describing a time they felt an emotion | 5,182 | 20% | 34% (33 to 35) | 69% (68 to 71) | +35.2 (33.8 to 36.5) |
+| MELD: single lines from a TV show | 2,610 | 14% | 27% (26 to 29) | 42% (39 to 45) | +14.8 (12.0 to 17.7) |
+
+**Transcripts of natural speech remain the weak spot.** On CMU-MOSEI the gain was small and could be zero. The new model also names an emotion more readily: it recognized 27% of neutral passages there, where the old one recognized 75%. **An emotion shown for ordinary talk may not be real.**
+
+The share of each emotion found, old model to new:
+
+| Emotion | crowd-enVENT | CMU-MOSEI | BRIGHTER | ISEAR | MELD |
+|---|---|---|---|---|---|
+| Happiness | 60% to 86% | 37% to 61% | 51% to 63% | 51% to 74% | 48% to 65% |
+| Sadness | 77% to 81% | 11% to 15% | 42% to 57% | 60% to 73% | 18% to 26% |
+| Anger | 19% to 64% | 14% to 13% | 40% to 56% | 21% to 58% | 14% to 26% |
+| Fear | 26% to 77% | 5% to 11% | 13% to 52% | 26% to 82% | 2% to 36% |
+| Disgust | 16% to 71% | 3% to 32% | - | 14% to 60% | 2% to 22% |
+| Surprise | 39% to 69% | 15% to 21% | 14% to 22% | - | 53% to 69% |
+| Neutral | 68% to 47% | 75% to 27% | 85% to 57% | - | 54% to 49% |
+
+CMU-MOSEI and crowd-enVENT were in both training and testing, with different videos and writers, and MELD with different lines from the same show. BRIGHTER and ISEAR were not used in training. Full figures: [`final_words.json`](../word-emotion/final_words.json).

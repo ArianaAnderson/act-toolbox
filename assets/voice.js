@@ -221,13 +221,16 @@ const ACTVoice = (function () {
       if (data.type === "result") { jobs.delete(data.id); job.resolve(data); }
       if (data.type === "error") { jobs.delete(data.id); job.reject(new Error(data.message)); }
     });
-    // Runs if the worker itself cannot start, for example with no connection.
-    worker.addEventListener("error", () => {
-      worker.terminate();
+    // Runs if the speech tools cannot start, for example with no connection. The
+    // next job starts a new worker, so "Try again" works.
+    const stop = () => {
+      if (worker) worker.terminate();
       worker = null;
       jobs.forEach((job) => job.reject(new Error("The speech tools could not start.")));
       jobs.clear();
-    });
+    };
+    worker.addEventListener("error", stop);
+    worker.addEventListener("message", ({ data }) => { if (data.type === "stopped") stop(); });
   }
 
   // Give the worker one job. Returns a promise of its result message.
@@ -266,7 +269,7 @@ const ACTVoice = (function () {
   // Emotion in what was said, rather than how. Promise of { affect }, for
   // example { affect: { happiness: 0.6, neutral: 0.4 } }, or null if too few words.
   function readWords(text) {
-    return runJob({ type: "words", model: ACT_CONFIG.wordEmotionModel, version: ACT_CONFIG.wordEmotionVersion, text: text });
+    return runJob({ type: "words", model: ACT_CONFIG.wordEmotionModel, text: text });
   }
 
   /* ---- Speaking ----------------------------------------------------------- */

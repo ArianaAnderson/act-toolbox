@@ -522,7 +522,7 @@ Intervals resample whole videos, recordings, or speakers. VocalAffectBench does 
 | Neutral | 58% to 37% | 48% to 48% | 50% to 55% | 80% to 77% |
 | Sadness | 27% to 39% | 52% to 62% | 78% to 90% | 62% to 43% |
 
-Natural speech improved because far fewer happy and fearful clips were called neutral. Anger and disgust did not improve there, and acted sadness was missed more often. The website keeps the present models. CMU-MOSEI was in both training and testing. It does not name its speakers, so some people may appear in both, and its gain may be somewhat high. Emo-Emilia, which was not used in training, gained less (4.8 points on computers).
+Natural speech improved because far fewer happy and fearful clips were called neutral. Anger was found less often there, and acted sadness was missed more often. The website keeps the present models. CMU-MOSEI was in both training and testing. It does not name its speakers, so some people may appear in both, and its gain may be somewhat high. Emo-Emilia, which was not used in training, gained less (4.8 points on computers).
 
 ## 6. Discussion
 
@@ -571,7 +571,19 @@ Several sources limit commercial use, and MELD comes from a copyrighted televisi
 
 ## 8. Emotion in the words
 
-ACT also estimates emotion from the transcript of the Voice Sample. That model is public and was not trained by us, so it is not part of this paper. Its accuracy is reported [separately](../voice-sample/word-emotion/README.md).
+ACT also estimates emotion from the transcript of the Voice Sample, with a separate language model. It began as a [public model](https://huggingface.co/SamLowe/roberta-base-go_emotions) of Reddit comments. On December 31, 2026 we trained it further on descriptions of personal events, transcripts of natural speech, Reddit comments, and television lines, under the [same published plan](../voice-sample/affect-training/IMPROVEMENT_PLAN.md) as Section 5.8. It met every rule and replaced the public model.
+
+**Table 22. Emotion in the words, balanced accuracy (95% interval)**
+
+| Text | Number | Guessing | Old model | New model | Change in points (95% interval) |
+|---|---|---|---|---|---|
+| crowd-enVENT: people describing an event in their life | 1,042 | 14% | 43% (40 to 47) | 71% (67 to 74) | +27.3 (23.8 to 30.7) |
+| CMU-MOSEI: transcripts of people talking in videos | 1,602 | 14% | 23% (20 to 26) | 26% (23 to 29) | +3.0 (-0.1 to 5.9) |
+| BRIGHTER: English social media posts | 1,382 | 17% | 41% (38 to 44) | 51% (48 to 54) | +10.4 (7.5 to 13.4) |
+| ISEAR: people describing a time they felt an emotion | 5,182 | 20% | 34% (33 to 35) | 69% (68 to 71) | +35.2 (33.8 to 36.5) |
+| MELD: single lines from a TV show | 2,610 | 14% | 27% (26 to 29) | 42% (39 to 45) | +14.8 (12.0 to 17.7) |
+
+**Transcripts of natural speech remain the weak spot.** On CMU-MOSEI the gain was small and could be zero. The new model also names an emotion more readily: it recognized 27% of neutral passages there, where the old one recognized 75%. **An emotion shown for ordinary talk may not be real.** Training details and limits are [reported separately](../voice-sample/word-emotion/README.md).
 
 ## 9. Data and code
 
@@ -583,6 +595,7 @@ Everything needed to check this paper is in the [ACT repository](https://github.
 - Clip lengths: [`clip_lengths.json`](../voice-sample/affect-training/clip_lengths.json), made by [`clip_lengths.py`](../voice-sample/affect-training/clip_lengths.py)
 - Natural-speech test: [`natural_speech.json`](../voice-sample/affect-training/natural_speech.json), made by [`check_natural_speech.py`](../voice-sample/affect-training/check_natural_speech.py). Totals only, because the clips come from real people's videos
 - Retraining test: [`final_voice.json`](../voice-sample/affect-training/final_voice.json), made by [`final_voice.py`](../voice-sample/affect-training/final_voice.py). Totals only
+- Words model: [`word-emotion/`](../voice-sample/word-emotion/README.md) and its results, [`final_words.json`](../voice-sample/word-emotion/final_words.json)
 - Results: [`paper_results.json`](../voice-sample/affect-training/paper_results.json), [`results.json`](../voice-sample/affect-training/results.json), and [`other_speech.json`](../voice-sample/arousal-model/other_speech.json)
 
 **Funding.** ACT is supported by the Brain & Behavior Research Foundation, Grant #34030. **Competing interests.** To be completed by the authors.

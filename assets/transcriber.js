@@ -11,8 +11,8 @@
    What is downloaded, once per browser (it is then kept in the cache):
      - Transformers.js, the library that runs the model, from jsDelivr
      - Whisper, OpenAI's open speech model, from Hugging Face
-     - For the Voice Sample only, a model that finds emotion in the words, from
-       Hugging Face, and ACT's own voice emotion models, from this website
+     - For the Voice Sample only, ACT's own models that find emotion in the
+       voice and in the words, from this website
    Model names are set in config.js.
 
    Messages from the page (voice.js, or recorder.js in animal-naming):
@@ -23,7 +23,7 @@
                                               speech, and adds voice arousal
      { type: "affect", id, models, audio }    estimate emotion from the voice.
                                               models is a list; they are averaged
-     { type: "words", id, model, version, text }
+     { type: "words", id, model, text }
                                               estimate emotion from the words
    Messages back to the page:
      { type: "progress", percent }            download progress
@@ -33,29 +33,50 @@
      { type: "result", id, affect }           emotion estimates that add to 1. From
                                               words, null if there are too few
      { type: "error", id, message }           something failed
+     { type: "stopped" }                      the library could not be downloaded.
+                                              voice.js then starts afresh
 
    Scoring is separate, in each test's own folder.
    ========================================================================== */
 
 import { measureVoice } from "./vocal.js";
 import { findArousal } from "./arousal.js";
-import { splitSentences, addUp, averageShares } from "./word-emotion.js";
-// The version is fixed so an update to the library cannot change the results.
-import { pipeline, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0";
+import { cutPassages, toShares, averageShares } from "./word-emotion.js";
 
-// The emotion model is stored on this website. Its folder in config.js is
-// counted from voice-sample/.
-env.localModelPath = new URL("../voice-sample/", import.meta.url).pathname;
+/* ---- The library that runs the models ------------------------------------ */
+
+// The version is fixed so an update to the library cannot change the results.
+const LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0";
+let library = null;  // a promise of the library, once asked for
+
+// Gets the library the first time it is needed. It is not imported at the top of
+// this file, because Firefox does not report it when such an import is blocked,
+// and the page would wait forever.
+function getLibrary() {
+  library = library || import(LIBRARY).then((loaded) => {
+    const { env } = loaded;
+    // The emotion models are stored on this website. Their folders in config.js
+    // are counted from voice-sample/.
+    env.localModelPath = new URL("../voice-sample/", import.meta.url).pathname;
+    openFile = env.fetch;
+    env.fetch = fetchOnce;
+    return loaded;
+  }, () => {
+    postMessage({ type: "stopped" });
+    throw new Error("The speech tools could not start.");
+  });
+  return library;
+}
 
 // The library opens each file on this website twice: once to see how large it
 // is, and once to read it. It leaves the first copy unread, and browsers then
 // make the second wait, which can stop a large file from ever arriving. So
 // close the first copy when the second is asked for.
 const opened = new Map();  // web address -> the copy opened first
-const openFile = env.fetch;
-env.fetch = async (address, options) => {
+let openFile;               // the library's own way to open a file
+async function fetchOnce(address, options) {
   const url = String(address && address.url || address);
-  if (!url.includes("/affect-models/")) return openFile(address, options);
+  if (!/\/(affect|word)-models\//.test(url)) return openFile(address, options);
   const earlier = opened.get(url);
   opened.delete(url);
   // A copy that is being read cannot be closed, and does not need to be.
@@ -70,7 +91,7 @@ env.fetch = async (address, options) => {
   // refuse it when they allow too little space there.
   const file = await response.arrayBuffer();
   return new Response(file, { headers: { "content-length": String(file.byteLength) } });
-};
+}
 
 /* ---- Settings ------------------------------------------------------------ */
 const SAMPLE_RATE = 16000;      // samples per second that Whisper requires
@@ -88,28 +109,28 @@ let queue = Promise.resolve();  // work is done one job at a time, in order
 /* ---- Load a model -------------------------------------------------------- */
 
 // task is the kind of model, in the words Transformers.js uses. Asking twice
-// returns the same model rather than downloading it again. version is optional,
-// and picks one fixed version of a model on Hugging Face.
-function load(model, task, version) {
+// returns the same model rather than downloading it again.
+function load(model, task) {
   if (models.has(model)) return models.get(model);
   const files = {};  // bytes downloaded so far, for each file of the model
-  // The voice emotion models come from this site, and all others from Hugging Face.
+  // The emotion models come from this site, and the speech model from Hugging Face.
   // Jobs run one at a time, so this cannot change in the middle of a download.
-  const onThisSite = task === "audio-classification";
-  env.allowLocalModels = onThisSite;
-  const loading = pipeline(task, model, {
-    device: "wasm",  // runs in every current browser, with or without a graphics card
-    dtype: "q8",     // compressed model: a smaller download with similar accuracy
-    local_files_only: onThisSite,  // never look elsewhere for the emotion model
-    revision: version || "main",
-    progress_callback: (event) => {
-      if (event.status !== "progress" || !event.total) return;
-      // Files arrive side by side, so add them up for one percentage.
-      files[event.file] = { loaded: event.loaded, total: event.total };
-      // Total of "loaded" or "total" bytes over all files
-      const sum = (key) => Object.values(files).reduce((total, file) => total + file[key], 0);
-      postMessage({ type: "progress", percent: Math.floor(100 * sum("loaded") / sum("total")) });
-    }
+  const onThisSite = task === "audio-classification" || task === "text-classification";
+  const loading = getLibrary().then(({ pipeline, env }) => {
+    env.allowLocalModels = onThisSite;
+    return pipeline(task, model, {
+      device: "wasm",  // runs in every current browser, with or without a graphics card
+      dtype: "q8",     // compressed model: a smaller download with similar accuracy
+      local_files_only: onThisSite,  // never look elsewhere for the emotion models
+      progress_callback: (event) => {
+        if (event.status !== "progress" || !event.total) return;
+        // Files arrive side by side, so add them up for one percentage.
+        files[event.file] = { loaded: event.loaded, total: event.total };
+        // Total of "loaded" or "total" bytes over all files
+        const sum = (key) => Object.values(files).reduce((total, file) => total + file[key], 0);
+        postMessage({ type: "progress", percent: Math.floor(100 * sum("loaded") / sum("total")) });
+      }
+    });
   });
   models.set(model, loading);
   // After a failure, such as a lost connection, the next request tries again.
@@ -217,28 +238,28 @@ async function estimateAffect(id, models, audio) {
 
 /* ---- Estimate emotion from the words ------------------------------------- */
 
-// Reads the transcript one sentence at a time. Returns, for example,
+// Reads the transcript in passages of whole sentences, up to 80 words each. Returns, for example,
 // { happiness: 0.5, neutral: 0.4, ... }. The text stays on this device.
-async function readWords(id, model, version, text) {
-  const sentences = splitSentences(text);
-  if (!sentences.length) { postMessage({ type: "result", id: id, affect: null }); return; }
-  const classify = await load(model, "text-classification", version);
+async function readWords(id, model, text) {
+  const passages = cutPassages(text);
+  if (!passages.length) { postMessage({ type: "result", id: id, affect: null }); return; }
+  const classify = await load(model, "text-classification");
   const scored = [];
-  for (const sentence of sentences) scored.push({ text: sentence, shares: addUp(await classify(sentence, { top_k: null })) });
+  for (const passage of passages) scored.push({ text: passage, shares: toShares(await classify(passage, { top_k: null })) });
   postMessage({ type: "result", id: id, affect: averageShares(scored) });
 }
 
 /* ---- Messages from the page ---------------------------------------------- */
 
 self.addEventListener("message", (event) => {
-  const { type, id, model, models, audio, connected, version, text } = event.data;
+  const { type, id, model, models, audio, connected, text } = event.data;
   // Each job waits for the one before it.
   queue = queue.then(async () => {
     try {
       if (type === "load") { await loadSpeech(model); postMessage({ type: "ready" }); }
       if (type === "transcribe") await transcribe(id, model, audio, connected);
       if (type === "affect") await estimateAffect(id, models, audio);
-      if (type === "words") await readWords(id, model, version, text);
+      if (type === "words") await readWords(id, model, text);
     } catch (error) {
       postMessage({ type: "error", id: id, message: String(error && error.message || error) });
     }

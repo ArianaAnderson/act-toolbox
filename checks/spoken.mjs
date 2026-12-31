@@ -145,7 +145,7 @@ await page.waitForTimeout(300);
 r = await lastRecord(page);
 await checkLastPage("Voice Sample");
 check("Voice Sample saves voice measures", r.voice_pitch_hz === 120, r);
-check("Voice Sample stores emotion in the words", r.words_happiness_pct === 10 && r.words_neutral_pct === 65 && r.words_emotion_model.includes("go_emotions"), r);
+check("Voice Sample stores emotion in the words", r.words_happiness_pct === 10 && r.words_neutral_pct === 65 && r.words_emotion_model.includes("words-v2"), r);
 check("Voice Sample shows emotion in the words", (await page.locator("#word-emotions tr").count()) === 7 && (await page.textContent("#word-emotions tr")).startsWith("Neutral"));
 // A corrected transcript is read again, and too few words clears the old values
 await page.click("details.staff:not(#limits) summary");
