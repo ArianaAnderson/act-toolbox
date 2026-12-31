@@ -60,7 +60,7 @@ Added December 31, 2026, after one scoring. Full figures: [`youtube_final.json`]
 
 - **Chosen on development texts:** `comments`, 0.573, against 0.567 for `spoken`. The present model scored 0.576.
 - **Rule 1, average gain on the three deciding sets, in points (95% interval):** not met. `comments` -0.9 (-1.9 to 0.1); `spoken` -0.6 (-1.5 to 0.4).
-- **Rule 2, no fall over 2 points:** met by both. The largest fall was 2.0 points, for `comments` on BRIGHTER.
+- **Rule 2, no fall over 2 points:** met by `spoken`, and just missed by `comments`, which fell 2.03 points on BRIGHTER. The results file says `comments` met it (`no_set_falls_over_2`), because the script checked the figure after rounding to 2.0. The decision is the same either way.
 
 Naming the emotion, balanced accuracy, with changes in points:
 

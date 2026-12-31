@@ -234,7 +234,7 @@ BRIGHTER and ISEAR came from sources not used in training, and both improved cle
 
 ### 5.11 Adding text rated good or bad
 
-**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was {mean('comments')} with comments, the one chosen on development data, and {mean('spoken')} with spoken opinions. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was {y['good_or_bad']['spoken']['spoken']['gain'] * 100:.1f} points (Supplementary Tables 5 and 6).""",
+**Neither added source improved the naming of emotions, so the model was not changed.** The average change on the three deciding sets was {mean('comments')} with comments, the one chosen on development data, and {mean('spoken')} with spoken opinions. Comments also just missed the second rule, falling 2.03 points on BRIGHTER. Both models told good from bad better than the present one. For spoken opinions from the same source as training, the gain was {y['good_or_bad']['spoken']['spoken']['gain'] * 100:.1f} points (Supplementary Tables 5 and 6).""",
 f"""## 6. Discussion
 
 ### 6.1 Main findings
