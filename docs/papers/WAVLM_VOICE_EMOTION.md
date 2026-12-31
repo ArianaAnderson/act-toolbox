@@ -10,7 +10,7 @@ One of five papers. Four describe the models ACT uses: [Whisper voice emotion](h
 
 **Objective.** To name one of six portrayed or perceived emotions (anger, disgust, fear, happiness, neutral, sadness) from English speech, and to test whether this adds to ACT's Whisper model on computers.
 
-**Methods.** We used the first 10 of 24 layers of a public WavLM Large model that others had tuned on emotional podcast speech. Those layers were not changed. For each clip, 1,024 values were averaged over time after layers 7 and 10. Two logistic regressions, 12,300 numbers in all, were fitted to 15,471 public clips (18.6 hours) of acted, television, natural, and improvised speech. Strength and data mix were chosen among seven settings on a development set. Testing used 7,165 clips from seven sets, three of them new and scored once. Intervals resampled whole speakers or videos.
+**Methods.** We used the first 10 of 24 layers of a public WavLM Large transformer (not a CNN), tuned by others on emotional podcast speech and unchanged here. For each clip, 1,024 values were averaged over time after layers 7 and 10. Two logistic regressions, 12,300 numbers in all, were fitted in PyTorch to 15,471 public clips (18.6 hours) of acted, television, natural, and improvised speech. Strength and data mix were chosen among seven settings on a development set. Testing used 7,165 clips from seven sets, three of them new and scored once. Intervals resampled whole speakers or videos.
 
 **Results.** Alone, balanced accuracy was 30.8% on natural speech (27.1 to 34.7; guessing 16.7%), 50.5% on real-world recordings, 53.7% on longer performed clips, and 73.9% on 19 unseen actors. Joined with the Whisper model, these were 33.2%, 51.8%, 62.9%, and 77.2%. The retrained pair gained 10.6 points on natural speech over the first pair but lost 3.9 on average on acted speech, more than the 3 allowed by a rule published in advance. The lab chose to use it anyway.
 
@@ -163,6 +163,8 @@ Layers 7 and 10 were chosen during development of the first version. Within them
 
 ### 4.9 Model
 
+**Model type: a fixed transformer, with logistic regression on top. Not a CNN.** WavLM Large has seven one-dimensional convolution layers at the front, which turn the sound wave into short steps, followed by transformer layers. A transformer compares every part of its input with every other part (self-attention). It is not recurrent (no LSTM or GRU). We used WavLM only to produce features and changed none of its weights. **The only part we trained is two multinomial logistic regressions**, which are linear models, not deep networks.
+
 **Table 4. Model and training settings**
 
 | Setting | Value |
@@ -187,6 +189,18 @@ Layers 7 and 10 were chosen during development of the first version. Within them
 **Conventional models, for comparison.** Logistic regression, support vector machine, random forest, and gradient boosting on seven or eight named measures from CREMA-D. Settings are in [`paper_numbers.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/paper_numbers.py). They had less data, so this is not an even contest.
 
 ### 4.10 Training and choice of settings
+
+**Training routine, step by step.** WavLM itself was not trained. The classifiers were fitted by [`second_features.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/second_features.py) and [`choose_second.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/choose_second.py).
+
+1. **Measure.** Each new clip is cut into pieces of 8 seconds and passed through the fixed WavLM layers with ONNX Runtime. The averages after layers 7 and 10 are saved. A clip with several pieces gets one average, in which longer pieces count more.
+2. **Standardize.** Each of the 1,024 features has its training average subtracted and is divided by its training SD, separately for each layer.
+3. **Weight.** Each clip gets a weight, so that data sets have the shares in Table 4 and emotions are even within each.
+4. **Fit.** For each layer, one logistic regression starts from zero. `torch.optim.LBFGS` lowers the weighted cross-entropy plus the L2 penalty, using all 15,471 clips at once. It takes up to 250 rounds, with a strong Wolfe line search. The penalty is 0.3 x 0.2 x the sum of the squared weights. There are no batches, no learning-rate schedule, and no label smoothing.
+5. **Join.** The log shares of the two classifiers are averaged, then a softmax gives the six shares.
+6. **Choose.** Steps 3 to 5 are repeated for seven settings, and one is chosen on development clips.
+7. **Package.** The classifiers are added to the 8-bit WavLM file ([`export_v2.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/export_v2.py)). **All test results come from the 8-bit copy.**
+
+The first version was fitted with scikit-learn's `LogisticRegression` (C = 0.0003, up to 250 rounds). PyTorch was used for the present version because the scikit-learn class does not accept shared answers.
 
 Seven settings were compared on the development set (Supplementary Table 3), and b was chosen for the best average when joined with the Whisper model. The averages of the 8,441 older clips had been computed earlier and stored in 16-bit precision. New clips were measured with the same 8-bit copy the website uses.
 
@@ -225,7 +239,24 @@ We correlated (Spearman) each emotion's share with eight named voice measures on
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+The model was trained in Python 3.14.8 on an Intel Xeon processor (2 cores, 7 GB of memory), with no graphics card.
+
+**Main software used for this model**
+
+| Library | Version | What it did here |
+|---|---|---|
+| torch | 2.16.0+cpu | Fitting the classifiers (`optim.LBFGS`), and ONNX export |
+| transformers | 5.27.1 | `WavLMModel` and `WavLMConfig` |
+| scikit-learn | 1.10.0 | The first version's classifiers, comparison models, and scoring |
+| numpy | 2.5.5 | Averages, standardizing, and bootstrap intervals |
+| pandas | 3.1.2 | Reading and joining tables of clips or texts |
+| soundfile | 0.14.0 | Reading sound files |
+| scipy | 1.18.1 | Changing the sampling rate (`resample_poly`) |
+| audb | 1.15.0 | Downloading CMU-MOSEI |
+| onnx | 1.24.0 | Reading out WavLM's inner averages, and packaging |
+| onnxruntime | 1.32.0 | Running WavLM to make features, the 8-bit copy, and every test |
+
+Supplementary Table 1 lists all packages used across ACT's speech models. TensorFlow and Keras were not used.
 
 ### 4.16 Ethics
 
@@ -473,14 +504,14 @@ Fixed features from a podcast-tuned WavLM model support a small, quick-to-train 
 
 ## Supplementary tables
 
-**Supplementary Table 1. Software**
+**Supplementary Table 1. Software used across ACT's speech models.** Section 4.15 says which this paper used.
 
 | Package | Version | Used for |
 |---|---|---|
 | Python | 3.14.8 | Everything except the arousal measures |
 | Node.js | 20.20.2 | Arousal measures, with the website's own code |
-| torch | 2.16.0+cpu | Training |
-| transformers | 5.27.1 | Starting models |
+| torch | 2.16.0+cpu | Neural networks and training loops |
+| transformers | 5.27.1 | Starting models, preparing their input, learning-rate schedule |
 | tokenizers | 0.23.3 | Word pieces |
 | scikit-learn | 1.10.0 | Logistic regression, comparison models, scoring |
 | numpy | 2.5.5 | Arithmetic |

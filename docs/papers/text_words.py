@@ -26,7 +26,7 @@ f"""## 2. Abstract
 
 **Objective.** To share out seven emotions (anger, disgust, fear, happiness, sadness, surprise, neutral) for a passage of English text, and to improve on the public model used before.
 
-**Methods.** A RoBERTa model already trained on Reddit comments was given a new seven-emotion output. Its top six of twelve layers were trained further on 70,831 public texts: descriptions of life events, transcripts of people talking in videos, Reddit comments, and television lines. Plan and rules were published first. Testing used 11,818 texts from five sets, two of them from sources never used in training. Each was scored once. Intervals resampled whole writers, videos, or conversations.
+**Methods.** A RoBERTa model (a transformer, not a CNN) already trained on Reddit comments was given a new seven-emotion output. Its top six of twelve layers were trained further in PyTorch on 70,831 public texts: descriptions of life events, transcripts of people talking in videos, Reddit comments, and television lines. Plan and rules were published first. Testing used 11,818 texts from five sets, two of them from sources never used in training. Each was scored once. Intervals resampled whole writers, videos, or conversations.
 
 **Results.** Balanced accuracy rose from {bal('envent','old')} to {bal('envent')} on life events, {bal('brighter','old')} to {bal('brighter')} on social media, and {bal('isear','old')} to {bal('isear')} on a second set of life events. On transcripts of natural speech, the closest to ACT's use, it went from {bal('mosei','old')} to {bal('mosei')}, a gain that could be zero ({span(p['mosei']['gain_95'])} points; guessing is 14.3%). There, plain accuracy ({pc(w['new']['mosei']['accuracy'])}) was below always answering happiness ({pc(w['new']['mosei']['always_commonest']['accuracy'])}), and neutral passages were recognized {pc(p['mosei']['new']['found']['neutral'])} of the time, down from {pc(p['mosei']['old']['found']['neutral'])}. All three published rules were met.
 
@@ -117,6 +117,8 @@ None. All features are used.
 
 ### 4.9 Model
 
+@@MODEL_TYPE@@
+
 """ + table("Table 4. Model and training settings", ["Setting", "Value"], [
     ["Type", "RoBERTa base, 12 layers, width 768, 12 attention heads"], ["Fixed", "Lookup tables and layers 1 to 6"], ["Trained", f"Layers 7 to 12 and the last step: {s['trained_numbers']:,} of {s['all_numbers']:,} numbers"], ["Starting last step", "The public model's 28 outputs, averaged by our groups"],
     ["Optimizer", "AdamW, weight decay 0.01"], ["Learning rate", "0.00002; warm-up over 10% of steps, then a straight fall"], ["Batch size and steps", "32 texts x 1,500 steps = 48,000 draws"], ["Loss", "Cross-entropy, label smoothing 0.1"], ["Gradient limit", "1.0"],
@@ -125,6 +127,8 @@ None. All features are used.
 **Compared with** the public model used before, with its 28 outputs grouped the same way. Word lists, bag-of-words models, and larger language models were not tested.
 
 ### 4.10 Training and choice of settings
+
+@@ROUTINE@@
 
 Two training plans were compared on development data (Supplementary Table 3). The shorter was chosen. Text length on the website was also chosen there.
 
@@ -166,7 +170,7 @@ We report what is confused with what. Word-level explanations (SHAP, integrated 
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+@@LIBRARIES@@
 
 ### 4.16 Ethics
 

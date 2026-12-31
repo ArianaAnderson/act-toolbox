@@ -21,6 +21,7 @@ import re
 import sys
 from pathlib import Path
 
+from text_methods import fill
 from shared import (ACOUSTIC_NOT_USED, DATA_TEXT, DATA_VOICE, ETHICS, FIGURES, GUIDELINES, HEAD, INTRO_VOICE, PACKAGES, REFERENCES, REPO,
                     locations, reproduce)
 
@@ -204,6 +205,7 @@ BUILD = {"HEAD": HEAD}
 def write(name, title, parts):
     """Save a paper and check that its abstract is 250 to 300 words."""
     text = f"# {title}\n\n{HEAD}\n\n" + "\n\n".join(p.strip() for p in parts) + "\n"
+    text = fill(name, text)   # model type, training routine, and libraries
     abstract = re.sub(r"\]\([^)]*\)|[*\[]", "", text.split("## 2. Abstract")[1].split("## 3.")[0])
     print(name, "abstract words:", len(abstract.split()), "all words:", len(text.split()))
     (HERE / name).write_text(text)

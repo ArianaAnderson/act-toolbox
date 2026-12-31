@@ -37,7 +37,7 @@
 <p><strong>Draft for Dr. Anderson's review. Not peer reviewed.</strong> Laboratory of Computational Neuropsychology, UCLA. Contact: <a href="mailto:ariana.anderson.ucla@gmail.com">ariana.anderson.ucla@gmail.com</a>. December 31, 2026. Written with AI assistance (Perplexity). Authors: to be determined.</p>
 <h2 id="abstract">Abstract</h2>
 <p><strong>Background.</strong> The Auditory Core Test (ACT) records a short sample of speech in a web browser. We built two small models that describe how the voice sounds without the recording leaving the device.</p>
-<p><strong>Methods.</strong> The emotion model estimates shares of anger, disgust, fear, happiness, neutral, and sadness. It joins a fine-tuned part of Whisper with classifiers on an unchanged part of WavLM, and was trained on 8,441 public clips (CREMA-D and MELD). The arousal model is a logistic regression on seven voice measures, trained on 4,881 CREMA-D clips. We tested the emotion model on 6,358 clips from five public data sets, against the public model ACT used before. We then ran a test, planned in advance, on 1,693 clips of natural speech from YouTube videos (CMU-MOSEI). Intervals allow for clips from one speaker being alike.</p>
+<p><strong>Methods.</strong> The emotion model estimates shares of anger, disgust, fear, happiness, neutral, and sadness. It joins a fine-tuned part of Whisper with classifiers on an unchanged part of WavLM. Both are transformers with convolution layers in front, not CNNs. It was trained in PyTorch and scikit-learn on 8,441 public clips (CREMA-D and MELD). The arousal model is a logistic regression on seven voice measures, trained on 4,881 CREMA-D clips. We tested the emotion model on 6,358 clips from five public data sets, against the public model ACT used before. We then ran a test, planned in advance, on 1,693 clips of natural speech from YouTube videos (CMU-MOSEI). Intervals allow for clips from one speaker being alike.</p>
 <p><strong>Results.</strong> On ESD, the only one of the five sets not scored during development, balanced accuracy was 72% (95% interval 66 to 77; guessing 25%), 5.5 points above the old model (0.3 to 10.9). The smaller phone version reached 66%, no better than the old model. Accuracy was 71% to 78% on three other acted sets, but 35% on television dialogue (guessing 17%). On natural speech it was 26% (22 to 30; guessing 17%). There, cutting speech into 8-second pieces, as the website does, was no worse than 2.5-second pieces (3.2 points better, 0.3 to 6.3). Retraining with 7,030 clips of natural and improvised speech raised accuracy on new natural speech from 23% to 33%, but lowered it on acted speech by 3.9 points, more than a limit set in advance. By that rule the retrained models should not have been adopted. The lab overrode it after seeing the results, and the website now uses them. Confidence ranked answers usefully, but its size did not carry over between sets. The arousal model still ranked clips on three new sets (AUC 0.69 to 0.91), but called nearly all of them high, including 84% to 100% of neutral clips.</p>
 <p><strong>Conclusions.</strong> The emotion model is useful for acted speech and weak on natural speech, even after retraining. The arousal score depends on the recording and should be compared only within a person, in the same setting. Neither has been tested in people with PTSD, and neither should guide decisions about a person.</p>
 <h2 id="1-introduction">1. Introduction</h2>
@@ -319,6 +319,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Type of model</td>
+<td>Transformer with 2 convolution layers in front, fine-tuned. Not a CNN</td>
+<td>Fixed transformer with 7 convolution layers in front, then logistic regression. Not a CNN</td>
+<td>Logistic regression. Not a neural network</td>
+</tr>
 <tr>
 <td>Starts from</td>
 <td>Whisper small.en, layers 1 to 8</td>
@@ -630,6 +636,56 @@
 <p>The 8-second pieces are about three times as long as a typical training clip. We tested this length on joined clips of up to a minute (Section 5.5) and on natural speech (Section 5.7). In the other tests, each public clip was scored as one piece, using its first 8 seconds.</p>
 <h4 id="files-for-the-browser">Files for the browser</h4>
 <p>Everything from the sound wave to the six scores is inside the model files (ONNX format), including the spectrogram. The models were stored with 8-bit numbers, giving downloads of 65 MB for Part 1 and 141 MB for Part 2. Computers use both parts. Phones and tablets use Part 1 only, to save memory. On 50 clips, the packaged and original models chose the same emotion 98% of the time. <strong>Every test result here comes from the packaged files.</strong></p>
+<h4 id="software-and-training-code">Software and training code</h4>
+<p>The training loop for Part 1 was written by hand in PyTorch. The <code>Trainer</code> class in <code>transformers</code> was not used. TensorFlow and Keras were not used.</p>
+<p><strong>Table 8a. Main software, with Python 3.14.8</strong></p>
+<div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Version</th>
+<th>What it did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>torch</td>
+<td>2.16.0+cpu</td>
+<td>Part 1: network (<code>nn.Module</code>), loss, optimizer (<code>AdamW</code>), schedule (<code>LambdaLR</code>), and gradient limit. Both parts: export with <code>torch.onnx.export</code></td>
+</tr>
+<tr>
+<td>transformers</td>
+<td>5.27.1</td>
+<td><code>WhisperModel</code>, <code>WhisperFeatureExtractor</code>, and <code>WavLMModel</code></td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>1.10.0</td>
+<td>Part 2 and the starting classifiers of Part 1 (<code>LogisticRegression</code>); arousal model (<code>StandardScaler</code>, <code>LogisticRegressionCV</code>, <code>GroupKFold</code>, <code>GroupShuffleSplit</code>); scoring</td>
+</tr>
+<tr>
+<td>numpy, scipy, pandas</td>
+<td>2.5.5, 1.18.1, 3.1.2</td>
+<td>Arrays and random draws; changing the sampling rate; tables</td>
+</tr>
+<tr>
+<td>soundfile</td>
+<td>0.14.0</td>
+<td>Reading sound files</td>
+</tr>
+<tr>
+<td>onnx, onnxruntime</td>
+<td>1.24.0, 1.32.0</td>
+<td>Making the 8-bit files (<code>quantize_dynamic</code>) and running them in the tests</td>
+</tr>
+<tr>
+<td>Node.js (not Python)</td>
+<td>20.20.2</td>
+<td>Running the website's code that makes the seven arousal measures</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Training code:</strong> <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/train_affect.py"><code>train_affect.py</code></a> for Part 1, <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/train_second.py"><code>train_second.py</code></a> for Part 2, and <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/train_arousal.py"><code>train_arousal.py</code></a> for arousal. All versions are in <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/reproduce/requirements.txt"><code>requirements.txt</code></a>.</p>
 <h3 id="42-arousal-model">4.2 Arousal model</h3>
 <p><strong>This is one model, not an average of two.</strong> It is separate from the emotion model and uses neither Whisper nor WavLM. It is a logistic regression on seven named measures of the voice. Pitch, loudness, and brightness have been used to rate vocal arousal <a href="http://ieeexplore.ieee.org/document/6823638/">without training data</a> (Bone et al., 2014).</p>
 <p><strong>From sound to measures</strong></p>
@@ -1207,7 +1263,7 @@
 <h3 id="58-retraining-with-natural-speech">5.8 Retraining with natural speech</h3>
 <p>We then tried to fix this weakness. "First version" below means the models described so far. The <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/IMPROVEMENT_PLAN.md">plan</a>, the final tests, and the rule for changing the website were published before training.</p>
 <p><strong>New training data.</strong> We added 5,800 clips from CMU-MOSEI's own training split and 1,230 pieces of improvised speech from 92 of the 107 speakers in <a href="https://github.com/facebookresearch/ears_dataset">EARS</a> (Richter et al., 2024). All 817 videos used in Section 5.7 were left out. CREMA-D and MELD stayed in.</p>
-<p><strong>Training.</strong> Part 1 started from the first version. Clips were drawn at random by data set (CREMA-D 25%, MELD 25%, CMU-MOSEI 35%, EARS 15%), then evenly by emotion, for 3,000 steps of 16 clips. Up to 5 seconds of each clip was used, at a random loudness. For CMU-MOSEI, half of the answer was the top emotion, and half was shared among all emotions in proportion to the ratings. Other settings were as in Section 4.1. In Part 2, only the classifiers were fitted again. Choices were made on five development sets: other CMU-MOSEI videos, 15 other EARS speakers, RAVDESS, the JL Corpus, and MELD test clips.</p>
+<p><strong>Training.</strong> Part 1 started from the first version. Clips were drawn at random by data set (CREMA-D 25%, MELD 25%, CMU-MOSEI 35%, EARS 15%), then evenly by emotion, for 3,000 steps of 16 clips. Up to 5 seconds of each clip was used, at a random loudness. For CMU-MOSEI, half of the answer was the top emotion, and half was shared among all emotions in proportion to the ratings. Other settings were as in Section 4.1. In Part 2, only the classifiers were fitted again, this time in PyTorch (<code>optim.LBFGS</code>, up to 250 rounds), because half-shared answers cannot be given to scikit-learn's <code>LogisticRegression</code>. The code is in <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/retrain_affect.py"><code>retrain_affect.py</code></a> and <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/choose_second.py"><code>choose_second.py</code></a>, and each step is listed in the <a href="papers/WHISPER_VOICE_EMOTION.md">Whisper</a> and <a href="papers/WAVLM_VOICE_EMOTION.md">WavLM</a> papers. Choices were made on five development sets: other CMU-MOSEI videos, 15 other EARS speakers, RAVDESS, the JL Corpus, and MELD test clips.</p>
 <p><strong>Final tests.</strong> Three sets had never been scored: CMU-MOSEI's own test split without the 817 videos (1,043 clips from 325 videos); English clips from <a href="https://huggingface.co/datasets/ASLP-lab/Emo-Emilia">Emo-Emilia</a>, real-world recordings whose labels were suggested by machine and <a href="https://huggingface.co/datasets/ASLP-lab/Emo-Emilia">checked by at least two experts</a> (Zhao et al., 2025); and <a href="https://huggingface.co/datasets/besimple-ai/vocal-affect-bench">VocalAffectBench</a>, longer performed clips. Clips labeled surprise were left out. Each was scored once.</p>
 <p><strong>Table 19. First and retrained models, computer version, balanced accuracy (95% interval)</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
@@ -1464,7 +1520,7 @@
 <p>Only public recordings were used. In ACT, recordings are analyzed on the participant's device and are not uploaded. Both measures are labeled exploratory and are for research only. They must not be used to diagnose, screen, judge truthfulness, or make decisions about a person's care, benefits, or work.</p>
 <p>Several sources limit commercial use, and MELD comes from a copyrighted television show. The <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/README.md#licenses">license table</a> lists the terms. These should be reviewed before wider release.</p>
 <h2 id="8-emotion-in-the-words">8. Emotion in the words</h2>
-<p>ACT also estimates emotion from the transcript of the Voice Sample, with a separate language model. It began as a <a href="https://huggingface.co/SamLowe/roberta-base-go_emotions">public model</a> of Reddit comments. On December 31, 2026 we trained it further on descriptions of personal events, transcripts of natural speech, Reddit comments, and television lines, under the <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/IMPROVEMENT_PLAN.md">same published plan</a> as Section 5.8. It met every rule and replaced the public model.</p>
+<p>ACT also estimates emotion from the transcript of the Voice Sample, with a separate language model. <strong>It is RoBERTa base, a transformer, not a CNN,</strong> with 12 layers. Layers 7 to 12 and the last step were trained in PyTorch for 1,500 steps of 32 texts (AdamW, learning rate 0.00002, cross-entropy with label smoothing 0.1). Every step is in the <a href="papers/EMOTION_IN_WORDS.md">words paper</a>. It began as a <a href="https://huggingface.co/SamLowe/roberta-base-go_emotions">public model</a> of Reddit comments. On December 31, 2026 we trained it further on descriptions of personal events, transcripts of natural speech, Reddit comments, and television lines, under the <a href="https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/IMPROVEMENT_PLAN.md">same published plan</a> as Section 5.8. It met every rule and replaced the public model.</p>
 <p><strong>Table 22. Emotion in the words, balanced accuracy (95% interval)</strong></p>
 <div class="table-scroll wraps" tabindex="0" role="group" aria-label="Table"><table>
 <thead>

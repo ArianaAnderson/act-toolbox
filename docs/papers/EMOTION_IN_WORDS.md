@@ -10,7 +10,7 @@ One of five papers. Four describe the models ACT uses: [Whisper voice emotion](h
 
 **Objective.** To share out seven emotions (anger, disgust, fear, happiness, sadness, surprise, neutral) for a passage of English text, and to improve on the public model used before.
 
-**Methods.** A RoBERTa model already trained on Reddit comments was given a new seven-emotion output. Its top six of twelve layers were trained further on 70,831 public texts: descriptions of life events, transcripts of people talking in videos, Reddit comments, and television lines. Plan and rules were published first. Testing used 11,818 texts from five sets, two of them from sources never used in training. Each was scored once. Intervals resampled whole writers, videos, or conversations.
+**Methods.** A RoBERTa model (a transformer, not a CNN) already trained on Reddit comments was given a new seven-emotion output. Its top six of twelve layers were trained further in PyTorch on 70,831 public texts: descriptions of life events, transcripts of people talking in videos, Reddit comments, and television lines. Plan and rules were published first. Testing used 11,818 texts from five sets, two of them from sources never used in training. Each was scored once. Intervals resampled whole writers, videos, or conversations.
 
 **Results.** Balanced accuracy rose from 43.4% to 70.6% on life events, 40.6% to 51.1% on social media, and 34.2% to 69.4% on a second set of life events. On transcripts of natural speech, the closest to ACT's use, it went from 22.8% to 25.8%, a gain that could be zero (-0.1 to 5.9 points; guessing is 14.3%). There, plain accuracy (43.3%) was below always answering happiness (57.1%), and neutral passages were recognized 27.2% of the time, down from 74.8%. All three published rules were met.
 
@@ -151,6 +151,8 @@ None. All features are used.
 
 ### 4.9 Model
 
+**Model type: a transformer, not a CNN.** The model is RoBERTa base, an encoder-only transformer from the BERT family, with a small classifier on top (one dense layer, then a linear step to seven emotions). A transformer compares every part of its input with every other part (self-attention). It has no convolution layers and is not recurrent (no LSTM or GRU). It reads text and does not write any. The model was fine-tuned: it began with a public model's weights, not from random values.
+
 **Table 4. Model and training settings**
 
 | Setting | Value |
@@ -171,6 +173,18 @@ None. All features are used.
 **Compared with** the public model used before, with its 28 outputs grouped the same way. Word lists, bag-of-words models, and larger language models were not tested.
 
 ### 4.10 Training and choice of settings
+
+**Training routine, step by step.** Made by [`train_words.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/word-emotion/train_words.py). The training loop was written by hand in PyTorch. The `Trainer` class in `transformers` was not used.
+
+1. **Load.** `AutoTokenizer` and `AutoModelForSequenceClassification` load the starting model.
+2. **New last step.** The 28 outputs are replaced by a `torch.nn.Linear` layer with seven. Each begins as the average of the old weights for the feelings in its group.
+3. **Fix the lower half.** The lookup tables and layers 1 to 6 are held fixed (`requires_grad_(False)`). Layers 7 to 12 and the classifier are trained.
+4. **Draw.** All 48,000 draws are made at the start, at random with replacement (NumPy `default_rng(0)`), using the chances in Section 4.11.
+5. **Batch.** Drawn texts are taken 256 at a time, sorted by length, and cut into batches of 32, in random order. Each batch is cut at 128 word pieces and padded to its longest text.
+6. **Loss.** Cross-entropy on the seven emotions, with label smoothing of 0.1.
+7. **Update.** Gradients are limited to a length of 1 (`clip_grad_norm_`). `torch.optim.AdamW` then changes the weights, with a learning rate of 0.00002 and weight decay of 0.01. `get_linear_schedule_with_warmup` raises the rate over the first 10% of steps, then lowers it in a straight line to 0. Dropout is 0.1, RoBERTa's own setting.
+8. **Repeat** for 1,500 steps. Development texts are scored every 500 steps, for information only. The last version is kept.
+9. **Package.** `torch.onnx.export` (opset 17) and ONNX Runtime's `quantize_dynamic` then make the 8-bit copy ([`export_words.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/word-emotion/export_words.py)). **All test results come from the 8-bit copy.**
 
 Two training plans were compared on development data (Supplementary Table 3). The shorter was chosen. Text length on the website was also chosen there.
 
@@ -212,7 +226,22 @@ We report what is confused with what. Word-level explanations (SHAP, integrated 
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+The model was trained in Python 3.14.8 on an Intel Xeon processor (2 cores, 7 GB of memory), with no graphics card.
+
+**Main software used for this model**
+
+| Library | Version | What it did here |
+|---|---|---|
+| torch | 2.16.0+cpu | Training loop, loss, optimizer, and ONNX export |
+| transformers | 5.27.1 | `AutoModelForSequenceClassification`, `AutoTokenizer`, and `get_linear_schedule_with_warmup` |
+| tokenizers | 0.23.3 | Cutting text into word pieces |
+| scikit-learn | 1.10.0 | Confusion matrices and balanced accuracy |
+| numpy | 2.5.5 | Random draws, arrays, and bootstrap intervals |
+| pandas | 3.1.2 | Reading and joining tables of clips or texts |
+| audb | 1.15.0 | Downloading CMU-MOSEI |
+| onnxruntime | 1.32.0 | 8-bit copy, and running it for every test |
+
+Supplementary Table 1 lists all packages used across ACT's speech models. TensorFlow and Keras were not used.
 
 ### 4.16 Ethics
 
@@ -433,14 +462,14 @@ A small retrained language model names emotion well in descriptions of emotional
 
 ## Supplementary tables
 
-**Supplementary Table 1. Software**
+**Supplementary Table 1. Software used across ACT's speech models.** Section 4.15 says which this paper used.
 
 | Package | Version | Used for |
 |---|---|---|
 | Python | 3.14.8 | Everything except the arousal measures |
 | Node.js | 20.20.2 | Arousal measures, with the website's own code |
-| torch | 2.16.0+cpu | Training |
-| transformers | 5.27.1 | Starting models |
+| torch | 2.16.0+cpu | Neural networks and training loops |
+| transformers | 5.27.1 | Starting models, preparing their input, learning-rate schedule |
 | tokenizers | 0.23.3 | Word pieces |
 | scikit-learn | 1.10.0 | Logistic regression, comparison models, scoring |
 | numpy | 2.5.5 | Arithmetic |

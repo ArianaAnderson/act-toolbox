@@ -84,14 +84,14 @@ ETHICS = """- **Approval.** Only public data were used, with no contact with the
 
 GUIDELINES = """This paper follows the headings of the outline supplied by Dr. Anderson, and draws on [TRIPOD+AI](https://www.bmj.com/content/385/bmj-2023-078378) (Collins et al., 2024) and on advice for speech emotion work by [Antoniou et al. (2023)](https://sail.usc.edu/publications/files/Antoniou-ICASSP2023.pdf) and [Wu et al. (2024)](https://arxiv.org/abs/2402.13018). A full TRIPOD+AI checklist has not been completed. This is not a clinical prediction model. The [MSP-Podcast corpus](https://lab-msp.com/MSP/MSP-Podcast.html), a large set of natural speech, needs an agreement with its owners and was not available to us directly."""
 
-PACKAGES = """**Supplementary Table 1. Software**
+PACKAGES = """**Supplementary Table 1. Software used across ACT's speech models.** Section 4.15 says which this paper used.
 
 | Package | Version | Used for |
 |---|---|---|
 | Python | 3.14.8 | Everything except the arousal measures |
 | Node.js | 20.20.2 | Arousal measures, with the website's own code |
-| torch | 2.16.0+cpu | Training |
-| transformers | 5.27.1 | Starting models |
+| torch | 2.16.0+cpu | Neural networks and training loops |
+| transformers | 5.27.1 | Starting models, preparing their input, learning-rate schedule |
 | tokenizers | 0.23.3 | Word pieces |
 | scikit-learn | 1.10.0 | Logistic regression, comparison models, scoring |
 | numpy | 2.5.5 | Arithmetic |

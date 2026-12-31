@@ -10,7 +10,7 @@ One of five papers. Four describe the models ACT uses: [Whisper voice emotion](h
 
 **Objective.** To estimate from a short clip of English speech whether the voice sounds high in arousal, and to report which voice measures drive the answer.
 
-**Methods.** We used CREMA-D, in which 91 actors spoke 12 sentences in set emotions. Anger, fear, and happiness counted as high arousal, and neutral and sadness as low. Seven measures of pitch, loudness, periodicity, and brightness were taken from 40-millisecond frames every 10 milliseconds and summarized for each clip. A logistic regression was trained on 4,881 clips from 72 actors, with its penalty chosen by cross-validation that kept actors together. It was tested on 1,285 clips from 19 other actors and on three other collections. Intervals resampled whole actors.
+**Methods.** We used CREMA-D, in which 91 actors spoke 12 sentences in set emotions. Anger, fear, and happiness counted as high arousal, and neutral and sadness as low. Seven measures of pitch, loudness, periodicity, and brightness were taken from 40-millisecond frames every 10 milliseconds and summarized for each clip. A logistic regression, not a neural network, was trained in scikit-learn on 4,881 clips from 72 actors, with its penalty chosen by cross-validation that kept actors together. It was tested on 1,285 clips from 19 other actors and on three other collections. Intervals resampled whole actors.
 
 **Results.** The area under the curve (AUC) was 0.807 (95% interval 0.775 to 0.844). At a cutoff of 50, sensitivity was 68.3%, specificity 80.6%, and balanced accuracy 74.5%. Loudness variation mattered most. Random forests did slightly better in cross-validation (0.844 against 0.832). In other collections, AUC ranged from 0.693 to 0.908, but nearly every clip was called high, including most neutral and sad ones.
 
@@ -135,6 +135,8 @@ The seven were chosen from earlier research, not by an automated search. All are
 
 ### 4.9 Model
 
+**Model type: logistic regression, not a neural network.** It is not a CNN or a transformer, and nothing in it was pretrained. It is a linear model with two outcomes, high or low arousal, fitted to seven named measures of the voice.
+
 **Table 4. Model and training settings**
 
 | Setting | Value |
@@ -152,6 +154,18 @@ The seven were chosen from earlier research, not by an automated search. All are
 **Compared with:** support vector machine (radial kernel), random forest (500 trees), and gradient boosting, on the same measures and folds.
 
 ### 4.10 Training and choice of settings
+
+**Training routine, step by step.** The measures are made by [`extract_features.mjs`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/extract_features.mjs), and the model is fitted by [`train_arousal.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/arousal-model/train_arousal.py).
+
+1. **Measure.** The website's own code works out the seven measures for each clip, in Node.js.
+2. **Set test actors aside.** `GroupShuffleSplit` picks 20% of actors for testing (random seed 34030). No actor is in both parts.
+3. **Standardize.** `StandardScaler` subtracts each measure's training average and divides by its training SD.
+4. **Choose the penalty.** `LogisticRegressionCV` tries 10 values of C, evenly spaced on a log scale from 0.0001 to 10,000, with an L2 penalty and balanced class weights. `GroupKFold` makes five folds of whole actors. The value with the best average AUC is kept.
+5. **Fit.** The model is fitted again on all training clips with that value, by the L-BFGS method, for up to 2,000 rounds.
+6. **Test** on the actors set aside, with 2,000 bootstrap samples of whole actors.
+7. **Save.** The averages, SDs, weights, and constant are written to a small JavaScript file. The model that was tested is the one the website uses.
+
+There are no batches, learning rate, dropout, or early stopping, because this is not a neural network.
 
 The penalty was chosen by AUC in five-fold cross-validation. Each actor was in one fold only. Nothing else was tuned. Clips that could not be measured were left out, not filled in.
 
@@ -173,7 +187,21 @@ For each measure we report its weight, the effect size (Cohen's d, high minus lo
 
 ### 4.15 Software and computer
 
-The measures use the website's own JavaScript, run in Node.js. Versions are in Supplementary Table 1.
+The measures use the website's own JavaScript, run in Node.js.
+
+The model was trained in Python 3.14.8 on an Intel Xeon processor (2 cores, 7 GB of memory), with no graphics card.
+
+**Main software used for this model**
+
+| Library | Version | What it did here |
+|---|---|---|
+| scikit-learn | 1.10.0 | The model (`StandardScaler`, `LogisticRegressionCV`), splits (`GroupShuffleSplit`, `GroupKFold`), comparison models, and scoring |
+| numpy | 2.5.5 | Arrays and bootstrap intervals |
+| pandas | 3.1.2 | Reading the table of measures |
+| soundfile | 0.14.0 | Reading the other collections |
+| Node.js | 20.20.2 | Not Python: runs the website's code that makes the seven measures |
+
+Supplementary Table 1 lists all packages used across ACT's speech models. TensorFlow and Keras were not used.
 
 ### 4.16 Ethics
 
@@ -401,14 +429,14 @@ A readable model of seven measures ranks acted speech by arousal fairly well. It
 
 ## Supplementary tables
 
-**Supplementary Table 1. Software**
+**Supplementary Table 1. Software used across ACT's speech models.** Section 4.15 says which this paper used.
 
 | Package | Version | Used for |
 |---|---|---|
 | Python | 3.14.8 | Everything except the arousal measures |
 | Node.js | 20.20.2 | Arousal measures, with the website's own code |
-| torch | 2.16.0+cpu | Training |
-| transformers | 5.27.1 | Starting models |
+| torch | 2.16.0+cpu | Neural networks and training loops |
+| transformers | 5.27.1 | Starting models, preparing their input, learning-rate schedule |
 | tokenizers | 0.23.3 | Word pieces |
 | scikit-learn | 1.10.0 | Logistic regression, comparison models, scoring |
 | numpy | 2.5.5 | Arithmetic |

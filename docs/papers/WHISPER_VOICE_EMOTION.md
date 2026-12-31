@@ -10,7 +10,7 @@ One of five papers. Four describe the models ACT uses: [Whisper voice emotion](h
 
 **Objective.** To name one of six portrayed or perceived emotions (anger, disgust, fear, happiness, neutral, sadness) from up to 8 seconds of English speech.
 
-**Methods.** We used 15,471 public clips (18.6 hours): acted speech (CREMA-D), television dialogue (MELD), natural video speech (CMU-MOSEI), and improvised speech (EARS). Sound at 16,000 samples a second became an 80-band spectrogram, with 25-millisecond windows every 10 milliseconds. The first eight encoder layers of Whisper small.en turned it into features. Layers 5 to 8 and five linear classifiers were trained. Testing used 7,165 clips from seven sets. Three sets were new and scored once. Intervals resampled whole speakers or videos.
+**Methods.** We used 15,471 public clips (18.6 hours): acted speech (CREMA-D), television dialogue (MELD), natural video speech (CMU-MOSEI), and improvised speech (EARS). Sound at 16,000 samples a second became an 80-band spectrogram, with 25-millisecond windows every 10 milliseconds. The first eight encoder layers of Whisper small.en, a transformer (not a CNN), turned it into features. Layers 5 to 8 and five linear classifiers were trained in PyTorch. Testing used 7,165 clips from seven sets. Three sets were new and scored once. Intervals resampled whole speakers or videos.
 
 **Results.** Balanced accuracy was 31.2% on natural speech (26.9 to 35.2; guessing 16.7%), 49.5% on real-world recordings, 60.8% on longer performed clips, and 76.3% on 19 unseen actors. The best conventional model reached 45.6% on those actors, though it learned from CREMA-D alone. On natural speech, plain accuracy (37.0%) was below always answering happiness (37.9%). Compared with its first version, the model gained 9.9 points on natural speech and lost 2.3 on real-world recordings. That loss broke one of three rules published in advance, and the lab chose to use the model anyway.
 
@@ -160,6 +160,8 @@ None. All 3,840 features (5 x 768) are used. No principal component or factor an
 
 ### 4.9 Model
 
+**Model type: a transformer, not a CNN.** The model is the listening half (encoder) of Whisper small.en. It has two one-dimensional convolution layers at the front, which shorten the spectrogram, followed by transformer layers, which do most of the work. A transformer compares every part of its input with every other part (self-attention). It is not recurrent (no LSTM or GRU). Whisper's other half, which writes text, is not used. The model was fine-tuned: it began with Whisper's weights, not from random values.
+
 **Table 4. Model and training settings**
 
 | Setting | Value |
@@ -186,6 +188,18 @@ None. All 3,840 features (5 x 768) are used. No principal component or factor an
 **Conventional models, for comparison.** Logistic regression (C 1), support vector machine (radial kernel), random forest, and gradient boosting were trained on seven or eight named voice measures from CREMA-D. Exact settings are in [`paper_numbers.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/docs/papers/paper_numbers.py). They had less data than our model, so this is not an even contest. CNNs from scratch, LSTMs, and wav2vec 2.0 were not trained.
 
 ### 4.10 Training and choice of settings
+
+**Training routine, step by step.** This is the retrained version, made by [`retrain_affect.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/retrain_affect.py). The training loop was written by hand in PyTorch. The `Trainer` class in `transformers` was not used.
+
+1. **Load.** The first version's weights are loaded. The convolutions and layers 1 to 4 are held fixed. Layers 5 to 8 and the five classifiers are trained.
+2. **Draw.** All 48,000 draws are made at the start, at random with replacement (NumPy `default_rng(0)`), using the chances in Section 4.11.
+3. **Prepare each clip.** Up to 15 seconds are read. A random 5 seconds are kept if the clip is longer, and the loudness is changed at random. `WhisperFeatureExtractor` makes the 80-band spectrogram.
+4. **Batch.** Each batch has 16 clips, padded to the longest. Padding is ignored in the layers and in the averages.
+5. **Fixed part.** The batch passes through the convolutions and layers 1 to 4. One random stretch of up to 15% of each clip is then set to zero.
+6. **Loss.** The batch passes through layers 5 to 8. Cross-entropy, with label smoothing of 0.1, is worked out for each of the five classifiers and averaged.
+7. **Update.** Gradients are limited to a length of 1 (`clip_grad_norm_`). `torch.optim.AdamW` then changes the weights, with a learning rate of 0.00002 for the layers and 0.0001 for the classifiers. The rate rises over 100 steps, then falls in a straight line to 2% of its peak (`LambdaLR`).
+8. **Repeat** for 3,000 steps. Development clips are scored every 1,000 steps, for information only. The last version is kept.
+9. **Package.** `torch.onnx.export` (opset 17) and ONNX Runtime's `quantize_dynamic` make the 8-bit copy, in which only the matrix multiplications are reduced to 8 bits ([`export_v2.py`](https://github.com/ArianaAnderson/act-toolbox/blob/main/voice-sample/affect-training/export_v2.py)). **All test results come from the 8-bit copy.**
 
 **First version.** Three passes over 8,441 CREMA-D and MELD clips (1,584 steps, about 45 minutes). Its classifiers began from logistic regressions fitted to unchanged Whisper.
 
@@ -233,7 +247,24 @@ We correlated (Spearman) each emotion's share with eight named voice measures on
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+The model was trained in Python 3.14.8 on an Intel Xeon processor (2 cores, 7 GB of memory), with no graphics card.
+
+**Main software used for this model**
+
+| Library | Version | What it did here |
+|---|---|---|
+| torch | 2.16.0+cpu | The network (`nn.Module`), loss, optimizer, schedule, and ONNX export |
+| transformers | 5.27.1 | `WhisperModel` and `WhisperFeatureExtractor` |
+| scikit-learn | 1.10.0 | Starting values of the first version's classifiers, comparison models, and scoring |
+| numpy | 2.5.5 | Random draws, arrays, and bootstrap intervals |
+| pandas | 3.1.2 | Reading and joining tables of clips or texts |
+| soundfile | 0.14.0 | Reading sound files |
+| scipy | 1.18.1 | Changing the sampling rate (`resample_poly`) |
+| audb | 1.15.0 | Downloading CMU-MOSEI |
+| onnx | 1.24.0 | Editing the packaged model |
+| onnxruntime | 1.32.0 | 8-bit copy, and running it for every test |
+
+Supplementary Table 1 lists all packages used across ACT's speech models. TensorFlow and Keras were not used.
 
 ### 4.16 Ethics
 
@@ -487,14 +518,14 @@ A trimmed and retrained Whisper model can name portrayed emotion fairly well in 
 
 ## Supplementary tables
 
-**Supplementary Table 1. Software**
+**Supplementary Table 1. Software used across ACT's speech models.** Section 4.15 says which this paper used.
 
 | Package | Version | Used for |
 |---|---|---|
 | Python | 3.14.8 | Everything except the arousal measures |
 | Node.js | 20.20.2 | Arousal measures, with the website's own code |
-| torch | 2.16.0+cpu | Training |
-| transformers | 5.27.1 | Starting models |
+| torch | 2.16.0+cpu | Neural networks and training loops |
+| transformers | 5.27.1 | Starting models, preparing their input, learning-rate schedule |
 | tokenizers | 0.23.3 | Word pieces |
 | scikit-learn | 1.10.0 | Logistic regression, comparison models, scoring |
 | numpy | 2.5.5 | Arithmetic |

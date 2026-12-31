@@ -20,7 +20,7 @@ f"""## 2. Abstract
 
 **Objective.** To estimate from a short clip of English speech whether the voice sounds high in arousal, and to report which voice measures drive the answer.
 
-**Methods.** We used CREMA-D, in which 91 actors spoke 12 sentences in set emotions. Anger, fear, and happiness counted as high arousal, and neutral and sadness as low. Seven measures of pitch, loudness, periodicity, and brightness were taken from 40-millisecond frames every 10 milliseconds and summarized for each clip. A logistic regression was trained on 4,881 clips from 72 actors, with its penalty chosen by cross-validation that kept actors together. It was tested on 1,285 clips from 19 other actors and on three other collections. Intervals resampled whole actors.
+**Methods.** We used CREMA-D, in which 91 actors spoke 12 sentences in set emotions. Anger, fear, and happiness counted as high arousal, and neutral and sadness as low. Seven measures of pitch, loudness, periodicity, and brightness were taken from 40-millisecond frames every 10 milliseconds and summarized for each clip. A logistic regression, not a neural network, was trained in scikit-learn on 4,881 clips from 72 actors, with its penalty chosen by cross-validation that kept actors together. It was tested on 1,285 clips from 19 other actors and on three other collections. Intervals resampled whole actors.
 
 **Results.** The area under the curve (AUC) was {t['auc']:.3f} (95% interval {t['auc_95'][0]:.3f} to {t['auc_95'][1]:.3f}). At a cutoff of 50, sensitivity was {pc(tp / (tp + fn))}, specificity {pc(tn / (tn + fp))}, and balanced accuracy {pc(t['balanced_accuracy'])}. Loudness variation mattered most. Random forests did slightly better in cross-validation ({c['Random forest']['mean']:.3f} against {c['Logistic regression']['mean']:.3f}). In other collections, AUC ranged from {OTHER['RAVDESS']['auc']:.3f} to {OTHER['JL Corpus']['auc']:.3f}, but nearly every clip was called high, including most neutral and sad ones.
 
@@ -110,6 +110,8 @@ The seven were chosen from earlier research, not by an automated search. All are
 
 ### 4.9 Model
 
+@@MODEL_TYPE@@
+
 """ + table("Table 4. Model and training settings", ["Setting", "Value"], [
     ["Type", "Logistic regression"], ["Input", "7 measures, each minus its training average and divided by its training SD"], ["Output", "Score from 0 to 100"], ["Numbers in the model", "22: 7 averages, 7 SDs, 7 weights, 1 constant"],
     ["Penalty", "L2; C = 0.006, chosen from 10 values"], ["Class weights", "High and low given equal total weight"], ["Time", "Seconds, once the measures are made"]]) + """
@@ -119,6 +121,8 @@ The seven were chosen from earlier research, not by an automated search. All are
 **Compared with:** support vector machine (radial kernel), random forest (500 trees), and gradient boosting, on the same measures and folds.
 
 ### 4.10 Training and choice of settings
+
+@@ROUTINE@@
 
 The penalty was chosen by AUC in five-fold cross-validation. Each actor was in one fold only. Nothing else was tuned. Clips that could not be measured were left out, not filled in.
 
@@ -140,7 +144,9 @@ For each measure we report its weight, the effect size (Cohen's d, high minus lo
 
 ### 4.15 Software and computer
 
-The measures use the website's own JavaScript, run in Node.js. Versions are in Supplementary Table 1.
+The measures use the website's own JavaScript, run in Node.js.
+
+@@LIBRARIES@@
 
 ### 4.16 Ethics
 

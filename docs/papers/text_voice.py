@@ -76,7 +76,7 @@ f"""## 2. Abstract
 
 **Objective.** To name one of six portrayed or perceived emotions (anger, disgust, fear, happiness, neutral, sadness) from up to 8 seconds of English speech.
 
-**Methods.** We used 15,471 public clips (18.6 hours): acted speech (CREMA-D), television dialogue (MELD), natural video speech (CMU-MOSEI), and improvised speech (EARS). Sound at 16,000 samples a second became an 80-band spectrogram, with 25-millisecond windows every 10 milliseconds. The first eight encoder layers of Whisper small.en turned it into features. Layers 5 to 8 and five linear classifiers were trained. Testing used 7,165 clips from seven sets. Three sets were new and scored once. Intervals resampled whole speakers or videos.
+**Methods.** We used 15,471 public clips (18.6 hours): acted speech (CREMA-D), television dialogue (MELD), natural video speech (CMU-MOSEI), and improvised speech (EARS). Sound at 16,000 samples a second became an 80-band spectrogram, with 25-millisecond windows every 10 milliseconds. The first eight encoder layers of Whisper small.en, a transformer (not a CNN), turned it into features. Layers 5 to 8 and five linear classifiers were trained in PyTorch. Testing used 7,165 clips from seven sets. Three sets were new and scored once. Intervals resampled whole speakers or videos.
 
 **Results.** Balanced accuracy was {pc(a['mosei']['balanced_accuracy'])} on natural speech ({span(a['mosei']['balanced_accuracy_95'])}; guessing 16.7%), {pc(a['emilia']['balanced_accuracy'])} on real-world recordings, {pc(a['bench']['balanced_accuracy'])} on longer performed clips, and {pc(a['crema']['balanced_accuracy'])} on 19 unseen actors. The best conventional model reached 45.6% on those actors, though it learned from CREMA-D alone. On natural speech, plain accuracy ({pc(a['mosei']['accuracy'])}) was below always answering happiness ({pc(a['mosei']['always_commonest']['accuracy'])}). Compared with its first version, the model gained 9.9 points on natural speech and lost 2.3 on real-world recordings. That loss broke one of three rules published in advance, and the lab chose to use the model anyway.
 
@@ -126,6 +126,8 @@ None. All 3,840 features (5 x 768) are used. No principal component or factor an
 
 ### 4.9 Model
 
+@@MODEL_TYPE@@
+
 """ + table("Table 4. Model and training settings", ["Setting", "Value"], [
     ["Input", "80 mel bands x up to 800 frames"], ["Layers", "2 convolutions and 8 of 12 encoder layers; width 768; 12 attention heads; feed-forward width 3,072; GELU"], ["Pooling", "Average over time, after layers 4 to 8"],
     ["Classifiers", "5, each: scaling to the training average and SD, dropout 0.2, one linear step to 6 emotions"], ["Output", "Log shares of the 5 classifiers averaged, then a softmax"], ["Trained numbers", f"{s['trained_numbers']['layers']:,} in layers 5 to 8 and {s['trained_numbers']['classifiers']:,} in the classifiers"],
@@ -136,6 +138,8 @@ None. All 3,840 features (5 x 768) are used. No principal component or factor an
 **Conventional models, for comparison.** Logistic regression (C 1), support vector machine (radial kernel), random forest, and gradient boosting were trained on seven or eight named voice measures from CREMA-D. Exact settings are in [`paper_numbers.py`](""" + REPO + """docs/papers/paper_numbers.py). They had less data than our model, so this is not an even contest. CNNs from scratch, LSTMs, and wav2vec 2.0 were not trained.
 
 ### 4.10 Training and choice of settings
+
+@@ROUTINE@@
 
 **First version.** Three passes over 8,441 CREMA-D and MELD clips (1,584 steps, about 45 minutes). Its classifiers began from logistic regressions fitted to unchanged Whisper.
 
@@ -162,7 +166,7 @@ We correlated (Spearman) each emotion's share with eight named voice measures on
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+@@LIBRARIES@@
 
 ### 4.16 Ethics
 
@@ -263,7 +267,7 @@ f"""## 2. Abstract
 
 **Objective.** To name one of six portrayed or perceived emotions (anger, disgust, fear, happiness, neutral, sadness) from English speech, and to test whether this adds to ACT's Whisper model on computers.
 
-**Methods.** We used the first 10 of 24 layers of a public WavLM Large model that others had tuned on emotional podcast speech. Those layers were not changed. For each clip, 1,024 values were averaged over time after layers 7 and 10. Two logistic regressions, 12,300 numbers in all, were fitted to 15,471 public clips (18.6 hours) of acted, television, natural, and improvised speech. Strength and data mix were chosen among seven settings on a development set. Testing used 7,165 clips from seven sets, three of them new and scored once. Intervals resampled whole speakers or videos.
+**Methods.** We used the first 10 of 24 layers of a public WavLM Large transformer (not a CNN), tuned by others on emotional podcast speech and unchanged here. For each clip, 1,024 values were averaged over time after layers 7 and 10. Two logistic regressions, 12,300 numbers in all, were fitted in PyTorch to 15,471 public clips (18.6 hours) of acted, television, natural, and improvised speech. Strength and data mix were chosen among seven settings on a development set. Testing used 7,165 clips from seven sets, three of them new and scored once. Intervals resampled whole speakers or videos.
 
 **Results.** Alone, balanced accuracy was {pc(a['mosei']['balanced_accuracy'])} on natural speech ({span(a['mosei']['balanced_accuracy_95'])}; guessing 16.7%), {pc(a['emilia']['balanced_accuracy'])} on real-world recordings, {pc(a['bench']['balanced_accuracy'])} on longer performed clips, and {pc(a['crema']['balanced_accuracy'])} on 19 unseen actors. Joined with the Whisper model, these were {pc(both['mosei']['balanced_accuracy'])}, {pc(both['emilia']['balanced_accuracy'])}, {pc(both['bench']['balanced_accuracy'])}, and {pc(both['crema']['balanced_accuracy'])}. The retrained pair gained 10.6 points on natural speech over the first pair but lost 3.9 on average on acted speech, more than the 3 allowed by a rule published in advance. The lab chose to use it anyway.
 
@@ -315,6 +319,8 @@ Layers 7 and 10 were chosen during development of the first version. Within them
 
 ### 4.9 Model
 
+@@MODEL_TYPE@@
+
 """ + table("Table 4. Model and training settings", ["Setting", "Value"], [
     ["Input", "The sound wave, up to 8 s"], ["Fixed layers", "7 convolutions and 10 of 24 transformer layers; width 1,024"], ["Classifiers", "2 multinomial logistic regressions, one for each layer"], ["Scaling", "Each feature: minus the training average, divided by the training SD"],
     ["Trained numbers", "12,300"], ["Numbers in all", f"About {s['stored_numbers'] / 1e6:.0f} million"], ["Fitting", "L-BFGS, up to 250 rounds"], ["Restraint (L2 penalty)", "0.3 on the scale used in `choose_second.py`; the first version used C = 0.0003"],
@@ -326,6 +332,8 @@ Layers 7 and 10 were chosen during development of the first version. Within them
 **Conventional models, for comparison.** Logistic regression, support vector machine, random forest, and gradient boosting on seven or eight named measures from CREMA-D. Settings are in [`paper_numbers.py`](""" + REPO + """docs/papers/paper_numbers.py). They had less data, so this is not an even contest.
 
 ### 4.10 Training and choice of settings
+
+@@ROUTINE@@
 
 Seven settings were compared on the development set (Supplementary Table 3), and b was chosen for the best average when joined with the Whisper model. The averages of the 8,441 older clips had been computed earlier and stored in 16-bit precision. New clips were measured with the same 8-bit copy the website uses.
 
@@ -343,7 +351,7 @@ We correlated (Spearman) each emotion's share with eight named voice measures on
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+@@LIBRARIES@@
 
 ### 4.16 Ethics
 

@@ -13,6 +13,7 @@ Changes that affect what participants see or how scores compare. For every chang
 - A release, `model-checkpoints-v2`, with the full-precision models.
 
 **Changed**
+- Every research paper now says what type of model was used, each step of its training, and the Python libraries and versions. No model or score changed.
 - Corrected the record: permission to use PROMIS-29 has not been given yet. A request is drafted.
 - Emotion in the words uses a new model, trained by ACT. Its average gain on three new sets of text was 13.6 points. On transcripts of natural speech the gain was small, and it names an emotion more often when there is none. **Do not compare percentages from before and after.** The `words_emotion_model` column shows which model was used
 

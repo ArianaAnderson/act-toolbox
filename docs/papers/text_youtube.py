@@ -36,7 +36,7 @@ f"""## 2. Abstract
 
 **Objective.** To test whether adding YouTube text rated good, bad, or neither helps that model name emotions.
 
-**Methods.** The plan and the rule for replacing the present model were published first. Two new RoBERTa models were trained like the present one, with one-fifth of the training draws taken from an added source: comments under YouTube videos, rated mostly by an AI, or transcripts of spoken YouTube opinions, rated by people. A rating counted toward a group of emotions: good for happiness; bad for anger, disgust, fear, and sadness; neither for neutral and surprise. All three models were scored once on 11,818 texts in five emotion sets and 6,430 rated texts. Intervals resampled whole writers, videos, or conversations where these were known.
+**Methods.** The plan and the rule for replacing the present model were published first. Two new RoBERTa models (transformers, not CNNs) were trained in PyTorch like the present one, with one-fifth of the training draws taken from an added source: comments under YouTube videos, rated mostly by an AI, or transcripts of spoken YouTube opinions, rated by people. A rating counted toward a group of emotions: good for happiness; bad for anger, disgust, fear, and sadness; neither for neutral and surprise. All three models were scored once on 11,818 texts in five emotion sets and 6,430 rated texts. Intervals resampled whole writers, videos, or conversations where these were known.
 
 **Results.** Neither source improved emotion naming. Average balanced accuracy on the three deciding sets changed by {signed(rule['comments']['mean_gain'])} points with comments ({span(rule['comments']['mean_gain_95'])}) and {signed(rule['spoken']['mean_gain'])} with spoken opinions ({span(rule['spoken']['mean_gain_95'])}). Both models told good from bad better than the present one. The largest gain was {two['spoken']['spoken']['gain'] * 100:.1f} points, for the spoken model on text from its own source. Most spoken passages ({repeat['also_in_emotion_training']:,} of {repeat['passages']:,}) had already been used to teach emotions. Of those rated neither, only {repeat['groups_agree_by_rating']['neither']:.0%} had an emotion label of neutral or surprise.
 
@@ -132,6 +132,8 @@ None.
 
 ### 4.9 Models
 
+@@MODEL_TYPE@@
+
 """ + table("Table 3. The three models", ["Model", "Added text", "Share of draws from it", "Steps", "Draws from emotion text", "Draws from added text", "Different added texts drawn"], [
     ["Present (`w1`)", "None", "-", "1,500", "48,000", "-", "-"],
     ["Comments added", f"{t['comments train']['texts']:,} comments available", "20%", "1,875", f"{60000 - used['comments']['draws']:,}", f"{used['comments']['draws']:,}", f"{used['comments']['different_texts']:,}"],
@@ -146,6 +148,8 @@ None.
     ["Time for each new model", "About 65 minutes on 2 processor cores"]]) + """
 
 ### 4.10 Training and choice of settings
+
+@@ROUTINE@@
 
 No settings were tuned. The better of the two new models was chosen by average balanced accuracy on held-out ("development") emotion texts.
 
@@ -178,7 +182,7 @@ We report which emotions were found more or less often. Word-level explanations 
 
 ### 4.15 Software and computer
 
-Versions are in Supplementary Table 1.
+@@LIBRARIES@@
 
 ### 4.16 Ethics
 

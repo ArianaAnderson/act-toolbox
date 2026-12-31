@@ -543,6 +543,7 @@ These take every test in a real browser and compare the scores with the right an
 | [`YOUTUBE_RATINGS.md`](docs/papers/YOUTUBE_RATINGS.md) | Companion to the words paper: training on YouTube text rated good or bad, which did not help. Draft. |
 | `build_papers.py` | Builds the five papers and `reproduce/PATHS.md`. Edit the text files below, not the papers. |
 | `text_voice.py`, `text_arousal.py`, `text_words.py`, `text_youtube.py` | The text of each paper |
+| `text_methods.py` | Each paper's model type, step-by-step training routine, and Python libraries |
 | `shared.py` | Text used in several papers: data sets, software, references, folders, and commands |
 | `paper_numbers.py`, `paper_numbers.json` | Works out the extra results from saved answers, and those results. Totals only; no clip names. |
 | `youtube_numbers.py`, `youtube_numbers.json` | Counts for the YouTube paper, and those counts. Totals only. |
