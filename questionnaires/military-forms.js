@@ -35,11 +35,13 @@
                 2008-2018. Items: https://research.nih.gov/sites/default/files/migrated_media/2026-09/promis-29-profile-crf.pdf
                 Scoring manual, June 17, 2026, appendix 1:
                 https://healthmeasures.net/pdfs/PROMIS%20Adult%20Profile%20Scoring%20Manual_17June2026.pdf
+                PERMISSION NOT YET GIVEN, December 31, 2026. The request is in
+                docs/requests/HEALTHMEASURES_REQUEST.md.
      PANAS      Watson, Clark, and Tellegen 1988. Copyright American
                 Psychological Association.
                 https://scienceofbehaviorchange.org/wp-content/uploads/2019/10/PANAS.Watson.1988.pdf
-                Dr. Anderson confirmed permission to use PROMIS and PANAS,
-                December 30, 2026. Others who copy this site need their own.
+                Dr. Anderson confirmed permission to use PANAS, December 30,
+                2026. Others who copy this site need their own.
      Session ratings  Topics and 0 to 10 scale from the published description.
                 The official page layout was not found, so this is NOT the
                 official form.

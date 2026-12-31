@@ -42,7 +42,7 @@ NICoE's list describes its whole treatment program, not only its arts therapies.
 | [CES](https://www.ptsd.va.gov/professional/assessment/te-measures/ces.asp) | Combat exposure | 0 to 41, weighted |
 | [DRRI-2 Warfare Exposure, short](https://www.ptsd.va.gov/professional/assessment/deployment/DRRI-2.asp) | Exposure in the most recent deployment | 9 to 54. No cut point |
 
-Added December 30, 2026. Dr. Anderson states that she has permission for both. Keep that permission on file: [PROMIS terms require written approval for web portals](https://healthmeasures.net/wp-content/uploads/2026/11/Terms-of-Use_HM_approved_Updated-Copyright-Notices.pdf), and this repository is public.
+Added December 30, 2026. **PROMIS-29: permission has not been given yet.** [A request is drafted](requests/HEALTHMEASURES_REQUEST.md). PANAS: Dr. Anderson states that she has permission. Keep it on file. [PROMIS terms require written approval for web portals](https://healthmeasures.net/wp-content/uploads/2026/11/Terms-of-Use_HM_approved_Updated-Copyright-Notices.pdf), and this repository is public.
 
 | Form | Measures | Score |
 |---|---|---|

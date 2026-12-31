@@ -527,6 +527,7 @@ These take every test in a real browser and compare the scores with the right an
 | `VALIDATION_PLAN.md` | Draft study plan to check ACT against human scorers and in-person tests. |
 | `validation_sample_size.py` | Calculates the sample-size figures in the plan. The website does not use it. |
 | `requests/CAPS5_REQUEST.md` | The CAPS-5 request, and the VA's answer: free for non-commercial use by qualified professionals. |
+| `requests/HEALTHMEASURES_REQUEST.md` | Draft email asking to use PROMIS-29 in ACT, and HealthMeasures in Open AIMS. Not sent. |
 | `requests/LICENSE_REQUEST.md` | Draft email asking UCLA to confirm who owns ACT and to approve its license. Not sent. |
 | `requests/WORD_LIST_LICENSE_REQUESTS.md` | Rights check for the Rey list, sent to WPS and waiting for an answer. Also optional Hopkins and CVLT requests, not sent. |
 
