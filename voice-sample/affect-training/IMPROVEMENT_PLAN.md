@@ -69,3 +69,13 @@ The starting point is the present public model, so the size stays about the same
 - CMU-MOSEI raters saw faces and heard words. Its labels are not of the voice alone.
 - No recordings, transcripts, or clip-by-clip results that name real people's videos go into this repository.
 - Better accuracy here would not show that the estimate works in PTSD.
+
+---
+
+## Departures from the plan
+
+Written before any final test set was scored.
+
+- **More development data for the voice.** CMU-MOSEI's own development split has only 10 usable fear clips. About 15% of its training videos were therefore also kept out of training and used for choices. The final tests are unchanged.
+- **Shame and guilt** in crowd-enVENT train "sadness" but are not in the final test, because the site does not report them. ISEAR was treated the same way earlier. Joy, pride, and relief count as happiness. Boredom and trust are left out.
+- **BRIGHTER** has no disgust label in English. A text called neutral there might express disgust.
