@@ -290,6 +290,10 @@ The website does not use these files. It uses the model in `word-models/` and th
 | `export_words.py` | Step 3. Packages it for the website. |
 | `compare_words.py` | Step 4. Compares the old and new models and applies the published rule. |
 | `final_words.json` | Results of step 4. |
+| `YOUTUBE_PLAN.md` | A test of adding YouTube text rated good or bad: the plan, written first, then the results. |
+| `get_youtube.py` | YouTube test, step 1. Collects rated comments, spoken passages, and movie reviews. |
+| `train_words_youtube.py` | YouTube test, step 2. Trains the model again with one of them added. |
+| `compare_youtube.py` | YouTube test, step 3. Compares the new models with the present one and applies the rule. |
 
 ### `voice-sample/word-models/words-v2/`: the words model
 
